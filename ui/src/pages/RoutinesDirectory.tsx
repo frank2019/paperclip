@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowUpRight, FlaskConical, Plus, Repeat } from "lucide-react";
@@ -46,10 +47,10 @@ export function RoutinesDirectory() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Routines", href: "/routines" },
-      { label: "Directory" },
+      { label: translateInstant("Routines", { defaultValue: "Routines" }), href: "/routines" },
+      { label: translateInstant("routinesDirectory.breadcrumb", { defaultValue: "Directory" }) },
     ]);
-  }, [setBreadcrumbs]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const experimentalQuery = useQuery(experimentalSettingsQueryOptions());
   const experimentalView = useQueryView(experimentalQuery);
@@ -100,7 +101,9 @@ export function RoutinesDirectory() {
         }),
       ]);
       pushToast({
-        title: result.startPaused ? "Routine installed (paused)" : "Routine installed",
+        title: result.startPaused
+          ? translateInstant("routinesDirectory.toast.installedPaused", { defaultValue: "Routine installed (paused)" })
+          : translateInstant("routinesDirectory.toast.installed", { defaultValue: "Routine installed" }),
         body: result.routine.title,
         tone: "success",
       });
@@ -145,7 +148,7 @@ export function RoutinesDirectory() {
       <EmptyState
         placement="upper"
         icon={Repeat}
-        message="Select an organization to browse routine templates."
+        message={translateInstant("routinesDirectory.selectOrganization", { defaultValue: "Select an organization to browse routine templates." })}
       />
     );
   }
@@ -159,7 +162,7 @@ export function RoutinesDirectory() {
       <QueryErrorState
         size="page"
         error={experimentalQuery.error}
-        action="load experimental settings"
+        action={translateInstant("routinesDirectory.error.loadExperimentalSettings", { defaultValue: "load experimental settings" })}
         onRetry={experimentalView.retry}
         retrying={experimentalView.isFetching}
       />
@@ -179,21 +182,20 @@ export function RoutinesDirectory() {
             </span>
             <div className="space-y-1">
               <h1 className="text-base font-semibold text-foreground">
-                Installable routines is turned off
+                {translateInstant("routinesDirectory.disabledTitle", { defaultValue: "Installable routines is turned off" })}
               </h1>
               <p className="text-sm text-muted-foreground">
-                Enable <strong>Installable routines</strong> in Experimental settings to browse and
-                install starting templates from the Routines Directory.
+                {translateInstant("routinesDirectory.disabledBody", { defaultValue: "Enable Installable routines in Experimental settings to browse and install starting templates from the Routines Directory." })}
               </p>
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <Button asChild variant="ghost" size="sm">
-              <Link to="/routines">Back to routines</Link>
+              <Link to="/routines">{translateInstant("routinesDirectory.backToRoutines", { defaultValue: "Back to routines" })}</Link>
             </Button>
             <Button asChild size="sm">
               <Link to="/instance/settings/experimental">
-                Open Experimental settings
+                {translateInstant("Open Experimental settings", { defaultValue: "Open Experimental settings" })}
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Link>
             </Button>
@@ -209,7 +211,7 @@ export function RoutinesDirectory() {
 
   return (
     <div className="min-w-0 max-w-full space-y-6">
-      <h1 className="sr-only">Routines Directory</h1>
+      <h1 className="sr-only">{translateInstant("routinesDirectory.directoryHeading", { defaultValue: "Routines Directory" })}</h1>
 
       {/* Top toolbar: My routines | Directory switch + New routine */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -221,7 +223,7 @@ export function RoutinesDirectory() {
 
         <Button type="button" size="sm" onClick={() => setComposerOpen(true)}>
           <Plus className="size-3.5" aria-hidden="true" />
-          New routine
+          {translateInstant("New routine", { defaultValue: "New routine" })}
         </Button>
       </div>
 
@@ -235,7 +237,7 @@ export function RoutinesDirectory() {
       {templatesView.kind === "error" ? (
         <QueryErrorState
           error={templatesView.error}
-          action="load routine templates"
+          action={translateInstant("routinesDirectory.error.loadRoutineTemplates", { defaultValue: "load routine templates" })}
           onRetry={templatesView.retry}
           retrying={templatesView.isFetching}
         />
@@ -252,7 +254,7 @@ export function RoutinesDirectory() {
           selectedDetailError={
             selectedDetailQuery.error && !selectedDetailQuery.data
               ? describeError(selectedDetailQuery.error, {
-                  action: "load template instructions",
+                  action: translateInstant("routinesDirectory.error.loadTemplateInstructions", { defaultValue: "load template instructions" }),
                 }).body
               : null
           }

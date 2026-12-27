@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -70,7 +71,7 @@ function ManagedByCloudBadge() {
   return (
     <Badge variant="outline" className="max-w-full whitespace-normal text-muted-foreground">
       <Lock aria-hidden="true" />
-      Managed by Paperclip Cloud
+      {translateInstant("instanceExperimentalSettings.managedByCloud", { defaultValue: "Managed by Paperclip Cloud" })}
     </Badge>
   );
 }
@@ -137,10 +138,10 @@ export function InstanceExperimentalSettings() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Settings", href: "/company/settings" },
-      { label: "Experimental" },
+      { label: translateInstant("Settings", { defaultValue: "Settings" }), href: "/company/settings" },
+      { label: translateInstant("Experimental", { defaultValue: "Experimental" }) },
     ]);
-  }, [setBreadcrumbs]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const experimentalQuery = useQuery({
     queryKey: queryKeys.instance.experimentalSettings,
@@ -196,7 +197,7 @@ export function InstanceExperimentalSettings() {
     <header className="space-y-4">
       <div className="flex items-center gap-2">
         <FlaskConical aria-hidden="true" className="size-5 text-muted-foreground" />
-        <h1 id="experimental-heading" className="text-section font-semibold tracking-title">Experimental</h1>
+        <h1 id="experimental-heading" className="text-section font-semibold tracking-title">{translateInstant("Experimental", { defaultValue: "Experimental" })}</h1>
       </div>
       <div
         role="alert"
@@ -205,10 +206,12 @@ export function InstanceExperimentalSettings() {
         <div className="flex items-start gap-3">
           <AlertTriangle className={uiStyle("mt-0.5 h-4 w-4 shrink-0 text-amber-700", "mt-0.5 h-4 w-4 shrink-0 text-warning")} />
           <div className="space-y-1 text-sm">
-            <p className="text-balance font-semibold text-foreground">Experimental features may break at any time.</p>
+            <p className="text-balance font-semibold text-foreground">{translateInstant("instanceExperimentalSettings.warningTitle", { defaultValue: "Experimental features may break at any time." })}</p>
             <p className="text-pretty text-foreground/80">
-              These features are opt-in and come with no compatibility guarantees. They may change, break, or be
-              removed without notice. Avoid relying on them for critical or production workflows.
+              {translateInstant("instanceExperimentalSettings.warningBody", {
+                defaultValue:
+                  "These features are opt-in and come with no compatibility guarantees. They may change, break, or be removed without notice. Avoid relying on them for critical or production workflows.",
+              })}
             </p>
           </div>
         </div>
@@ -230,12 +233,18 @@ export function InstanceExperimentalSettings() {
         <section className="space-y-3" aria-labelledby="experimental-heading">
           {personalSettings}
           {isWaitingForExperimental ? (
-            <div className="text-sm text-muted-foreground">Loading experimental settings...</div>
+            <div className="text-sm text-muted-foreground">
+              {translateInstant("instanceExperimentalSettings.loading", {
+                defaultValue: "Loading experimental settings...",
+              })}
+            </div>
           ) : (
             <QueryErrorState
               size="page"
               error={experimentalQuery.error}
-              action="load experimental settings"
+              action={translateInstant("instanceExperimentalSettings.loadAction", {
+                defaultValue: "load experimental settings",
+              })}
               onRetry={experimentalView.retry}
               retrying={experimentalView.isFetching}
             />
@@ -307,145 +316,213 @@ export function InstanceExperimentalSettings() {
         )}
 
         <ExperimentalToggleCard
-          title="Areas & Responsibilities dashboard"
-          description="Replace the classic dashboard with one built around the areas you care about and the responsibilities you own in each. An agent can interview you to create it, and you can undo any change."
-          footnote="Turning this off brings back the classic dashboard. Your areas and responsibilities are kept."
+          title={translateInstant("instanceExperimentalSettings.responsibilitiesTitle", {
+            defaultValue: "Areas & Responsibilities dashboard",
+          })}
+          description={translateInstant("instanceExperimentalSettings.responsibilitiesDescription", { defaultValue: "Replace the classic dashboard with one built around the areas you care about and the responsibilities you own in each. An agent can interview you to create it, and you can undo any change." })}
+          footnote={translateInstant("instanceExperimentalSettings.responsibilitiesFootnote", {
+            defaultValue:
+              "Turning this off brings back the classic dashboard. Your areas and responsibilities are kept.",
+          })}
           checked={enableResponsibilities}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableResponsibilities: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableResponsibilities"
           managed={managedKeys.enableResponsibilities}
-          ariaLabel="Toggle Areas & Responsibilities dashboard experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.responsibilitiesToggle", {
+            defaultValue: "Toggle Areas & Responsibilities dashboard experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Beta skills"
-          description="Allow agents to pin beta releases of the Paperclip core skill. Disabling this returns every agent to the default live skill without removing saved pins."
+          title={translateInstant("instanceExperimentalSettings.betaSkillsTitle", { defaultValue: "Beta skills" })}
+          description={translateInstant("instanceExperimentalSettings.betaSkillsDescription", { defaultValue: "Allow agents to pin beta releases of the Paperclip core skill. Disabling this returns every agent to the default live skill without removing saved pins." })}
           checked={enableBetaSkills}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableBetaSkills: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableBetaSkills"
           managed={managedKeys.enableBetaSkills}
-          ariaLabel="Toggle beta skills experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.betaSkillsToggle", {
+            defaultValue: "Toggle beta skills experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Built-in Agents"
-          description="Show Paperclip-managed built-in agent surfaces, including built-in roster badges, the Built-in agents tab, and built-in agent setup controls."
+          title={translateInstant("instanceExperimentalSettings.builtInAgentsTitle", { defaultValue: "Built-in Agents" })}
+          description={translateInstant("Show Paperclip-managed built-in agent surfaces, including built-in roster badges, the Built-in agents tab, and built-in agent setup controls.", { defaultValue: "Show Paperclip-managed built-in agent surfaces, including built-in roster badges, the Built-in agents tab, and built-in agent setup controls." })}
           checked={enableBuiltInAgents}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableBuiltInAgents: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableBuiltInAgents"
           managed={managedKeys.enableBuiltInAgents}
-          ariaLabel="Toggle built-in agents experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.builtInAgentsToggle", {
+            defaultValue: "Toggle built-in agents experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Chat connectors"
-          description="Connect agents to Slack, Discord, and Telegram conversations."
-          footnote="Turning this off hides experimental chat setup and connected-task controls. Existing chat connections keep running. AgentMail, GitHub review bots, Microsoft Teams Bot, and tool connectors are unaffected."
+          title={translateInstant("Chat connectors", { defaultValue: "Chat connectors" })}
+          description={translateInstant("instanceExperimentalSettings.chatConnectorsDescription", {
+            defaultValue: "Connect agents to Slack, Discord, and Telegram conversations.",
+          })}
+          footnote={translateInstant("instanceExperimentalSettings.chatConnectorsFootnote", {
+            defaultValue:
+              "Turning this off hides experimental chat setup and connected-task controls. Existing chat connections keep running. AgentMail, GitHub review bots, Microsoft Teams Bot, and tool connectors are unaffected.",
+          })}
           checked={enableChatConnectors}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableChatConnectors: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableChatConnectors"
           managed={managedKeys.enableChatConnectors}
-          ariaLabel="Toggle chat connectors experimental setting"
+          ariaLabel={translateInstant("Toggle chat connectors experimental setting", {
+            defaultValue: "Toggle chat connectors experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Microsoft Teams Bot"
-          description="Let people start and continue Paperclip work with an agent from Microsoft Teams."
-          footnote="Turning this off hides Microsoft Teams Bot setup and connected-task controls. Existing connections keep running. Aggregator Microsoft Teams tool connections are unaffected."
+          title={translateInstant("instanceExperimentalSettings.microsoftTeamsBotTitle", {
+            defaultValue: "Microsoft Teams Bot",
+          })}
+          description={translateInstant("instanceExperimentalSettings.microsoftTeamsBotDescription", {
+            defaultValue: "Let people start and continue Paperclip work with an agent from Microsoft Teams.",
+          })}
+          footnote={translateInstant("instanceExperimentalSettings.microsoftTeamsBotFootnote", {
+            defaultValue:
+              "Turning this off hides Microsoft Teams Bot setup and connected-task controls. Existing connections keep running. Aggregator Microsoft Teams tool connections are unaffected.",
+          })}
           checked={enableMicrosoftTeamsBot}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableMicrosoftTeamsBot: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableMicrosoftTeamsBot"
           managed={managedKeys.enableMicrosoftTeamsBot}
-          ariaLabel="Toggle Microsoft Teams Bot experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.microsoftTeamsBotToggle", {
+            defaultValue: "Toggle Microsoft Teams Bot experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Code Mode"
-          description="Expose the sandboxed run_paperclip_script tool to Paperclip Runner agents so they can compose multiple Paperclip and connector tool calls, filter payloads, and reduce results in a single JavaScript step."
-          footnote="Turning this off hides run_paperclip_script from agent tool definitions and refuses new script executions."
+          title={translateInstant("instanceExperimentalSettings.codeModeTitle", {
+            defaultValue: "Code Mode",
+          })}
+          description={translateInstant("instanceExperimentalSettings.codeModeDescription", {
+            defaultValue:
+              "Expose the sandboxed run_paperclip_script tool to Paperclip Runner agents so they can compose multiple Paperclip and connector tool calls, filter payloads, and reduce results in a single JavaScript step.",
+          })}
+          footnote={translateInstant("instanceExperimentalSettings.codeModeFootnote", {
+            defaultValue:
+              "Turning this off hides run_paperclip_script from agent tool definitions and refuses new script executions.",
+          })}
           checked={enableCodeMode}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableCodeMode: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableCodeMode"
           managed={managedKeys.enableCodeMode}
-          ariaLabel="Toggle Code Mode experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.codeModeToggle", {
+            defaultValue: "Toggle Code Mode experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Combined Inbox + Task List"
-          description="In the Classic workspace, fold Inbox into Tasks. One Tasks row carries the unread badge, and a Views menu reaches every personal and organization task view."
-          footnote="Coordinator always includes personal views in Tasks. For Classic, turning this off restores its separate Inbox. No data changes."
+          title={translateInstant("Combined Inbox + Task List", { defaultValue: "Combined Inbox + Task List" })}
+          description={translateInstant("experimental.combinedInboxTasks.description", { defaultValue: "In the Classic workspace, fold Inbox into Tasks. One Tasks row carries the unread badge, and a Views menu reaches every personal and organization task view." })}
+          footnote={translateInstant("experimental.combinedInboxTasks.footnote", {
+            defaultValue:
+              "Coordinator always includes personal views in Tasks. For Classic, turning this off restores its separate Inbox. No data changes.",
+          })}
           checked={experimentalQuery.data?.enableCombinedInboxTasks ?? false}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableCombinedInboxTasks: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableCombinedInboxTasks"
           managed={managedKeys.enableCombinedInboxTasks}
-          ariaLabel="Toggle combined inbox and task list experimental setting"
+          ariaLabel={translateInstant("Toggle combined inbox and task list experimental setting", {
+            defaultValue: "Toggle combined inbox and task list experimental setting",
+          })}
         />
 
         {SHOW_CONFERENCE_ROOM_EXPERIMENTAL_SETTING ? (
           <ExperimentalToggleCard
-            title="Conference Room Chat"
-            description="Adds a Conference Room — one chat where you and your whole team work together — plus the live activity feed and the redesigned onboarding. Also restyles task threads as chat bubbles. Turn off anytime to restore the classic UI."
+            title={translateInstant("instanceExperimentalSettings.conferenceChatTitle", { defaultValue: "Conference Room Chat" })}
+            description={translateInstant("instanceExperimentalSettings.conferenceChatDescription", { defaultValue: "Adds a Conference Room — one chat where you and your whole team work together — plus the live activity feed and the redesigned onboarding. Also restyles task threads as chat bubbles. Turn off anytime to restore the classic UI." })}
             checked={enableConferenceRoomChat}
             onCheckedChange={(checked) => toggleMutation.mutate({ enableConferenceRoomChat: checked })}
             disabled={toggleMutation.isPending}
             settingKey="enableConferenceRoomChat"
             managed={managedKeys.enableConferenceRoomChat}
-            ariaLabel="Toggle conference room chat experimental setting"
+            ariaLabel={translateInstant("instanceExperimentalSettings.conferenceChatToggle", {
+              defaultValue: "Toggle conference room chat experimental setting",
+            })}
           />
         ) : null}
 
         <ExperimentalToggleCard
-          title="Command/Ctrl+Enter to Submit"
-          description="Restore the previous keyboard shortcut for task replies and new tasks: Command/Ctrl+Enter submits, and Enter adds a new line."
-          footnote="Off by default: Enter submits, and Shift+Enter adds a new line."
+          title={translateInstant("experimental.legacyComposerSubmit.title", { defaultValue: "Command/Ctrl+Enter to Submit" })}
+          description={translateInstant("experimental.legacyComposerSubmit.description", { defaultValue: "Restore the previous keyboard shortcut for task replies and new tasks: Command/Ctrl+Enter submits, and Enter adds a new line." })}
+          footnote={translateInstant("experimental.legacyComposerSubmit.footnote", {
+            defaultValue: "Off by default: Enter submits, and Shift+Enter adds a new line.",
+          })}
           checked={experimentalQuery.data?.enableLegacyComposerSubmit === true}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableLegacyComposerSubmit: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableLegacyComposerSubmit"
           managed={managedKeys.enableLegacyComposerSubmit}
-          ariaLabel="Toggle Command/Ctrl+Enter to submit"
+          ariaLabel={translateInstant("experimental.legacyComposerSubmit.ariaLabel", {
+            defaultValue: "Toggle Command/Ctrl+Enter to submit",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Durable app actions (MCP Tasks)"
-          description="Let connected apps run long actions, such as CI runs or deploys, as tasks Paperclip keeps track of. If an action outlasts a call, a restart, or a deploy, the agent collects the result later and the work is never started twice."
-          footnote="Applies to apps that support MCP Tasks. Turning this off stops new tasks; apps then answer as before."
+          title={translateInstant("instanceExperimentalSettings.mcpTasksTitle", { defaultValue: "Durable app actions (MCP Tasks)" })}
+          description={translateInstant("instanceExperimentalSettings.mcpTasksDescription", { defaultValue: "Let connected apps run long actions, such as CI runs or deploys, as tasks Paperclip keeps track of. If an action outlasts a call, a restart, or a deploy, the agent collects the result later and the work is never started twice." })}
+          footnote={translateInstant("instanceExperimentalSettings.mcpTasksFootnote", {
+            defaultValue:
+              "Applies to apps that support MCP Tasks. Turning this off stops new tasks; apps then answer as before.",
+          })}
           checked={experimentalQuery.data?.enableMcpTasks === true}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableMcpTasks: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableMcpTasks"
           managed={managedKeys.enableMcpTasks}
-          ariaLabel="Toggle durable app actions experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.mcpTasksToggle", {
+            defaultValue: "Toggle durable app actions experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Google Antigravity swarm"
-          description="Start a comment on a Google Antigravity agent's task with /swarm to run its native swarm: a coordinator, helpers and a checker that work together in the task folder."
-          footnote="Local computers with a Google sign-in only. Helper actions are approved automatically. Paperclip does not sandbox the helpers: their shell commands can write outside the task folder, for example in temp directories."
+          title={translateInstant("Google Antigravity swarm", { defaultValue: "Google Antigravity swarm" })}
+          description={translateInstant("Start a comment on a Google Antigravity agent's task with /swarm to run its native swarm: a coordinator, helpers and a checker that work together in the task folder.", { defaultValue: "Start a comment on a Google Antigravity agent's task with /swarm to run its native swarm: a coordinator, helpers and a checker that work together in the task folder." })}
+          footnote={translateInstant("instanceExperimentalSettings.antigravitySwarmFootnote", {
+            defaultValue:
+              "Local computers with a Google sign-in only. Helper actions are approved automatically. Paperclip does not sandbox the helpers: their shell commands can write outside the task folder, for example in temp directories.",
+          })}
           checked={experimentalQuery.data?.enableAntigravitySwarm === true}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableAntigravitySwarm: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableAntigravitySwarm"
           managed={managedKeys.enableAntigravitySwarm}
-          ariaLabel="Toggle Google Antigravity swarm experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.antigravitySwarmToggle", {
+            defaultValue: "Toggle Google Antigravity swarm experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Installable routines"
-          description="Browse and install ready-made routine templates in the Routines Directory, and let agents search and recommend routine templates as inline cards in tasks and chats."
-          footnote="Turning this off hides the Routines Directory and agent template recommendations. Routines you already installed remain editable copies."
+          title={translateInstant("instanceExperimentalSettings.installableRoutinesTitle", {
+            defaultValue: "Installable routines",
+          })}
+          description={translateInstant("instanceExperimentalSettings.installableRoutinesDescription", {
+            defaultValue:
+              "Browse and install ready-made routine templates in the Routines Directory, and let agents search and recommend routine templates as inline cards in tasks and chats.",
+          })}
+          footnote={translateInstant("instanceExperimentalSettings.installableRoutinesFootnote", {
+            defaultValue:
+              "Turning this off hides the Routines Directory and agent template recommendations. Routines you already installed remain editable copies.",
+          })}
           action={
             enableInstallableRoutines ? (
               <Button asChild variant="outline" size="sm">
                 <Link to="/routines/directory">
-                  Open Routines Directory
+                  {translateInstant("instanceExperimentalSettings.openRoutinesDirectoryAction", {
+                    defaultValue: "Open Routines Directory",
+                  })}
                   <ArrowUpRight className="size-3.5" />
                 </Link>
               </Button>
@@ -458,111 +535,171 @@ export function InstanceExperimentalSettings() {
           disabled={toggleMutation.isPending}
           settingKey="enableInstallableRoutines"
           managed={managedKeys.enableInstallableRoutines}
-          ariaLabel="Toggle installable routines experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.installableRoutinesToggle", {
+            defaultValue: "Toggle installable routines experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Enable Isolated Workspaces"
-          description="Show execution workspace controls in project configuration and allow isolated workspace behavior for new and existing task runs."
+          title={translateInstant("Enable Isolated Workspaces", { defaultValue: "Enable Isolated Workspaces" })}
+          description={translateInstant("instanceExperimentalSettings.workspacesDescription", { defaultValue: "Show execution workspace controls in project configuration and allow isolated workspace behavior for new and existing task runs." })}
           checked={enableIsolatedWorkspaces}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableIsolatedWorkspaces: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableIsolatedWorkspaces"
           managed={managedKeys.enableIsolatedWorkspaces}
-          ariaLabel="Toggle isolated workspaces experimental setting"
+          ariaLabel={translateInstant("Toggle isolated workspaces experimental setting", {
+            defaultValue: "Toggle isolated workspaces experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Personalized Decisions Prioritization"
-          description="Prioritize /decisions for each user using a daily learned preference profile and the company Decision Model. Requires a configured Decision Model in Settings → Connections."
+          title={translateInstant("instanceExperimentalSettings.personalizedDecisionsTitle", {
+            defaultValue: "Personalized Decisions Prioritization",
+          })}
+          description={translateInstant("instanceExperimentalSettings.personalizedDecisionsDescription", {
+            defaultValue:
+              "Prioritize /decisions for each user using a daily learned preference profile and the company Decision Model. Requires a configured Decision Model in Settings → Connections.",
+          })}
           checked={experimentalQuery.data?.enableDecisionPrioritization ?? false}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableDecisionPrioritization: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableDecisionPrioritization"
           managed={managedKeys.enableDecisionPrioritization}
-          ariaLabel="Toggle personalized decisions prioritization experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.personalizedDecisionsToggle", {
+            defaultValue: "Toggle personalized decisions prioritization experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Experimental File Viewer"
-          description="Show task detail controls for browsing and previewing workspace files relative to a task."
+          title={translateInstant("Experimental File Viewer", { defaultValue: "Experimental File Viewer" })}
+          description={translateInstant("Show task detail controls for browsing and previewing workspace files relative to a task.", { defaultValue: "Show task detail controls for browsing and previewing workspace files relative to a task." })}
           checked={enableExperimentalFileViewer}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableExperimentalFileViewer: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableExperimentalFileViewer"
           managed={managedKeys.enableExperimentalFileViewer}
-          ariaLabel="Toggle experimental file viewer setting"
+          ariaLabel={translateInstant("Toggle experimental file viewer setting", {
+            defaultValue: "Toggle experimental file viewer setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Azure Foundry"
-          description="Connect Azure Microsoft Foundry projects for model inference, hire custom Foundry agents into your org chart, and run agents on Azure Foundry Hosted Agents or BYO AKS."
-          footnote="Off by default. Turning this off hides Microsoft Foundry from Onboarding, New Agent setup, Connectors, and Environments."
+          title={translateInstant("instanceExperimentalSettings.azureFoundryTitle", {
+            defaultValue: "Azure Foundry",
+          })}
+          description={translateInstant("instanceExperimentalSettings.azureFoundryDescription", {
+            defaultValue:
+              "Connect Azure Microsoft Foundry projects for model inference, hire custom Foundry agents into your org chart, and run agents on Azure Foundry Hosted Agents or BYO AKS.",
+          })}
+          footnote={translateInstant("instanceExperimentalSettings.azureFoundryFootnote", {
+            defaultValue:
+              "Off by default. Turning this off hides Microsoft Foundry from Onboarding, New Agent setup, Connectors, and Environments.",
+          })}
           checked={experimentalQuery.data?.enableAzureFoundry === true}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableAzureFoundry: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableAzureFoundry"
           managed={managedKeys.enableAzureFoundry}
-          ariaLabel="Toggle Azure Foundry experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.azureFoundryToggle", {
+            defaultValue: "Toggle Azure Foundry experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Google Workspace connector (Paperclip)"
-          description="Show the built-in Google Workspace connector for Gmail, Drive, and Calendar while Google verification is pending."
-          footnote="Off by default. While off, Google apps are offered through Composio and Arcade instead, and the built-in connector cannot be set up or run."
+          title={translateInstant("experimental.googleWorkspaceConnector.title", { defaultValue: "Google Workspace connector (Paperclip)" })}
+          description={translateInstant("experimental.googleWorkspaceConnector.description", { defaultValue: "Show the built-in Google Workspace connector for Gmail, Drive, and Calendar while Google verification is pending." })}
+          footnote={translateInstant("experimental.googleWorkspaceConnector.footnote", {
+            defaultValue:
+              "Off by default. While off, Google apps are offered through Composio and Arcade instead, and the built-in connector cannot be set up or run.",
+          })}
           checked={experimentalQuery.data?.enableGoogleWorkspaceConnector === true}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableGoogleWorkspaceConnector: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableGoogleWorkspaceConnector"
           managed={managedKeys.enableGoogleWorkspaceConnector}
-          ariaLabel="Toggle Paperclip Google Workspace connector experimental setting"
+          ariaLabel={translateInstant("experimental.googleWorkspaceConnector.ariaLabel", {
+            defaultValue: "Toggle Paperclip Google Workspace connector experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Google Workspace Paperclip Closed Beta"
-          description="Show the self-managed Google Workspace Closed Beta connector that uses your own Google OAuth client."
-          footnote="On by default while Paperclip's official Google Workspace connector is in review. Turn off on stacks that should only offer the official managed connector."
+          title={translateInstant("instanceExperimentalSettings.googleWorkspaceClosedBetaTitle", {
+            defaultValue: "Google Workspace Paperclip Closed Beta",
+          })}
+          description={translateInstant("instanceExperimentalSettings.googleWorkspaceClosedBetaDescription", {
+            defaultValue:
+              "Show the self-managed Google Workspace Closed Beta connector that uses your own Google OAuth client.",
+          })}
+          footnote={translateInstant("instanceExperimentalSettings.googleWorkspaceClosedBetaFootnote", {
+            defaultValue:
+              "On by default while Paperclip's official Google Workspace connector is in review. Turn off on stacks that should only offer the official managed connector.",
+          })}
           checked={experimentalQuery.data?.enableGoogleWorkspaceSelfManagedConnector !== false}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableGoogleWorkspaceSelfManagedConnector: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableGoogleWorkspaceSelfManagedConnector"
           managed={managedKeys.enableGoogleWorkspaceSelfManagedConnector}
-          ariaLabel="Toggle Google Workspace Paperclip Closed Beta connector setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.googleWorkspaceClosedBetaToggle", {
+            defaultValue: "Toggle Google Workspace Paperclip Closed Beta connector setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Muse — Personal agent"
-          description="Connect your personal Meta Muse. Pair it, detect its receiver, and verify an independent background reply before assigning tasks."
-          footnote="Requires Paperclip Runner and an authenticated instance with a public HTTPS URL. Turning this off blocks new work; cleanup and stop evidence remain available. Provider usage and cost are unavailable."
+          title={translateInstant("experimental.muse.title", { defaultValue: "Muse — Personal agent" })}
+          description={translateInstant("experimental.muse.description", { defaultValue: "Connect your personal Meta Muse. Pair it, detect its receiver, and verify an independent background reply before assigning tasks." })}
+          footnote={translateInstant("experimental.muse.footnote", {
+            defaultValue:
+              "Requires Paperclip Runner and an authenticated instance with a public HTTPS URL. Turning this off blocks new work; cleanup and stop evidence remain available. Provider usage and cost are unavailable.",
+          })}
           checked={experimentalQuery.data?.enableMuse === true}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableMuse: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableMuse"
           managed={managedKeys.enableMuse}
-          ariaLabel="Toggle Muse experimental setting"
+          ariaLabel={translateInstant("experimental.muse.ariaLabel", {
+            defaultValue: "Toggle Muse experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="OpenAI Dot"
-          description="Add OpenAI Dot as a standalone agent choice. Pair your Dot and verify event delivery before assigning work."
-          footnote="Requires an authenticated instance with a public HTTPS URL. Turning this off blocks Dot calls and new work; saved connections are kept."
+          title={translateInstant("instanceExperimentalSettings.openAiDotTitle", {
+            defaultValue: "OpenAI Dot",
+          })}
+          description={translateInstant("Add OpenAI Dot as a standalone agent choice. Pair your Dot and verify event delivery before assigning work.", { defaultValue: "Add OpenAI Dot as a standalone agent choice. Pair your Dot and verify event delivery before assigning work." })}
+          footnote={translateInstant("instanceExperimentalSettings.openAiDotFootnote", {
+            defaultValue:
+              "Requires an authenticated instance with a public HTTPS URL. Turning this off blocks Dot calls and new work; saved connections are kept.",
+          })}
           checked={experimentalQuery.data?.enableOpenAiDot === true}
           onCheckedChange={(checked) => toggleMutation.mutate({ enableOpenAiDot: checked })}
           disabled={toggleMutation.isPending}
           settingKey="enableOpenAiDot"
           managed={managedKeys.enableOpenAiDot}
-          ariaLabel="Toggle OpenAI Dot experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.openAiDotToggle", {
+            defaultValue: "Toggle OpenAI Dot experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Record Databases"
-          description="Browse and edit structured company records in typed databases with lazy slash-path folders, Table and Board views, two-way relations, files & media, linked tasks, and Markdown document bodies."
-          footnote="Turning this off hides the Databases web UI routes; agent APIs, CLI commands, and existing database and record data remain active."
+          title={translateInstant("instanceExperimentalSettings.recordDatabasesTitle", {
+            defaultValue: "Record Databases",
+          })}
+          description={translateInstant("instanceExperimentalSettings.recordDatabasesDescription", {
+            defaultValue:
+              "Browse and edit structured company records in typed databases with lazy slash-path folders, Table and Board views, two-way relations, files & media, linked tasks, and Markdown document bodies.",
+          })}
+          footnote={translateInstant("instanceExperimentalSettings.recordDatabasesFootnote", {
+            defaultValue:
+              "Turning this off hides the Databases web UI routes; agent APIs, CLI commands, and existing database and record data remain active.",
+          })}
           action={
             enableRecords ? (
               <Button asChild variant="outline" size="sm">
                 <Link to="/records">
-                  Open Databases
+                  {translateInstant("instanceExperimentalSettings.openDatabasesAction", {
+                    defaultValue: "Open Databases",
+                  })}
                   <ArrowUpRight className="size-3.5" />
                 </Link>
               </Button>
@@ -573,18 +710,28 @@ export function InstanceExperimentalSettings() {
           disabled={toggleMutation.isPending}
           settingKey="enableRecords"
           managed={managedKeys.enableRecords}
-          ariaLabel="Toggle Record Databases experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.recordDatabasesToggle", {
+            defaultValue: "Toggle Record Databases experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Teams"
-          description="Create teams of people and agents, manage team membership and privacy, and share private record databases, projects, and tasks with whole teams."
-          footnote="Turning this off hides the Teams UI; existing team memberships and security boundaries stay enforced."
+          title={translateInstant("teamCatalog.title", { defaultValue: "Teams" })}
+          description={translateInstant("instanceExperimentalSettings.teamsDescription", {
+            defaultValue:
+              "Create teams of people and agents, manage team membership and privacy, and share private record databases, projects, and tasks with whole teams.",
+          })}
+          footnote={translateInstant("instanceExperimentalSettings.teamsFootnote", {
+            defaultValue:
+              "Turning this off hides the Teams UI; existing team memberships and security boundaries stay enforced.",
+          })}
           action={
             enableTeams ? (
               <Button asChild variant="outline" size="sm">
                 <Link to="/company/settings/teams">
-                  Open Teams
+                  {translateInstant("instanceExperimentalSettings.openTeamsAction", {
+                    defaultValue: "Open Teams",
+                  })}
                   <ArrowUpRight className="size-3.5" />
                 </Link>
               </Button>
@@ -595,12 +742,14 @@ export function InstanceExperimentalSettings() {
           disabled={toggleMutation.isPending}
           settingKey="enableTeams"
           managed={managedKeys.enableTeams}
-          ariaLabel="Toggle Teams experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.teamsToggle", {
+            defaultValue: "Toggle Teams experimental setting",
+          })}
         />
 
         <ExperimentalToggleCard
-          title="Simplified English Interactions"
-          description="Instruct agents to write user interactions (plan confirmations, questions, suggested tasks, checkbox prompts) in ASD-STE100 Simplified Technical English, with brief context on what information the decision needs and what happens for each choice."
+          title={translateInstant("instanceExperimentalSettings.simplifiedEnglishInteractionsTitle", { defaultValue: "Simplified English Interactions" })}
+          description={translateInstant("Instruct agents to write user interactions (plan confirmations, questions, suggested tasks, checkbox prompts) in ASD-STE100 Simplified Technical English, with brief context on what information the decision needs and what happens for each choice.", { defaultValue: "Instruct agents to write user interactions (plan confirmations, questions, suggested tasks, checkbox prompts) in ASD-STE100 Simplified Technical English, with brief context on what information the decision needs and what happens for each choice." })}
           checked={enableSimplifiedEnglishInteractions}
           onCheckedChange={(checked) =>
             toggleMutation.mutate({ enableSimplifiedEnglishInteractions: checked })
@@ -608,13 +757,15 @@ export function InstanceExperimentalSettings() {
           disabled={toggleMutation.isPending}
           settingKey="enableSimplifiedEnglishInteractions"
           managed={managedKeys.enableSimplifiedEnglishInteractions}
-          ariaLabel="Toggle simplified english interactions experimental setting"
+          ariaLabel={translateInstant("instanceExperimentalSettings.simplifiedEnglishInteractionsToggle", {
+            defaultValue: "Toggle simplified English interactions experimental setting",
+          })}
         />
 
         {enableIsolatedWorkspaces && (
           <ExperimentalToggleCard
-            title="Use Isolated Workspaces By Default"
-            description="Treat a project that has no execution workspace policy of its own as if it selected isolated workspaces, so its tasks get a per-task worktree instead of sharing the project checkout. A project that carries its own policy keeps it."
+            title={translateInstant("Use Isolated Workspaces By Default", { defaultValue: "Use Isolated Workspaces By Default" })}
+            description={translateInstant("Treat a project that has no execution workspace policy of its own as if it selected isolated workspaces, so its tasks get a per-task worktree instead of sharing the project checkout. A project that carries its own policy keeps it.", { defaultValue: "Treat a project that has no execution workspace policy of its own as if it selected isolated workspaces, so its tasks get a per-task worktree instead of sharing the project checkout. A project that carries its own policy keeps it." })}
             checked={enableIsolatedWorkspacesByDefault}
             onCheckedChange={(checked) =>
               toggleMutation.mutate({ enableIsolatedWorkspacesByDefault: checked })
@@ -622,7 +773,9 @@ export function InstanceExperimentalSettings() {
             disabled={toggleMutation.isPending}
             settingKey="enableIsolatedWorkspacesByDefault"
             managed={managedKeys.enableIsolatedWorkspacesByDefault}
-            ariaLabel="Toggle isolated workspaces by default experimental setting"
+            ariaLabel={translateInstant("instanceExperimentalSettings.isolatedWorkspacesByDefaultToggle", {
+              defaultValue: "Toggle isolated workspaces by default experimental setting",
+            })}
           />
         )}
       </section>
@@ -631,17 +784,17 @@ export function InstanceExperimentalSettings() {
         <section className="space-y-3" aria-labelledby="developer-mode-heading">
           <div className="space-y-1">
             <h2 id="developer-mode-heading" className="text-sm font-semibold">
-              Paperclip Developer Mode
+              {translateInstant("Paperclip Developer Mode", { defaultValue: "Paperclip Developer Mode" })}
             </h2>
             <p className="text-sm text-muted-foreground">
-              Internal tools for developing, testing, and debugging Paperclip.
+              {translateInstant("Internal tools for developing, testing, and debugging Paperclip.", { defaultValue: "Internal tools for developing, testing, and debugging Paperclip." })}
             </p>
           </div>
 
           <ExperimentalToggleCard
             heading="h3"
-            title="Auto-Restart Dev Server When Idle"
-            description="In `pnpm dev:once`, wait for all queued and running local agent runs to finish, then restart the server automatically when backend changes or migrations make the current boot stale."
+            title={translateInstant("Auto-Restart Dev Server When Idle", { defaultValue: "Auto-Restart Dev Server When Idle" })}
+            description={translateInstant("In `pnpm dev:once`, wait for all queued and running local agent runs to finish, then restart the server automatically when backend changes or migrations make the current boot stale.", { defaultValue: "In `pnpm dev:once`, wait for all queued and running local agent runs to finish, then restart the server automatically when backend changes or migrations make the current boot stale." })}
             checked={autoRestartDevServerWhenIdle}
             onCheckedChange={(checked) =>
               toggleMutation.mutate({ autoRestartDevServerWhenIdle: checked })
@@ -649,13 +802,15 @@ export function InstanceExperimentalSettings() {
             disabled={toggleMutation.isPending}
             settingKey="autoRestartDevServerWhenIdle"
             managed={managedKeys.autoRestartDevServerWhenIdle}
-            ariaLabel="Toggle guarded dev-server auto-restart"
+            ariaLabel={translateInstant("Toggle guarded dev-server auto-restart", {
+              defaultValue: "Toggle guarded dev-server auto-restart",
+            })}
           />
 
           <ExperimentalToggleCard
             heading="h3"
-            title="Managed Environment Only"
-            description="Hide the local environment and run all agents in the platform-managed environment."
+            title={translateInstant("Managed Environment Only", { defaultValue: "Managed Environment Only" })}
+            description={translateInstant("Hide the local environment and run all agents in the platform-managed environment.", { defaultValue: "Hide the local environment and run all agents in the platform-managed environment." })}
             checked={enableManagedSandboxOnly}
             onCheckedChange={(checked) =>
               toggleMutation.mutate({ enableManagedSandboxOnly: checked })
@@ -663,13 +818,15 @@ export function InstanceExperimentalSettings() {
             disabled={toggleMutation.isPending}
             settingKey="enableManagedSandboxOnly"
             managed={managedKeys.enableManagedSandboxOnly}
-            ariaLabel="Toggle managed environment only experimental setting"
+            ariaLabel={translateInstant("instanceExperimentalSettings.managedEnvironmentOnlyToggle", {
+              defaultValue: "Toggle managed environment only experimental setting",
+            })}
           />
 
           <ExperimentalToggleCard
             heading="h3"
-            title="Paperclip Developer Mode"
-            description="Show internal Paperclip maintainer tools and observability links, including Honeycomb trace queries on run pages."
+            title={translateInstant("Paperclip Developer Mode", { defaultValue: "Paperclip Developer Mode" })}
+            description={translateInstant("Show internal Paperclip maintainer tools and observability links, including Honeycomb trace queries on run pages.", { defaultValue: "Show internal Paperclip maintainer tools and observability links, including Honeycomb trace queries on run pages." })}
             checked={enablePaperclipDeveloperMode}
             onCheckedChange={(checked) =>
               toggleMutation.mutate({ enablePaperclipDeveloperMode: checked })
@@ -677,12 +834,14 @@ export function InstanceExperimentalSettings() {
             disabled={toggleMutation.isPending}
             settingKey="enablePaperclipDeveloperMode"
             managed={managedKeys.enablePaperclipDeveloperMode}
-            ariaLabel="Toggle Paperclip developer mode experimental setting"
+            ariaLabel={translateInstant("Toggle Paperclip developer mode experimental setting", {
+              defaultValue: "Toggle Paperclip developer mode experimental setting",
+            })}
           />
 
           {showWorktreeRunExecution ? (
             <ExperimentalSettingCard
-              title="Run tasks in this worktree"
+              title={translateInstant("instanceExperimentalSettings.worktreeRunExecutionTitle", { defaultValue: "Run tasks in this worktree" })}
               heading="h3"
               badge={worktreeRunExecutionManaged ? <ManagedByCloudBadge /> : null}
               toggle={
@@ -693,21 +852,24 @@ export function InstanceExperimentalSettings() {
                     toggleMutation.mutate({ enableWorktreeRunExecution: checked });
                   }}
                   disabled={toggleMutation.isPending || worktreeRunExecutionManaged}
-                  aria-label="Toggle worktree run execution setting"
+                  aria-label={translateInstant("instanceExperimentalSettings.worktreeRunExecutionToggle", { defaultValue: "Toggle worktree run execution setting" })}
                 />
               }
             >
               <p>
-                This is an isolated git-worktree preview instance. Turn this on to let the scheduler execute runs
-                here. Only tasks created after enabling will run automatically — copied/pre-existing tasks stay
-                parked. Toggling off and on resets the cutoff.
+                {translateInstant("instanceExperimentalSettings.previewExecutionHint", {
+                  defaultValue:
+                    "This is an isolated git-worktree preview instance. Turn this on to let the scheduler execute runs here. Only tasks created after enabling will run automatically — copied/pre-existing tasks stay parked. Toggling off and on resets the cutoff.",
+                })}
               </p>
 
               {worktreeRunExecutionState.kind === "armed" ? (
                 <div className={`flex items-center gap-2 rounded-md border ${uiStyle("border-emerald-500/30 bg-emerald-500/5", "border-success/30 bg-success-surface")} px-3 py-2 text-sm text-foreground`}>
                   <Play className={uiStyle("h-4 w-4 shrink-0 text-emerald-600", "h-4 w-4 shrink-0 text-success")} />
                   <span>
-                    Running tasks created after{" "}
+                    {translateInstant("instanceExperimentalSettings.worktreeRunningAfter", {
+                      defaultValue: "Running tasks created after",
+                    })}{" "}
                     <span className="font-medium">
                       {formatActivationTimestamp(worktreeRunExecutionState.activatedAt)}
                     </span>
@@ -720,12 +882,15 @@ export function InstanceExperimentalSettings() {
                 <div className={`flex items-start gap-2 rounded-md border ${uiStyle("border-amber-500/30 bg-amber-500/5", "border-warning/30 bg-warning-surface")} px-3 py-2 text-sm`}>
                   <AlertTriangle className={uiStyle("mt-0.5 h-4 w-4 shrink-0 text-amber-700", "mt-0.5 h-4 w-4 shrink-0 text-warning")} />
                   <div className="space-y-0.5">
-                    <p className="font-medium text-foreground">Execution is suppressed — effectively off.</p>
+                    <p className="font-medium text-foreground">{translateInstant("instanceExperimentalSettings.executionSuppressed", { defaultValue: "Execution is suppressed — effectively off." })}</p>
                     <p className="text-muted-foreground">
                       {worktreeRunExecutionState.reason === "instance_mismatch"
-                        ? "This setting was armed in a different instance and copied here, so no tasks run automatically."
-                        : "This setting is missing its activation cutoff, so no tasks run automatically."}{" "}
-                      Toggle it off and back on to arm execution for tasks created here.
+                        ? translateInstant("instanceExperimentalSettings.worktreeRunExecutionInstanceMismatch", { defaultValue: "This setting was armed in a different instance and copied here, so no tasks run automatically." })
+                        : translateInstant("instanceExperimentalSettings.worktreeRunExecutionMissingCutoff", { defaultValue: "This setting is missing its activation cutoff, so no tasks run automatically." })}{" "}
+                      {translateInstant("instanceExperimentalSettings.worktreeRunExecutionRearm", {
+                        defaultValue:
+                          "Toggle it off and back on to arm execution for tasks created here.",
+                      })}
                     </p>
                   </div>
                 </div>
@@ -735,8 +900,8 @@ export function InstanceExperimentalSettings() {
 
           <ExperimentalToggleCard
             heading="h3"
-            title="Server Info Debug View"
-            description='Show a "Server" section in the account drawer with the current server restart time and running commit.'
+            title={translateInstant("instanceExperimentalSettings.serverInfoDebugViewTitle", { defaultValue: "Server Info Debug View" })}
+            description={translateInstant("instanceExperimentalSettings.serverInfoDebugViewDescription", { defaultValue: "Show a \"Server\" section in the account drawer with the current server restart time and running commit." })}
             checked={enableServerInfoDebugView}
             onCheckedChange={(checked) =>
               toggleMutation.mutate({ enableServerInfoDebugView: checked })
@@ -744,13 +909,15 @@ export function InstanceExperimentalSettings() {
             disabled={toggleMutation.isPending}
             settingKey="enableServerInfoDebugView"
             managed={managedKeys.enableServerInfoDebugView}
-            ariaLabel="Toggle server info debug view experimental setting"
+            ariaLabel={translateInstant("instanceExperimentalSettings.serverInfoDebugViewToggle", {
+              defaultValue: "Toggle server info debug view experimental setting",
+            })}
           />
 
           <ExperimentalToggleCard
             heading="h3"
-            title="Task Plan Decomposition"
-            description="Show accepted-plan decomposition history on task detail pages. Intended for debugging and validating subtask creation behavior while the presentation is still being refined."
+            title={translateInstant("Task Plan Decomposition", { defaultValue: "Task Plan Decomposition" })}
+            description={translateInstant("instanceExperimentalSettings.planDecompositionDescription", { defaultValue: "Show accepted-plan decomposition history on task detail pages. Intended for debugging and validating subtask creation behavior while the presentation is still being refined." })}
             checked={enableIssuePlanDecompositions}
             onCheckedChange={(checked) =>
               toggleMutation.mutate({ enableIssuePlanDecompositions: checked })
@@ -758,7 +925,9 @@ export function InstanceExperimentalSettings() {
             disabled={toggleMutation.isPending}
             settingKey="enableIssuePlanDecompositions"
             managed={managedKeys.enableIssuePlanDecompositions}
-            ariaLabel="Toggle task plan decomposition panel experimental setting"
+            ariaLabel={translateInstant("instanceExperimentalSettings.planDecompositionToggle", {
+              defaultValue: "Toggle task plan decomposition panel experimental setting",
+            })}
           />
         </section>
       ) : null}
@@ -767,16 +936,18 @@ export function InstanceExperimentalSettings() {
         <section className="space-y-3" aria-labelledby="legacy-heading">
           <div className="space-y-1">
             <h2 id="legacy-heading" className="text-sm font-semibold">
-              Legacy
+              {translateInstant("Legacy", { defaultValue: "Legacy" })}
             </h2>
-            <p className="text-sm text-muted-foreground">These features are going to be removed.</p>
+            <p className="text-sm text-muted-foreground">{translateInstant("These features are going to be removed.", { defaultValue: "These features are going to be removed." })}</p>
           </div>
 
           <ExperimentalToggleCard
             heading="h3"
-            title="Classic Task Interface"
-            description="Restores the previous task detail page: the page-level header with inline description editing, the plain comment thread, and the fixed Properties sidebar. Chat-only features — streaming activity folding, inline plan and question cards, the three-mode composer — are unavailable in the classic view."
-            footnote="Switching takes effect immediately. No task data is affected."
+            title={translateInstant("instanceExperimentalSettings.classicTaskInterfaceTitle", { defaultValue: "Classic Task Interface" })}
+            description={translateInstant("Restores the previous task detail page: the page-level header with inline description editing, the plain comment thread, and the fixed Properties sidebar. Chat-only features — streaming activity folding, inline plan and question cards, the three-mode composer — are unavailable in the classic view.", { defaultValue: "Restores the previous task detail page: the page-level header with inline description editing, the plain comment thread, and the fixed Properties sidebar. Chat-only features — streaming activity folding, inline plan and question cards, the three-mode composer — are unavailable in the classic view." })}
+            footnote={translateInstant("instanceExperimentalSettings.classicTaskInterfaceFootnote", {
+              defaultValue: "Switching takes effect immediately. No task data is affected.",
+            })}
             checked={enableClassicTaskInterface}
             onCheckedChange={(checked) =>
               toggleMutation.mutate({ enableClassicTaskInterface: checked })
@@ -784,13 +955,15 @@ export function InstanceExperimentalSettings() {
             disabled={toggleMutation.isPending}
             settingKey="enableClassicTaskInterface"
             managed={managedKeys.enableClassicTaskInterface}
-            ariaLabel="Toggle classic task interface experimental setting"
+            ariaLabel={translateInstant("instanceExperimentalSettings.classicTaskInterfaceToggle", {
+              defaultValue: "Toggle classic task interface experimental setting",
+            })}
           />
 
           <ExperimentalToggleCard
             heading="h3"
-            title="Goals Sidebar Link"
-            description="Restore the Goals item in the main sidebar while the goals surface is being evaluated."
+            title={translateInstant("instanceExperimentalSettings.goalsSidebarLinkTitle", { defaultValue: "Goals Sidebar Link" })}
+            description={translateInstant("instanceExperimentalSettings.goalsSidebarLinkDescription", { defaultValue: "Restore the Goals item in the main sidebar while the goals surface is being evaluated." })}
             checked={enableGoalsSidebarLink}
             onCheckedChange={(checked) =>
               toggleMutation.mutate({ enableGoalsSidebarLink: checked })
@@ -798,7 +971,9 @@ export function InstanceExperimentalSettings() {
             disabled={toggleMutation.isPending}
             settingKey="enableGoalsSidebarLink"
             managed={managedKeys.enableGoalsSidebarLink}
-            ariaLabel="Toggle goals sidebar link experimental setting"
+            ariaLabel={translateInstant("instanceExperimentalSettings.goalsSidebarLinkToggle", {
+              defaultValue: "Toggle goals sidebar link experimental setting",
+            })}
           />
         </section>
       ) : null}

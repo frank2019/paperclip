@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -67,7 +68,7 @@ function TypingBubble() {
           `bg-card border border-border text-foreground ${uiStyle("[border-radius:14px_14px_14px_4px]", "rounded-2xl rounded-bl-tail")}`,
         )}
       >
-        <span className="typing-dots" aria-label="typing">
+        <span className="typing-dots" aria-label={translateInstant("boardChat.typing", { defaultValue: "typing" })}>
           <span />
           <span />
           <span />
@@ -83,8 +84,8 @@ export function BoardChat() {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Conference Room" }]);
-  }, [setBreadcrumbs]);
+    setBreadcrumbs([{ label: translateInstant("Conference Room", { defaultValue: "Conference Room" }) }]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const splitContainerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState(0);
@@ -628,7 +629,7 @@ export function BoardChat() {
     return (
       <div className="flex items-center justify-center h-full">
         <div className="text-center max-w-sm">
-          <h2 className="text-lg font-semibold">No organization selected</h2>
+          <h2 className="text-lg font-semibold">{translateInstant("No organization selected", { defaultValue: "No organization selected" })}</h2>
           <p className="text-sm text-muted-foreground mt-2">
             Select an organization to start chatting with the Conference Room assistant.
           </p>
@@ -659,7 +660,7 @@ export function BoardChat() {
             />
             <div className="min-w-0 flex-1">
               <h3 className="text-sm font-semibold">
-                {ceoAgent?.name ?? "Conference Room"}
+                {ceoAgent?.name ?? translateInstant("Conference Room", { defaultValue: "Conference Room" })}
               </h3>
               <p className="text-xs text-muted-foreground">
                 {selectedCompany?.name ?? "Your organization"}
@@ -673,12 +674,12 @@ export function BoardChat() {
                     variant="ghost"
                     size="icon-sm"
                     className="text-muted-foreground"
-                    aria-label="chat history"
+                    aria-label={translateInstant("boardChat.chatHistory", { defaultValue: "chat history" })}
                   >
                     <History className="h-4 w-4" />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom">chat history</TooltipContent>
+                <TooltipContent side="bottom">{translateInstant("boardChat.chatHistory", { defaultValue: "chat history" })}</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -687,12 +688,12 @@ export function BoardChat() {
                     variant="ghost"
                     size="icon-sm"
                     className="text-muted-foreground"
-                    aria-label="new chat"
+                    aria-label={translateInstant("boardChat.newChat", { defaultValue: "new chat" })}
                   >
                     <MessageSquarePlus className="h-4 w-4" />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom">new chat</TooltipContent>
+                <TooltipContent side="bottom">{translateInstant("boardChat.newChat", { defaultValue: "new chat" })}</TooltipContent>
               </Tooltip>
             </div>
           </div>
@@ -729,19 +730,19 @@ export function BoardChat() {
 
                 const chips: Array<{ label: string; prompt: string }> = [
                   {
-                    label: "Draft an Organization Brief",
+                    label: translateInstant("Draft an Organization Brief", { defaultValue: "Draft an Organization Brief" }),
                     prompt: `Draft a one-page Organization Brief for ${companyName} — include our mission, team roster, and first priorities.`,
                   },
                   {
-                    label: "Create a hiring plan",
+                    label: translateInstant("boardChat.quick.hiringPlan", { defaultValue: "Create a hiring plan" }),
                     prompt: `Create a hiring plan for ${companyName}. List the next roles to hire, in priority order, with a short rationale for each.`,
                   },
                   {
-                    label: "Outline our first 30 days",
+                    label: translateInstant("boardChat.quick.firstThirtyDays", { defaultValue: "Outline our first 30 days" }),
                     prompt: `Outline our first 30 days. Break it into weekly priorities with who owns what.`,
                   },
                   {
-                    label: "Write an intro pitch",
+                    label: translateInstant("boardChat.quick.introPitch", { defaultValue: "Write an intro pitch" }),
                     prompt: `Write a short intro pitch for ${companyName} that I could reuse for investors, customers, or recruits.`,
                   },
                 ];
@@ -878,7 +879,7 @@ export function BoardChat() {
               {sending && (
                 <div className="flex items-center gap-2 pl-1 text-xs text-muted-foreground">
                   <img src="/paperclip-thinking.svg" alt="" className="inline-block shrink-0" style={{ width: 14, height: 14 }} />
-                  <span>{statusText || "Thinking..."}</span>
+                  <span>{statusText || translateInstant("boardChat.thinking", { defaultValue: "Thinking..." })}</span>
                   {elapsedSec > 0 && (
                     <span className="opacity-50">{elapsedSec.toFixed(1)}s</span>
                   )}
@@ -913,7 +914,7 @@ export function BoardChat() {
             <button
               type="button"
               onClick={() => scrollToLatest("smooth")}
-              aria-label="Jump to latest messages"
+              aria-label={translateInstant("boardChat.jumpToLatestMessages", { defaultValue: "Jump to latest messages" })}
               // design-allow(card-pattern): floating scroll-to-bottom <button>, not a content card (C5a Run 3)
               className="absolute bottom-24 left-1/2 z-20 grid h-8 w-8 -translate-x-1/2 place-items-center rounded-full border border-border bg-card text-foreground shadow-md transition-colors duration-150 hover:bg-accent hover:border-muted-foreground/30"
             >
@@ -939,7 +940,7 @@ export function BoardChat() {
               value={input}
               onChange={setInput}
               onSubmit={handleSend}
-              placeholder="Ask anything about your organization..."
+              placeholder={translateInstant("Ask anything about your organization...", { defaultValue: "Ask anything about your organization..." })}
               submitKey="enter"
               surface="translucent"
               submitting={sending}
@@ -979,7 +980,7 @@ export function BoardChat() {
               size="icon"
               variant="secondary"
               className="fixed bottom-20 right-4 z-20 h-10 w-10 rounded-full shadow-lg"
-              aria-label="Open agent feed"
+              aria-label={translateInstant("boardChat.openAgentFeed", { defaultValue: "Open agent feed" })}
             >
               <Activity className="h-4 w-4" />
             </Button>

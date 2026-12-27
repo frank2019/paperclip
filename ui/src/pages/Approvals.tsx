@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { describeError } from "../api/errors";
 import { useEffect, useState } from "react";
@@ -31,8 +32,8 @@ export function Approvals() {
   const [actionError, setActionError] = useState<string | null>(null);
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Approvals" }]);
-  }, [setBreadcrumbs]);
+    setBreadcrumbs([{ label: translateInstant("Approvals", { defaultValue: "Approvals" }) }]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const approvalsQuery = useQuery({
     queryKey: queryKeys.approvals.list(selectedCompanyId!),
@@ -87,7 +88,7 @@ export function Approvals() {
   ).length;
 
   if (!selectedCompanyId) {
-    return <p className="text-sm text-muted-foreground">Select an organization first.</p>;
+    return <p className="text-sm text-muted-foreground">{translateInstant("Select an organization first.", { defaultValue: "Select an organization first." })}</p>;
   }
 
   // Keep loaded approvals on screen through a failed refetch; only a real
@@ -123,7 +124,7 @@ export function Approvals() {
                   {pendingCount}
                 </Badge>
               )}</> },
-              { value: "all", label: "All" },
+              { value: "all", label: translateInstant("All", { defaultValue: "All" }) },
             ]}
           />
         </Tabs>
@@ -135,7 +136,7 @@ export function Approvals() {
         <div className="flex flex-col items-center justify-center py-16 text-center">
           <ShieldCheck className="h-8 w-8 text-muted-foreground/30 mb-3" />
           <p className="text-sm text-muted-foreground">
-            {statusFilter === "pending" ? "No pending approvals." : "No approvals yet."}
+            {statusFilter === "pending" ? translateInstant("No pending approvals.", { defaultValue: "No pending approvals." }) : translateInstant("No approvals yet.", { defaultValue: "No approvals yet." })}
           </p>
         </div>
       )}

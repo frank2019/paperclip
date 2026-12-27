@@ -1,4 +1,6 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, Navigate } from "@/lib/router";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import type { WorkspaceOverviewItem } from "@paperclipai/shared";
@@ -77,6 +79,7 @@ function buildProjectWorkspaceGroups(items: WorkspaceOverviewItem[]): ProjectWor
 }
 
 export function Workspaces() {
+  const { t } = useTranslation();
   const { selectedCompanyId } = useCompany();
   const { setBreadcrumbs } = useBreadcrumbs();
   const experimentalSettingsQuery = useQuery({
@@ -98,8 +101,8 @@ export function Workspaces() {
   const overviewView = useQueryView(overviewQuery);
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Workspaces" }]);
-  }, [setBreadcrumbs]);
+    setBreadcrumbs([{ label: t("workspaces.title", { defaultValue: "Workspaces" }) }]);
+  }, [setBreadcrumbs, t, getLocaleRevision()]);
 
   const overviewPages = overviewQuery.data?.pages ?? [];
   const overviewItems = useMemo(
@@ -137,11 +140,11 @@ export function Workspaces() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold">Workspaces</h2>
+        <h2 className="text-xl font-bold">{t("workspaces.title", { defaultValue: "Workspaces" })}</h2>
       </div>
 
       {groups.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No workspace activity yet.</p>
+        <p className="text-sm text-muted-foreground">{t("workspaces.empty", { defaultValue: "No workspace activity yet." })}</p>
       ) : (
         <div className="space-y-8">
           {groups.map((group) => (
@@ -156,7 +159,10 @@ export function Workspaces() {
                   </Link> : <h3 className="text-base font-semibold">{group.projectName}</h3>}
                 </div>
                 <span className="text-xs text-muted-foreground">
-                  {group.summaries.length} workspace{group.summaries.length === 1 ? "" : "s"}
+                  {t("workspaces.workspaceCount", {
+                    defaultValue: "{{count}} workspaces",
+                    count: group.summaries.length,
+                  })}
                 </span>
               </div>
               <ProjectWorkspacesContent
@@ -170,7 +176,11 @@ export function Workspaces() {
           {overviewQuery.hasNextPage ? (
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
               <p className="text-sm text-muted-foreground">
-                Showing {overviewItems.length} of {totalWorkspaceCount} workspaces.
+                {t("workspaces.showingCount", {
+                  defaultValue: "Showing {{shown}} of {{total}} workspaces.",
+                  shown: overviewItems.length,
+                  total: totalWorkspaceCount,
+                })}
               </p>
               <Button
                 type="button"
@@ -179,7 +189,9 @@ export function Workspaces() {
                 onClick={() => void overviewQuery.fetchNextPage()}
                 disabled={overviewQuery.isFetchingNextPage}
               >
-                {overviewQuery.isFetchingNextPage ? "Loading..." : "Load more"}
+                {overviewQuery.isFetchingNextPage
+                  ? t("common.loadingEllipsis", { defaultValue: "Loading..." })
+                  : t("common.loadMore", { defaultValue: "Load more" })}
               </Button>
             </div>
           ) : null}

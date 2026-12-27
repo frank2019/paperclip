@@ -1,3 +1,5 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { AdapterMark } from "@/components/AdapterMark";
 import { models as claudeModels } from "@paperclipai/adapter-claude-local";
 import { models as codexModels } from "@paperclipai/adapter-codex-local";
@@ -135,6 +137,7 @@ export interface OrgChartProps {
 }
 
 export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, matchingAgentIds, embedded = false, controlsContainer, actionsRef, enableTaskLayer = false }: OrgChartProps = {}) {
+  useTranslation();
   const { selectedCompanyId } = useCompany();
   const { setBreadcrumbs } = useBreadcrumbs();
   const navigate = useNavigate();
@@ -180,8 +183,8 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
   }, [agents]);
 
   useEffect(() => {
-    if (!embedded) setBreadcrumbs([{ label: "Org Chart" }]);
-  }, [embedded, setBreadcrumbs]);
+    if (!embedded) setBreadcrumbs([{ label: translateInstant("Org Chart") }]);
+  }, [embedded, setBreadcrumbs, getLocaleRevision()]);
 
   const [tasksVisible, setShowTasks] = useState(simulateTasks);
   const showTasks = enableTaskLayer && tasksVisible;
@@ -467,7 +470,7 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
   useImperativeHandle(actionsRef, () => cameraActions, [cameraActions]);
   const controls = (
     <OrgChartControls {...cameraActions}>
-      {enableTaskLayer && <Button variant={showTasks ? "secondary" : "outline"} size="sm" aria-pressed={showTasks} onClick={() => setShowTasks(value => !value)}><Layers className="size-4" />Tasks</Button>}
+      {enableTaskLayer && <Button variant={showTasks ? "secondary" : "outline"} size="sm" aria-pressed={showTasks} onClick={() => setShowTasks(value => !value)}><Layers className="size-4" />{translateInstant("orgChart.tasks", { defaultValue: "Tasks" })}</Button>}
     </OrgChartControls>
   );
   const taskWidth = Math.min(geometry.taskLabelWidth, Math.max(0, viewport.width - geometry.padding * 2));
@@ -489,7 +492,7 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
   }, [tasks, taskStartX, taskWidth, taskGap, taskScroll, viewport.width, nodesById]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Network} message="Select an organization to view the org chart." />;
+    return <EmptyState icon={Network} message={translateInstant("Select an organization to view the org chart.")} />;
   }
 
   // Keep a loaded chart on screen through a failed refetch; only a real
@@ -511,7 +514,7 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
   }
 
   if (orgTree && orgTree.length === 0) {
-    return <EmptyState icon={Network} message="No organizational hierarchy defined." />;
+    return <EmptyState icon={Network} message={translateInstant("No organizational hierarchy defined.")} />;
   }
 
   return (
@@ -527,16 +530,14 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
           <Link to="/company/import">
             <Button variant="outline" size="sm">
               <Upload className="mr-1.5 h-3.5 w-3.5" />
-              Import organization
-            </Button>
+              {translateInstant("Import organization")}</Button>
           </Link>
         ) : null}
         {showExport ? (
           <Link to="/company/export">
             <Button variant="outline" size="sm">
               <Download className="mr-1.5 h-3.5 w-3.5" />
-              Export organization
-            </Button>
+              {translateInstant("Export organization")}</Button>
           </Link>
         ) : null}
         </div>
@@ -600,7 +601,9 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
               .replace(/^(?:Claude|Codex)\s+/i, "");
             const effort = agent ? readComposerRunSettings({ adapterConfig: agent.adapterConfig }, agent.adapterType).effort : null;
             const status = (agent?.status ?? node.status).replace(/_/g, " ");
-            const statusLabel = status === "active" ? "Idle" : status.charAt(0).toUpperCase() + status.slice(1);
+            const statusLabel = status === "active"
+              ? translateInstant("orgChart.statusIdle", { defaultValue: "Idle" })
+              : translateInstant(`status.${agent?.status ?? node.status}`, { defaultValue: status.charAt(0).toUpperCase() + status.slice(1) });
             const starPending = membershipMutation.isPending && membershipMutation.variables?.resourceId === node.id;
             const openAgent = () => navigate(agent ? agentUrl(agent) : `/agents/${node.id}`);
 
@@ -615,7 +618,7 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
                 interactive
                 role="link"
                 tabIndex={0}
-                aria-label={`Open ${node.name} overview`}
+                aria-label={translateInstant("orgChart.openAgentOverviewAria", { name: node.name, defaultValue: "Open {{name}} overview" })}
                 className="org-chart-agent-card absolute gap-0 select-none"
                 onKeyDown={(event) => { if (event.key === "Enter" && event.target === event.currentTarget) openAgent(); }}
                 style={{
@@ -701,11 +704,16 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
           </svg>
           <div className="org-task-band absolute inset-x-0" style={{ top: toolbarHeight }}>
             <div className="org-task-legend text-xs text-muted-foreground" role="status">
-              {simulateTasks ? `${tasks.length} simulated running tasks · preview only`
+              {simulateTasks ? translateInstant("orgChart.simulatedRunningTasks", { count: tasks.length, defaultValue: "{{count}} simulated running tasks · preview only" })
                 : taskRunsView.kind === "error" ? <QueryErrorState size="inline" error={taskRunsView.error} action="load running tasks" onRetry={taskRunsView.retry} />
                 : taskTitlesView.kind === "error" && taskIds.length ? <QueryErrorState size="inline" error={taskTitlesView.error} action="load task titles" onRetry={taskTitlesView.retry} />
-                : taskRunsView.kind === "stale" ? "Task updates paused while reconnecting…"
-                : taskRunsQuery.isPending || taskRunsView.kind === "reconnecting" ? "Loading running tasks…" : tasks.length ? `${tasks.length} running ${tasks.length === 1 ? "task" : "tasks"}${(taskRunsQuery.data?.length ?? 0) >= 100 ? " · showing first 100 runs" : ""}` : "No running tasks"}
+                : taskRunsView.kind === "stale" ? translateInstant("orgChart.taskUpdatesPaused", { defaultValue: "Task updates paused while reconnecting…" })
+                : taskRunsQuery.isPending || taskRunsView.kind === "reconnecting" ? translateInstant("orgChart.loadingRunningTasks", { defaultValue: "Loading running tasks…" })
+                : tasks.length
+                  ? `${tasks.length === 1
+                      ? translateInstant("orgChart.runningTaskCount_one", { count: tasks.length, defaultValue: "{{count}} running task" })
+                      : translateInstant("orgChart.runningTaskCount_other", { count: tasks.length, defaultValue: "{{count}} running tasks" })}${(taskRunsQuery.data?.length ?? 0) >= 100 ? translateInstant("orgChart.showingFirst100Runs", { defaultValue: " · showing first 100 runs" }) : ""}`
+                  : translateInstant("orgChart.noRunningTasks", { defaultValue: "No running tasks" })}
             </div>
             <div className="org-task-strip" onScroll={event => setTaskScroll(event.currentTarget.scrollLeft)} onWheel={event => event.stopPropagation()} onMouseDown={event => event.stopPropagation()}
               onTouchStart={event => { event.stopPropagation(); taskTouchX.current = event.touches[0]?.clientX ?? null; }}
@@ -719,9 +727,10 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
               onTouchCancel={event => { event.stopPropagation(); taskTouchX.current = null; }}>
               <div className="relative h-full" style={{ width: Math.max(viewport.width, taskContentWidth + geometry.padding * 2) }}>
                 {tasks.map((task, index) => {
+                  const workingAgents = task.agentIds.map(id => agentMap.get(id)?.name ?? translateInstant("orgChart.agentFallback", { defaultValue: "Agent" })).join(", ");
                   const labelProps = {
                     "data-org-task": true,
-                    title: `${simulateTasks ? "Simulated task" : task.identifier ?? "Task"} · ${task.title} · Working: ${task.agentIds.map(id => agentMap.get(id)?.name ?? "Agent").join(", ")}`,
+                    title: `${simulateTasks ? translateInstant("orgChart.simulatedTask", { defaultValue: "Simulated task" }) : task.identifier ?? translateInstant("orgChart.taskFallback", { defaultValue: "Task" })} · ${task.title} · ${translateInstant("orgChart.workingPrefix", { defaultValue: "Working:" })} ${workingAgents}`,
                     className: "org-task-label absolute flex items-center gap-1.5 rounded px-2 text-xs text-muted-foreground no-underline hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
                     style: { left: taskStartX + index * (taskWidth + taskGap), width: taskWidth, height: geometry.taskHeight },
                     children: <><Paperclip className="size-3 shrink-0" /><span className={cn("truncate", ANALYTICS_WORK_CONTENT_CLASS)}>{task.title}</span></>,
@@ -740,5 +749,5 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
 const roleLabels: Record<string, string> = AGENT_ROLE_LABELS;
 
 function roleLabel(role: string): string {
-  return roleLabels[role] ?? role;
+  return translateInstant(`agentRole.${role}`, { defaultValue: roleLabels[role] ?? role });
 }

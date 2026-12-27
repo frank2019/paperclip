@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -136,8 +137,8 @@ export function AuthPage() {
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {mode === "sign_in"
-              ? "Use your email and password to access this instance."
-              : "Create an account for this instance. Email confirmation is not required in v1."}
+              ? translateInstant("auth.subtitle.signIn", { defaultValue: "Use your email and password to access this instance." })
+              : translateInstant("auth.subtitle.signUp", { defaultValue: "Create an account for this instance. Email confirmation is not required in v1." })}
           </p>
 
           <form
@@ -156,7 +157,7 @@ export function AuthPage() {
           >
             {mode === "sign_up" && (
               <div>
-                <label htmlFor="name" className="text-xs text-muted-foreground mb-1 block">Name</label>
+                <label htmlFor="name" className="text-xs text-muted-foreground mb-1 block">{translateInstant("Name", { defaultValue: "Name" })}</label>
                 <input
                   id="name"
                   name="name"
@@ -173,7 +174,7 @@ export function AuthPage() {
               </div>
             )}
             <div>
-              <label htmlFor="email" className="text-xs text-muted-foreground mb-1 block">Email</label>
+              <label htmlFor="email" className="text-xs text-muted-foreground mb-1 block">{translateInstant("Email", { defaultValue: "Email" })}</label>
               <input
                 id="email"
                 name="email"
@@ -190,7 +191,7 @@ export function AuthPage() {
               />
             </div>
             <div>
-              <label htmlFor="password" className="text-xs text-muted-foreground mb-1 block">Password</label>
+              <label htmlFor="password" className="text-xs text-muted-foreground mb-1 block">{translateInstant("Password", { defaultValue: "Password" })}</label>
               <input
                 id="password"
                 name="password"
@@ -217,15 +218,15 @@ export function AuthPage() {
               className={`w-full ${!canSubmit && !mutation.isPending ? "opacity-50" : ""}`}
             >
               {mutation.isPending
-                ? "Working…"
+                ? translateInstant("agentChat.working", { defaultValue: "Working…" })
                 : mode === "sign_in"
-                  ? "Sign In"
-                  : "Create Account"}
+                  ? translateInstant("auth.submit.signIn", { defaultValue: "Sign In" })
+                  : translateInstant("auth.submit.signUp", { defaultValue: "Create Account" })}
             </Button>
           </form>
 
           <div className="mt-5 text-sm text-muted-foreground">
-            {mode === "sign_in" ? "Need an account?" : "Already have an account?"}{" "}
+            {mode === "sign_in" ? translateInstant("auth.needAccount", { defaultValue: "Need an account?" }) : translateInstant("auth.haveAccount", { defaultValue: "Already have an account?" })}{" "}
             <button
               type="button"
               className="font-medium text-foreground underline underline-offset-2"
@@ -234,7 +235,7 @@ export function AuthPage() {
                 setMode(mode === "sign_in" ? "sign_up" : "sign_in");
               }}
             >
-              {mode === "sign_in" ? "Create one" : "Sign in"}
+              {mode === "sign_in" ? translateInstant("auth.createOne", { defaultValue: "Create one" }) : translateInstant("Sign in", { defaultValue: "Sign in" })}
             </button>
           </div>
         </div>

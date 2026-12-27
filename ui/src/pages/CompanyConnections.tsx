@@ -1,3 +1,5 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import { Link2 } from "lucide-react";
 import { hidesCompanySection } from "@paperclipai/shared";
@@ -9,6 +11,7 @@ import { useHiddenSettings } from "../hooks/useHiddenSettings";
 import { PromptInjectionPreventionSettingsSection } from "../components/prompt-injection-prevention/PromptInjectionPreventionSettings";
 
 export function CompanyConnections() {
+  useTranslation();
   const { selectedCompany, selectedCompanyId } = useCompany();
   const { setBreadcrumbs } = useBreadcrumbs();
   const { hidden: hiddenSettings } = useHiddenSettings();
@@ -19,17 +22,16 @@ export function CompanyConnections() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: selectedCompany?.name ?? "Company", href: "/dashboard" },
-      { label: "Settings", href: "/company/settings" },
-      { label: "Connections" },
+      { label: selectedCompany?.name ?? translateInstant("Company"), href: "/dashboard" },
+      { label: translateInstant("Settings"), href: "/company/settings" },
+      { label: translateInstant("apps.sidebar.connections") },
     ]);
-  }, [setBreadcrumbs, selectedCompany?.name]);
+  }, [setBreadcrumbs, selectedCompany?.name, getLocaleRevision()]);
 
   if (!selectedCompanyId) {
     return (
       <div className="text-sm text-muted-foreground">
-        No organization selected. Select an organization from the switcher above.
-      </div>
+        {translateInstant("No organization selected. Select an organization from the switcher above.")}</div>
     );
   }
 
@@ -37,7 +39,7 @@ export function CompanyConnections() {
     <div className="max-w-6xl space-y-8">
       <div className="flex items-center gap-2">
         <Link2 className="h-5 w-5 text-muted-foreground" />
-        <h1 className="text-lg font-semibold">Connections</h1>
+        <h1 className="text-lg font-semibold">{translateInstant("apps.sidebar.connections")}</h1>
       </div>
       <DecisionModelSettingsSection key={selectedCompanyId} companyId={selectedCompanyId} />
       <div className="max-w-2xl border-t border-border pt-8">

@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Issue, RoutineDetail as RoutineDetailType, RoutineTrigger } from "@paperclipai/shared";
@@ -67,7 +68,7 @@ export function RoutineDetail() {
   const { routineId, section } = useParams<{ routineId: string; section?: string }>();
   const [searchParams] = useSearchParams();
   const { selectedCompanyId } = useCompany();
-  if (!selectedCompanyId) return <EmptyState icon={Repeat} message="Select an organization to view routines." />;
+  if (!selectedCompanyId) return <EmptyState icon={Repeat} message={translateInstant("Select an organization to view routines.", { defaultValue: "Select an organization to view routines." })} />;
   if (!routineId) return <Navigate to="/routines" replace />;
   const address = resolveRoutineAddress({ routineId, section, legacyTab: searchParams.get("tab") });
   if (address.redirectTo) return <Navigate to={address.redirectTo} replace />;
@@ -213,14 +214,14 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
 
   const toastError = useCallback(
     (title: string, error: unknown, action: string) => pushToast({ title, body: describeError(error, { action }).body, tone: "error" }),
-    [pushToast],
+    [pushToast, getLocaleRevision()],
   );
 
   const setStatus = useMutation({
     mutationFn: (status: "active" | "paused" | "archived") => routinesApi.update(routineId, { status }),
     onSuccess: async (_saved, status) => {
       pushToast({
-        title: status === "active" ? "Routine is on" : status === "paused" ? "Routine paused" : "Routine archived",
+        title: status === "active" ? translateInstant("routineDetail.toast.routineOn", { defaultValue: "Routine is on" }) : status === "paused" ? translateInstant("routineDetail.toast.routinePaused", { defaultValue: "Routine paused" }) : translateInstant("routineDetail.toast.routineArchived", { defaultValue: "Routine archived" }),
         tone: "success",
       });
       await refreshRoutine();
@@ -241,7 +242,7 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
       }),
     onSuccess: async (run) => {
       recordRoutineRunInRecents(run);
-      pushToast({ title: "Routine run started", tone: "success" });
+      pushToast({ title: translateInstant("Routine run started", { defaultValue: "Routine run started" }), tone: "success" });
       setRunOpen(false);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: routineHistoryQueryKey(companyId, routineId) }),
@@ -318,7 +319,7 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
     onSuccess: async (warnings) => {
       setEditOpen(false);
       setRemovedWebhooks([]);
-      pushToast(warnings ? { title: "Routine saved", body: warnings, tone: "warn" } : { title: "Routine saved", tone: "success" });
+      pushToast(warnings ? { title: translateInstant("Routine saved", { defaultValue: "Routine saved" }), body: warnings, tone: "warn" } : { title: translateInstant("Routine saved", { defaultValue: "Routine saved" }), tone: "success" });
       await refreshRoutine();
     },
     onError: (error) => {
@@ -374,7 +375,7 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
     } catch (error) {
       setSaveError(describeError(error, { action: "reload the routine" }).body);
     }
-  }, [loadDirectResponsibility, refreshRoutine]);
+  }, [loadDirectResponsibility, refreshRoutine, getLocaleRevision()]);
 
   const restoreWebhook = useMutation({
     mutationFn: (trigger: RoutineTrigger) => routinesApi.updateTrigger(trigger.id, { archived: false }),
@@ -424,14 +425,14 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
     if (!routineTitle) return;
     setBreadcrumbs(
       view === "routine"
-        ? [{ label: "Routines", href: "/routines" }, { label: routineTitle }]
+        ? [{ label: translateInstant("Routines", { defaultValue: "Routines" }), href: "/routines" }, { label: routineTitle }]
         : [
-            { label: "Routines", href: "/routines" },
+            { label: translateInstant("Routines", { defaultValue: "Routines" }), href: "/routines" },
             { label: routineTitle, href: routinePath(routineId) },
-            { label: view === "history" ? "Version history" : "Audit log" },
+            { label: view === "history" ? translateInstant("routineDetail.versionHistory", { defaultValue: "Version history" }) : translateInstant("Audit log", { defaultValue: "Audit log" }) },
           ],
     );
-  }, [routineId, routineTitle, setBreadcrumbs, view]);
+  }, [routineId, routineTitle, setBreadcrumbs, view, getLocaleRevision()]);
 
   // Header actions sit in the shell header where it has a page toolbar; elsewhere above the page.
   const archived = routine ? routineAutomationState(routine) === "archived" : false;
@@ -521,7 +522,7 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
       />
     );
   }
-  if (!routine) return <EmptyState icon={AlertCircle} message="We couldn't load this routine." />;
+  if (!routine) return <EmptyState icon={AlertCircle} message={translateInstant("routineDetail.loadFailed", { defaultValue: "We couldn't load this routine." })} />;
 
   const agent = options.allAgents.find((candidate) => candidate.id === routine.assigneeAgentId)
     ?? (routine.assignee ? { id: routine.assignee.id, name: routine.assignee.name, urlKey: routine.assignee.urlKey } : null);
@@ -626,7 +627,7 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
     ) : (
       <RoutineSubpage
         routineTitle={routine.title}
-        title={view === "history" ? "Version history" : "Audit log"}
+        title={view === "history" ? translateInstant("routineDetail.versionHistory", { defaultValue: "Version history" }) : translateInstant("Audit log", { defaultValue: "Audit log" })}
         onBack={() => navigate(routinePath(routine.id))}
       >
         {view === "history" ? (

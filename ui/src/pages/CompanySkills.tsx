@@ -1,3 +1,4 @@
+import { translateInstant, useUiLocale, getLocaleRevision } from "@/i18n";
 import { CatalogTile } from "@/components/CatalogTile";
 import {
   DiscoveryLoadMoreFooter,
@@ -292,26 +293,72 @@ function buildTree(entries: CompanySkillFileInventoryEntry[]) {
   return root.children;
 }
 
+function localizeSkillSourceLabel(sourceLabel: string | null) {
+  if (!sourceLabel) return null;
+  if (sourceLabel === "Paperclip bundled") {
+    return translateInstant("companySkills.paperclipBundled", { defaultValue: "Paperclip bundled" });
+  }
+  if (sourceLabel === "Paperclip workspace") {
+    return translateInstant("companySkills.source.paperclipWorkspace", { defaultValue: "Paperclip workspace" });
+  }
+  return sourceLabel;
+}
+
 function sourceMeta(sourceBadge: CompanySkillSourceBadge, sourceLabel: string | null) {
+  const localizedSourceLabel = localizeSkillSourceLabel(sourceLabel);
   const normalizedLabel = sourceLabel?.toLowerCase() ?? "";
   const isSkillsShManaged =
     normalizedLabel.includes("skills.sh") || normalizedLabel.includes("vercel-labs/skills");
 
   switch (sourceBadge) {
     case "skills_sh":
-      return { icon: VercelMark, label: sourceLabel ?? "skills.sh", managedLabel: "skills.sh managed" };
+      return {
+        icon: VercelMark,
+        label: localizedSourceLabel ?? "skills.sh",
+        managedLabel: translateInstant("companySkills.sourceManaged.skillsSh", { defaultValue: "skills.sh managed" }),
+      };
     case "github":
       return isSkillsShManaged
-        ? { icon: VercelMark, label: sourceLabel ?? "skills.sh", managedLabel: "skills.sh managed" }
-        : { icon: GithubIcon, label: sourceLabel ?? "GitHub", managedLabel: "GitHub managed" };
+        ? {
+            icon: VercelMark,
+            label: localizedSourceLabel ?? "skills.sh",
+            managedLabel: translateInstant("companySkills.sourceManaged.skillsSh", { defaultValue: "skills.sh managed" }),
+          }
+        : {
+            icon: GithubIcon,
+            label: localizedSourceLabel ?? "GitHub",
+            managedLabel: translateInstant("companySkills.sourceManaged.github", { defaultValue: "GitHub managed" }),
+          };
     case "url":
-      return { icon: Link2, label: sourceLabel ?? "URL", managedLabel: "URL managed" };
-    case "local":
-      return { icon: Folder, label: sourceLabel ?? "Folder", managedLabel: "Folder managed" };
-    case "paperclip":
-      return { icon: Paperclip, label: sourceLabel ?? "Paperclip", managedLabel: "Paperclip managed" };
-    default:
-      return { icon: Boxes, label: sourceLabel ?? "Catalog", managedLabel: "Catalog managed" };
+      return {
+        icon: Link2,
+        label: localizedSourceLabel ?? "URL",
+        managedLabel: translateInstant("companySkills.sourceManaged.url", { defaultValue: "URL managed" }),
+      };
+    case "local": {
+      const label = localizedSourceLabel ?? translateInstant("companySkills.source.folder", { defaultValue: "Folder" });
+      return {
+        icon: Folder,
+        label,
+        managedLabel: translateInstant("companySkills.sourceManaged.folder", { defaultValue: "Folder managed" }),
+      };
+    }
+    case "paperclip": {
+      const label = localizedSourceLabel ?? translateInstant("Paperclip", { defaultValue: "Paperclip" });
+      return {
+        icon: Paperclip,
+        label,
+        managedLabel: translateInstant("companySkills.sourceManaged.paperclip", { label, defaultValue: `${label} managed` }),
+      };
+    }
+    default: {
+      const label = localizedSourceLabel ?? translateInstant("companySkills.source.catalog", { defaultValue: "Catalog" });
+      return {
+        icon: Boxes,
+        label,
+        managedLabel: translateInstant("companySkills.sourceManaged.catalog", { defaultValue: "Catalog managed" }),
+      };
+    }
   }
 }
 
@@ -364,6 +411,18 @@ const SOURCE_FILTER_LABELS: Record<SourceFilter, string> = {
   optional: "Optional",
   external: "External",
 };
+
+const SOURCE_FILTER_KEYS: Record<SourceFilter, string> = {
+  all: "companySkills.sourceFilter.all",
+  company: "companySkills.sourceFilter.company",
+  bundled: "companySkills.sourceFilter.bundled",
+  optional: "companySkills.sourceFilter.optional",
+  external: "companySkills.sourceFilter.external",
+};
+
+function sourceFilterLabel(filter: SourceFilter): string {
+  return translateInstant(SOURCE_FILTER_KEYS[filter], { defaultValue: SOURCE_FILTER_LABELS[filter] });
+}
 
 function readonlyMetadataValue(metadata: Record<string, unknown> | null | undefined, key: string): string | null {
   if (!metadata || typeof metadata !== "object") return null;
@@ -420,7 +479,7 @@ function SourceFilterMenu({
           variant="ghost"
           size="icon-sm"
           className={cn("relative shrink-0", activeFilterCount > 0 && uiStyle("text-blue-600 dark:text-blue-400", "text-info"))}
-          title={activeFilterCount > 0 ? `Filters: ${activeFilterCount}` : "Filter"}
+          title={activeFilterCount > 0 ? translateInstant("auditFeed.activeFiltersCount", { count: activeFilterCount, defaultValue: `Filters: ${activeFilterCount}` }) : translateInstant("Filter", { defaultValue: "Filter" })}
         >
           <Filter className="h-3.5 w-3.5" />
           {activeFilterCount > 0 ? (
@@ -431,11 +490,11 @@ function SourceFilterMenu({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
-        <DropdownMenuLabel>Source</DropdownMenuLabel>
+        <DropdownMenuLabel>{translateInstant("Source", { defaultValue: "Source" })}</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={value} onValueChange={(next) => onChange(next as SourceFilter)}>
           {filters.map((filter) => (
             <DropdownMenuRadioItem key={filter} value={filter}>
-              <span>{SOURCE_FILTER_LABELS[filter]}</span>
+              <span>{sourceFilterLabel(filter)}</span>
               <span className="ml-auto text-xs text-muted-foreground">{counts[filter] ?? 0}</span>
             </DropdownMenuRadioItem>
           ))}
@@ -466,7 +525,7 @@ function CatalogFilterMenu({
           variant="ghost"
           size="icon-sm"
           className={cn("relative shrink-0", activeFilterCount > 0 && uiStyle("text-blue-600 dark:text-blue-400", "text-info"))}
-          title={activeFilterCount > 0 ? `Filters: ${activeFilterCount}` : "Filter"}
+          title={activeFilterCount > 0 ? `Filters: ${activeFilterCount}` : translateInstant("Filter", { defaultValue: "Filter" })}
         >
           <Filter className="h-3.5 w-3.5" />
           {activeFilterCount > 0 ? (
@@ -477,16 +536,16 @@ function CatalogFilterMenu({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-(--sz-calc-32) w-56 overflow-y-auto">
-        <DropdownMenuLabel>Type</DropdownMenuLabel>
+        <DropdownMenuLabel>{translateInstant("Type", { defaultValue: "Type" })}</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={kindFilter} onValueChange={(next) => onKindChange(next as "all" | "bundled" | "optional")}>
-          <DropdownMenuRadioItem value="all">All</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="bundled">Bundled</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="optional">Optional</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="all">{translateInstant("All", { defaultValue: "All" })}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="bundled">{translateInstant("Bundled", { defaultValue: "Bundled" })}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="optional">{translateInstant("Optional", { defaultValue: "Optional" })}</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Category</DropdownMenuLabel>
+        <DropdownMenuLabel>{translateInstant("Category", { defaultValue: "Category" })}</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={categoryFilter || "__all__"} onValueChange={(next) => onCategoryChange(next === "__all__" ? "" : next)}>
-          <DropdownMenuRadioItem value="__all__">All categories</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="__all__">{translateInstant("All categories", { defaultValue: "All categories" })}</DropdownMenuRadioItem>
           {categories.map((category) => (
             <DropdownMenuRadioItem key={category} value={category}>
               {category}
@@ -502,20 +561,20 @@ function TrustChip({ level }: { level: CompanySkillTrustLevel }) {
   const map = {
     markdown_only: {
       icon: ShieldCheck,
-      label: "Markdown only",
-      tooltip: "Text only — no scripts, no binaries, no assets.",
+      label: translateInstant("companySkills.trust.markdownOnly", { defaultValue: "Markdown only" }),
+      tooltip: translateInstant("Text only — no scripts, no binaries, no assets.", { defaultValue: "Text only — no scripts, no binaries, no assets." }),
       className: "border-border bg-muted/40 text-muted-foreground",
     },
     assets: {
       icon: Folder,
-      label: "Includes assets",
-      tooltip: "Ships images, fonts, or other non-script files.",
+      label: translateInstant("companySkills.trust.includesAssets", { defaultValue: "Includes assets" }),
+      tooltip: translateInstant("companySkills.trust.includesAssetsTooltip", { defaultValue: "Ships images, fonts, or other non-script files." }),
       className: "border-cyan-500/30 bg-cyan-500/10 text-cyan-800 dark:text-cyan-200",
     },
     scripts_executables: {
       icon: AlertTriangle,
-      label: "Includes scripts",
-      tooltip: "Ships executable scripts. Review before installing.",
+      label: translateInstant("companySkills.trust.includesScripts", { defaultValue: "Includes scripts" }),
+      tooltip: translateInstant("companySkills.trust.includesScriptsTooltip", { defaultValue: "Ships executable scripts. Review before installing." }),
       className: uiStyle("border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200", "border-warning/30 bg-warning-surface text-warning"),
     },
   } as const;
@@ -539,14 +598,14 @@ function CompatChip({ compatibility }: { compatibility: CompanySkillCompatibilit
   const map = {
     unknown: {
       icon: HelpCircle,
-      label: "Unknown format",
-      tooltip: "Paperclip could not validate this skill as Agent Skills markdown. Install at your own risk.",
+      label: translateInstant("companySkills.compat.unknownFormat", { defaultValue: "Unknown format" }),
+      tooltip: translateInstant("companySkills.compat.unknownFormatTooltip", { defaultValue: "Paperclip could not validate this skill as Agent Skills markdown. Install at your own risk." }),
       className: uiStyle("border-yellow-500/40 bg-yellow-500/10 text-yellow-800 dark:text-yellow-200", "border-warning/30 bg-warning-surface text-warning"),
     },
     invalid: {
       icon: XOctagon,
-      label: "Invalid",
-      tooltip: "This skill cannot be installed — content is not valid Agent Skills markdown.",
+      label: translateInstant("Invalid", { defaultValue: "Invalid" }),
+      tooltip: translateInstant("This skill cannot be installed — content is not valid Agent Skills markdown.", { defaultValue: "This skill cannot be installed — content is not valid Agent Skills markdown." }),
       className: "border-destructive/40 bg-destructive/10 text-destructive",
     },
   } as const;
@@ -575,7 +634,7 @@ function ProvenanceBadge({ packageName, packageVersion }: { packageName: string 
           <span>{packageName}{packageVersion ? ` v${packageVersion}` : ""}</span>
         </span>
       </TooltipTrigger>
-      <TooltipContent>Installed from the app-shipped skills catalog. Provenance is signed by package version and content hash.</TooltipContent>
+      <TooltipContent>{translateInstant("companySkills.provenanceTooltip", { defaultValue: "Installed from the app-shipped skills catalog. Provenance is signed by package version and content hash." })}</TooltipContent>
     </Tooltip>
   );
 }
@@ -608,7 +667,7 @@ export function skillDetailBreadcrumbs(
     ? folderBreadcrumbTrail(treeFromResult(folderResult), detail.folderId)
     : [];
   return [
-    { label: "Skills", href: "/skills" },
+    { label: translateInstant("Skills", { defaultValue: "Skills" }), href: "/skills" },
     ...trail.map((folder, index) => ({
       label: index === 0 ? reservedRootLabel(folder) : folder.name,
       href: `/skills?folder=${encodeURIComponent(folder.id)}`,
@@ -718,7 +777,7 @@ export function buildDiscoveryCards(
       catalogRef: catalogMatch ? catalogMatch.id : null,
       name: skill.name,
       slug: skill.slug,
-      author: skill.authorName ?? skill.sourceLabel ?? "you",
+      author: skill.authorName ?? localizeSkillSourceLabel(skill.sourceLabel) ?? translateInstant("companySkills.you", { defaultValue: "you" }),
       version: discoveryVersionLabel(skill, required),
       tagline: skill.tagline ?? null,
       description: skill.description ?? null,
@@ -854,6 +913,7 @@ const SkillCard = memo(function SkillCard({
   onCreateFolderAndMove?: (card: DiscoveryCard) => void;
   onOpenMove?: (card: DiscoveryCard) => void;
 }) {
+  useUiLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const source = sourceMeta(card.sourceBadge ?? "catalog", card.sourceLabel ?? null);
   const SourceIcon = source.icon;
@@ -869,7 +929,7 @@ const SkillCard = memo(function SkillCard({
       type="checkbox"
       className={uiStyle("mt-1 h-4 w-4 rounded border-border", "relative z-10 size-4 shrink-0 rounded border-border")}
       checked={selected}
-      aria-label={`Select ${card.name}`}
+      aria-label={translateInstant("companySkills.selectSkillAria", { name: card.name, defaultValue: `Select ${card.name}` })}
       onClick={(event) => event.stopPropagation()}
       onChange={(event) => onSelectChange?.(card, event.target.checked)}
     />
@@ -881,7 +941,7 @@ const SkillCard = memo(function SkillCard({
           variant="ghost"
           size="icon-sm"
           className={uiStyle("-mr-1 -mt-1 opacity-70 group-hover:opacity-100", "relative z-10 size-8 rounded-lg bg-foreground/5 hover:bg-foreground/10")}
-          aria-label={`More actions for ${card.name}`}
+          aria-label={translateInstant("companySkills.moreActionsFor", { name: card.name, defaultValue: `More actions for ${card.name}` })}
           onClick={(event) => event.stopPropagation()}
         >
           <MoreHorizontal className="h-4 w-4" />
@@ -893,7 +953,7 @@ const SkillCard = memo(function SkillCard({
             <>
               <DropdownMenuItem onSelect={() => onOpenMove(card)}>
                 <FolderInput className="h-3.5 w-3.5" />
-                Move to folder…
+                {translateInstant("folders.moveToFolderEllipsis", { defaultValue: "Move to folder…" })}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
             </>
@@ -911,7 +971,7 @@ const SkillCard = memo(function SkillCard({
   const folder = badgeFolder !== undefined ? (
     <div className={cn("flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground", !uiRefresh && "mt-1")}>
       <FolderSwatch color={badgeFolder?.color} className="h-2 w-2" />
-      <span className="truncate">{badgeFolder ? badgeFolder.name : "Unfiled"}</span>
+      <span className="truncate">{badgeFolder ? badgeFolder.name : translateInstant("folders.unfiled", { defaultValue: "Unfiled" })}</span>
     </div>
   ) : null;
   const summary = useMemo(
@@ -926,9 +986,12 @@ const SkillCard = memo(function SkillCard({
   );
   const enablement = card.installed
     ? card.agentCount > 0
-      ? `Enabled for ${card.agentCount} ${card.agentCount === 1 ? "agent" : "agents"}`
-      : "Not enabled for any agents"
-    : "Available to install";
+      ? translateInstant(card.agentCount === 1 ? "companySkills.enabledForAgents_one" : "companySkills.enabledForAgents_other", {
+          count: card.agentCount,
+          defaultValue: `Enabled for ${card.agentCount} ${card.agentCount === 1 ? "agent" : "agents"}`,
+        })
+      : translateInstant("Not enabled for any agents", { defaultValue: "Not enabled for any agents" })
+    : translateInstant("Available to install", { defaultValue: "Available to install" });
 
   if (uiRefresh) {
     const credit = [source.label, card.author !== source.label && card.author, card.version].filter(Boolean).join(" · ");
@@ -942,9 +1005,9 @@ const SkillCard = memo(function SkillCard({
           {checkbox}
           {menu}
           {card.installed && !menu && (
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-(--status-task-done)/15 text-(--status-task-icon-done)" title="Installed">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-(--status-task-done)/15 text-(--status-task-icon-done)" title={translateInstant("Installed", { defaultValue: "Installed" })}>
               <Check className="size-4" aria-hidden />
-              <span className="sr-only">Installed</span>
+              <span className="sr-only">{translateInstant("Installed", { defaultValue: "Installed" })}</span>
             </span>
           )}
         </>}
@@ -959,12 +1022,12 @@ const SkillCard = memo(function SkillCard({
         {(folder || card.forkedFrom || card.starCount > 0 || card.forkCount > 0 || card.categories.length > 0 || card.required || card.sourceKind === "optional") && (
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             {folder}
-            {card.forkedFrom && <span>Forked</span>}
+            {card.forkedFrom && <span>{translateInstant("companySkills.forked", { defaultValue: "Forked" })}</span>}
             {card.starCount > 0 && <SkillStat icon={Star} value={String(card.starCount)} />}
             {card.forkCount > 0 && <SkillStat icon={GitFork} value={String(card.forkCount)} />}
             {card.categories.slice(0, 2).map(category => <SkillCategoryChip key={category} label={category} />)}
-            {card.required ? <span className="inline-flex items-center gap-1"><Lock className="size-3" aria-hidden />Bundled</span>
-              : card.sourceKind === "optional" && <span>Optional</span>}
+            {card.required ? <span className="inline-flex items-center gap-1"><Lock className="size-3" aria-hidden />{translateInstant("Bundled", { defaultValue: "Bundled" })}</span>
+              : card.sourceKind === "optional" && <span>{translateInstant("Optional", { defaultValue: "Optional" })}</span>}
           </div>
         )}
       </CatalogTile>
@@ -996,7 +1059,7 @@ const SkillCard = memo(function SkillCard({
         <div className="min-w-0 flex-1">
           <div className="truncate font-mono text-sm font-medium text-foreground">{card.name}</div>
           <div className="truncate text-xs text-muted-foreground">
-            by {card.author}{card.version ? ` · ${card.version}` : ""}
+            {translateInstant("by", { defaultValue: "by" })} {card.author}{card.version ? ` · ${card.version}` : ""}
           </div>
           {folder}
         </div>
@@ -1006,7 +1069,7 @@ const SkillCard = memo(function SkillCard({
       {card.forkedFrom ? (
         <div className="mt-2 inline-flex items-center gap-1 text-(length:--text-micro) text-muted-foreground">
           <GitFork className="h-3 w-3" aria-hidden="true" />
-          Forked
+          {translateInstant("companySkills.forked", { defaultValue: "Forked" })}
         </div>
       ) : null}
 
@@ -1037,7 +1100,7 @@ const SkillCard = memo(function SkillCard({
         <div className="mt-2 flex flex-wrap items-center gap-1">
           {card.installed ? (
             <Badge variant="secondary" className="text-(length:--text-nano)">
-              Installed
+              {translateInstant("Installed", { defaultValue: "Installed" })}
             </Badge>
           ) : null}
           <Badge variant="outline" className="max-w-full text-(length:--text-nano) text-muted-foreground">
@@ -1050,11 +1113,11 @@ const SkillCard = memo(function SkillCard({
           {card.required ? (
             <Badge variant="outline" className="ml-auto border-border bg-muted/60 text-(length:--text-nano) text-muted-foreground">
               <Lock className="h-3 w-3" aria-hidden="true" />
-              Bundled
+              {translateInstant("Bundled", { defaultValue: "Bundled" })}
             </Badge>
           ) : card.sourceKind === "optional" ? (
             <Badge variant="outline" className="ml-auto text-(length:--text-nano) text-muted-foreground">
-              Optional
+              {translateInstant("Optional", { defaultValue: "Optional" })}
             </Badge>
           ) : null}
         </div>
@@ -1088,7 +1151,7 @@ function CategoryNav({
           active == null ? "bg-accent/60 font-medium text-foreground" : "text-muted-foreground",
         )}
       >
-        <span>All</span>
+        <span>{translateInstant("All", { defaultValue: "All" })}</span>
         <span className="text-xs text-muted-foreground">{total}</span>
       </button>
       {categories.map((category) => (
@@ -1218,13 +1281,21 @@ export function DiscoveryGrid({
 }) {
   const installedView = tab === "installed";
   const authoredView = collectionView === "authored";
-  const viewTitle = authoredView ? "My Skills" : installedView ? "Installed skills" : "Discover skills";
-  const viewDescription = authoredView
-    ? "Skills you can open, edit and test in Studio."
+  const viewTitle = authoredView
+    ? translateInstant("folders.mySkills", { defaultValue: "My Skills" })
     : installedView
-    ? "Skills available to this organization."
-    : "Browse skills from every available source.";
-  const searchLabel = authoredView ? "Search my skills" : installedView ? "Search installed skills" : "Search discoverable skills";
+      ? translateInstant("Installed skills", { defaultValue: "Installed skills" })
+      : translateInstant("Discover skills", { defaultValue: "Discover skills" });
+  const viewDescription = authoredView
+    ? translateInstant("companySkills.authoredDescription", { defaultValue: "Skills you can open, edit and test in Studio." })
+    : installedView
+      ? translateInstant("Skills available to this organization.", { defaultValue: "Skills available to this organization." })
+      : translateInstant("Browse skills from every available source.", { defaultValue: "Browse skills from every available source." });
+  const searchLabel = authoredView
+    ? translateInstant("companySkills.searchMySkills", { defaultValue: "Search my skills" })
+    : installedView
+      ? translateInstant("Search installed skills", { defaultValue: "Search installed skills" })
+      : translateInstant("companySkills.searchDiscoverableSkills", { defaultValue: "Search discoverable skills" });
   // Source filter (github / skills.sh / local / …) lives in the grid so it
   // narrows whatever the parent already filtered by tab/category/search (PAP-10907 E).
   const [sourceBadgeFilter, setSourceBadgeFilter] = useState<string>("all");
@@ -1232,7 +1303,12 @@ export function DiscoveryGrid({
     const facets = new Map<string, string>();
     for (const card of cards) {
       if (card.sourceKind) {
-        facets.set(`kind:${card.sourceKind}`, card.sourceKind === "bundled" ? "Bundled" : "Optional");
+        facets.set(
+          `kind:${card.sourceKind}`,
+          card.sourceKind === "bundled"
+            ? translateInstant("Bundled", { defaultValue: "Bundled" })
+            : translateInstant("Optional", { defaultValue: "Optional" }),
+        );
       }
       if (card.sourceBadge) {
         facets.set(`badge:${card.sourceBadge}`, sourceMeta(card.sourceBadge, null).label);
@@ -1240,7 +1316,7 @@ export function DiscoveryGrid({
     }
     return Array.from(facets, ([value, label]) => ({ value, label }))
       .sort((left, right) => left.label.localeCompare(right.label));
-  }, [cards]);
+  }, [cards, getLocaleRevision()]);
   useEffect(() => {
     if (sourceBadgeFilter !== "all" && !availableSources.some((source) => source.value === sourceBadgeFilter)) {
       setSourceBadgeFilter("all");
@@ -1313,13 +1389,15 @@ export function DiscoveryGrid({
       {showBrowseRails ? (
         <aside className={cn("hidden w-60 shrink-0 flex-col overflow-hidden border-r border-border md:flex", showFolderRail && "md:hidden")}>
           <div className="border-b border-border px-4 py-4">
-            <h2 className="text-sm font-semibold text-foreground">Browse by category</h2>
+            <h2 className="text-sm font-semibold text-foreground">{translateInstant("Browse by category", { defaultValue: "Browse by category" })}</h2>
             <p className="text-xs text-muted-foreground">
-              Filter {installedView ? "installed" : "discoverable"} skills.
+              {installedView
+                ? translateInstant("companySkills.filterInstalled", { defaultValue: "Filter installed skills." })
+                : translateInstant("companySkills.filterDiscoverable", { defaultValue: "Filter discoverable skills." })}
             </p>
           </div>
           <div className="px-4 pb-1 pt-3 text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-            Categories
+            {translateInstant("Categories", { defaultValue: "Categories" })}
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto pb-4">
             <CategoryNav
@@ -1345,7 +1423,7 @@ export function DiscoveryGrid({
           selectMode={selectMode} onToggleSelectMode={onToggleSelectMode}
           folderControl={showBrowseRails && folderResult && onFolderSelect ? (
             <div className="w-full md:hidden">
-              <FolderChip result={folderResult} selection={folderSelection} allLabel="All skills" onClick={onOpenMobileFolders ?? (() => undefined)} />
+              <FolderChip result={folderResult} selection={folderSelection} allLabel={translateInstant("folders.allSkills", { defaultValue: "All skills" })} onClick={onOpenMobileFolders ?? (() => undefined)} />
             </div>
           ) : undefined}
         />
@@ -1356,7 +1434,7 @@ export function DiscoveryGrid({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className="w-full justify-between">
-                  <span className="capitalize">{activeCategory ?? "All categories"}</span>
+                  <span className="capitalize">{activeCategory ?? translateInstant("All categories", { defaultValue: "All categories" })}</span>
                   <ChevronDown className="h-3.5 w-3.5" />
                 </Button>
               </DropdownMenuTrigger>
@@ -1389,11 +1467,11 @@ export function DiscoveryGrid({
                   size="sm"
                   onClick={() => onScan(activeProjectId)}
                   disabled={scanPending}
-                  aria-label={`Refresh ${activeProjectFolder.name} project skills`}
-                  title={`Refresh skills from ${activeProjectFolder.name}`}
+                  aria-label={translateInstant("companySkills.refreshProjectAria", { name: activeProjectFolder.name, defaultValue: `Refresh ${activeProjectFolder.name} project skills` })}
+                  title={translateInstant("companySkills.refreshFromProject", { name: activeProjectFolder.name, defaultValue: `Refresh skills from ${activeProjectFolder.name}` })}
                 >
                   <RefreshCw className={cn("h-3.5 w-3.5", scanPending && "animate-spin")} />
-                  Refresh
+                  {translateInstant("Refresh", { defaultValue: "Refresh" })}
                 </Button>
               ) : null}
             </div>
@@ -1401,7 +1479,7 @@ export function DiscoveryGrid({
           {folderNudgeStorageKey && onCreateFolder && folderResult && folderResult.folders.length === 0 && !loading && cards.length > 0 ? (
             <AllUnfiledBanner
               storageKey={folderNudgeStorageKey}
-              itemLabelPlural="skills"
+              itemLabelPlural={translateInstant("Skills", { defaultValue: "skills" })}
               onCreateFolder={onCreateFolder}
             />
           ) : null}
@@ -1430,23 +1508,23 @@ export function DiscoveryGrid({
                 message={
                   totalCount === 0
                     ? installedView
-                      ? authoredView ? "No skills yet. Create a skill to start working in Studio." : "No installed skills yet. Discover a skill or create one."
-                      : "No skills are available to discover yet."
+                      ? authoredView ? translateInstant("companySkills.emptyAuthored", { defaultValue: "No skills yet. Create a skill to start working in Studio." }) : translateInstant("companySkills.emptyInstalled", { defaultValue: "No installed skills yet. Discover a skill or create one." })
+                      : translateInstant("companySkills.emptyDiscoverable", { defaultValue: "No skills are available to discover yet." })
                     : search || activeCategory || sourceFilterActive
-                      ? "No skills match your filters."
-                      : "No skills in this view yet."
+                      ? translateInstant("companySkills.noMatchingSkills", { defaultValue: "No skills match your filters." })
+                      : translateInstant("companySkills.discoveryEmptyTab", { defaultValue: "No skills in this view yet." })
                 }
               />
               {totalCount === 0 ? (
                 <div className="mt-3 flex flex-col items-center gap-2">
                   {installedView ? (
                     <Button size="sm" onClick={onBrowseDiscover}>
-                      <Compass className="mr-1.5 h-3.5 w-3.5" /> Discover skills
+                      <Compass className="mr-1.5 h-3.5 w-3.5" /> {translateInstant("Discover skills", { defaultValue: "Discover skills" })}
                     </Button>
                   ) : null}
-                  <Button size="sm" variant="outline" asChild><Link to="/skills/sources/new">Import from GitHub</Link></Button>
+                  <Button size="sm" variant="outline" asChild><Link to="/skills/sources/new">{translateInstant("Import from GitHub", { defaultValue: "Import from GitHub" })}</Link></Button>
                   <Button size="sm" variant="ghost" onClick={onCreate}>
-                    Create a skill
+                    {translateInstant("companySkills.createASkill", { defaultValue: "Create a skill" })}
                   </Button>
                 </div>
               ) : (search || activeCategory || sourceFilterActive) ? (
@@ -1460,7 +1538,7 @@ export function DiscoveryGrid({
                       setSourceBadgeFilter("all");
                     }}
                   >
-                    Clear filters
+                    {translateInstant("Clear filters", { defaultValue: "Clear filters" })}
                   </Button>
                 </div>
               ) : null}
@@ -1468,7 +1546,7 @@ export function DiscoveryGrid({
           ) : (
             <>
               <p className="mb-3 text-xs text-muted-foreground">
-                {sourceFilteredCards.length} {sourceFilteredCards.length === 1 ? "skill" : "skills"}
+                {sourceFilteredCards.length} {sourceFilteredCards.length === 1 ? translateInstant("companyImport.kind.skill", { defaultValue: "skill" }) : translateInstant("folders.skills", { defaultValue: "skills" })}
                 {activeCategory ? <span className="capitalize"> · {activeCategory}</span> : null}
               </p>
               <div
@@ -1580,7 +1658,7 @@ function NewSkillWizard({
                   : draft.markdown,
               });
             }}
-            placeholder="Skill name"
+            placeholder={translateInstant("Skill name", { defaultValue: "Skill name" })}
             className="h-9"
           />
           <Input
@@ -1605,7 +1683,7 @@ function NewSkillWizard({
                   : draft.markdown,
               });
             }}
-            placeholder="One-line promise for the skill"
+            placeholder={translateInstant("One-line promise for the skill", { defaultValue: "One-line promise for the skill" })}
             className="min-h-20"
           />
         </div>
@@ -1623,12 +1701,12 @@ function NewSkillWizard({
               }}
             />
             <div className="min-w-0">
-              <div className="truncate text-sm font-medium">{draft.name || "New Skill"}</div>
-              <div className="truncate text-xs text-muted-foreground">{draft.tagline || "No tagline yet."}</div>
+              <div className="truncate text-sm font-medium">{draft.name || translateInstant("skillStudio.create.previewName", { defaultValue: "New Skill" })}</div>
+              <div className="truncate text-xs text-muted-foreground">{draft.tagline || translateInstant("skillStudio.create.noTagline", { defaultValue: "No tagline yet." })}</div>
             </div>
           </div>
           <div>
-            <label className="mb-2 block text-xs font-medium uppercase tracking-wide text-muted-foreground">Color</label>
+            <label className="mb-2 block text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("common.color", { defaultValue: "Color" })}</label>
             <div className="flex flex-wrap gap-2">
               {SKILL_CREATE_ACCENTS.map((color) => (
                 <ColorSwatch
@@ -1641,7 +1719,7 @@ function NewSkillWizard({
                 />
               ))}
               <Input
-                aria-label={uiRefresh ? "Hex color" : undefined}
+                aria-label={uiRefresh ? translateInstant("skillStudio.create.hexColor", { defaultValue: "Hex color" }) : undefined}
                 value={draft.color}
                 onChange={(event) => patchDraft({ color: event.target.value })}
                 className="h-7 w-28 font-mono text-xs"
@@ -1649,11 +1727,11 @@ function NewSkillWizard({
             </div>
           </div>
           <div>
-            <label className="mb-2 block text-xs font-medium uppercase tracking-wide text-muted-foreground">Categories</label>
+            <label className="mb-2 block text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("Categories", { defaultValue: "Categories" })}</label>
             <Input
               value={categoryDraft}
               onChange={(event) => patchDraft({ categories: splitCategoryDraft(event.target.value) })}
-              placeholder="engineering, review, memory"
+              placeholder={translateInstant("engineering, review, memory", { defaultValue: "engineering, review, memory" })}
               className="h-9"
             />
           </div>
@@ -1669,17 +1747,17 @@ function NewSkillWizard({
       ) : (
         <div className="space-y-4 text-sm">
           <div className="grid grid-cols-(--gtc-26) gap-y-2">
-            <span className="text-muted-foreground">Name</span>
-            <span>{draft.name || "Untitled"}</span>
-            <span className="text-muted-foreground">Slug</span>
-            <span className="font-mono">{effectiveSlug || "skill"}</span>
-            <span className="text-muted-foreground">Scope</span>
-            <span>{draft.sharingScope === "private" ? "Private" : "Organization"}</span>
-            <span className="text-muted-foreground">Categories</span>
-            <span>{draft.categories.length ? draft.categories.join(", ") : "none"}</span>
+            <span className="text-muted-foreground">{translateInstant("Name", { defaultValue: "Name" })}</span>
+            <span>{draft.name || translateInstant("companySkills.untitled", { defaultValue: "Untitled" })}</span>
+            <span className="text-muted-foreground">{translateInstant("Slug", { defaultValue: "Slug" })}</span>
+            <span className="font-mono">{effectiveSlug || translateInstant("companyImport.kind.skill", { defaultValue: "skill" })}</span>
+            <span className="text-muted-foreground">{translateInstant("Scope", { defaultValue: "Scope" })}</span>
+            <span>{draft.sharingScope === "private" ? translateInstant("Private", { defaultValue: "Private" }) : translateInstant("Organization", { defaultValue: "Organization" })}</span>
+            <span className="text-muted-foreground">{translateInstant("Categories", { defaultValue: "Categories" })}</span>
+            <span>{draft.categories.length ? draft.categories.join(", ") : translateInstant("caseDetail.common.noneLower", { defaultValue: "none" })}</span>
           </div>
           <div className="space-y-2">
-            <label className="block text-xs font-medium uppercase tracking-wide text-muted-foreground">Sharing</label>
+            <label className="block text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("Sharing", { defaultValue: "Sharing" })}</label>
             <div className="grid gap-2 sm:grid-cols-3">
               {(["company", "private"] as const).map((scope) => (
                 <button
@@ -1691,9 +1769,9 @@ function NewSkillWizard({
                     draft.sharingScope === scope ? "border-foreground bg-accent/50" : "border-border",
                   )}
                 >
-                  <span className="block font-medium">{scope === "company" ? "Organization" : "Private"}</span>
+                  <span className="block font-medium">{scope === "company" ? translateInstant("Organization", { defaultValue: "Organization" }) : translateInstant("Private", { defaultValue: "Private" })}</span>
                   <span className="mt-1 block text-xs text-muted-foreground">
-                    {scope === "company" ? "Visible inside this organization." : "Only visible in your library."}
+                    {scope === "company" ? "Visible inside this organization." : translateInstant("skillStudio.create.scopePrivateDescription", { defaultValue: "Only visible in your library." })}
                   </span>
                 </button>
               ))}
@@ -1702,8 +1780,8 @@ function NewSkillWizard({
                 disabled
                 className="rounded-md border border-dashed border-border px-3 py-2 text-left text-sm text-muted-foreground"
               >
-                <span className="block font-medium">Public link</span>
-                <span className="mt-1 block text-xs">Coming later.</span>
+                <span className="block font-medium">{translateInstant("companySkills.publicLink", { defaultValue: "Public link" })}</span>
+                <span className="mt-1 block text-xs">{translateInstant("skillStudio.create.comingLater", { defaultValue: "Coming later." })}</span>
               </button>
             </div>
           </div>
@@ -1718,19 +1796,19 @@ function NewSkillWizard({
 
       <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
         <Button variant="ghost" size="sm" onClick={onCancel} disabled={isPending}>
-          Cancel
+          {translateInstant("Cancel", { defaultValue: "Cancel" })}
         </Button>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => setStep((value) => Math.max(0, value - 1))} disabled={isPending || step === 0}>
-            Back
+            {translateInstant("Back", { defaultValue: "Back" })}
           </Button>
           {step < steps.length - 1 ? (
             <Button size="sm" onClick={() => setStep((value) => Math.min(steps.length - 1, value + 1))} disabled={!nameValid}>
-              Next
+              {translateInstant("Next", { defaultValue: "Next" })}
             </Button>
           ) : (
             <Button size="sm" onClick={submit} disabled={isPending || !nameValid}>
-              {isPending ? "Creating..." : draft.forkedFromSkillId ? "Create fork" : "Create skill"}
+              {isPending ? translateInstant("Creating...", { defaultValue: "Creating..." }) : draft.forkedFromSkillId ? translateInstant("companySkills.createFork", { defaultValue: "Create fork" }) : translateInstant("Create skill", { defaultValue: "Create skill" })}
             </Button>
           )}
         </div>
@@ -1780,7 +1858,7 @@ function CatalogList({
   if (filtered.length === 0) {
     return (
       <div className="px-4 py-6 text-sm text-muted-foreground">
-        No catalog skills match this filter.
+        {translateInstant("companySkills.noCatalogSkillsMatch", { defaultValue: "No catalog skills match this filter." })}
       </div>
     );
   }
@@ -1857,7 +1935,7 @@ function CatalogList({
       {bundled.length > 0 && kindFilter !== "optional" ? (
         <div>
           <div className="border-b border-border bg-background px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Bundled · {bundled.length}
+            {translateInstant("companySkills.sectionBundled", { count: bundled.length, defaultValue: `Bundled · ${bundled.length}` })}
           </div>
           {bundled.map(renderRow)}
         </div>
@@ -1865,7 +1943,7 @@ function CatalogList({
       {optional.length > 0 && kindFilter !== "bundled" ? (
         <div>
           <div className="border-b border-border bg-background px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Optional · {optional.length}
+            {translateInstant("companySkills.sectionOptional", { count: optional.length, defaultValue: `Optional · ${optional.length}` })}
           </div>
           {optional.map(renderRow)}
         </div>
@@ -1873,7 +1951,7 @@ function CatalogList({
       {installed.length > 0 ? (
         <div>
           <div className="border-b border-border bg-background px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Installed · {installed.length}
+            {translateInstant("companySkills.sectionInstalled", { count: installed.length, defaultValue: `Installed · ${installed.length}` })}
           </div>
           {installed.map(renderRow)}
         </div>
@@ -1909,7 +1987,7 @@ function CatalogDetailPane({
 }) {
   const fileView = useQueryView(fileQuery);
   if (!skill) {
-    return <EmptyState icon={Boxes} message="Select a catalog skill to inspect." />;
+    return <EmptyState icon={Boxes} message={translateInstant("companySkills.selectCatalogSkill", { defaultValue: "Select a catalog skill to inspect." })} />;
   }
 
   const installedHash = installedSkill?.originHash ?? null;
@@ -1924,32 +2002,32 @@ function CatalogDetailPane({
           <span>
             <Button disabled>
               <Download className="mr-1.5 h-3.5 w-3.5" />
-              Install skill
+              {translateInstant("companySkills.installSkill", { defaultValue: "Install skill" })}
             </Button>
           </span>
         </TooltipTrigger>
-        <TooltipContent>This skill cannot be installed — its content is not valid Agent Skills markdown.</TooltipContent>
+        <TooltipContent>{translateInstant("This skill cannot be installed — its content is not valid Agent Skills markdown.", { defaultValue: "This skill cannot be installed — its content is not valid Agent Skills markdown." })}</TooltipContent>
       </Tooltip>
     );
   } else if (!isInstalled) {
     cta = (
       <Button onClick={onInstall} disabled={loadingPrimaryAction}>
         {skill.trustLevel === "scripts_executables" ? <AlertTriangle className="mr-1.5 h-3.5 w-3.5" /> : <Download className="mr-1.5 h-3.5 w-3.5" />}
-        {loadingPrimaryAction ? "Preparing..." : "Install skill in this organization"}
+        {loadingPrimaryAction ? translateInstant("companySkills.preparing", { defaultValue: "Preparing..." }) : "Install skill in this organization"}
       </Button>
     );
   } else if (hashOutOfSync) {
     cta = (
       <Button onClick={onUpdate} disabled={loadingPrimaryAction} className={uiStyle("border-amber-500/40 bg-amber-500/20 text-amber-900 dark:text-amber-100 hover:bg-amber-500/30", "border-warning/30 bg-warning-surface text-warning hover:bg-warning/15")}>
         <ArrowUpCircle className="mr-1.5 h-3.5 w-3.5" />
-        Update from catalog
+        {translateInstant("companySkills.updateFromCatalog", { defaultValue: "Update from catalog" })}
       </Button>
     );
   } else {
     cta = (
       <Button variant="ghost" onClick={() => installedSkillId && onOpenInstalled(installedSkillId)}>
         <Check className="mr-1.5 h-3.5 w-3.5" />
-        Installed · Open in library
+        {translateInstant("Installed · Open in library", { defaultValue: "Installed · Open in library" })}
       </Button>
     );
   }
@@ -1985,10 +2063,10 @@ function CatalogDetailPane({
               <TooltipTrigger asChild>
                 <Badge variant="outline" className={uiStyle("border-amber-500/40 bg-amber-500/10 text-(length:--text-micro) text-amber-800 dark:text-amber-200", "border-warning/30 bg-warning-surface text-(length:--text-micro) text-warning")}>
                   <ArrowUpCircle className="h-3 w-3" aria-hidden="true" />
-                  Update available
+                  {translateInstant("companySkills.updateAvailable", { defaultValue: "Update available" })}
                 </Badge>
               </TooltipTrigger>
-              <TooltipContent>Catalog content hash has changed since this skill was installed.</TooltipContent>
+              <TooltipContent>{translateInstant("companySkills.catalogHashChanged", { defaultValue: "Catalog content hash has changed since this skill was installed." })}</TooltipContent>
             </Tooltip>
           ) : null}
           {skill.requires.length > 0 ? (
@@ -2009,16 +2087,16 @@ function CatalogDetailPane({
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="uppercase tracking-(--tracking-caps)">Key</span>
+          <span className="uppercase tracking-(--tracking-caps)">{translateInstant("Key", { defaultValue: "Key" })}</span>
           <span className="font-mono">{skill.key}</span>
           <span className="uppercase tracking-(--tracking-caps)">·</span>
-          <span className="uppercase tracking-(--tracking-caps)">Hash</span>
+          <span className="uppercase tracking-(--tracking-caps)">{translateInstant("companySkills.hash", { defaultValue: "Hash" })}</span>
           <span className="font-mono">{skill.contentHash.slice(0, 24)}…</span>
           <CopyText
             text={skill.contentHash}
             copiedLabel="Copied hash"
             ariaLabel="Copy content hash"
-            title="Copy content hash"
+            title={translateInstant("companySkills.copyContentHash", { defaultValue: "Copy content hash" })}
             className="inline-flex h-6 w-6 items-center justify-center rounded-sm border border-border text-muted-foreground hover:bg-accent hover:text-foreground"
           >
             <Copy className="h-3 w-3" />
@@ -2036,7 +2114,7 @@ function CatalogDetailPane({
         ) : fileView.kind === "error" ? (
           <QueryErrorState error={fileQuery.error} action="load the file" onRetry={fileView.retry} retrying={fileView.isFetching} />
         ) : !fileQuery.data ? (
-          <div className="text-sm text-muted-foreground">Select a file to inspect.</div>
+          <div className="text-sm text-muted-foreground">{translateInstant("Select a file to inspect.", { defaultValue: "Select a file to inspect." })}</div>
         ) : fileQuery.data.markdown ? (
           <MarkdownBody softBreaks={false} linkIssueReferences={false}>{body}</MarkdownBody>
         ) : (
@@ -2135,7 +2213,7 @@ export function InstallPreviewDialog({
       <DialogContent className="sm:max-w-2xl" showCloseButton={!isPending}>
         <DialogHeader>
           <DialogTitle>
-            {defaultAction === "update" ? "Update" : defaultAction === "replace" ? "Replace" : "Install"} · {skill.name}
+            {defaultAction === "update" ? translateInstant("common.update", { defaultValue: "Update" }) : defaultAction === "replace" ? translateInstant("companySkills.replace", { defaultValue: "Replace" }) : translateInstant("Install", { defaultValue: "Install" })} · {skill.name}
           </DialogTitle>
           <DialogDescription>
             <span className="capitalize">{skill.kind}</span> · {skill.category}
@@ -2146,33 +2224,33 @@ export function InstallPreviewDialog({
         <div className="space-y-4 text-sm">
           <div className="rounded-md border border-border p-3">
             <div className="grid grid-cols-(--gtc-26) gap-y-2 text-xs">
-              <div className="text-muted-foreground">Trust</div>
+              <div className="text-muted-foreground">{translateInstant("companySkills.trustLabel", { defaultValue: "Trust" })}</div>
               <div className="flex items-center gap-2">
                 <TrustChip level={skill.trustLevel} />
                 {skill.trustLevel === "markdown_only" ? (
-                  <span className="text-muted-foreground">Safe</span>
+                  <span className="text-muted-foreground">{translateInstant("companySkills.safe", { defaultValue: "Safe" })}</span>
                 ) : skill.trustLevel === "scripts_executables" ? (
-                  <span className={uiStyle("text-amber-800 dark:text-amber-200", "text-warning")}>Review required</span>
+                  <span className={uiStyle("text-amber-800 dark:text-amber-200", "text-warning")}>{translateInstant("companySkills.reviewRequired", { defaultValue: "Review required" })}</span>
                 ) : (
-                  <span className="text-muted-foreground">Non-script assets</span>
+                  <span className="text-muted-foreground">{translateInstant("companySkills.nonScriptAssets", { defaultValue: "Non-script assets" })}</span>
                 )}
               </div>
-              <div className="text-muted-foreground">Compatibility</div>
+              <div className="text-muted-foreground">{translateInstant("companySkills.compatibility", { defaultValue: "Compatibility" })}</div>
               <div className="flex items-center gap-2">
                 {skill.compatibility === "compatible" ? (
                   <span className="inline-flex items-center gap-1 text-muted-foreground">
                     <Check className="h-3 w-3" aria-hidden="true" />
-                    Compatible
+                    {translateInstant("companySkills.compatible", { defaultValue: "Compatible" })}
                   </span>
                 ) : (
                   <CompatChip compatibility={skill.compatibility} />
                 )}
               </div>
-              <div className="text-muted-foreground">Requires</div>
-              <div className="text-foreground">{skill.requires.length === 0 ? "none" : skill.requires.join(", ")}</div>
-              <div className="text-muted-foreground">Roles</div>
+              <div className="text-muted-foreground">{translateInstant("companySkills.requires", { defaultValue: "Requires" })}</div>
+              <div className="text-foreground">{skill.requires.length === 0 ? translateInstant("caseDetail.common.noneLower", { defaultValue: "none" }) : skill.requires.join(", ")}</div>
+              <div className="text-muted-foreground">{translateInstant("companySkills.roles", { defaultValue: "Roles" })}</div>
               <div className="text-foreground">{skill.recommendedForRoles.length === 0 ? "any" : skill.recommendedForRoles.join(" · ")}</div>
-              <div className="text-muted-foreground">Provenance</div>
+              <div className="text-muted-foreground">{translateInstant("companySkills.provenance", { defaultValue: "Provenance" })}</div>
               <div className="min-w-0">
                 <div className="truncate">{packageName ?? "—"}{packageVersion ? ` v${packageVersion}` : ""}</div>
                 <div className="truncate font-mono text-(length:--text-micro) text-muted-foreground">{skill.contentHash}</div>
@@ -2204,9 +2282,9 @@ export function InstallPreviewDialog({
 
           {defaultAction === "install" ? (
             <div className="rounded-md border border-border p-3">
-              <div className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">Enable for agents</div>
+              <div className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">{translateInstant("Enable for agents", { defaultValue: "Enable for agents" })}</div>
               <p className="mb-2 text-xs text-muted-foreground">
-                Installing adds the skill to the organization library. Agents can only use it once it is enabled for them.
+                {translateInstant("Installing adds the skill to the organization library. Agents can only use it once it is enabled for them.", { defaultValue: "Installing adds the skill to the organization library. Agents can only use it once it is enabled for them." })}
               </p>
               <AgentMultiSelect
                 agents={agents}
@@ -2216,7 +2294,7 @@ export function InstallPreviewDialog({
                   setSelectedAgentIds(next);
                 }}
                 showSelectionPreview={false}
-                emptyMessage="No agents in this organization support skills yet."
+                emptyMessage={translateInstant("No agents in this organization support skills yet.", { defaultValue: "No agents in this organization support skills yet." })}
                 isAgentDisabled={(agent) => {
                   const option = agent as AttachAgentOption;
                   return option.required || !option.supportsSkills;
@@ -2240,12 +2318,12 @@ export function InstallPreviewDialog({
           {advancedOpen ? (
             <div className="space-y-3 rounded-md border border-border p-3 text-xs">
               <div>
-                <label className="mb-1 block uppercase tracking-wide text-muted-foreground">Slug override</label>
+                <label className="mb-1 block uppercase tracking-wide text-muted-foreground">{translateInstant("companySkills.slugOverride", { defaultValue: "Slug override" })}</label>
                 <Input value={slug} onChange={(event) => setSlug(event.target.value)} placeholder={defaultSlug ?? skill.slug} className="h-8" />
               </div>
               <label className="flex items-center gap-2">
                 <Checkbox checked={force} onCheckedChange={(value) => setForce(Boolean(value))} />
-                <span>Force replace existing same-key skill</span>
+                <span>{translateInstant("companySkills.forceReplaceSameKeySkill", { defaultValue: "Force replace existing same-key skill" })}</span>
               </label>
             </div>
           ) : null}
@@ -2259,7 +2337,7 @@ export function InstallPreviewDialog({
 
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={isPending}>
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </Button>
           <Button
             variant={confirmVariant}
@@ -2336,13 +2414,13 @@ function AttachAgentsPopover({
       }}
       headerContent={sortedVersions.length > 0 ? (
         <div className="mt-2 flex items-center gap-2 text-xs">
-          <span className="shrink-0 text-muted-foreground">Version</span>
+          <span className="shrink-0 text-muted-foreground">{translateInstant("Version", { defaultValue: "Version" })}</span>
           <select
             value={draftVersionId ?? "__latest__"}
             onChange={(event) => setDraftVersionId(event.target.value === "__latest__" ? null : event.target.value)}
             className={`h-8 min-w-0 flex-1 rounded-md border ${uiStyle("border-border", "field-outline")} bg-background px-2 text-xs text-foreground`}
           >
-            <option value="__latest__">Latest</option>
+            <option value="__latest__">{translateInstant("Latest", { defaultValue: "Latest" })}</option>
             {sortedVersions.map((version) => (
               <option key={version.id} value={version.id}>
                 v{version.revisionNumber}{version.label ? ` · ${version.label}` : ""}
@@ -2351,7 +2429,7 @@ function AttachAgentsPopover({
           </select>
         </div>
       ) : null}
-      emptyMessage={eligible.length === 0 ? "No agents in this organization support skills yet." : "No agents yet."}
+      emptyMessage={eligible.length === 0 ? translateInstant("No agents in this organization support skills yet.", { defaultValue: "No agents in this organization support skills yet." }) : translateInstant("agentChatPicker.noAgents", { defaultValue: "No agents yet." })}
       isAgentDisabled={(agent) => {
         const option = agent as AttachAgentOption;
         return option.required || !option.supportsSkills;
@@ -2363,7 +2441,7 @@ function AttachAgentsPopover({
       renderNameSuffix={(agent) => (agent as AttachAgentOption).paused ? (
         <Badge variant="outline" className={uiStyle("[&>svg]:size-2.5 border-amber-500/30 bg-amber-500/10 px-1.5 text-(length:--text-nano) uppercase tracking-wide text-amber-500", "[&>svg]:size-2.5 border-warning/30 bg-warning-surface px-1.5 text-(length:--text-nano) uppercase tracking-wide text-warning")}>
           <Pause className="h-2.5 w-2.5" aria-hidden="true" />
-          Paused
+          {translateInstant("Paused", { defaultValue: "Paused" })}
         </Badge>
       ) : null}
     />
@@ -2500,16 +2578,19 @@ function SkillList({
     if (sourceFilter !== "all" && skills.length > 0) {
       return (
         <div className="px-4 py-6 text-sm text-muted-foreground">
-          No {SOURCE_FILTER_LABELS[sourceFilter].toLowerCase()} skills installed.{" "}
+          {translateInstant("companySkills.noSourceSkillsInstalled", {
+            source: sourceFilterLabel(sourceFilter).toLowerCase(),
+            defaultValue: `No ${SOURCE_FILTER_LABELS[sourceFilter].toLowerCase()} skills installed.`,
+          })}{" "}
           <button type="button" className="text-foreground underline" onClick={onClearFilters}>
-            Clear filter
+            {translateInstant("companySkills.clearFilter", { defaultValue: "Clear filter" })}
           </button>
         </div>
       );
     }
     return (
       <div className="px-4 py-6 text-sm text-muted-foreground">
-        No skills match this filter.
+        {translateInstant("companySkills.noSkillsMatch", { defaultValue: "No skills match this filter." })}
       </div>
     );
   }
@@ -2691,26 +2772,26 @@ function SkillVersionDiffDialog({
       <DialogContent className="flex max-h-(--sz-85vh) w-full !max-w-(--pct-90) flex-col overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <DialogHeader className="shrink-0">
-            <DialogTitle>Diff · skill files</DialogTitle>
+            <DialogTitle>{translateInstant("Diff · skill files", { defaultValue: "Diff · skill files" })}</DialogTitle>
             {(leftQuery.error || rightQuery.error) && <p role="alert" className="text-sm text-destructive">{(leftQuery.error ?? rightQuery.error)?.message}</p>}
             {(leftQuery.isLoading || rightQuery.isLoading) && <p className="text-sm text-muted-foreground">Loading selected versions…</p>}
           </DialogHeader>
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <label className="flex min-w-0 items-center gap-2">
-              <Badge variant="outline" className={uiStyle("border-red-500/30 bg-red-500/10 uppercase tracking-wider text-red-400", "border-destructive/30 bg-danger-surface uppercase tracking-wider text-destructive")}>Old</Badge>
+              <Badge variant="outline" className={uiStyle("border-red-500/30 bg-red-500/10 uppercase tracking-wider text-red-400", "border-destructive/30 bg-danger-surface uppercase tracking-wider text-destructive")}>{translateInstant("Old", { defaultValue: "Old" })}</Badge>
               <select
                 value={leftVersionId ?? ""}
                 onChange={(event) => onLeftVersionChange(event.target.value || null)}
                 className={`h-8 w-full max-w-44 rounded-md border ${uiStyle("border-border", "field-outline")} bg-background px-2 text-xs sm:w-44`}
               >
-                <option value="">Initial</option>
+                <option value="">{translateInstant("companySkills.initial", { defaultValue: "Initial" })}</option>
                 {sorted.map((version) => (
                   <option key={version.id} value={version.id}>{versionLabel(version)}</option>
                 ))}
               </select>
             </label>
             <label className="flex min-w-0 items-center gap-2">
-              <Badge variant="outline" className={uiStyle("border-green-500/30 bg-green-500/10 uppercase tracking-wider text-green-400", "border-success/30 bg-success-surface uppercase tracking-wider text-success")}>New</Badge>
+              <Badge variant="outline" className={uiStyle("border-green-500/30 bg-green-500/10 uppercase tracking-wider text-green-400", "border-success/30 bg-success-surface uppercase tracking-wider text-success")}>{translateInstant("New", { defaultValue: "New" })}</Badge>
               <select
                 value={right?.id ?? ""}
                 onChange={(event) => onRightVersionChange(event.target.value || null)}
@@ -2726,7 +2807,7 @@ function SkillVersionDiffDialog({
         {allPaths.length > 0 ? (
           <div className="md:hidden">
             <label className="flex items-center gap-2 text-xs">
-              <span className="shrink-0 text-muted-foreground">File</span>
+              <span className="shrink-0 text-muted-foreground">{translateInstant("artifacts.media.file", { defaultValue: "File" })}</span>
               <select
                 aria-label="Diff file"
                 value={effectivePath}
@@ -2759,14 +2840,14 @@ function SkillVersionDiffDialog({
           </aside>
           <div className="min-w-0 flex-1 overflow-auto rounded-md border border-border text-xs">
             {!right ? (
-              <div className="p-6 text-center text-sm text-muted-foreground">Select a version to compare.</div>
+              <div className="p-6 text-center text-sm text-muted-foreground">{translateInstant("companySkills.selectVersionToCompare", { defaultValue: "Select a version to compare." })}</div>
             ) : left?.id === right.id ? (
-              <div className="p-6 text-center text-sm text-muted-foreground">Both sides are the same version.</div>
+              <div className="p-6 text-center text-sm text-muted-foreground">{translateInstant("Both sides are the same version.", { defaultValue: "Both sides are the same version." })}</div>
             ) : (
               <div className="font-mono text-xs leading-6">
                 <div className="grid grid-cols-(--gtc-1) border-b border-border/60 bg-muted/30 px-3 py-2 text-(length:--text-micro) uppercase tracking-wide text-muted-foreground">
-                  <span>Old</span>
-                  <span>New</span>
+                  <span>{translateInstant("Old", { defaultValue: "Old" })}</span>
+                  <span>{translateInstant("New", { defaultValue: "New" })}</span>
                   <span />
                   <span>{effectivePath}</span>
                 </div>
@@ -2806,7 +2887,7 @@ function SkillLocationCard({
   const canonical = folderPath && folderPath.length > 0 ? folderPath : "Unfiled";
   return (
     <section>
-      <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Location</div>
+      <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("companySkills.location", { defaultValue: "Location" })}</div>
       <div className="flex items-center gap-2 rounded-md border border-border bg-muted/30 px-2.5 py-1.5">
         <FolderOpen className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate font-mono text-xs text-foreground" title={canonical}>{canonical}</span>
@@ -2820,12 +2901,12 @@ function SkillLocationCard({
           }}
         >
           <Copy className="mr-1.5 h-3.5 w-3.5" />
-          {copied ? "Copied" : failed ? "Copy failed" : "Copy path"}
+          {copied ? translateInstant("Copied", { defaultValue: "Copied" }) : failed ? translateInstant("Copy failed", { defaultValue: "Copy failed" }) : translateInstant("Copy path", { defaultValue: "Copy path" })}
         </Button>
         {onMove ? (
           <Button size="sm" variant="outline" onClick={onMove}>
             <FolderInput className="mr-1.5 h-3.5 w-3.5" />
-            Move
+            {translateInstant("common.move", { defaultValue: "Move" })}
           </Button>
         ) : null}
       </div>
@@ -2860,7 +2941,7 @@ function SkillTagsEditor({
     <section>
       <div className="mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
         <Hash className="h-3 w-3" />
-        Tags
+        {translateInstant("Tags", { defaultValue: "Tags" })}
       </div>
       <div className="flex flex-wrap gap-1.5">
         {categories.map((tag) => (
@@ -2881,7 +2962,7 @@ function SkillTagsEditor({
           </span>
         ))}
         {categories.length === 0 ? (
-          <span className="text-xs text-muted-foreground">No tags yet.</span>
+          <span className="text-xs text-muted-foreground">{translateInstant("companySkills.noTags", { defaultValue: "No tags yet." })}</span>
         ) : null}
       </div>
       <Input
@@ -2894,7 +2975,7 @@ function SkillTagsEditor({
           }
         }}
         onBlur={() => draft.trim() && addTag(draft)}
-        placeholder="Add a tag…"
+        placeholder={translateInstant("Add a tag…", { defaultValue: "Add a tag…" })}
         disabled={pending}
         className="mt-2 h-8 text-sm"
       />
@@ -3045,7 +3126,7 @@ export function SkillDetailPage({
   );
 
   if (!detail) {
-    return loading ? <PageSkeleton variant="detail" /> : <EmptyState icon={Boxes} message="Skill not found." />;
+    return loading ? <PageSkeleton variant="detail" /> : <EmptyState icon={Boxes} message={translateInstant("companySkills.skillNotFound", { defaultValue: "Skill not found." })} />;
   }
 
   const skill = detail;
@@ -3097,7 +3178,7 @@ export function SkillDetailPage({
     return (
       <div className="grid min-h-(--sz-560px) gap-0 lg:grid-cols-(--gtc-28)">
         <aside className="border-b border-border pb-3 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-3">
-          <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Files</div>
+          <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("Files", { defaultValue: "Files" })}</div>
           <SkillTree
             nodes={buildTree(skill.fileInventory)}
             skillId={skill.id}
@@ -3118,28 +3199,28 @@ export function SkillDetailPage({
                     className={cn("px-3 py-1.5 text-sm", viewMode === "preview" ? "text-foreground" : "text-muted-foreground")}
                     onClick={() => setViewMode("preview")}
                   >
-                    <span className="flex items-center gap-1.5"><Eye className="h-3.5 w-3.5" /> View</span>
+                    <span className="flex items-center gap-1.5"><Eye className="h-3.5 w-3.5" /> {translateInstant("View", { defaultValue: "View" })}</span>
                   </button>
                   <button
                     className={cn("border-l border-border px-3 py-1.5 text-sm", viewMode === "code" ? "text-foreground" : "text-muted-foreground")}
                     onClick={() => setViewMode("code")}
                   >
-                    <span className="flex items-center gap-1.5"><Code2 className="h-3.5 w-3.5" /> Code</span>
+                    <span className="flex items-center gap-1.5"><Code2 className="h-3.5 w-3.5" /> {translateInstant("Code", { defaultValue: "Code" })}</span>
                   </button>
                 </div>
               ) : null}
               {skill.editable && file?.editable ? (
                 editMode ? (
                   <>
-                    <Button variant="ghost" size="sm" onClick={() => setEditMode(false)} disabled={savePending}>Cancel</Button>
+                    <Button variant="ghost" size="sm" onClick={() => setEditMode(false)} disabled={savePending}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
                     <Button size="sm" onClick={onSave} disabled={savePending || !isDirty}>
                       <Save className="mr-1.5 h-3.5 w-3.5" />
-                      {savePending ? "Saving..." : "Save"}
+                      {savePending ? translateInstant("Saving...", { defaultValue: "Saving..." }) : translateInstant("Save", { defaultValue: "Save" })}
                     </Button>
                   </>
                 ) : (
                   <Button variant="ghost" size="sm" onClick={() => setEditMode(true)}>
-                    <Pencil className="mr-1.5 h-3.5 w-3.5" /> Edit
+                    <Pencil className="mr-1.5 h-3.5 w-3.5" /> {translateInstant("Edit", { defaultValue: "Edit" })}
                   </Button>
                 )
               ) : !skill.editable ? (
@@ -3148,10 +3229,10 @@ export function SkillDetailPage({
                   variant="outline"
                   size="sm"
                   onClick={onFork}
-                  title={skill.editableReason ?? "Fork this skill to edit it."}
+                  title={skill.editableReason ?? translateInstant("companySkills.forkToEdit", { defaultValue: "Fork this skill to edit it." })}
                 >
                   <GitFork className="mr-1.5 h-3.5 w-3.5" />
-                  {skill.sourceType === "github" ? "Make a copy" : "Fork"}
+                  {skill.sourceType === "github" ? translateInstant("Make a copy", { defaultValue: "Make a copy" }) : translateInstant("companySkills.fork", { defaultValue: "Fork" })}
                 </Button>
               ) : null}
             </div>
@@ -3159,7 +3240,7 @@ export function SkillDetailPage({
           {fileLoading ? (
             <PageSkeleton variant="detail" />
           ) : !file ? (
-            <div className="text-sm text-muted-foreground">{fileError ?? "Select a file to inspect."}</div>
+            <div className="text-sm text-muted-foreground">{fileError ?? translateInstant("Select a file to inspect.", { defaultValue: "Select a file to inspect." })}</div>
           ) : file.encoding === "base64" ? <SkillBinaryFile file={file} /> : editMode && file.editable ? (
             file.markdown ? (
               <MarkdownEditor value={draft} onChange={setDraft} bordered={false} className="min-h-(--sz-520px)" />
@@ -3192,39 +3273,39 @@ export function SkillDetailPage({
     return (
       <div className="space-y-6">
         <section>
-          <h2 className="mb-2 text-sm font-medium">About</h2>
+          <h2 className="mb-2 text-sm font-medium">{translateInstant("About", { defaultValue: "About" })}</h2>
           {fileLoading ? (
             <PageSkeleton variant="detail" />
           ) : file?.markdown ? (
-            <MarkdownBody softBreaks={false} linkIssueReferences={false}>{body || skill.description || "No overview yet."}</MarkdownBody>
+            <MarkdownBody softBreaks={false} linkIssueReferences={false}>{body || skill.description || translateInstant("companySkills.noOverviewYet", { defaultValue: "No overview yet." })}</MarkdownBody>
           ) : (
-            <p className="text-sm text-muted-foreground">{skill.description ?? "No overview yet."}</p>
+            <p className="text-sm text-muted-foreground">{skill.description ?? translateInstant("companySkills.noOverviewYet", { defaultValue: "No overview yet." })}</p>
           )}
         </section>
         <section className="grid min-w-0 gap-3 text-sm sm:grid-cols-2">
           <div className="min-w-0 border-b border-border py-2">
-            <div className="text-xs text-muted-foreground">Key</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("Key", { defaultValue: "Key" })}</div>
             <div className="mt-1 truncate font-mono">{skill.key}</div>
           </div>
           <div className="min-w-0 border-b border-border py-2">
-            <div className="text-xs text-muted-foreground">Source</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("Source", { defaultValue: "Source" })}</div>
             <div className="mt-1 min-w-0 [overflow-wrap:anywhere]">{sourceLocatorText ?? source.label}</div>
           </div>
           <div className="min-w-0 border-b border-border py-2">
-            <div className="text-xs text-muted-foreground">Version</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("Version", { defaultValue: "Version" })}</div>
             <div className="mt-1">{versionLabel(skill.currentVersion ?? null)}</div>
           </div>
           <div className="min-w-0 border-b border-border py-2">
-            <div className="text-xs text-muted-foreground">Mode</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("Mode", { defaultValue: "Mode" })}</div>
             <div className="mt-1 flex flex-wrap items-center gap-2">
               {skill.editable ? (
-                "Editable"
+                translateInstant("Editable", { defaultValue: "Editable" })
               ) : (
                 <>
-                  <span>Read only</span>
+                  <span>{translateInstant("Read only", { defaultValue: "Read only" })}</span>
                   <Button type="button" variant="outline" size="xs" onClick={onFork}>
                     <GitFork className="mr-1 h-3 w-3" />
-                    {skill.sourceType === "github" ? "Make a copy" : "Fork"}
+                    {skill.sourceType === "github" ? translateInstant("Make a copy", { defaultValue: "Make a copy" }) : translateInstant("companySkills.fork", { defaultValue: "Fork" })}
                   </Button>
                 </>
               )}
@@ -3240,7 +3321,7 @@ export function SkillDetailPage({
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div className="text-sm text-muted-foreground">
-            {versionsLoading ? "Loading versions..." : `${versions.length} ${versions.length === 1 ? "version" : "versions"}`}
+            {versionsLoading ? translateInstant("companySkills.loadingVersions", { defaultValue: "Loading versions..." }) : `${versions.length} ${versions.length === 1 ? "version" : "versions"}`}
           </div>
           <Button
             type="button"
@@ -3249,14 +3330,14 @@ export function SkillDetailPage({
             onClick={() => openVersionDiff()}
             disabled={sortedVersions.length < 2}
           >
-            <History className="mr-1.5 h-3.5 w-3.5" /> Compare
+            <History className="mr-1.5 h-3.5 w-3.5" /> {translateInstant("companySkills.compare", { defaultValue: "Compare" })}
           </Button>
         </div>
         <div className="border-y border-border">
           {versionsLoading ? (
             <PageSkeleton variant="list" />
           ) : sortedVersions.length === 0 ? (
-            <div className="py-6 text-sm text-muted-foreground">No saved versions yet.</div>
+            <div className="py-6 text-sm text-muted-foreground">{translateInstant("companySkills.noSavedVersions", { defaultValue: "No saved versions yet." })}</div>
           ) : (
             sortedVersions.map((version) => (
               <div key={version.id} className="grid gap-2 border-b border-border px-0 py-3 text-sm last:border-b-0 sm:grid-cols-(--gtc-13)">
@@ -3272,7 +3353,7 @@ export function SkillDetailPage({
                   size="sm"
                   onClick={() => openVersionDiff(version.id)}
                 >
-                  View diff
+                  {translateInstant("View diff", { defaultValue: "View diff" })}
                 </Button>
               </div>
             ))
@@ -3299,7 +3380,7 @@ export function SkillDetailPage({
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm text-muted-foreground">
-            {attached.length} {attached.length === 1 ? "agent" : "agents"} attached
+            {attached.length} {attached.length === 1 ? translateInstant("agent", { defaultValue: "agent" }) : translateInstant("agents", { defaultValue: "agents" })} attached
             {selectedVersion ? ` · ${versionLabel(selectedVersion)}` : " · Latest"}
           </p>
           <AttachAgentsPopover
@@ -3314,7 +3395,7 @@ export function SkillDetailPage({
         </div>
         {attached.length === 0 ? (
           <div className="rounded-md border border-dashed border-border py-8 text-center text-sm text-muted-foreground">
-            No agents are using this skill yet. Use “Add to agent” to attach it.
+            {translateInstant("No agents are using this skill yet. Use “Add to agent” to attach it.", { defaultValue: "No agents are using this skill yet. Use “Add to agent” to attach it." })}
           </div>
         ) : (
           <div className="border-y border-border">
@@ -3329,7 +3410,7 @@ export function SkillDetailPage({
                       {meta?.paused ? (
                         <Badge variant="outline" className={uiStyle("[&>svg]:size-2.5 border-amber-500/30 bg-amber-500/10 px-1.5 text-(length:--text-nano) uppercase tracking-wide text-amber-500", "[&>svg]:size-2.5 border-warning/30 bg-warning-surface px-1.5 text-(length:--text-nano) uppercase tracking-wide text-warning")}>
                           <Pause className="h-2.5 w-2.5" aria-hidden="true" />
-                          Paused
+                          {translateInstant("Paused", { defaultValue: "Paused" })}
                         </Badge>
                       ) : null}
                     </div>
@@ -3339,7 +3420,7 @@ export function SkillDetailPage({
                     to={`/agents/${agent.urlKey}/skills`}
                     className="shrink-0 text-xs text-muted-foreground no-underline hover:text-foreground"
                   >
-                    View
+                    {translateInstant("View", { defaultValue: "View" })}
                   </Link>
                 </div>
               );
@@ -3383,18 +3464,18 @@ export function SkillDetailPage({
                     <TooltipTrigger asChild>
                       <span
                         className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
-                        aria-label={`Installed from ${source.label}`}
+                        aria-label={translateInstant("companySkills.installedFromSource", { source: source.label, defaultValue: `Installed from ${source.label}` })}
                       >
                         <SourceIcon className="h-4 w-4" />
                       </span>
                     </TooltipTrigger>
-                    <TooltipContent>Installed from {source.label}</TooltipContent>
+                    <TooltipContent>{translateInstant("companySkills.installedFromSource", { source: source.label, defaultValue: `Installed from ${source.label}` })}</TooltipContent>
                   </Tooltip>
                 </div>
                 {/* GitHub-style "by" attribution sits directly under the title. */}
                 {detail.authorName ? (
                   <p className="mt-0.5 text-sm text-muted-foreground">
-                    by <span className="text-foreground">{detail.authorName}</span>
+                    {translateInstant("by", { defaultValue: "by" })} <span className="text-foreground">{detail.authorName}</span>
                   </p>
                 ) : null}
                 {subtitleText ? (
@@ -3414,7 +3495,7 @@ export function SkillDetailPage({
                         onClick={() => setDescExpanded((value) => !value)}
                         className="mt-0.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
                       >
-                        {descExpanded ? "Show less" : "View all"}
+                        {descExpanded ? translateInstant("companySkills.showLess", { defaultValue: "Show less" }) : translateInstant("companySkills.viewAll", { defaultValue: "View all" })}
                       </button>
                     ) : null}
                   </div>
@@ -3434,7 +3515,7 @@ export function SkillDetailPage({
             <Button variant="outline" size="sm" asChild>
               <Link to={resolvedStudioHref}>
                 <FlaskConical className="mr-1.5 h-3.5 w-3.5" />
-                Open in Studio
+                {translateInstant("companySkills.openInStudio", { defaultValue: "Open in Studio" })}
               </Link>
             </Button>
             <div className="flex items-center overflow-hidden rounded-md border border-border">
@@ -3446,27 +3527,27 @@ export function SkillDetailPage({
                     <span className="hidden sm:inline">{detail.attachedAgentCount === 1 ? "install" : "installs"}</span>
                   </span>
                 </TooltipTrigger>
-                <TooltipContent>Agents in this organization that currently have this skill installed.</TooltipContent>
+                <TooltipContent>{translateInstant("Agents in this organization that currently have this skill installed.", { defaultValue: "Agents in this organization that currently have this skill installed." })}</TooltipContent>
               </Tooltip>
               <button
                 type="button"
                 onClick={onToggleStar}
                 disabled={starPending}
                 className="inline-flex items-center gap-1.5 border-l border-border px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground disabled:opacity-50"
-                title={detail.starredByCurrentActor ? "Unstar this skill" : "Star this skill"}
+                title={detail.starredByCurrentActor ? translateInstant("Unstar this skill", { defaultValue: "Unstar this skill" }) : translateInstant("Star this skill", { defaultValue: "Star this skill" })}
               >
                 <Star className={cn("h-3.5 w-3.5", detail.starredByCurrentActor && uiStyle("fill-current text-yellow-400", "fill-current text-warning"))} />
-                <span className="hidden sm:inline">{detail.starredByCurrentActor ? "Starred" : "Star"}</span>
+                <span className="hidden sm:inline">{detail.starredByCurrentActor ? translateInstant("companySkills.starred", { defaultValue: "Starred" }) : translateInstant("companySkills.star", { defaultValue: "Star" })}</span>
                 <span className="font-medium text-foreground">{detail.starCount}</span>
               </button>
               <button
                 type="button"
                 onClick={onFork}
                 className="inline-flex items-center gap-1.5 border-l border-border px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground"
-                title="Fork this skill"
+                title={translateInstant("Fork this skill", { defaultValue: "Fork this skill" })}
               >
                 <GitFork className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{skill.sourceType === "github" ? "Make a copy" : "Fork"}</span>
+                <span className="hidden sm:inline">{skill.sourceType === "github" ? translateInstant("Make a copy", { defaultValue: "Make a copy" }) : translateInstant("companySkills.fork", { defaultValue: "Fork" })}</span>
                 <span className="font-medium text-foreground">{detail.forkCount}</span>
               </button>
             </div>
@@ -3506,7 +3587,7 @@ export function SkillDetailPage({
             onSave={(categories) => onUpdateSettings({ categories, sharingScope: detail.sharingScope === "public_link" ? "company" : detail.sharingScope })}
           />
           <section>
-            <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Agents</div>
+            <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("Agents", { defaultValue: "Agents" })}</div>
             <div className="space-y-3">
               {/* Big primary action opens the agent multi-selector (PAP-10907). */}
               <AttachAgentsPopover
@@ -3520,7 +3601,7 @@ export function SkillDetailPage({
                 fullWidth
               />
               {detail.usedByAgents.length === 0 ? (
-                <p className="text-xs text-muted-foreground">No agents attached yet.</p>
+                <p className="text-xs text-muted-foreground">{translateInstant("No agents attached yet.", { defaultValue: "No agents attached yet." })}</p>
               ) : (
                 <div className="space-y-0.5">
                   {/* Preview up to three attached agents, then summarise the rest. */}
@@ -3535,7 +3616,7 @@ export function SkillDetailPage({
                         <AgentAvatar agent={meta} size={16} className="h-4 w-4 shrink-0 text-muted-foreground"/>
                         <span className="min-w-0 flex-1 truncate text-foreground">{agent.name}</span>
                         {meta?.paused ? (
-                          <Pause className={uiStyle("h-3 w-3 shrink-0 text-amber-500", "h-3 w-3 shrink-0 text-warning")} aria-label="Paused" />
+                          <Pause className={uiStyle("h-3 w-3 shrink-0 text-amber-500", "h-3 w-3 shrink-0 text-warning")} aria-label={translateInstant("Paused", { defaultValue: "Paused" })} />
                         ) : null}
                       </Link>
                     );
@@ -3554,7 +3635,7 @@ export function SkillDetailPage({
               available. Bundled/catalog skills surface their source label too
               (PAP-10907). */}
           <section>
-            <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Source</div>
+            <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("Source", { defaultValue: "Source" })}</div>
             {githubSource ? (
               <div className="flex items-start gap-2 text-sm">
                 <GithubIcon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -3610,20 +3691,20 @@ export function SkillDetailPage({
               (PAP-10907 F). Only GitHub-sourced skills can pull updates. */}
           {detail.sourceType === "github" ? (
             <section>
-              <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Updates</div>
+              <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("companySkills.updates", { defaultValue: "Updates" })}</div>
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Pin className="h-3.5 w-3.5 shrink-0" aria-label="Pinned source revision" />
+                      <Pin className="h-3.5 w-3.5 shrink-0" aria-label={translateInstant("companySkills.pinnedSourceRevision", { defaultValue: "Pinned source revision" })} />
                     </TooltipTrigger>
-                    <TooltipContent>Pinned source revision</TooltipContent>
+                    <TooltipContent>{translateInstant("companySkills.pinnedSourceRevision", { defaultValue: "Pinned source revision" })}</TooltipContent>
                   </Tooltip>
-                  <span className="truncate font-mono text-foreground">{currentPin ?? "untracked"}</span>
+                  <span className="truncate font-mono text-foreground">{currentPin ?? translateInstant("untracked", { defaultValue: "untracked" })}</span>
                 </div>
                 <Button variant="outline" size="sm" className="w-full" onClick={onCheckUpdates} disabled={checkUpdatesPending || updateStatusLoading}>
                   <RefreshCw className={cn("mr-1.5 h-3.5 w-3.5", (checkUpdatesPending || updateStatusLoading) && "animate-spin")} />
-                  Check for updates
+                  {translateInstant("Check for updates", { defaultValue: "Check for updates" })}
                 </Button>
                 {updateStatus?.supported && updateStatus.hasUpdate ? (
                   <Button size="sm" className="w-full" onClick={onInstallUpdate} disabled={installUpdatePending}>
@@ -3631,7 +3712,7 @@ export function SkillDetailPage({
                     Install update{latestPin ? ` ${latestPin}` : ""}
                   </Button>
                 ) : updateStatus?.supported && !updateStatus.hasUpdate && !updateStatusLoading ? (
-                  <p className="text-xs text-muted-foreground">Up to date.</p>
+                  <p className="text-xs text-muted-foreground">{translateInstant("Up to date.", { defaultValue: "Up to date." })}</p>
                 ) : null}
               </div>
             </section>
@@ -3650,7 +3731,7 @@ export function SkillDetailPage({
               className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-accent/30 hover:text-foreground"
             >
               <Settings className="h-4 w-4 shrink-0" />
-              <span className="flex-1">Settings</span>
+              <span className="flex-1">{translateInstant("Settings", { defaultValue: "Settings" })}</span>
             </button>
           </section>
         </aside>
@@ -3660,7 +3741,7 @@ export function SkillDetailPage({
           unsaved state is obvious (PAP-10907 J). */}
       {isDirty ? (
         <div className="fixed bottom-(--sz-calc-14) left-1/2 z-40 flex max-w-(--sz-calc-4) -translate-x-1/2 flex-wrap items-center justify-center gap-3 rounded-2xl border border-border bg-background/95 px-4 py-2 shadow-lg backdrop-blur sm:rounded-full md:bottom-6">
-          <span className="text-sm text-muted-foreground">Unsaved changes</span>
+          <span className="text-sm text-muted-foreground">{translateInstant("Unsaved changes", { defaultValue: "Unsaved changes" })}</span>
           <Button
             variant="ghost"
             size="sm"
@@ -3670,11 +3751,11 @@ export function SkillDetailPage({
             }}
             disabled={savePending}
           >
-            Discard
+            {translateInstant("Discard", { defaultValue: "Discard" })}
           </Button>
           <Button size="sm" onClick={onSave} disabled={savePending}>
             <Save className="mr-1.5 h-3.5 w-3.5" />
-            {savePending ? "Saving…" : "Save changes"}
+            {savePending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : translateInstant("Save changes", { defaultValue: "Save changes" })}
           </Button>
         </div>
       ) : null}
@@ -3682,33 +3763,33 @@ export function SkillDetailPage({
       <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Skill settings</DialogTitle>
+            <DialogTitle>{translateInstant("companySkills.skillSettings", { defaultValue: "Skill settings" })}</DialogTitle>
             <DialogDescription>Manage how {detail.name} is grouped and shared.</DialogDescription>
           </DialogHeader>
           <div className="space-y-5">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Categories</label>
+              <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("Categories", { defaultValue: "Categories" })}</label>
               <Input
                 value={settingsCategoryDraft}
                 onChange={(event) => setSettingsCategoryDraft(event.target.value)}
-                placeholder="engineering, review, memory"
+                placeholder={translateInstant("engineering, review, memory", { defaultValue: "engineering, review, memory" })}
                 className="h-9"
                 disabled={updateSettingsPending}
               />
-              <p className="text-xs text-muted-foreground">Separate categories with commas. Leave empty to clear categories.</p>
+              <p className="text-xs text-muted-foreground">{translateInstant("companySkills.categoriesHint", { defaultValue: "Separate categories with commas. Leave empty to clear categories." })}</p>
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Sharing</label>
+              <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("Sharing", { defaultValue: "Sharing" })}</label>
               <select
                 value={settingsSharingScope}
                 onChange={(event) => setSettingsSharingScope(event.target.value as Exclude<CompanySkillSharingScope, "public_link">)}
                 disabled={updateSettingsPending}
                 className="h-9 w-full rounded-md border border-border bg-background px-2 text-sm text-foreground"
               >
-                <option value="company">Organization — visible inside this organization</option>
-                <option value="private">Private — only visible in your library</option>
+                <option value="company">{translateInstant("Organization — visible inside this organization", { defaultValue: "Organization — visible inside this organization" })}</option>
+                <option value="private">{translateInstant("Private — only visible in your library", { defaultValue: "Private — only visible in your library" })}</option>
               </select>
-              <p className="text-xs text-muted-foreground">Public link sharing is coming later.</p>
+              <p className="text-xs text-muted-foreground">{translateInstant("Public link sharing is coming later.", { defaultValue: "Public link sharing is coming later." })}</p>
             </div>
             <div className="flex justify-end gap-2 border-t border-border pt-4">
               <Button
@@ -3721,7 +3802,7 @@ export function SkillDetailPage({
                 }}
                 disabled={!settingsDirty || updateSettingsPending}
               >
-                Reset
+                {translateInstant("Reset", { defaultValue: "Reset" })}
               </Button>
               <Button
                 type="button"
@@ -3730,24 +3811,24 @@ export function SkillDetailPage({
                 disabled={!settingsDirty || updateSettingsPending}
               >
                 <Save className="mr-1.5 h-3.5 w-3.5" />
-                {updateSettingsPending ? "Saving…" : "Save settings"}
+                {updateSettingsPending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : translateInstant("companySkills.saveSettings", { defaultValue: "Save settings" })}
               </Button>
             </div>
             {detail.editable ? (
               <div className="rounded-md border border-destructive/40 p-3">
-                <div className="text-xs font-semibold uppercase tracking-wide text-destructive">Danger zone</div>
+                <div className="text-xs font-semibold uppercase tracking-wide text-destructive">{translateInstant("apps.detail.advanced.danger.title", { defaultValue: "Danger zone" })}</div>
                 <div className="mt-2 flex items-center justify-between gap-3">
-                  <p className="min-w-0 text-xs text-muted-foreground">Remove this skill from the organization library.</p>
+                  <p className="min-w-0 text-xs text-muted-foreground">{translateInstant("Remove this skill from the organization library.", { defaultValue: "Remove this skill from the organization library." })}</p>
                   <Button
                     variant="destructive"
                     size="sm"
                     className="shrink-0"
                     onClick={onDelete}
                     disabled={deletePending}
-                    title={detail.usedByAgents.length > 0 ? "Detach this skill from all agents before removing it." : undefined}
+                    title={detail.usedByAgents.length > 0 ? translateInstant("companySkills.removeDisabledReason", { defaultValue: "Detach this skill from all agents before removing it." }) : undefined}
                   >
                     <Trash2 className="mr-1.5 h-3.5 w-3.5" />
-                    {deletePending ? "Removing…" : "Remove"}
+                    {deletePending ? translateInstant("Removing…", { defaultValue: "Removing…" }) : translateInstant("Remove", { defaultValue: "Remove" })}
                   </Button>
                 </div>
               </div>
@@ -3817,7 +3898,7 @@ function SkillPane({
     return (
       <EmptyState
         icon={Boxes}
-        message="Select a skill to inspect its files."
+        message={translateInstant("companySkills.selectSkill", { defaultValue: "Select a skill to inspect its files." })}
       />
     );
   }
@@ -3851,7 +3932,7 @@ function SkillPane({
             <Button variant="outline" size="sm" asChild>
               <Link to={skillStudioRoute(detail.id)}>
                 <FlaskConical className="mr-1.5 h-3.5 w-3.5" />
-                Open in Studio
+                {translateInstant("companySkills.openInStudio", { defaultValue: "Open in Studio" })}
               </Link>
             </Button>
             <Button
@@ -3862,7 +3943,7 @@ function SkillPane({
               title={removeDisabledReason ?? undefined}
             >
               <Trash2 className="mr-1.5 h-3.5 w-3.5" />
-              {deletePending ? "Removing..." : "Remove"}
+              {deletePending ? translateInstant("Removing...", { defaultValue: "Removing..." }) : translateInstant("Remove", { defaultValue: "Remove" })}
             </Button>
             {detail.editable ? (
               <button
@@ -3870,7 +3951,7 @@ function SkillPane({
                 onClick={() => setEditMode(!editMode)}
               >
                 <Pencil className="h-3.5 w-3.5" />
-                {editMode ? "Stop editing" : "Edit"}
+                {editMode ? translateInstant("Stop editing", { defaultValue: "Stop editing" }) : translateInstant("Edit", { defaultValue: "Edit" })}
               </button>
             ) : (
               <div className="text-sm text-muted-foreground">{detail.editableReason}</div>
@@ -3881,7 +3962,7 @@ function SkillPane({
         <div className="mt-4 space-y-3 border-t border-border pt-4 text-sm">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">Source</span>
+              <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">{translateInstant("Source", { defaultValue: "Source" })}</span>
               <span className="flex min-w-0 items-center gap-2">
                 <SourceIcon className="h-3.5 w-3.5 text-muted-foreground" />
                 {detail.sourcePath && displaySourcePath ? (
@@ -3896,7 +3977,7 @@ function SkillPane({
                       text={detail.sourcePath}
                       copiedLabel="Copied path"
                       ariaLabel="Copy source path"
-                      title="Copy source path"
+                      title={translateInstant("Copy source path", { defaultValue: "Copy source path" })}
                       className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                     >
                       <Copy className="h-3.5 w-3.5" />
@@ -3909,8 +3990,8 @@ function SkillPane({
             </div>
             {detail.sourceType === "github" && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">Pin</span>
-                <span className="font-mono text-xs">{currentPin ?? "untracked"}</span>
+                <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">{translateInstant("Pin", { defaultValue: "Pin" })}</span>
+                <span className="font-mono text-xs">{currentPin ?? translateInstant("untracked", { defaultValue: "untracked" })}</span>
                 {updateStatus?.trackingRef && (
                   <span className="text-xs text-muted-foreground">tracking {updateStatus.trackingRef}</span>
                 )}
@@ -3921,7 +4002,7 @@ function SkillPane({
                   disabled={checkUpdatesPending || updateStatusLoading}
                 >
                   <RefreshCw className={cn("mr-1.5 h-3.5 w-3.5", (checkUpdatesPending || updateStatusLoading) && "animate-spin")} />
-                  Check for updates
+                  {translateInstant("Check for updates", { defaultValue: "Check for updates" })}
                 </Button>
                 {updateStatus?.supported && updateStatus.hasUpdate && (
                   <Button
@@ -3934,7 +4015,7 @@ function SkillPane({
                   </Button>
                 )}
                 {updateStatus?.supported && !updateStatus.hasUpdate && !updateStatusLoading && (
-                  <span className="text-xs text-muted-foreground">Up to date</span>
+                  <span className="text-xs text-muted-foreground">{translateInstant("Up to date", { defaultValue: "Up to date" })}</span>
                 )}
                 {!updateStatus?.supported && updateStatus?.reason && (
                   <span className="text-xs text-muted-foreground">{updateStatus.reason}</span>
@@ -3942,16 +4023,16 @@ function SkillPane({
               </div>
             )}
             <div className="flex items-center gap-2">
-              <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">Key</span>
+              <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">{translateInstant("Key", { defaultValue: "Key" })}</span>
               <span className="font-mono text-xs">{detail.key}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">Mode</span>
-              <span>{detail.editable ? "Editable" : "Read only"}</span>
+              <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">{translateInstant("Mode", { defaultValue: "Mode" })}</span>
+              <span>{detail.editable ? translateInstant("Editable", { defaultValue: "Editable" }) : translateInstant("Read only", { defaultValue: "Read only" })}</span>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">Trust</span>
+            <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">{translateInstant("companySkills.trustLabel", { defaultValue: "Trust" })}</span>
             <TrustChip level={detail.trustLevel} />
             <CompatChip compatibility={detail.compatibility} />
             {readonlyMetadataValue(detail.metadata, "userModifiedAt") ? (
@@ -3959,10 +4040,10 @@ function SkillPane({
                 <TooltipTrigger asChild>
                   <Badge variant="outline" className="border-violet-500/40 bg-violet-500/10 text-(length:--text-micro) text-violet-200">
                     <Pencil className="h-3 w-3" aria-hidden="true" />
-                    Locally modified
+                    {translateInstant("companySkills.locallyModified", { defaultValue: "Locally modified" })}
                   </Badge>
                 </TooltipTrigger>
-                <TooltipContent>You have edited this skill after installing. Updates from the catalog will overwrite your changes.</TooltipContent>
+                <TooltipContent>{translateInstant("You have edited this skill after installing. Updates from the catalog will overwrite your changes.", { defaultValue: "You have edited this skill after installing. Updates from the catalog will overwrite your changes." })}</TooltipContent>
               </Tooltip>
             ) : null}
             {(() => {
@@ -3973,7 +4054,7 @@ function SkillPane({
           </div>
           <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">Used by</span>
+              <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">{translateInstant("Used by", { defaultValue: "Used by" })}</span>
               <AttachAgentsPopover
                 agents={attachAgents}
                 attachedAgentIds={usedBy.map((agent) => agent.id)}
@@ -3984,7 +4065,7 @@ function SkillPane({
               />
             </div>
             {usedBy.length === 0 ? (
-              <span className="text-muted-foreground">No agents attached</span>
+              <span className="text-muted-foreground">{translateInstant("No agents attached", { defaultValue: "No agents attached" })}</span>
             ) : (
               <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {usedBy.map((agent) => (
@@ -4016,7 +4097,7 @@ function SkillPane({
                 >
                   <span className="flex items-center gap-1.5">
                     <Eye className="h-3.5 w-3.5" />
-                    View
+                    {translateInstant("View", { defaultValue: "View" })}
                   </span>
                 </button>
                 <button
@@ -4025,7 +4106,7 @@ function SkillPane({
                 >
                   <span className="flex items-center gap-1.5">
                     <Code2 className="h-3.5 w-3.5" />
-                    Code
+                    {translateInstant("Code", { defaultValue: "Code" })}
                   </span>
                 </button>
               </div>
@@ -4033,11 +4114,11 @@ function SkillPane({
             {editMode && file?.editable && (
               <>
                 <Button variant="ghost" size="sm" onClick={() => setEditMode(false)} disabled={savePending}>
-                  Cancel
+                  {translateInstant("Cancel", { defaultValue: "Cancel" })}
                 </Button>
                 <Button size="sm" onClick={onSave} disabled={savePending}>
                   <Save className="mr-1.5 h-3.5 w-3.5" />
-                  {savePending ? "Saving..." : "Save"}
+                  {savePending ? translateInstant("Saving...", { defaultValue: "Saving..." }) : translateInstant("Save", { defaultValue: "Save" })}
                 </Button>
               </>
             )}
@@ -4049,7 +4130,7 @@ function SkillPane({
         {fileLoading ? (
           <PageSkeleton variant="detail" />
         ) : !file ? (
-          <div className="text-sm text-muted-foreground">Select a file to inspect.</div>
+          <div className="text-sm text-muted-foreground">{translateInstant("Select a file to inspect.", { defaultValue: "Select a file to inspect." })}</div>
         ) : editMode && file.editable ? (
           file.markdown ? (
             <MarkdownEditor
@@ -4567,16 +4648,16 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Skills", href: "/skills" },
-      ...(collectionView === "authored" ? [{ label: "My Skills" }] : isStudioNew
-        ? [{ label: studioForkFromId ? "Fork skill" : "New skill" }]
+      { label: translateInstant("Skills", { defaultValue: "Skills" }), href: "/skills" },
+      ...(collectionView === "authored" ? [{ label: translateInstant("folders.mySkills", { defaultValue: "My Skills" }) }] : isStudioNew
+        ? [{ label: studioForkFromId ? translateInstant("companySkills.forkSkill", { defaultValue: "Fork skill" }) : translateInstant("companySkills.defaultSkillName", { defaultValue: "New skill" }) }]
         : activeDetail
           ? skillDetailBreadcrumbs(activeDetail, skillFoldersQuery.data).slice(1)
           : routeSkillToken
-            ? [{ label: "Detail" }]
+            ? [{ label: translateInstant("Detail", { defaultValue: "Detail" }) }]
             : []),
     ]);
-  }, [activeDetail, collectionView, isStudioNew, routeSkillToken, setBreadcrumbs, skillFoldersQuery.data, studioForkFromId]);
+  }, [activeDetail, collectionView, isStudioNew, routeSkillToken, setBreadcrumbs, skillFoldersQuery.data, studioForkFromId, getLocaleRevision()]);
   const isFileRefused = isSkillFileLinkError(fileQuery.error);
   const activeFile = syntheticSkillMarkdownFile
     ?? (isFileRefused ? null : fileQuery.data ?? (fileQuery.error ? null : displayedFile));
@@ -4612,11 +4693,11 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       if (result.imported[0]) navigate(routeForSkill(result.imported[0]));
       pushToast({
         tone: "success",
-        title: "Skills imported",
+        title: translateInstant("companySkills.skillsImported", { defaultValue: "Skills imported" }),
         body: `${result.imported.length} skill${result.imported.length === 1 ? "" : "s"} added to the library. Supported Paperclip Runner agents can discover them on demand — enable or pin on an agent if always-on or required by its adapter.`,
       });
       if (result.warnings[0]) {
-        pushToast({ tone: "warn", title: "Import warnings", body: result.warnings[0] });
+        pushToast({ tone: "warn", title: translateInstant("Import warnings", { defaultValue: "Import warnings" }), body: result.warnings[0] });
       }
       setSource("");
     },
@@ -4645,19 +4726,19 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       setScanStatusMessage(summary);
       pushToast({
         tone: "success",
-        title: "Project skill scan complete",
+        title: translateInstant("Project skill scan complete", { defaultValue: "Project skill scan complete" }),
         body: summary,
       });
       if (result.conflicts[0]) {
         pushToast({
           tone: "warn",
-          title: "Skill conflicts found",
+          title: translateInstant("Skill conflicts found", { defaultValue: "Skill conflicts found" }),
           body: result.conflicts[0].reason,
         });
       } else if (result.warnings[0]) {
         pushToast({
           tone: "warn",
-          title: "Scan warnings",
+          title: translateInstant("Scan warnings", { defaultValue: "Scan warnings" }),
           body: result.warnings[0],
         });
       }
@@ -4677,7 +4758,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       setCreateError(null);
       pushToast({
         tone: "success",
-        title: skill.forkedFromSkillId ? "Skill fork created" : "Skill created",
+        title: skill.forkedFromSkillId ? translateInstant("companySkills.skillForkCreated", { defaultValue: "Skill fork created" }) : translateInstant("Skill created", { defaultValue: "Skill created" }),
         body: `${skill.name} is now editable in the Paperclip workspace.`,
       });
     },
@@ -4705,14 +4786,14 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       setEditMode(false);
       pushToast({
         tone: "success",
-        title: "Skill saved",
+        title: translateInstant("Skill saved", { defaultValue: "Skill saved" }),
         body: result.path,
       });
     },
     onError: (error) => {
       pushToast({
         tone: "error",
-        title: "Save failed",
+        title: translateInstant("Save failed", { defaultValue: "Save failed" }),
         body: describeError(error).body,
       });
     },
@@ -4735,7 +4816,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
     onError: (error) => {
       pushToast({
         tone: "error",
-        title: "Star failed",
+        title: translateInstant("companySkills.starFailed", { defaultValue: "Star failed" }),
         body: describeError(error).body,
       });
     },
@@ -4761,12 +4842,12 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
         queryClient.invalidateQueries({ queryKey: queryKeys.companySkills.list(selectedCompanyId!) }),
         queryClient.invalidateQueries({ queryKey: queryKeys.companySkills.detail(selectedCompanyId!, skill.id) }),
       ]);
-      pushToast({ tone: "success", title: "Skill settings updated", body: skillSettingsToastBody(skill) });
+      pushToast({ tone: "success", title: translateInstant("companySkills.skillSettingsUpdated", { defaultValue: "Skill settings updated" }), body: skillSettingsToastBody(skill) });
     },
     onError: (error) => {
       pushToast({
         tone: "error",
-        title: "Skill settings update failed",
+        title: translateInstant("companySkills.skillSettingsUpdateFailed", { defaultValue: "Skill settings update failed" }),
         body: describeError(error).body,
       });
     },
@@ -4784,7 +4865,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       navigate(routeForSkill(skill, selectedPath));
       pushToast({
         tone: "success",
-        title: "Skill updated",
+        title: translateInstant("Skill updated", { defaultValue: "Skill updated" }),
         body: skill.sourceRef ? `Pinned to ${shortRef(skill.sourceRef)}` : skill.name,
       });
     },
@@ -4878,7 +4959,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
   // --- Discovery grid derived data (PAP-10879) ---
   const discoveryCards = useMemo(
     () => buildDiscoveryCards(installedSkills, catalogListQuery.data ?? []),
-    [installedSkills, catalogListQuery.data],
+    [installedSkills, catalogListQuery.data, getLocaleRevision()],
   );
   const discoveryTabCards = useMemo(
     () => {
@@ -5004,7 +5085,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       setInstallDialogState((current) => ({ ...current, open: false, error: null }));
       pushToast({
         tone: "success",
-        title: result.action === "created" ? "Skill installed" : result.action === "updated" ? "Skill updated" : "Skill is up to date",
+        title: result.action === "created" ? translateInstant("companySkills.skillInstalled", { defaultValue: "Skill installed" }) : result.action === "updated" ? translateInstant("Skill updated", { defaultValue: "Skill updated" }) : translateInstant("companySkills.skillIsUpToDate", { defaultValue: "Skill is up to date" }),
         body: result.action === "created"
           ? enabledCount > 0
             ? `${result.skill.name} — pinned always-on for ${enabledCount} agent${enabledCount === 1 ? "" : "s"} and added to the company library.`
@@ -5014,12 +5095,12 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       if (enableFailures > 0) {
         pushToast({
           tone: "warn",
-          title: "Skill installed, but enabling failed",
+          title: translateInstant("Skill installed, but enabling failed", { defaultValue: "Skill installed, but enabling failed" }),
           body: `Could not enable ${result.skill.name} for ${enableFailures} agent${enableFailures === 1 ? "" : "s"}. Use "Add to agent" on the skill page.`,
         });
       }
       if (result.warnings[0]) {
-        pushToast({ tone: "warn", title: "Install warnings", body: result.warnings[0] });
+        pushToast({ tone: "warn", title: translateInstant("companySkills.installWarnings", { defaultValue: "Install warnings" }), body: result.warnings[0] });
       }
       if (result.action === "created") {
         navigate(routeForSkill(result.skill));
@@ -5055,7 +5136,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
         } catch (moveError) {
           pushToast({
             tone: "error",
-            title: "Folder created, move failed",
+            title: translateInstant("folders.createdMoveFailed", { defaultValue: "Folder created, move failed" }),
             body: describeError(moveError).body,
           });
           return;
@@ -5063,12 +5144,12 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       } else {
         setFolderSelection(folder.id);
       }
-      pushToast({ tone: "success", title: "Folder created", body: folder.name });
+      pushToast({ tone: "success", title: translateInstant("folders.created", { defaultValue: "Folder created" }), body: folder.name });
     },
     onError: (error) => {
       pushToast({
         tone: "error",
-        title: "Folder save failed",
+        title: translateInstant("folders.saveFailed", { defaultValue: "Folder save failed" }),
         body: describeError(error).body,
       });
     },
@@ -5084,7 +5165,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
     onError: (error) => {
       pushToast({
         tone: "error",
-        title: "Folder save failed",
+        title: translateInstant("folders.saveFailed", { defaultValue: "Folder save failed" }),
         body: describeError(error).body,
       });
     },
@@ -5097,14 +5178,14 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       setFolderSelection(folder.id);
       pushToast({
         tone: "success",
-        title: "Folder moved",
+        title: translateInstant("folders.moved", { defaultValue: "Folder moved" }),
         body: skillFolderPathDisplayFallback(folder.path) ?? folder.name,
       });
     },
     onError: (error) => {
       pushToast({
         tone: "error",
-        title: "Folder move failed",
+        title: translateInstant("folders.moveFailed", { defaultValue: "Folder move failed" }),
         body: describeError(error).body,
       });
     },
@@ -5118,12 +5199,12 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
         queryClient.invalidateQueries({ queryKey: queryKeys.companySkills.list(selectedCompanyId!) }),
         queryClient.invalidateQueries({ queryKey: queryKeys.folders.list(selectedCompanyId!, "skill") }),
       ]);
-      pushToast({ tone: "success", title: "Folder deleted", body: "Skills moved to Unfiled." });
+      pushToast({ tone: "success", title: translateInstant("folders.deleted", { defaultValue: "Folder deleted" }), body: translateInstant("folders.skillsMovedToUnfiled", { defaultValue: "Skills moved to Unfiled." }) });
     },
     onError: (error) => {
       pushToast({
         tone: "error",
-        title: "Folder delete failed",
+        title: translateInstant("folders.deleteFailed", { defaultValue: "Folder delete failed" }),
         body: describeError(error).body,
       });
     },
@@ -5140,7 +5221,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
     onError: (error) => {
       pushToast({
         tone: "error",
-        title: "Move failed",
+        title: translateInstant("folders.itemMoveFailed", { defaultValue: "Move failed" }),
         body: describeError(error).body,
       });
     },
@@ -5157,11 +5238,18 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
         queryClient.invalidateQueries({ queryKey: queryKeys.companySkills.list(selectedCompanyId!) }),
         queryClient.invalidateQueries({ queryKey: queryKeys.folders.list(selectedCompanyId!, "skill") }),
       ]);
-      pushToast({ tone: "success", title: "Skills moved", body: `${ids.length} skill${ids.length === 1 ? "" : "s"} filed.` });
+      pushToast({
+        tone: "success",
+        title: translateInstant("folders.skillsMoved", { defaultValue: "Skills moved" }),
+        body: translateInstant("folders.itemCountFiled", {
+          count: ids.length,
+          defaultValue: `${ids.length} skill${ids.length === 1 ? "" : "s"} filed.`,
+        }),
+      });
     } catch (moveError) {
       pushToast({
         tone: "error",
-        title: "Failed to move skills",
+        title: translateInstant("Failed to move skills", { defaultValue: "Failed to move skills" }),
         body: describeError(moveError).body,
       });
     }
@@ -5177,7 +5265,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
     onError: (error) => {
       pushToast({
         tone: "error",
-        title: "Couldn't open My Skills",
+        title: translateInstant("folders.openMySkillsFailed", { defaultValue: "Couldn't open My Skills" }),
         body: describeError(error).body,
       });
     },
@@ -5236,7 +5324,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
     } catch (error) {
       pushToast({
         tone: "error",
-        title: "Folder create failed",
+        title: translateInstant("folders.createFailed", { defaultValue: "Folder create failed" }),
         body: describeError(error).body,
       });
       return null;
@@ -5261,15 +5349,18 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       setSelectMode(false);
       pushToast({
         tone: "success",
-        title: ids.length === 1 ? "Skill moved" : "Skills moved",
+        title: ids.length === 1 ? translateInstant("folders.skillMoved", { defaultValue: "Skill moved" }) : translateInstant("folders.skillsMoved", { defaultValue: "Skills moved" }),
         body: folderId
-          ? `Filed under ${skillFolderResult?.folders.find((folder) => folder.id === folderId)?.name ?? "folder"}.`
-          : "Moved to Unfiled.",
+          ? translateInstant("folders.filedUnder", {
+              folder: skillFolderResult?.folders.find((folder) => folder.id === folderId)?.name ?? translateInstant("folders.folderFallback", { defaultValue: "folder" }),
+              defaultValue: `Filed under ${skillFolderResult?.folders.find((folder) => folder.id === folderId)?.name ?? "folder"}.`,
+            })
+          : translateInstant("folders.movedToUnfiled", { defaultValue: "Moved to Unfiled." }),
       });
     } catch (moveError) {
       pushToast({
         tone: "error",
-        title: "Move failed",
+        title: translateInstant("folders.itemMoveFailed", { defaultValue: "Move failed" }),
         body: describeError(moveError).body,
       });
     }
@@ -5339,9 +5430,9 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
         }
         await attachAgentsMutation.mutateAsync({ agentId, desiredSkills: currentEntries });
       }
-      pushToast({ tone: "success", title: "Agents updated", body: `${nextAgentIds.length} agent(s) attached.` });
+      pushToast({ tone: "success", title: translateInstant("companySkills.agentsUpdated", { defaultValue: "Agents updated" }), body: `${nextAgentIds.length} agent(s) attached.` });
     } catch (error) {
-      pushToast({ tone: "error", title: "Update failed", body: describeError(error).body });
+      pushToast({ tone: "error", title: translateInstant("Update failed", { defaultValue: "Update failed" }), body: describeError(error).body });
     }
   }
 
@@ -5391,7 +5482,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       navigate("/skills", { replace: true });
       pushToast({
         tone: "success",
-        title: "Skill removed",
+        title: translateInstant("companySkills.skillRemoved", { defaultValue: "Skill removed" }),
         body: `${skill.name} was removed from the organization skill library.`,
       });
     },
@@ -5433,11 +5524,11 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
   }, [discoveryTabCards, effectiveDiscoveryTab, matchesDiscoveryCardSearch, skillFolderResult, visibleDiscoveryCategory]);
   const activeSkillFolderDisplayPath = useMemo(
     () => skillFolderDisplayPath(treeFromResult(skillFolderResult), activeDetail?.folderId),
-    [skillFolderResult, activeDetail?.folderId],
+    [skillFolderResult, activeDetail?.folderId, getLocaleRevision()],
   );
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Boxes} message="Select an organization to manage skills." />;
+    return <EmptyState icon={Boxes} message={translateInstant("Select an organization to manage skills.", { defaultValue: "Select an organization to manage skills." })} />;
   }
 
   function handleAddSkillSource() {
@@ -5489,44 +5580,47 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       <Dialog open={deleteOpen} onOpenChange={closeDeleteDialog}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Remove skill</DialogTitle>
+            <DialogTitle>{translateInstant("companySkills.removeSkillAction", { defaultValue: "Remove skill" })}</DialogTitle>
             <DialogDescription>
-              Remove this skill from the organization library. If any agents still use it, removal will be blocked until it is detached.
+              {translateInstant("Remove this skill from the organization library. If any agents still use it, removal will be blocked until it is detached.", { defaultValue: "Remove this skill from the organization library. If any agents still use it, removal will be blocked until it is detached." })}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 text-sm">
             <p>
               {deleteTargetDetail
-                ? `You are about to remove ${deleteTargetDetail.name}.`
-                : "You are about to remove this skill."}
+                ? translateInstant("companySkills.removeSkillTarget", { name: deleteTargetDetail.name, defaultValue: `You are about to remove ${deleteTargetDetail.name}.` })
+                : translateInstant("companySkills.removeThisSkillTarget", { defaultValue: "You are about to remove this skill." })}
             </p>
             {deleteTargetDetail?.usedByAgents?.length ? (
               <div className="rounded-md border border-border px-3 py-3 text-muted-foreground">
-                Currently used by {deleteTargetDetail.usedByAgents.map((agent) => agent.name).join(", ")}.
+                {translateInstant("companySkills.currentlyUsedBy", {
+                  agents: deleteTargetDetail.usedByAgents.map((agent) => agent.name).join(", "),
+                  defaultValue: `Currently used by ${deleteTargetDetail.usedByAgents.map((agent) => agent.name).join(", ")}.`,
+                })}
               </div>
             ) : null}
             {(deleteTargetDetail?.usedByAgents.length ?? 0) > 0 ? (
               <p className="text-muted-foreground">
-                Detach this skill from all agents to enable removal.
+                {translateInstant("companySkills.detachToRemove", { defaultValue: "Detach this skill from all agents to enable removal." })}
               </p>
             ) : null}
           </div>
           <DialogFooter>
             {(deleteTargetDetail?.usedByAgents.length ?? 0) > 0 ? (
               <Button variant="ghost" onClick={() => closeDeleteDialog(false)}>
-                Close
+                {translateInstant("Close", { defaultValue: "Close" })}
               </Button>
             ) : (
               <>
                 <Button variant="ghost" onClick={() => closeDeleteDialog(false)} disabled={deleteSkill.isPending}>
-                  Cancel
+                  {translateInstant("Cancel", { defaultValue: "Cancel" })}
                 </Button>
                 <Button
                   variant="destructive"
                   onClick={() => deleteSkill.mutate()}
                   disabled={deleteSkill.isPending || !deleteTargetSkillId}
                 >
-                  {deleteSkill.isPending ? "Removing..." : "Remove skill"}
+                  {deleteSkill.isPending ? translateInstant("Removing...", { defaultValue: "Removing..." }) : translateInstant("companySkills.removeSkillAction", { defaultValue: "Remove skill" })}
                 </Button>
               </>
             )}
@@ -5537,7 +5631,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       <Dialog open={emptySourceHelpOpen} onOpenChange={setEmptySourceHelpOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Add a skill source</DialogTitle>
+            <DialogTitle>{translateInstant("Add a skill source", { defaultValue: "Add a skill source" })}</DialogTitle>
             <DialogDescription>
               Paste a local path, GitHub URL, or HTTPS URL into the field first.
             </DialogDescription>
@@ -5550,9 +5644,9 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
               className="flex items-start justify-between rounded-md border border-border px-3 py-3 text-foreground no-underline transition-colors hover:bg-accent/40"
             >
               <span>
-                <span className="block font-medium">Search GitHub</span>
+                <span className="block font-medium">{translateInstant("Search GitHub", { defaultValue: "Search GitHub" })}</span>
                 <span className="mt-1 block text-muted-foreground">
-                  Look for repositories with `SKILL.md`, then paste the repo URL here.
+                  {translateInstant("Look for repositories with `SKILL.md`, then paste the repo URL here.", { defaultValue: "Look for repositories with `SKILL.md`, then paste the repo URL here." })}
                 </span>
               </span>
               <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
@@ -5589,7 +5683,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       <Dialog open={importDialogOpen} onOpenChange={setImportDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Import a skill</DialogTitle>
+            <DialogTitle>{translateInstant("Import a skill", { defaultValue: "Import a skill" })}</DialogTitle>
             <DialogDescription>
               Paste a local path, GitHub URL, or HTTPS URL to import a skill into this organization.
             </DialogDescription>
@@ -5603,7 +5697,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
                 className="h-9 rounded-none border-0 px-0 shadow-none focus-visible:ring-0"
               />
               <Button size="sm" onClick={handleAddSkillSource} disabled={importSkill.isPending}>
-                {importSkill.isPending ? <RefreshCw className="h-4 w-4 animate-spin" /> : "Import"}
+                {importSkill.isPending ? <RefreshCw className="h-4 w-4 animate-spin" /> : translateInstant("Import", { defaultValue: "Import" })}
               </Button>
             </div>
             <a
@@ -5613,8 +5707,8 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
               className="flex items-start justify-between rounded-md border border-border px-3 py-3 text-sm text-foreground no-underline transition-colors hover:bg-accent/40"
             >
               <span>
-                <span className="block font-medium">Search GitHub</span>
-                <span className="mt-1 block text-muted-foreground">Look for repositories with `SKILL.md`, then paste the repo URL.</span>
+                <span className="block font-medium">{translateInstant("Search GitHub", { defaultValue: "Search GitHub" })}</span>
+                <span className="mt-1 block text-muted-foreground">{translateInstant("Look for repositories with `SKILL.md`, then paste the repo URL.", { defaultValue: "Look for repositories with `SKILL.md`, then paste the repo URL." })}</span>
               </span>
               <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
             </a>
@@ -5650,7 +5744,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
       <DeleteFolderDialog
         open={deleteFolderTarget !== null}
         folder={deleteFolderTarget}
-        itemLabelPlural="skills"
+        itemLabelPlural={translateInstant("Skills", { defaultValue: "skills" })}
         pending={deleteFolder.isPending}
         onOpenChange={(open) => {
           if (!open) setDeleteFolderTarget(null);
@@ -5664,8 +5758,8 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
         onOpenChange={setMobileFoldersOpen}
         result={railSkillFolderResult}
         selection={folderSelection}
-        allLabel="All skills"
-        itemLabelPlural="Skills"
+        allLabel={translateInstant("folders.allSkills", { defaultValue: "All skills" })}
+        itemLabelPlural={translateInstant("Skills", { defaultValue: "Skills" })}
         onSelect={setFolderSelection}
         onCreate={() => openCreateFolder()}
       />
@@ -5675,7 +5769,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
           if (!open) setMoveDialog(null);
         }}
         result={railSkillFolderResult}
-        title={moveDialog?.title ?? "Move to folder"}
+        title={moveDialog?.title ?? translateInstant("folders.moveToFolder", { defaultValue: "Move to folder" })}
         subtitle={moveDialog?.subtitle ?? null}
         currentFolderId={moveDialog?.currentFolderId ?? null}
         onMove={(folderId) => void performDialogMove(folderId)}
@@ -5690,7 +5784,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
               className="mb-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground"
             >
               <ChevronLeft className="h-4 w-4" />
-              Back
+              {translateInstant("Back", { defaultValue: "Back" })}
             </Link>
             <h1 className="text-2xl font-semibold">{studioTitle}</h1>
             <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{studioDescription}</p>
@@ -5700,7 +5794,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
               {studioForkFromId && studioForkDetailQuery.isLoading ? (
                 <PageSkeleton variant="detail" />
               ) : studioForkFromId && !studioForkDetailQuery.data ? (
-                <EmptyState icon={Boxes} message="Fork source skill not found." />
+                <EmptyState icon={Boxes} message={translateInstant("companySkills.forkSourceNotFound", { defaultValue: "Fork source skill not found." })} />
               ) : (
                 <NewSkillWizard
                   initialDraft={studioDraft}
@@ -5718,11 +5812,11 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
         {!streamlinedUiEnabled ? (
           <div className="px-4 pt-4">
             <Tabs value={legacyDiscoveryTab} onValueChange={(value) => setLegacyDiscoveryTab(value as "all" | "installed" | "catalog" | "bundled")}>
-              <TabsList variant="line" aria-label="Skills view">
-                <TabsTrigger value="all">All</TabsTrigger>
-                <TabsTrigger value="installed">Installed</TabsTrigger>
-                <TabsTrigger value="catalog">Catalog</TabsTrigger>
-                <TabsTrigger value="bundled">Bundled</TabsTrigger>
+              <TabsList variant="line" aria-label={translateInstant("Skills view", { defaultValue: "Skills view" })}>
+                <TabsTrigger value="all">{translateInstant("All", { defaultValue: "All" })}</TabsTrigger>
+                <TabsTrigger value="installed">{translateInstant("Installed", { defaultValue: "Installed" })}</TabsTrigger>
+                <TabsTrigger value="catalog">{translateInstant("Catalog", { defaultValue: "Catalog" })}</TabsTrigger>
+                <TabsTrigger value="bundled">{translateInstant("Bundled", { defaultValue: "Bundled" })}</TabsTrigger>
               </TabsList>
             </Tabs>
           </div>
@@ -5774,7 +5868,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
             setMoveDialog({
               skillIds: [card.skillId],
               title: `Move "${card.name}"`,
-              subtitle: "Choose a destination folder.",
+              subtitle: translateInstant("folders.chooseDestination", { defaultValue: "Choose a destination folder." }),
               currentFolderId: card.folderId ?? null,
             });
           } : undefined}
@@ -5804,12 +5898,16 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
             moveSkillToFolder.mutate({ itemId: skillId, folderId });
             pushToast({
               tone: "success",
-              title: "Skill moved",
+              title: translateInstant("folders.skillMoved", { defaultValue: "Skill moved" }),
               body: folderId
-                ? `Moved "${card.name}" to ${skillFolderResult?.folders.find((folder) => folder.id === folderId)?.name ?? "folder"}.`
-                : `Moved "${card.name}" to Unfiled.`,
+                ? translateInstant("folders.movedNamedItemToFolder", {
+                    name: card.name,
+                    folder: skillFolderResult?.folders.find((folder) => folder.id === folderId)?.name ?? translateInstant("folders.folderFallback", { defaultValue: "folder" }),
+                    defaultValue: `Moved "${card.name}" to ${skillFolderResult?.folders.find((folder) => folder.id === folderId)?.name ?? "folder"}.`,
+                  })
+                : translateInstant("folders.movedNamedItemToUnfiled", { name: card.name, defaultValue: `Moved "${card.name}" to Unfiled.` }),
               action: {
-                label: "Undo",
+                label: translateInstant("common.undo", { defaultValue: "Undo" }),
                 onClick: () => moveSkillToFolder.mutate({ itemId: skillId, folderId: previousFolderId }),
               },
             });
@@ -5879,7 +5977,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
           onMoveToFolder={activeDetail ? () => setMoveDialog({
             skillIds: [activeDetail.id],
             title: `Move "${activeDetail.name}"`,
-            subtitle: "Choose a destination folder.",
+            subtitle: translateInstant("folders.chooseDestination", { defaultValue: "Choose a destination folder." }),
             currentFolderId: activeDetail.folderId ?? null,
           }) : undefined}
           updateSettingsPending={updateSkillSettings.isPending}
@@ -5897,17 +5995,17 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
               className="inline-flex items-center gap-1.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground"
             >
               <ChevronLeft className="h-4 w-4" />
-              Back to store
+              {translateInstant("companySkills.backToStore", { defaultValue: "Back to store" })}
             </Link>
           </div>
           {catalogListQuery.isLoading || catalogDetailQuery.isLoading || catalogListView.kind === "reconnecting" || catalogDetailView.kind === "reconnecting" ? (
             <PageSkeleton variant="detail" />
           ) : !selectedCatalogSkill ? (
-            <EmptyState icon={Boxes} message="Catalog skill not found." />
+            <EmptyState icon={Boxes} message={translateInstant("companySkills.catalogSkillNotFound", { defaultValue: "Catalog skill not found." })} />
           ) : (
             <div className="grid gap-0 xl:grid-cols-(--gtc-30)">
               <aside className="border-b border-border px-3 py-4 xl:border-b-0 xl:border-r">
-                <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Files</div>
+                <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("Files", { defaultValue: "Files" })}</div>
                 <SkillTree
                   nodes={buildTree(selectedCatalogSkill.files.map((file) => ({ path: file.path, kind: file.kind })))}
                   skillId={selectedCatalogSkill.id}
@@ -5948,7 +6046,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
           {skillsQuery.isLoading || detailQuery.isLoading || skillsView.kind === "reconnecting" || detailView.kind === "reconnecting" ? (
             <PageSkeleton variant="detail" />
           ) : (
-            <EmptyState icon={Boxes} message="Skill not found." />
+            <EmptyState icon={Boxes} message={translateInstant("companySkills.skillNotFound", { defaultValue: "Skill not found." })} />
           )}
         </div>
       )}

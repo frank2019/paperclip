@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { SkillsPageNavigation } from "@/components/skill-studio/SkillsNavigationTabs";
 import { interactionReadinessRefetchInterval } from "@/lib/issue-thread-interactions";
@@ -306,22 +307,22 @@ export function SkillStudio() {
     setBreadcrumbs(
       isCreateMode
         ? [
-            { label: "Skills", href: "/skills" },
-            { label: "Studio", href: "/skills/studio" },
-            { label: "New skill" },
+            { label: translateInstant("Skills", { defaultValue: "Skills" }), href: "/skills" },
+            { label: translateInstant("companySkills.studio", { defaultValue: "Studio" }), href: "/skills/studio" },
+            { label: translateInstant("companySkills.defaultSkillName", { defaultValue: "New skill" }) },
           ]
         : skill
         ? [
-            { label: "Skills", href: "/skills" },
-            { label: "Studio", href: "/skills/studio" },
+            { label: translateInstant("Skills", { defaultValue: "Skills" }), href: "/skills" },
+            { label: translateInstant("companySkills.studio", { defaultValue: "Studio" }), href: "/skills/studio" },
             { label: skill.name },
           ]
         : [
-            { label: "Skills", href: "/skills" },
-            { label: "Studio" },
+            { label: translateInstant("Skills", { defaultValue: "Skills" }), href: "/skills" },
+            { label: translateInstant("companySkills.studio", { defaultValue: "Studio" }) },
           ],
     );
-  }, [isCreateMode, setBreadcrumbs, skill]);
+  }, [isCreateMode, setBreadcrumbs, skill, getLocaleRevision()]);
 
   // Record a per-browser visit whenever a skill successfully opens, powering the
   // landing's "Recently visited" section (PAP-13150).
@@ -330,7 +331,7 @@ export function SkillStudio() {
   }, [skill?.id]);
 
   if (!companyId) {
-    return <StudioMessage message="Select an organization to open Skill Studio." />;
+    return <StudioMessage message={translateInstant("Select an organization to open Skill Studio.", { defaultValue: "Select an organization to open Skill Studio." })} />;
   }
   if (isCreateMode) {
     return (
@@ -359,7 +360,7 @@ export function SkillStudio() {
     );
   }
   if (detailQuery.isLoading || detailView.kind === "reconnecting") {
-    return <StudioMessage message="Loading skill…" />;
+    return <StudioMessage message={translateInstant("skillStudio.states.loadingSkill", { defaultValue: "Loading skill…" })} />;
   }
   // "Not found" only for a real 404; an outage never looks like a missing skill.
   if (detailView.kind === "error" && detailView.errorKind !== "not_found") {
@@ -374,7 +375,7 @@ export function SkillStudio() {
     );
   }
   if (detailView.kind === "error" || !detailQuery.data) {
-    return <StudioMessage message="Skill not found." />;
+    return <StudioMessage message={translateInstant("companySkills.skillNotFound", { defaultValue: "Skill not found." })} />;
   }
 
   return (
@@ -417,7 +418,7 @@ function StudioCreateMode({
             skills={skills}
             loading={skillsLoading}
             onSelectSkill={onSelectSkill}
-            emptyLabel="New skill"
+            emptyLabel={translateInstant("companySkills.defaultSkillName", { defaultValue: "New skill" })}
           />
         </header>
         <SkillsPageNavigation activeView="authored" />
@@ -486,7 +487,7 @@ function StudioNewSkillPanel({
       await queryClient.invalidateQueries({ queryKey: queryKeys.companySkills.list(companyId) });
       toast?.pushToast({
         tone: "success",
-        title: skill.forkedFromSkillId ? "Skill fork created" : "Skill created",
+        title: skill.forkedFromSkillId ? translateInstant("companySkills.skillForkCreated", { defaultValue: "Skill fork created" }) : translateInstant("Skill created", { defaultValue: "Skill created" }),
         body: `${skill.name} is now editable in the Paperclip workspace.`,
       });
       navigate(skillStudioRoute(skill.id));
@@ -494,14 +495,14 @@ function StudioNewSkillPanel({
     onError: (error) => {
       toast?.pushToast({
         tone: "error",
-        title: "Skill creation failed",
-        body: error instanceof Error ? error.message : "Failed to create skill.",
+        title: translateInstant("companySkills.skillCreationFailed", { defaultValue: "Skill creation failed" }),
+        body: error instanceof Error ? error.message : translateInstant("companySkills.createSkillFailedBody", { defaultValue: "Failed to create skill." }),
       });
     },
   });
 
   if (forkFromSkillId && forkLoading) {
-    return <StudioMessage message="Loading fork source..." />;
+    return <StudioMessage message={translateInstant("skillStudio.create.loadingForkSource", { defaultValue: "Loading fork source..." })} />;
   }
 
   const previewCard: DiscoveryCard = {
@@ -530,10 +531,10 @@ function StudioNewSkillPanel({
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6">
       <div className="space-y-1">
         <h1 className="text-lg font-semibold text-foreground">
-          {draft.forkedFromSkillId ? "Fork skill" : "Create a new skill"}
+          {draft.forkedFromSkillId ? translateInstant("companySkills.forkSkill", { defaultValue: "Fork skill" }) : translateInstant("companySkills.createNewSkillTitle", { defaultValue: "Create a new skill" })}
         </h1>
         <p className="text-sm text-muted-foreground">
-          Create an editable organization skill and open it directly in Studio.
+          {translateInstant("Create an editable organization skill and open it directly in Studio.", { defaultValue: "Create an editable organization skill and open it directly in Studio." })}
         </p>
       </div>
 
@@ -545,18 +546,18 @@ function StudioNewSkillPanel({
       ) : forkError ? (
         <div className="flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
           <AlertTriangle className="h-4 w-4" />
-          Fork source not found. You can still create a blank skill.
+          {translateInstant("skillStudio.create.forkSourceNotFound", { defaultValue: "Fork source not found. You can still create a blank skill." })}
         </div>
       ) : null}
 
       <section className="space-y-3">
         <div>
-          <h2 className="text-sm font-medium text-foreground">Basics</h2>
-          <p className="text-xs text-muted-foreground">Name the skill and set the route-safe slug.</p>
+          <h2 className="text-sm font-medium text-foreground">{translateInstant("companySkills.createStep.basics", { defaultValue: "Basics" })}</h2>
+          <p className="text-xs text-muted-foreground">{translateInstant("skillStudio.create.basicsDescription", { defaultValue: "Name the skill and set the route-safe slug." })}</p>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="skill-name">Name</Label>
+            <Label htmlFor="skill-name">{translateInstant("Name", { defaultValue: "Name" })}</Label>
             <Input
               id="skill-name"
               value={draft.name}
@@ -570,11 +571,11 @@ function StudioNewSkillPanel({
                     : draft.markdown,
                 });
               }}
-              placeholder="Code review"
+              placeholder={translateInstant("skillStudio.create.namePlaceholder", { defaultValue: "Code review" })}
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="skill-slug">Slug</Label>
+            <Label htmlFor="skill-slug">{translateInstant("Slug", { defaultValue: "Slug" })}</Label>
             <Input
               id="skill-slug"
               value={draft.slug}
@@ -589,7 +590,7 @@ function StudioNewSkillPanel({
           </div>
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="skill-tagline">Tagline</Label>
+          <Label htmlFor="skill-tagline">{translateInstant("skillStudio.fields.tagline", { defaultValue: "Tagline" })}</Label>
           <Textarea
             id="skill-tagline"
             value={draft.tagline}
@@ -603,7 +604,7 @@ function StudioNewSkillPanel({
                   : draft.markdown,
               });
             }}
-            placeholder="Review repository changes for correctness, tests, and maintainability."
+            placeholder={translateInstant("skillStudio.create.taglinePlaceholder", { defaultValue: "Review repository changes for correctness, tests, and maintainability." })}
             className="min-h-20"
           />
         </div>
@@ -611,18 +612,18 @@ function StudioNewSkillPanel({
 
       <section className="space-y-3">
         <div>
-          <h2 className="text-sm font-medium text-foreground">Appearance</h2>
-          <p className="text-xs text-muted-foreground">Tune how the skill appears in the store and Studio switcher.</p>
+          <h2 className="text-sm font-medium text-foreground">{translateInstant("Appearance", { defaultValue: "Appearance" })}</h2>
+          <p className="text-xs text-muted-foreground">{translateInstant("skillStudio.create.appearanceDescription", { defaultValue: "Tune how the skill appears in the store and Studio switcher." })}</p>
         </div>
         <div className="flex items-center gap-3">
           <SkillCardIcon card={previewCard} size={48} />
           <div className="min-w-0">
             <div className="truncate text-sm font-medium">{previewCard.name}</div>
-            <div className="truncate text-xs text-muted-foreground">{draft.tagline || "No tagline yet."}</div>
+            <div className="truncate text-xs text-muted-foreground">{draft.tagline || translateInstant("skillStudio.create.noTagline", { defaultValue: "No tagline yet." })}</div>
           </div>
         </div>
         <div className="space-y-2">
-          <Label>Color</Label>
+          <Label>{translateInstant("common.color", { defaultValue: "Color" })}</Label>
           <div className="flex flex-wrap items-center gap-2">
             {SKILL_CREATE_ACCENTS.map((color) => (
               <ColorSwatch
@@ -635,7 +636,7 @@ function StudioNewSkillPanel({
               />
             ))}
             <Input
-              aria-label="Hex color"
+              aria-label={translateInstant("skillStudio.create.hexColor", { defaultValue: "Hex color" })}
               value={draft.color}
               onChange={(event) => patchDraft({ color: event.target.value })}
               className="h-7 w-28 font-mono text-xs"
@@ -643,20 +644,20 @@ function StudioNewSkillPanel({
           </div>
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="skill-categories">Categories</Label>
+          <Label htmlFor="skill-categories">{translateInstant("Categories", { defaultValue: "Categories" })}</Label>
           <Input
             id="skill-categories"
             value={categoryDraft}
             onChange={(event) => setCategoryDraft(event.target.value)}
-            placeholder="engineering, review, memory"
+            placeholder={translateInstant("engineering, review, memory", { defaultValue: "engineering, review, memory" })}
           />
         </div>
       </section>
 
       <section className="space-y-3">
         <div>
-          <h2 className="text-sm font-medium text-foreground">Sharing</h2>
-          <p className="text-xs text-muted-foreground">Choose who can discover this skill inside Paperclip.</p>
+          <h2 className="text-sm font-medium text-foreground">{translateInstant("Sharing", { defaultValue: "Sharing" })}</h2>
+          <p className="text-xs text-muted-foreground">{translateInstant("Choose who can discover this skill inside Paperclip.", { defaultValue: "Choose who can discover this skill inside Paperclip." })}</p>
         </div>
         <div className="grid gap-2 sm:grid-cols-3">
           {(["company", "private"] as const).map((scope) => (
@@ -669,9 +670,9 @@ function StudioNewSkillPanel({
                 draft.sharingScope === scope ? "border-foreground bg-accent/50" : "border-border",
               )}
             >
-              <span className="block font-medium">{scope === "company" ? "Organization" : "Private"}</span>
+              <span className="block font-medium">{scope === "company" ? translateInstant("Organization", { defaultValue: "Organization" }) : translateInstant("Private", { defaultValue: "Private" })}</span>
               <span className="mt-1 block text-xs text-muted-foreground">
-                {scope === "company" ? "Visible inside this organization." : "Only visible in your library."}
+                {scope === "company" ? "Visible inside this organization." : translateInstant("skillStudio.create.scopePrivateDescription", { defaultValue: "Only visible in your library." })}
               </span>
             </button>
           ))}
@@ -680,14 +681,14 @@ function StudioNewSkillPanel({
             disabled
             className="rounded-md border border-dashed border-border px-3 py-2 text-left text-sm text-muted-foreground"
           >
-            <span className="block font-medium">Public</span>
-            <span className="mt-1 block text-xs">Coming later.</span>
+            <span className="block font-medium">{translateInstant("skillStudio.create.scopePublic", { defaultValue: "Public" })}</span>
+            <span className="mt-1 block text-xs">{translateInstant("skillStudio.create.comingLater", { defaultValue: "Coming later." })}</span>
           </button>
         </div>
       </section>
 
       <details className="rounded-md border border-border px-3 py-2">
-        <summary className="cursor-pointer text-sm font-medium text-foreground">Starter content</summary>
+        <summary className="cursor-pointer text-sm font-medium text-foreground">{translateInstant("skillStudio.create.starterContent", { defaultValue: "Starter content" })}</summary>
         <Textarea
           value={draft.markdown}
           onChange={(event) => patchDraft({ markdown: event.target.value })}
@@ -697,11 +698,11 @@ function StudioNewSkillPanel({
 
       <div className="flex items-center justify-end gap-2 border-t border-border pt-4">
         <Button variant="ghost" onClick={() => navigate("/skills/studio")} disabled={createSkill.isPending}>
-          Cancel
+          {translateInstant("Cancel", { defaultValue: "Cancel" })}
         </Button>
         <Button onClick={() => createSkill.mutate()} disabled={createSkill.isPending || !nameValid}>
           <FilePlus className="h-4 w-4" />
-          {createSkill.isPending ? "Creating..." : draft.forkedFromSkillId ? "Create fork" : "Create skill"}
+          {createSkill.isPending ? translateInstant("Creating...", { defaultValue: "Creating..." }) : draft.forkedFromSkillId ? translateInstant("companySkills.createFork", { defaultValue: "Create fork" }) : translateInstant("Create skill", { defaultValue: "Create skill" })}
         </Button>
       </div>
     </div>
@@ -736,15 +737,15 @@ function StudioEmptyState({
             skills={skills}
             loading={skillsLoading}
             onSelectSkill={onSelectSkill}
-            emptyLabel="Select skill"
+            emptyLabel={translateInstant("Select skill", { defaultValue: "Select skill" })}
           />
         </header>
         <SkillsPageNavigation activeView="authored" />
         <div className="flex flex-1 items-center justify-center">
           <EmptyState
             icon={FileCode}
-            message={skillsLoading ? "Loading skills..." : "Select a skill to open Studio."}
-            action="Create a new skill"
+            message={skillsLoading ? translateInstant("skillStudio.states.loadingSkills", { defaultValue: "Loading skills..." }) : translateInstant("skillStudio.states.selectSkill", { defaultValue: "Select a skill to open Studio." })}
+            action={translateInstant("companySkills.createNewSkillTitle", { defaultValue: "Create a new skill" })}
             onAction={onCreateNew}
           />
         </div>
@@ -815,11 +816,11 @@ function StudioLanding({
             skills={skills}
             loading={skillsLoading}
             onSelectSkill={onSelectSkill}
-            emptyLabel="Select skill"
+            emptyLabel={translateInstant("Select skill", { defaultValue: "Select skill" })}
           />
           <Button variant="ghost" size="sm" className="ml-auto" onClick={onCreateNew}>
             <Plus className="mr-1.5 h-3.5 w-3.5" />
-            New skill
+            {translateInstant("companySkills.defaultSkillName", { defaultValue: "New skill" })}
           </Button>
         </header>
         <SkillsPageNavigation activeView="authored" />
@@ -827,13 +828,13 @@ function StudioLanding({
           <div className="mx-auto w-full max-w-3xl space-y-8 px-4 py-8">
             {visited.length > 0 ? (
               <StudioLandingSection
-                title="Recently visited"
+                title={translateInstant("skillStudio.landing.recentlyVisited", { defaultValue: "Recently visited" })}
                 skills={visited}
                 onSelectSkill={onSelectSkill}
               />
             ) : null}
             <StudioLandingSection
-              title="Recently updated"
+              title={translateInstant("Recently updated", { defaultValue: "Recently updated" })}
               skills={updated}
               onSelectSkill={onSelectSkill}
             />
@@ -1154,13 +1155,13 @@ function StudioHeader({
   const copyShareLink = useCallback(() => {
     const href = typeof window !== "undefined" ? window.location.href : "";
     void copyTextToClipboard(href)
-      .then(() => toast?.pushToast({ tone: "success", title: "Link copied", body: "Skill Studio link copied to clipboard." }))
+      .then(() => toast?.pushToast({ tone: "success", title: translateInstant("skillStudio.share.copiedTitle", { defaultValue: "Link copied" }), body: translateInstant("skillStudio.share.copiedBody", { defaultValue: "Skill Studio link copied to clipboard." }) }))
       .catch((error) => toast?.pushToast({
         tone: "error",
-        title: "Copy failed",
-        body: error instanceof Error ? error.message : "Could not copy the link.",
+        title: translateInstant("Copy failed", { defaultValue: "Copy failed" }),
+        body: error instanceof Error ? error.message : translateInstant("skillStudio.share.failedBody", { defaultValue: "Could not copy the link." }),
       }));
-  }, [toast]);
+  }, [toast, getLocaleRevision()]);
 
   return (
     <header className="flex items-center gap-3 border-b border-border px-3 py-2">
@@ -1174,10 +1175,10 @@ function StudioHeader({
         <span className="font-mono text-xs text-muted-foreground">v{version}</span>
       )}
       {skillDirty ? (
-        <Badge variant="secondary">Unsaved edits</Badge>
+        <Badge variant="secondary">{translateInstant("skillStudio.status.unsavedEdits", { defaultValue: "Unsaved edits" })}</Badge>
       ) : null}
       {!skill.editable ? (
-        <Badge variant="secondary">Read-only</Badge>
+        <Badge variant="secondary">{translateInstant("companySkills.readOnly", { defaultValue: "Read-only" })}</Badge>
       ) : null}
       {skill.forkedFromSkillId ? (
         <SkillLineageChip
@@ -1189,17 +1190,17 @@ function StudioHeader({
       <div className="ml-auto flex items-center gap-1">
         <Button variant="ghost" size="sm" onClick={onOpenVersions}>
           <History className="mr-1.5 h-3.5 w-3.5" />
-          Version history
+          {translateInstant("routineDetail.versionHistory", { defaultValue: "Version history" })}
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon-sm" aria-label="Studio menu">
+            <Button variant="ghost" size="icon-sm" aria-label={translateInstant("skillStudio.header.menu", { defaultValue: "Studio menu" })}>
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
             <DropdownMenuItem onClick={copyShareLink}>
-              <Share2 className="mr-2 h-4 w-4" /> Share link
+              <Share2 className="mr-2 h-4 w-4" /> {translateInstant("skillStudio.share.action", { defaultValue: "Share link" })}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -1245,8 +1246,8 @@ function SkillSwitcher({
       loadingMessage="Loading skills..."
       placeholder={emptyLabel}
       triggerAriaLabel={uiRefresh ? (skill?.name ?? emptyLabel) : undefined}
-      searchPlaceholder="Search skills..."
-      emptyMessage="No matching skills."
+      searchPlaceholder={translateInstant("companySkills.searchPlaceholder", { defaultValue: "Search skills..." })}
+      emptyMessage={translateInstant("skillStudio.switcher.noMatches", { defaultValue: "No matching skills." })}
       onValueChange={(value) => {
         if (value !== skill?.id) onSelectSkill(value);
       }}
@@ -1472,7 +1473,7 @@ function SkillPane({
           />
         }
       >
-        <EmptyState icon={FileCode} message="This skill has no files yet." />
+        <EmptyState icon={FileCode} message={translateInstant("skillStudio.files.empty", { defaultValue: "This skill has no files yet." })} />
         <SkillPathDialog
           mode={createDialog}
           open={createDialog !== null}
@@ -1520,7 +1521,7 @@ function SkillPane({
         {dirty && !readOnly ? (
           <div className="flex items-start gap-2 border-b border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
             <AlertTriangle className={uiStyle("mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500", "mt-0.5 h-3.5 w-3.5 shrink-0 text-warning")} />
-            <span>Unsaved edits live only in this Studio session. Save to create the next version before running tests or switching files.</span>
+            <span>{translateInstant("skillStudio.files.unsavedWarning", { defaultValue: "Unsaved edits live only in this Studio session. Save to create the next version before running tests or switching files." })}</span>
           </div>
         ) : null}
         <div className="max-h-(--sz-11_75rem) overflow-auto border-b border-border p-1">
@@ -1547,7 +1548,7 @@ function SkillPane({
             <AlertTriangle className={uiStyle("mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500", "mt-0.5 h-3.5 w-3.5 shrink-0 text-warning")} />
             <div className="min-w-0 flex-1">
               <p>
-                {skill.metadata?.skillSourceId ? "This skill is synced from GitHub and is read-only." : skill.editableReason ?? "This skill is read-only because it comes from an external source."}
+                {skill.metadata?.skillSourceId ? "This skill is synced from GitHub and is read-only." : skill.editableReason ?? translateInstant("skillStudio.files.readOnlyReason", { defaultValue: "This skill is read-only because it comes from an external source." })}
                 {" "}Make an editable copy to change it — the original stays untouched.
               </p>
               <Button
@@ -1557,7 +1558,7 @@ function SkillPane({
                 onClick={onEditACopy}
               >
                 <GitFork className="mr-1.5 h-3.5 w-3.5" />
-                Make a copy
+                {translateInstant("Make a copy", { defaultValue: "Make a copy" })}
               </Button>
             </div>
           </div>
@@ -1569,16 +1570,16 @@ function SkillPane({
           </span>
           <div className="flex items-center gap-2">
             {readOnly ? (
-              <Badge variant="secondary">Read-only</Badge>
+              <Badge variant="secondary">{translateInstant("companySkills.readOnly", { defaultValue: "Read-only" })}</Badge>
             ) : (
               <>
-                {dirty && <Badge variant="secondary">Unsaved</Badge>}
+                {dirty && <Badge variant="secondary">{translateInstant("skillStudio.status.unsaved", { defaultValue: "Unsaved" })}</Badge>}
                 <Button
                   size="sm"
                   disabled={!dirty || saveMutation.isPending}
                   onClick={() => saveMutation.mutate({ path: selectedFile, content: draft, versionId: baseVersionId })}
                 >
-                  {saveMutation.isPending ? "Saving…" : "Save"}
+                  {saveMutation.isPending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : translateInstant("Save", { defaultValue: "Save" })}
                 </Button>
               </>
             )}
@@ -1726,22 +1727,22 @@ function SkillFileActions({
       <Tooltip>
         <TooltipTrigger asChild>
           <span>
-            <Button variant="ghost" size="icon-sm" disabled={disabled} onClick={onAddFile} aria-label="Add file">
+            <Button variant="ghost" size="icon-sm" disabled={disabled} onClick={onAddFile} aria-label={translateInstant("skillStudio.files.addFile", { defaultValue: "Add file" })}>
               <FilePlus className="h-4 w-4" />
             </Button>
           </span>
         </TooltipTrigger>
-        <TooltipContent>Add file</TooltipContent>
+        <TooltipContent>{translateInstant("skillStudio.files.addFile", { defaultValue: "Add file" })}</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
           <span>
-            <Button variant="ghost" size="icon-sm" disabled={disabled} onClick={onAddFolder} aria-label="Add folder">
+            <Button variant="ghost" size="icon-sm" disabled={disabled} onClick={onAddFolder} aria-label={translateInstant("skillStudio.files.addFolder", { defaultValue: "Add folder" })}>
               <FolderPlus className="h-4 w-4" />
             </Button>
           </span>
         </TooltipTrigger>
-        <TooltipContent>Add folder</TooltipContent>
+        <TooltipContent>{translateInstant("skillStudio.files.addFolder", { defaultValue: "Add folder" })}</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
@@ -1755,23 +1756,23 @@ function SkillFileActions({
                   onDeleteFile();
                 }
               }}
-              aria-label="Delete file"
+              aria-label={translateInstant("agentDetail.instructions.deleteFileTitle", { defaultValue: "Delete file" })}
             >
               <Trash2 className="h-4 w-4" />
             </Button>
           </span>
         </TooltipTrigger>
-        <TooltipContent>{canDeleteFile ? "Delete file" : "SKILL.md cannot be deleted"}</TooltipContent>
+        <TooltipContent>{canDeleteFile ? translateInstant("agentDetail.instructions.deleteFileTitle", { defaultValue: "Delete file" }) : translateInstant("skillStudio.files.skillMdCannotDelete", { defaultValue: "SKILL.md cannot be deleted" })}</TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
           <span>
-            <Button variant="ghost" size="icon-sm" disabled={disabled} onClick={onDeleteFolder} aria-label="Delete folder">
+            <Button variant="ghost" size="icon-sm" disabled={disabled} onClick={onDeleteFolder} aria-label={translateInstant("folders.deleteFolder", { defaultValue: "Delete folder" })}>
               <FolderMinus className="h-4 w-4" />
             </Button>
           </span>
         </TooltipTrigger>
-        <TooltipContent>Delete folder</TooltipContent>
+        <TooltipContent>{translateInstant("folders.deleteFolder", { defaultValue: "Delete folder" })}</TooltipContent>
       </Tooltip>
     </div>
   );
@@ -1838,7 +1839,7 @@ function SkillPathDialog({
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
-            Saved changes create a new version immediately. External sources are not updated until you publish or install an update.
+            {translateInstant("skillStudio.files.createDescription", { defaultValue: "Saved changes create a new version immediately. External sources are not updated until you publish or install an update." })}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-2">
@@ -1853,16 +1854,16 @@ function SkillPathDialog({
             placeholder={mode === "folder" ? "references/examples" : "references/examples.md"}
           />
           {mode === "folder" ? (
-            <p className="text-xs text-muted-foreground">A README.md seed file is created so the folder appears in the file tree.</p>
+            <p className="text-xs text-muted-foreground">{translateInstant("skillStudio.files.folderSeedDescription", { defaultValue: "A README.md seed file is created so the folder appears in the file tree." })}</p>
           ) : null}
           {error ? <p className="text-xs text-destructive">{error}</p> : null}
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </Button>
           <Button disabled={pending} onClick={submit}>
-            Create
+            {translateInstant("Create", { defaultValue: "Create" })}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -1916,13 +1917,13 @@ function DeleteFolderDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete folder</DialogTitle>
+          <DialogTitle>{translateInstant("folders.deleteFolder", { defaultValue: "Delete folder" })}</DialogTitle>
           <DialogDescription>
-            This removes every skill file under the folder and saves the result as the next version.
+            {translateInstant("skillStudio.files.deleteFolderDescription", { defaultValue: "This removes every skill file under the folder and saves the result as the next version." })}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-2">
-          <Label htmlFor="skill-folder-delete">Folder path</Label>
+          <Label htmlFor="skill-folder-delete">{translateInstant("folders.path", { defaultValue: "Folder path" })}</Label>
           <Input
             id="skill-folder-delete"
             value={pathValue}
@@ -1936,10 +1937,10 @@ function DeleteFolderDialog({
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </Button>
           <Button variant="destructive" disabled={pending} onClick={submit}>
-            Delete
+            {translateInstant("Delete", { defaultValue: "Delete" })}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -2085,7 +2086,7 @@ function InputPane({
                 type="button"
                 variant="ghost"
                 size="icon-xs"
-                aria-label={collapsed ? "Expand input" : "Collapse input"}
+                aria-label={collapsed ? translateInstant("skillStudio.inputs.expand", { defaultValue: "Expand input" }) : translateInstant("skillStudio.inputs.collapse", { defaultValue: "Collapse input" })}
                 onClick={() => setCollapsed((current) => !current)}
               >
                 {collapsed ? (
@@ -2095,20 +2096,20 @@ function InputPane({
                 )}
               </Button>
             </TooltipTrigger>
-            <TooltipContent>{collapsed ? "Expand input" : "Collapse input"}</TooltipContent>
+            <TooltipContent>{collapsed ? translateInstant("skillStudio.inputs.expand", { defaultValue: "Expand input" }) : translateInstant("skillStudio.inputs.collapse", { defaultValue: "Collapse input" })}</TooltipContent>
           </Tooltip>
-          <span>Input</span>
+          <span>{translateInstant("Input", { defaultValue: "Input" })}</span>
         </span>
       }
       action={
         <div className="flex items-center gap-1">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon-sm" onClick={selectAdHocInput} aria-label="New input">
+              <Button variant="ghost" size="icon-sm" onClick={selectAdHocInput} aria-label={translateInstant("skillStudio.inputs.new", { defaultValue: "New input" })}>
                 <Plus className="h-4 w-4" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>New input</TooltipContent>
+            <TooltipContent>{translateInstant("skillStudio.inputs.new", { defaultValue: "New input" })}</TooltipContent>
           </Tooltip>
         </div>
       }
@@ -2120,19 +2121,19 @@ function InputPane({
           onClick={() => setCollapsed(false)}
         >
           <ChevronRight className="h-3.5 w-3.5" />
-          <span>Input folded</span>
+          <span>{translateInstant("skillStudio.inputs.folded", { defaultValue: "Input folded" })}</span>
         </button>
       ) : (
         <div className="flex min-h-0 flex-1 flex-col">
           {loading || inputs.length > 0 ? (
             <div className="max-h-(--sz-11_75rem) overflow-auto border-b border-border p-1">
               {loading ? (
-                <div className="p-3 text-xs text-muted-foreground">Loading inputs…</div>
+                <div className="p-3 text-xs text-muted-foreground">{translateInstant("skillStudio.inputs.loading", { defaultValue: "Loading inputs…" })}</div>
               ) : (
                 <>
                   {adHocMode && (
                     <div className="flex items-center gap-2 rounded px-2 py-1.5 text-sm italic text-muted-foreground">
-                      <FilePlus className="h-3.5 w-3.5" /> New input (not saved)
+                      <FilePlus className="h-3.5 w-3.5" /> {translateInstant("skillStudio.inputs.newUnsaved", { defaultValue: "New input (not saved)" })}
                     </div>
                   )}
                   <FileTree
@@ -2173,14 +2174,14 @@ function InputPane({
                                 if (input) void copyWithToast(input.content, "Input content copied");
                               }}
                             >
-                              <Copy className="mr-2 h-4 w-4" /> Copy content
+                              <Copy className="mr-2 h-4 w-4" /> {translateInstant("skillStudio.inputs.copyContent", { defaultValue: "Copy content" })}
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
                               variant="destructive"
                               onClick={() => deleteMutation.mutate(id)}
                             >
-                              <Trash2 className="mr-2 h-4 w-4" /> Delete
+                              <Trash2 className="mr-2 h-4 w-4" /> {translateInstant("Delete", { defaultValue: "Delete" })}
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -2196,17 +2197,17 @@ function InputPane({
             <textarea
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
-              placeholder="Paste text - treated as a new issue description."
-              aria-label="Skill test input"
+              placeholder={translateInstant("Paste text - treated as a new issue description.", { defaultValue: "Paste text - treated as a new issue description." })}
+              aria-label={translateInstant("skillStudio.inputs.editorLabel", { defaultValue: "Skill test input" })}
               className="min-h-0 flex-1 resize-none border-0 bg-transparent px-3 py-3 text-sm leading-6 outline-none placeholder:text-muted-foreground focus-visible:ring-0"
             />
           </div>
           <div className="flex items-center gap-2 border-t border-border px-3 py-2">
             <div className="mr-auto flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
               <span className="truncate">
-                {selectedInput ? selectedInput.name : adHocMode ? "New input" : "No input selected"}
+                {selectedInput ? selectedInput.name : adHocMode ? translateInstant("skillStudio.inputs.new", { defaultValue: "New input" }) : translateInstant("skillStudio.inputs.noneSelected", { defaultValue: "No input selected" })}
               </span>
-              {dirty ? <Badge variant="secondary">Unsaved</Badge> : null}
+              {dirty ? <Badge variant="secondary">{translateInstant("skillStudio.status.unsaved", { defaultValue: "Unsaved" })}</Badge> : null}
             </div>
             {selectedInput && dirty ? (
               <>
@@ -2220,7 +2221,7 @@ function InputPane({
                     baselineContent: selectedInput.content,
                   })}
                 >
-                  Revert
+                  {translateInstant("envVarEditor.revert", { defaultValue: "Revert" })}
                 </Button>
                 <Button
                   variant="outline"
@@ -2228,7 +2229,7 @@ function InputPane({
                   disabled={!canSaveSelectedInput || updateMutation.isPending}
                   onClick={() => updateMutation.mutate({ content: draft })}
                 >
-                  {updateMutation.isPending ? "Saving..." : "Save changes"}
+                  {updateMutation.isPending ? translateInstant("Saving...", { defaultValue: "Saving..." }) : translateInstant("Save changes", { defaultValue: "Save changes" })}
                 </Button>
               </>
             ) : null}
@@ -2237,7 +2238,7 @@ function InputPane({
               disabled={!draft.trim()}
               onClick={() => setSaveDialogOpen(true)}
             >
-              Save as input
+              {translateInstant("skillStudio.inputs.saveAs", { defaultValue: "Save as input" })}
             </Button>
           </div>
         </div>
@@ -2306,24 +2307,24 @@ function SaveInputDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Save test input</DialogTitle>
+          <DialogTitle>{translateInstant("skillStudio.inputs.saveDialogTitle", { defaultValue: "Save test input" })}</DialogTitle>
           <DialogDescription>
-            Runs snapshot input at run time — editing later won't change past runs.
+            {translateInstant("skillStudio.inputs.saveDialogDescription", { defaultValue: "Runs snapshot input at run time — editing later won't change past runs." })}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
           <div className="space-y-1">
-            <Label htmlFor="input-name">Name</Label>
+            <Label htmlFor="input-name">{translateInstant("Name", { defaultValue: "Name" })}</Label>
             <Input
               id="input-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="onboarding/happy-path"
             />
-            <p className="text-xs text-muted-foreground">Use “/” for folders, e.g. onboarding/happy-path</p>
+            <p className="text-xs text-muted-foreground">{translateInstant("skillStudio.inputs.folderHint", { defaultValue: "Use “/” for folders, e.g. onboarding/happy-path" })}</p>
           </div>
           <div className="space-y-1">
-            <Label htmlFor="input-content">Content</Label>
+            <Label htmlFor="input-content">{translateInstant("apps.plugins.categories.content", { defaultValue: "Content" })}</Label>
             <Textarea
               id="input-content"
               value={content}
@@ -2334,13 +2335,13 @@ function SaveInputDialog({
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </Button>
           <Button
             disabled={!name.trim() || !content.trim() || createMutation.isPending}
             onClick={() => createMutation.mutate()}
           >
-            Save
+            {translateInstant("Save", { defaultValue: "Save" })}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -2428,8 +2429,8 @@ function RunsPane({
     updateTemplateSelection(resolution.selection);
     toast?.pushToast({
       tone: "warn",
-      title: "Run template reset",
-      body: "The saved run template is no longer available. Default test template is selected.",
+      title: translateInstant("skillStudio.runTemplates.resetTitle", { defaultValue: "Run template reset" }),
+      body: translateInstant("skillStudio.runTemplates.resetBody", { defaultValue: "The saved run template is no longer available. Default test template is selected." }),
       dedupeKey: `skill-studio-template-reset:${companyId}`,
     });
   }, [
@@ -2478,7 +2479,7 @@ function RunsPane({
       });
       toast?.pushToast({
         tone: "success",
-        title: "Template saved",
+        title: translateInstant("skillStudio.runTemplates.savedTitle", { defaultValue: "Template saved" }),
         body: `${template.name} is ready for Skills Studio runs.`,
       });
     },
@@ -2498,7 +2499,7 @@ function RunsPane({
       });
       toast?.pushToast({
         tone: "success",
-        title: "Template updated",
+        title: translateInstant("skillStudio.runTemplates.updatedTitle", { defaultValue: "Template updated" }),
         body: `${template.name} is ready for Skills Studio runs.`,
       });
     },
@@ -2517,7 +2518,7 @@ function RunsPane({
       });
       toast?.pushToast({
         tone: "success",
-        title: "Template deleted",
+        title: translateInstant("skillStudio.runTemplates.deletedTitle", { defaultValue: "Template deleted" }),
         body: `${template.name} was removed from Skills Studio runs.`,
       });
     },
@@ -2573,7 +2574,7 @@ function RunsPane({
 
   return (
     <PaneScaffold
-      title="Test runs"
+      title={translateInstant("skillStudio.runs.title", { defaultValue: "Test runs" })}
       action={
         <div className="flex items-center gap-2">
           <AgentPicker
@@ -2590,7 +2591,7 @@ function RunsPane({
                   disabled={gate.disabled || Boolean(templateGateReason) || createRunMutation.isPending}
                   onClick={() => createRunMutation.mutate()}
                 >
-                  <Play className="mr-1.5 h-3.5 w-3.5" /> Run
+                  <Play className="mr-1.5 h-3.5 w-3.5" /> {translateInstant("Run", { defaultValue: "Run" })}
                 </Button>
               </span>
             </TooltipTrigger>
@@ -2632,7 +2633,7 @@ function RunsPane({
         {filterInput && (
           <div className="px-3 pt-2">
             <FilterBar
-              filters={[{ key: "input", label: "Input", value: filterInput.name }]}
+              filters={[{ key: "input", label: translateInstant("Input", { defaultValue: "Input" }), value: filterInput.name }]}
               onRemove={onClearFilter}
               onClear={onClearFilter}
             />
@@ -2640,9 +2641,9 @@ function RunsPane({
         )}
         <div className="min-h-0 flex-1 overflow-auto p-3">
           {runsQuery.isLoading ? (
-            <div className="text-xs text-muted-foreground">Loading runs…</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("decisions.runHistory.loading", { defaultValue: "Loading runs…" })}</div>
           ) : runs.length === 0 ? (
-            <EmptyState icon={FlaskConical} message="No test runs yet. Pick an agent and Run." />
+            <EmptyState icon={FlaskConical} message={translateInstant("skillStudio.runs.empty", { defaultValue: "No test runs yet. Pick an agent and Run." })} />
           ) : (
             <div className="space-y-1 rounded-md border border-border p-1">
               {runs.map((run) => (
@@ -2725,9 +2726,9 @@ function RunTemplateAdvancedPanel({
     const noTemplateOption: RunTemplateOption = {
       key: "no-template",
       value: NO_TEST_RUN_TEMPLATE_STORAGE_VALUE,
-      label: "No template",
-      title: "No template",
-      description: "Run only the input text.",
+      label: translateInstant("skillStudio.runTemplates.none", { defaultValue: "No template" }),
+      title: translateInstant("skillStudio.runTemplates.none", { defaultValue: "No template" }),
+      description: translateInstant("skillStudio.runTemplates.noneDescription", { defaultValue: "Run only the input text." }),
       builtIn: true,
       searchText: "no template plain input",
     };
@@ -2743,10 +2744,10 @@ function RunTemplateAdvancedPanel({
     const builtIn = templates.filter((template) => template.builtIn).map(toOption);
     const custom = templates.filter((template) => !template.builtIn).map(toOption);
     return [
-      { id: "built-in", label: "Built in", options: [noTemplateOption, ...builtIn] },
-      ...(custom.length > 0 ? [{ id: "custom", label: "Custom", options: custom }] : []),
+      { id: "built-in", label: translateInstant("skillStudio.runTemplates.builtIn", { defaultValue: "Built in" }), options: [noTemplateOption, ...builtIn] },
+      ...(custom.length > 0 ? [{ id: "custom", label: translateInstant("Custom", { defaultValue: "Custom" }), options: custom }] : []),
     ];
-  }, [templates]);
+  }, [templates, getLocaleRevision()]);
 
   const selectedValue = runTemplateOptionValue(selectedTemplateId);
   const selectedMissing = selectedTemplateId !== null && !selectedTemplate && !templatesLoading;
@@ -2766,23 +2767,23 @@ function RunTemplateAdvancedPanel({
         ) : (
           <ChevronRight className="h-3.5 w-3.5" />
         )}
-        <span className="font-semibold uppercase tracking-wide">Advanced</span>
+        <span className="font-semibold uppercase tracking-wide">{translateInstant("Advanced", { defaultValue: "Advanced" })}</span>
         <span className="ml-auto truncate">{selectedTemplateName}</span>
       </button>
       {open ? (
         <div className="space-y-3 px-3 pb-3 pt-1">
           <div className="flex items-end gap-2">
             <div className="min-w-0 flex-1 space-y-1">
-              <Label>Run template</Label>
+              <Label>{translateInstant("skillStudio.runTemplates.label", { defaultValue: "Run template" })}</Label>
               <SearchableSelect<string, RunTemplateOption>
                 value={selectedValue}
                 groups={templateGroups}
                 loading={templatesLoading}
                 disabled={templatesLoading || templatesError}
                 loadingMessage="Loading templates..."
-                placeholder="Select template"
-                searchPlaceholder="Search templates..."
-                emptyMessage="No templates."
+                placeholder={translateInstant("skillStudio.runTemplates.select", { defaultValue: "Select template" })}
+                searchPlaceholder={translateInstant("skillStudio.runTemplates.search", { defaultValue: "Search templates..." })}
+                emptyMessage={translateInstant("skillStudio.runTemplates.empty", { defaultValue: "No templates." })}
                 contentClassName="w-(--sz-320px)"
                 onValueChange={(value) => onSelectTemplate(runTemplateSelectionFromOption(value))}
                 renderValue={(option) => option?.label ?? selectedTemplateName}
@@ -2790,7 +2791,7 @@ function RunTemplateAdvancedPanel({
                   <span className="flex min-w-0 flex-col">
                     <span className={cn("truncate", selected && "font-medium")}>{option.label}</span>
                     <span className="truncate text-(length:--text-micro) text-muted-foreground">
-                      {option.description ?? (option.builtIn ? "Built in" : "Custom")}
+                      {option.description ?? (option.builtIn ? translateInstant("skillStudio.runTemplates.builtIn", { defaultValue: "Built in" }) : translateInstant("Custom", { defaultValue: "Custom" }))}
                     </span>
                   </span>
                 )}
@@ -2802,14 +2803,14 @@ function RunTemplateAdvancedPanel({
                   type="button"
                   variant="outline"
                   size="icon-sm"
-                  aria-label="Create run template"
+                  aria-label={translateInstant("skillStudio.runTemplates.create", { defaultValue: "Create run template" })}
                   disabled={actionPending}
                   onClick={onCreateTemplate}
                 >
                   <Plus />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>Create run template</TooltipContent>
+              <TooltipContent>{translateInstant("skillStudio.runTemplates.create", { defaultValue: "Create run template" })}</TooltipContent>
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -2818,7 +2819,7 @@ function RunTemplateAdvancedPanel({
                     type="button"
                     variant="ghost"
                     size="icon-sm"
-                    aria-label="Edit run template"
+                    aria-label={translateInstant("skillStudio.runTemplates.edit", { defaultValue: "Edit run template" })}
                     disabled={!canEdit || actionPending}
                     onClick={() => selectedTemplate && onEditTemplate(selectedTemplate)}
                   >
@@ -2826,7 +2827,7 @@ function RunTemplateAdvancedPanel({
                   </Button>
                 </span>
               </TooltipTrigger>
-              <TooltipContent>Edit custom template</TooltipContent>
+              <TooltipContent>{translateInstant("skillStudio.runTemplates.editCustom", { defaultValue: "Edit custom template" })}</TooltipContent>
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -2835,7 +2836,7 @@ function RunTemplateAdvancedPanel({
                     type="button"
                     variant="ghost"
                     size="icon-sm"
-                    aria-label="Duplicate run template"
+                    aria-label={translateInstant("skillStudio.runTemplates.duplicate", { defaultValue: "Duplicate run template" })}
                     disabled={!canDuplicate || actionPending}
                     onClick={() => selectedTemplate && onDuplicateTemplate(selectedTemplate)}
                   >
@@ -2844,7 +2845,7 @@ function RunTemplateAdvancedPanel({
                 </span>
               </TooltipTrigger>
               <TooltipContent>
-                {selectedTemplate?.builtIn ? "Duplicate built-in template" : "Duplicate template"}
+                {selectedTemplate?.builtIn ? translateInstant("skillStudio.runTemplates.duplicateBuiltIn", { defaultValue: "Duplicate built-in template" }) : translateInstant("skillStudio.runTemplates.duplicateShort", { defaultValue: "Duplicate template" })}
               </TooltipContent>
             </Tooltip>
             <Tooltip>
@@ -2854,7 +2855,7 @@ function RunTemplateAdvancedPanel({
                     type="button"
                     variant="ghost"
                     size="icon-sm"
-                    aria-label="Delete run template"
+                    aria-label={translateInstant("skillStudio.runTemplates.delete", { defaultValue: "Delete run template" })}
                     className="text-destructive hover:text-destructive"
                     disabled={!canDelete || actionPending || deletingTemplateId === selectedTemplate?.id}
                     onClick={() => selectedTemplate && onDeleteTemplate(selectedTemplate)}
@@ -2863,16 +2864,16 @@ function RunTemplateAdvancedPanel({
                   </Button>
                 </span>
               </TooltipTrigger>
-              <TooltipContent>Delete custom template</TooltipContent>
+              <TooltipContent>{translateInstant("skillStudio.runTemplates.deleteCustom", { defaultValue: "Delete custom template" })}</TooltipContent>
             </Tooltip>
           </div>
 
           {templatesError ? (
-            <p className="text-xs text-destructive">Run templates could not load.</p>
+            <p className="text-xs text-destructive">{translateInstant("skillStudio.runTemplates.loadFailedSentence", { defaultValue: "Run templates could not load." })}</p>
           ) : selectedTemplateId === null ? (
-            <p className="text-xs text-muted-foreground">Runs will use only the input text.</p>
+            <p className="text-xs text-muted-foreground">{translateInstant("skillStudio.runTemplates.runsUseInputOnly", { defaultValue: "Runs will use only the input text." })}</p>
           ) : selectedMissing ? (
-            <p className="text-xs text-destructive">Selected template is no longer available.</p>
+            <p className="text-xs text-destructive">{translateInstant("skillStudio.runTemplates.selectedMissing", { defaultValue: "Selected template is no longer available." })}</p>
           ) : selectedTemplate ? (
             <div className="space-y-2">
               {selectedTemplate.description ? (
@@ -2883,7 +2884,7 @@ function RunTemplateAdvancedPanel({
               </pre>
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground">Loading template...</p>
+            <p className="text-xs text-muted-foreground">{translateInstant("skillStudio.runTemplates.loadingOne", { defaultValue: "Loading template..." })}</p>
           )}
         </div>
       ) : null}
@@ -2932,25 +2933,25 @@ function RunTemplateDialog({
         </DialogHeader>
         <div className="space-y-3">
           <div className="space-y-1">
-            <Label htmlFor="run-template-name">Name</Label>
+            <Label htmlFor="run-template-name">{translateInstant("Name", { defaultValue: "Name" })}</Label>
             <Input
               id="run-template-name"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="Focused smoke"
+              placeholder={translateInstant("skillStudio.runTemplates.namePlaceholder", { defaultValue: "Focused smoke" })}
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="run-template-description">Description</Label>
+            <Label htmlFor="run-template-description">{translateInstant("Description", { defaultValue: "Description" })}</Label>
             <Input
               id="run-template-description"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
-              placeholder="Short instructions for common skill checks"
+              placeholder={translateInstant("skillStudio.runTemplates.descriptionPlaceholder", { defaultValue: "Short instructions for common skill checks" })}
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="run-template-body">Body</Label>
+            <Label htmlFor="run-template-body">{translateInstant("skillStudio.fields.body", { defaultValue: "Body" })}</Label>
             <Textarea
               id="run-template-body"
               value={body}
@@ -2964,7 +2965,7 @@ function RunTemplateDialog({
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </Button>
           <Button
             disabled={!name.trim() || !body.trim() || pending}
@@ -2976,7 +2977,7 @@ function RunTemplateDialog({
               })
             }
           >
-            {pending ? "Saving..." : "Save template"}
+            {pending ? translateInstant("Saving...", { defaultValue: "Saving..." }) : translateInstant("skillStudio.runTemplates.save", { defaultValue: "Save template" })}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -3031,15 +3032,15 @@ function AgentPicker({
           {selectedAgent ? (
             <AgentIdentity agent={selectedAgent} size="xs" />
           ) : (
-            <span className="text-muted-foreground">Pick an agent</span>
+            <span className="text-muted-foreground">{translateInstant("skillStudio.runs.pickAgent", { defaultValue: "Pick an agent" })}</span>
           )}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-64 p-0">
         <Command>
-          <CommandInput placeholder="Search agents…" />
+          <CommandInput placeholder={translateInstant("Search agents…", { defaultValue: "Search agents…" })} />
           <CommandList>
-            <CommandEmpty>No agents.</CommandEmpty>
+            <CommandEmpty>{translateInstant("skillStudio.runs.noAgents", { defaultValue: "No agents." })}</CommandEmpty>
             <CommandGroup>
               {agents.map((agent) => {
                 const selectable = isAgentSelectable(agent);
@@ -3065,7 +3066,7 @@ function AgentPicker({
                     <AgentIdentity agent={agent} size="xs" />
                     {!selectable && (
                       <Badge variant="secondary" className="ml-auto">
-                        Paused
+                        {translateInstant("Paused", { defaultValue: "Paused" })}
                       </Badge>
                     )}
                   </CommandItem>
@@ -3163,15 +3164,15 @@ function RunDetailView({
 
   if (detailQuery.isLoading) {
     return (
-      <PaneScaffold title="Run" action={<BackButton onBack={onBack} />}>
-        <div className="p-3 text-xs text-muted-foreground">Loading run…</div>
+      <PaneScaffold title={translateInstant("Run", { defaultValue: "Run" })} action={<BackButton onBack={onBack} />}>
+        <div className="p-3 text-xs text-muted-foreground">{translateInstant("Loading run…", { defaultValue: "Loading run…" })}</div>
       </PaneScaffold>
     );
   }
   if (!detail) {
     return (
-      <PaneScaffold title="Run" action={<BackButton onBack={onBack} />}>
-        <div className="p-3 text-xs text-muted-foreground">Run not found.</div>
+      <PaneScaffold title={translateInstant("Run", { defaultValue: "Run" })} action={<BackButton onBack={onBack} />}>
+        <div className="p-3 text-xs text-muted-foreground">{translateInstant("skillStudio.runs.notFound", { defaultValue: "Run not found." })}</div>
       </PaneScaffold>
     );
   }
@@ -3185,12 +3186,12 @@ function RunDetailView({
   const taskLink = testTaskLinkState(detail);
 
   return (
-    <PaneScaffold title="Run" action={<BackButton onBack={onBack} />}>
+    <PaneScaffold title={translateInstant("Run", { defaultValue: "Run" })} action={<BackButton onBack={onBack} />}>
       <div className="min-h-0 flex-1 space-y-3 overflow-auto p-3">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={runBadgeStatus(detail.status)} />
           <AgentIdentity agent={agent ?? { id: detail.agentId, name: agentName }} size="xs" />
-          {removed && <Badge variant="secondary">removed</Badge>}
+          {removed && <Badge variant="secondary">{translateInstant("activityFormat.row.tool_application.archived", { defaultValue: "removed" })}</Badge>}
           <span className="font-mono text-xs text-muted-foreground">
             v{detail.skillVersion.revisionNumber}
           </span>
@@ -3201,20 +3202,20 @@ function RunDetailView({
 
         {/* snapshot property block */}
         <div className="rounded-md border border-border text-xs">
-          <PropRow label="Input" value={detail.inputId ? "saved input" : "ad-hoc paste"} />
-          <PropRow label="Template" value={detail.templateName ?? "No template"} />
-          <PropRow label="Skill version" value={`v${detail.skillVersion.revisionNumber}`} />
-          <PropRow label="Created" value={relativeTime(detail.createdAt)} />
+          <PropRow label={translateInstant("Input", { defaultValue: "Input" })} value={detail.inputId ? "saved input" : "ad-hoc paste"} />
+          <PropRow label={translateInstant("skillStudio.runTemplates.shortLabel", { defaultValue: "Template" })} value={detail.templateName ?? "No template"} />
+          <PropRow label={translateInstant("skillStudio.runs.skillVersion", { defaultValue: "Skill version" })} value={`v${detail.skillVersion.revisionNumber}`} />
+          <PropRow label={translateInstant("Created", { defaultValue: "Created" })} value={relativeTime(detail.createdAt)} />
         </div>
 
         {showRunErrorCard(detail.status) && (
           <Card className="border-destructive/50">
             <CardHeader className="flex-row items-center gap-2 space-y-0 pb-2">
               <AlertTriangle className="h-3.5 w-3.5 text-destructive" />
-              <span className="text-sm font-medium">Run failed</span>
+              <span className="text-sm font-medium">{translateInstant("Run failed", { defaultValue: "Run failed" })}</span>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              {detail.error ?? "The test task ended with an error."}
+              {detail.error ?? translateInstant("skillStudio.runs.failedFallback", { defaultValue: "The test task ended with an error." })}
             </CardContent>
           </Card>
         )}
@@ -3223,15 +3224,15 @@ function RunDetailView({
         {outputMode === "output" || outputMode === "draft" ? (
           <section className="space-y-2">
             <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              {outputMode === "draft" ? "Draft at failure" : "Output snapshot"}
+              {outputMode === "draft" ? translateInstant("skillStudio.runs.draftAtFailure", { defaultValue: "Draft at failure" }) : translateInstant("skillStudio.runs.outputSnapshot", { defaultValue: "Output snapshot" })}
             </h3>
             <div className="rounded-md border border-border p-3">
-              <MarkdownBody>{detail.outputBody || "_No output_"}</MarkdownBody>
+              <MarkdownBody>{detail.outputBody || translateInstant("skillStudio.runs.noOutputMarkdown", { defaultValue: "_No output_" })}</MarkdownBody>
             </div>
           </section>
         ) : outputMode === "pending" ? (
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Clock className="h-3.5 w-3.5" /> Working… output will appear here.
+            <Clock className="h-3.5 w-3.5" /> {translateInstant("skillStudio.runs.working", { defaultValue: "Working… output will appear here." })}
           </div>
         ) : null}
 
@@ -3291,7 +3292,7 @@ function RunDetailView({
             disabled={reRunMutation.isPending}
             onClick={() => reRunMutation.mutate()}
           >
-            <RotateCcw className="mr-1.5 h-3.5 w-3.5" /> Re-run
+            <RotateCcw className="mr-1.5 h-3.5 w-3.5" /> {translateInstant("Re-run", { defaultValue: "Re-run" })}
           </Button>
           {nonTerminal ? (
             <Button
@@ -3300,7 +3301,7 @@ function RunDetailView({
               disabled={cancelMutation.isPending}
               onClick={() => cancelMutation.mutate()}
             >
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
           ) : (
             <Button
@@ -3310,18 +3311,18 @@ function RunDetailView({
               disabled={deleteMutation.isPending}
               onClick={() => deleteMutation.mutate()}
             >
-              <Trash2 className="mr-1.5 h-3.5 w-3.5" /> Delete
+              <Trash2 className="mr-1.5 h-3.5 w-3.5" /> {translateInstant("Delete", { defaultValue: "Delete" })}
             </Button>
           )}
           {taskLink.enabled && detail.harnessIssue ? (
             <Button variant="link" size="sm" asChild>
-              <Link to={`/issues/${detail.harnessIssue.id}`}>Open test task ↗</Link>
+              <Link to={`/issues/${detail.harnessIssue.id}`}>{translateInstant("skillStudio.runs.openTestTask", { defaultValue: "Open test task ↗" })}</Link>
             </Button>
           ) : (
             <Tooltip>
               <TooltipTrigger asChild>
                 <span className="cursor-not-allowed text-xs text-muted-foreground">
-                  Open test task ↗
+                  {translateInstant("skillStudio.runs.openTestTask", { defaultValue: "Open test task ↗" })}
                 </span>
               </TooltipTrigger>
               <TooltipContent>{taskLink.reason}</TooltipContent>
@@ -3361,7 +3362,7 @@ function RunDocumentsSection({ documents }: { documents: IssueDocument[] }) {
     <section className="space-y-2">
       <div className="flex items-center gap-2">
         <FileText className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-        <h3 className="text-sm font-medium text-muted-foreground">Documents</h3>
+        <h3 className="text-sm font-medium text-muted-foreground">{translateInstant("artifacts.filter.documents", { defaultValue: "Documents" })}</h3>
         <span className="count-badge text-xs text-muted-foreground">{documents.length}</span>
       </div>
       <div className="space-y-2">
@@ -3434,7 +3435,7 @@ function InteractionSection({
   return (
     <section>
       <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        Interactions
+        {translateInstant("skillStudio.runs.interactions", { defaultValue: "Interactions" })}
       </h3>
       <div className="space-y-2">
         {detail.interactions.map((summary) => {
@@ -3467,7 +3468,7 @@ function InteractionSection({
               trailing={
                 harnessIssueId ? (
                   <Button variant="link" size="xs" asChild>
-                    <Link to={`/issues/${harnessIssueId}`}>Open test task ↗</Link>
+                    <Link to={`/issues/${harnessIssueId}`}>{translateInstant("skillStudio.runs.openTestTask", { defaultValue: "Open test task ↗" })}</Link>
                   </Button>
                 ) : null
               }
@@ -3556,13 +3557,13 @@ function VersionHistorySheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="left" className="w-full sm:max-w-(--sz-560px)">
         <SheetHeader>
-          <SheetTitle>Version history</SheetTitle>
+          <SheetTitle>{translateInstant("routineDetail.versionHistory", { defaultValue: "Version history" })}</SheetTitle>
         </SheetHeader>
         <div className="mt-3 space-y-2 overflow-auto">
           {versionsQuery.isLoading ? (
-            <div className="text-xs text-muted-foreground">Loading versions…</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("skillStudio.versions.loading", { defaultValue: "Loading versions…" })}</div>
           ) : versions.length === 0 ? (
-            <EmptyState icon={History} message="No versions yet. Save changes to create the first." />
+            <EmptyState icon={History} message={translateInstant("skillStudio.versions.empty", { defaultValue: "No versions yet. Save changes to create the first." })} />
           ) : (
             <div className="space-y-1 rounded-md border border-border p-1">
               {versions.map((v) => (
@@ -3672,7 +3673,7 @@ function PropRow({ label, value }: { label: string; value: string }) {
 function BackButton({ onBack }: { onBack: () => void }) {
   return (
     <Button variant="ghost" size="sm" onClick={onBack}>
-      <ArrowLeft className="mr-1.5 h-3.5 w-3.5" /> Back
+      <ArrowLeft className="mr-1.5 h-3.5 w-3.5" /> {translateInstant("Back", { defaultValue: "Back" })}
     </Button>
   );
 }
@@ -3689,9 +3690,9 @@ function MobileTabs({
   return (
     <Tabs defaultValue="skill" className="flex flex-1 flex-col">
       <TabsList variant="line" className="px-3">
-        <TabsTrigger value="skill">Skill</TabsTrigger>
-        <TabsTrigger value="input">Input</TabsTrigger>
-        <TabsTrigger value="runs">Runs</TabsTrigger>
+        <TabsTrigger value="skill">{translateInstant("builtInBundle.skill", { defaultValue: "Skill" })}</TabsTrigger>
+        <TabsTrigger value="input">{translateInstant("Input", { defaultValue: "Input" })}</TabsTrigger>
+        <TabsTrigger value="runs">{translateInstant("Runs", { defaultValue: "Runs" })}</TabsTrigger>
       </TabsList>
       <TabsContent value="skill" className="min-h-0 flex-1">
         {skill}

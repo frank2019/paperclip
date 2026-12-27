@@ -1,3 +1,5 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 /**
  * @fileoverview Plugin Manager page — admin UI for discovering,
  * installing, enabling/disabling, and uninstalling plugins.
@@ -45,7 +47,7 @@ function firstNonEmptyLine(value: string | null | undefined): string | null {
 }
 
 function getPluginErrorSummary(plugin: PluginRecord): string {
-  return firstNonEmptyLine(plugin.lastError) ?? "Plugin entered an error state without a stored error message.";
+  return firstNonEmptyLine(plugin.lastError) ?? translateInstant("pluginManager.noStoredError", { defaultValue: "Plugin entered an error state without a stored error message." });
 }
 
 function isExperimentalPluginIdentity(input: {
@@ -63,13 +65,13 @@ function isExperimentalPluginIdentity(input: {
 }
 
 function ExperimentalBadge() {
+  useTranslation();
   return (
     <Badge
       variant="outline"
       className={uiStyle("border-amber-500/30 bg-amber-500/10 text-amber-700 hover:bg-amber-500/10 dark:text-amber-200", "border-warning/30 bg-warning-surface text-warning hover:bg-warning/15")}
     >
-      Experimental
-    </Badge>
+      {translateInstant("Experimental")}</Badge>
   );
 }
 
@@ -91,6 +93,7 @@ function ExperimentalBadge() {
  * @see doc/plugins/PLUGIN_SPEC.md §3 — Plugin Lifecycle for status semantics.
  */
 export function PluginManager() {
+  useTranslation();
   const { selectedCompany } = useCompany();
   const { setBreadcrumbs } = useBreadcrumbs();
   const queryClient = useQueryClient();
@@ -104,11 +107,11 @@ export function PluginManager() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: selectedCompany?.name ?? "Organization", href: "/dashboard" },
-      { label: "Settings", href: "/company/settings" },
-      { label: "System plugins" },
+      { label: selectedCompany?.name ?? translateInstant("Organization"), href: "/dashboard" },
+      { label: translateInstant("Settings"), href: "/company/settings" },
+      { label: translateInstant("System plugins") },
     ]);
-  }, [selectedCompany?.name, setBreadcrumbs]);
+  }, [selectedCompany?.name, setBreadcrumbs, getLocaleRevision()]);
 
   const pluginsQuery = useQuery({
     queryKey: queryKeys.plugins.all,
@@ -142,10 +145,10 @@ export function PluginManager() {
       invalidatePluginQueries();
       setInstallDialogOpen(false);
       setInstallPackage("");
-      pushToast({ title: "Plugin installed successfully", tone: "success" });
+      pushToast({ title: translateInstant("Plugin installed successfully"), tone: "success" });
     },
     onError: (err: Error) => {
-      pushToast({ title: "Failed to install plugin", body: err.message, tone: "error" });
+      pushToast({ title: translateInstant("Failed to install plugin"), body: err.message, tone: "error" });
     },
   });
 
@@ -153,10 +156,10 @@ export function PluginManager() {
     mutationFn: (pluginId: string) => pluginsApi.uninstall(pluginId),
     onSuccess: () => {
       invalidatePluginQueries();
-      pushToast({ title: "Plugin uninstalled successfully", tone: "success" });
+      pushToast({ title: translateInstant("Plugin uninstalled successfully"), tone: "success" });
     },
     onError: (err: Error) => {
-      pushToast({ title: "Failed to uninstall plugin", body: err.message, tone: "error" });
+      pushToast({ title: translateInstant("Failed to uninstall plugin"), body: err.message, tone: "error" });
     },
   });
 
@@ -164,10 +167,10 @@ export function PluginManager() {
     mutationFn: (pluginId: string) => pluginsApi.enable(pluginId),
     onSuccess: () => {
       invalidatePluginQueries();
-      pushToast({ title: "Plugin enabled", tone: "success" });
+      pushToast({ title: translateInstant("Plugin enabled"), tone: "success" });
     },
     onError: (err: Error) => {
-      pushToast({ title: "Failed to enable plugin", body: err.message, tone: "error" });
+      pushToast({ title: translateInstant("Failed to enable plugin"), body: err.message, tone: "error" });
     },
   });
 
@@ -175,10 +178,10 @@ export function PluginManager() {
     mutationFn: (pluginId: string) => pluginsApi.disable(pluginId),
     onSuccess: () => {
       invalidatePluginQueries();
-      pushToast({ title: "Plugin disabled", tone: "info" });
+      pushToast({ title: translateInstant("Plugin disabled"), tone: "info" });
     },
     onError: (err: Error) => {
-      pushToast({ title: "Failed to disable plugin", body: err.message, tone: "error" });
+      pushToast({ title: translateInstant("Failed to disable plugin"), body: err.message, tone: "error" });
     },
   });
 
@@ -196,7 +199,7 @@ export function PluginManager() {
       new Map(
         installedPlugins.map((plugin) => [plugin.id, getPluginErrorSummary(plugin)])
       ),
-    [installedPlugins]
+    [installedPlugins, getLocaleRevision()]
   );
 
   if (
@@ -204,7 +207,7 @@ export function PluginManager() {
     pluginsView.kind === "reconnecting" ||
     (pluginsView.kind !== "error" && (bundledQuery.isLoading || bundledView.kind === "reconnecting"))
   ) {
-    return <div className="p-4 text-sm text-muted-foreground">Loading plugins...</div>;
+    return <div className="p-4 text-sm text-muted-foreground">{translateInstant("Loading plugins...", { defaultValue: "Loading plugins..." })}</div>;
   }
   if (pluginsView.kind === "error") {
     return (
@@ -223,26 +226,25 @@ export function PluginManager() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Puzzle className="h-6 w-6 text-muted-foreground" />
-          <h1 className="text-xl font-semibold">System plugins</h1>
+          <h1 className="text-xl font-semibold">{translateInstant("System plugins")}</h1>
         </div>
         
         <Dialog open={installDialogOpen} onOpenChange={setInstallDialogOpen}>
           <DialogTrigger asChild>
             <Button size="sm" className="gap-2">
               <Plus className="h-4 w-4" />
-              Install system plugin
+              {translateInstant("Install system plugin")}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Install system plugin</DialogTitle>
+              <DialogTitle>{translateInstant("Install system plugin")}</DialogTitle>
               <DialogDescription>
-                Enter the npm package name of the plugin you wish to install.
-              </DialogDescription>
+                {translateInstant("Enter the npm package name of the plugin you wish to install.")}</DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="grid gap-2">
-                <Label htmlFor="packageName">npm Package Name</Label>
+                <Label htmlFor="packageName">{translateInstant("npm Package Name")}</Label>
                 <Input
                   id="packageName"
                   placeholder="@paperclipai/plugin-example"
@@ -252,12 +254,12 @@ export function PluginManager() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setInstallDialogOpen(false)}>Cancel</Button>
+              <Button variant="outline" onClick={() => setInstallDialogOpen(false)}>{translateInstant("Cancel")}</Button>
               <Button
                 onClick={() => installMutation.mutate({ packageName: installPackage })}
                 disabled={!installPackage || installMutation.isPending}
               >
-                {installMutation.isPending ? "Installing..." : "Install"}
+                {installMutation.isPending ? translateInstant("Installing...") : translateInstant("Install")}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -268,10 +270,9 @@ export function PluginManager() {
         <div className="flex items-start gap-3">
           <AlertTriangle className={uiStyle("mt-0.5 h-4 w-4 shrink-0 text-amber-700", "mt-0.5 h-4 w-4 shrink-0 text-warning")} />
           <div className="space-y-1 text-sm">
-            <p className="font-medium text-foreground">System plugins are alpha.</p>
+            <p className="font-medium text-foreground">{translateInstant("System plugins are alpha.")}</p>
             <p className="text-muted-foreground">
-              The plugin runtime and API surface are still changing. Expect breaking changes while this feature settles.
-            </p>
+              {translateInstant("The plugin runtime and API surface are still changing. Expect breaking changes while this feature settles.")}</p>
           </div>
         </div>
       </div>
@@ -279,8 +280,8 @@ export function PluginManager() {
       <section className="space-y-3">
         <div className="flex items-center gap-2">
           <FlaskConical className="h-5 w-5 text-muted-foreground" />
-          <h2 className="text-base font-semibold">Available system plugins</h2>
-          <Badge variant="outline">Bundled</Badge>
+          <h2 className="text-base font-semibold">{translateInstant("Available system plugins")}</h2>
+          <Badge variant="outline">{translateInstant("Bundled")}</Badge>
         </div>
 
         {installErrorMessage && (
@@ -290,7 +291,7 @@ export function PluginManager() {
         )}
 
         {bundledQuery.isLoading || bundledView.kind === "reconnecting" ? (
-          <div className="text-sm text-muted-foreground">Loading bundled plugins...</div>
+          <div className="text-sm text-muted-foreground">{translateInstant("Loading bundled plugins...")}</div>
         ) : bundledView.kind === "error" ? (
           <QueryErrorState
             error={bundledView.error}
@@ -300,8 +301,7 @@ export function PluginManager() {
           />
         ) : bundledPlugins.length === 0 ? (
           <div className="rounded-md border border-dashed px-4 py-3 text-sm text-muted-foreground">
-            No bundled plugins were found in this checkout.
-          </div>
+            {translateInstant("No bundled plugins were found in this checkout.")}</div>
         ) : (
           <Card className="block py-0">
           <ul className="divide-y">
@@ -319,7 +319,7 @@ export function PluginManager() {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-medium">{bundledPlugin.displayName}</span>
                         <Badge variant="outline">
-                          {bundledPlugin.tag === "first-party" ? "First-party" : "Example"}
+                          {bundledPlugin.tag === "first-party" ? translateInstant("First-party") : translateInstant("Example")}
                         </Badge>
                         {isExperimentalPluginIdentity({
                           packageName: bundledPlugin.packageName,
@@ -331,16 +331,16 @@ export function PluginManager() {
                             variant={installedPlugin.status === "ready" ? "default" : "secondary"}
                             className={installedPlugin.status === "ready" ? uiStyle("bg-green-600 hover:bg-green-700", "bg-success-surface text-success border-success/30") : ""}
                           >
-                            {installedPlugin.status}
+                            {translateInstant(`pluginManager.status.${installedPlugin.status}`, { defaultValue: installedPlugin.status })}
                           </Badge>
                         ) : (
-                          <Badge variant="secondary">Not installed</Badge>
+                          <Badge variant="secondary">{translateInstant("Not installed")}</Badge>
                         )}
                       </div>
                       <p className="mt-1 text-sm text-muted-foreground">{bundledPlugin.description}</p>
                       <p className="mt-1 text-xs text-muted-foreground">{bundledPlugin.packageName}</p>
                       {installPending && !bundledPlugin.hasBuiltEntrypoints && (
-                        <p className="mt-2 text-xs text-muted-foreground">Building plugin...</p>
+                        <p className="mt-2 text-xs text-muted-foreground">{translateInstant("pluginManager.buildingPlugin")}</p>
                       )}
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -353,12 +353,11 @@ export function PluginManager() {
                               disabled={enableMutation.isPending}
                               onClick={() => enableMutation.mutate(installedPlugin.id)}
                             >
-                              Enable
-                            </Button>
+                              {translateInstant("Enable")}</Button>
                           )}
                           <Button variant="outline" size="sm" asChild>
                             <Link to={`/company/settings/instance/plugins/${installedPlugin.id}`}>
-                              {installedPlugin.status === "ready" ? "Open Settings" : "Review"}
+                              {installedPlugin.status === "ready" ? translateInstant("Open Settings") : translateInstant("Review")}
                             </Link>
                           </Button>
                         </>
@@ -373,7 +372,7 @@ export function PluginManager() {
                             })
                           }
                         >
-                          {installPending ? "Installing..." : "Install"}
+                          {installPending ? translateInstant("Installing...") : translateInstant("Install")}
                         </Button>
                       )}
                     </div>
@@ -389,17 +388,16 @@ export function PluginManager() {
       <section className="space-y-3">
         <div className="flex items-center gap-2">
           <Puzzle className="h-5 w-5 text-muted-foreground" />
-          <h2 className="text-base font-semibold">Installed system plugins</h2>
+          <h2 className="text-base font-semibold">{translateInstant("Installed system plugins")}</h2>
         </div>
 
         {!installedPlugins.length ? (
           <Card className="bg-muted/30">
             <CardContent className="flex flex-col items-center justify-center py-10">
               <Puzzle className="h-10 w-10 text-muted-foreground mb-4" />
-              <p className="text-sm font-medium">No system plugins installed</p>
+              <p className="text-sm font-medium">{translateInstant("No system plugins installed")}</p>
               <p className="text-xs text-muted-foreground mt-1">
-                Install a plugin to extend functionality.
-              </p>
+                {translateInstant("Install a plugin to extend functionality.")}</p>
             </CardContent>
           </Card>
         ) : (
@@ -420,8 +418,8 @@ export function PluginManager() {
                       {bundledByPackageName.has(plugin.packageName) && (
                         <Badge variant="outline">
                           {bundledByPackageName.get(plugin.packageName)?.tag === "first-party"
-                            ? "First-party"
-                            : "Example"}
+                            ? translateInstant("First-party")
+                            : translateInstant("Example")}
                         </Badge>
                       )}
                       {isExperimentalPluginIdentity({
@@ -437,7 +435,7 @@ export function PluginManager() {
                       </p>
                     </div>
                     <p className="text-sm text-muted-foreground truncate mt-0.5" title={plugin.manifestJson.description}>
-                      {plugin.manifestJson.description || "No description provided."}
+                      {plugin.manifestJson.description || translateInstant("No description provided.")}
                     </p>
                     {plugin.status === "error" && (
                       <div className={`mt-3 rounded-md border ${uiStyle("border-red-500/25 bg-red-500/[0.06]", "border-destructive/30 bg-danger-surface")} px-3 py-2`}>
@@ -445,7 +443,7 @@ export function PluginManager() {
                           <div className="min-w-0 flex-1">
                             <div className={`flex items-center gap-2 text-sm font-medium ${uiStyle("text-red-700 dark:text-red-300", "text-destructive")}`}>
                               <AlertTriangle className="h-4 w-4 shrink-0" />
-                              <span>Plugin error</span>
+                              <span>{translateInstant("Plugin error")}</span>
                             </div>
                             <p
                               className={uiStyle("mt-1 text-sm text-red-700/90 dark:text-red-200/90 break-words", "mt-1 text-sm text-destructive break-words")}
@@ -460,8 +458,7 @@ export function PluginManager() {
                             className={uiStyle("border-red-500/30 bg-background/60 text-red-700 hover:bg-red-500/10 hover:text-red-800 dark:text-red-200 dark:hover:text-red-100", "border-destructive/30 bg-background/60 text-destructive hover:bg-destructive/15 hover:text-foreground")}
                             onClick={() => setErrorDetailsPlugin(plugin)}
                           >
-                            View full error
-                          </Button>
+                            {translateInstant("View full error")}</Button>
                         </div>
                       </div>
                     )}
@@ -482,13 +479,13 @@ export function PluginManager() {
                             plugin.status === "ready" ? uiStyle("bg-green-600 hover:bg-green-700", "bg-success-surface text-success border-success/30") : ""
                           )}
                         >
-                          {plugin.status}
+                          {translateInstant(`pluginManager.status.${plugin.status}`, { defaultValue: plugin.status })}
                         </Badge>
                         <Button
                           variant="outline"
                           size="icon-sm"
                           className="h-8 w-8"
-                          title={plugin.status === "ready" ? "Disable" : "Enable"}
+                          title={plugin.status === "ready" ? translateInstant("Disable") : translateInstant("Enable")}
                           onClick={() => {
                             if (plugin.status === "ready") {
                               disableMutation.mutate(plugin.id);
@@ -504,7 +501,7 @@ export function PluginManager() {
                           variant="outline"
                           size="icon-sm"
                           className="h-8 w-8 text-destructive hover:text-destructive"
-                          title="Uninstall"
+                          title={translateInstant("Uninstall")}
                           onClick={() => {
                             setUninstallPluginId(plugin.id);
                             setUninstallPluginName(plugin.manifestJson.displayName ?? plugin.packageName);
@@ -517,8 +514,7 @@ export function PluginManager() {
                       <Button variant="outline" size="sm" className="mt-2 h-8" asChild>
                         <Link to={`/company/settings/instance/plugins/${plugin.id}`}>
                           <Settings className="h-4 w-4" />
-                          Configure
-                        </Link>
+                          {translateInstant("Configure")}</Link>
                       </Button>
                     </div>
                   </div>
@@ -536,13 +532,12 @@ export function PluginManager() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Uninstall Plugin</DialogTitle>
+            <DialogTitle>{translateInstant("Uninstall Plugin")}</DialogTitle>
             <DialogDescription>
-              Are you sure you want to uninstall <strong>{uninstallPluginName}</strong>? This action cannot be undone.
-            </DialogDescription>
+              {translateInstant("Are you sure you want to uninstall")}{" "}<strong>{uninstallPluginName}</strong>{translateInstant("? This action cannot be undone.")}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setUninstallPluginId(null)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setUninstallPluginId(null)}>{translateInstant("Cancel")}</Button>
             <Button
               variant="destructive"
               disabled={uninstallMutation.isPending}
@@ -554,7 +549,7 @@ export function PluginManager() {
                 }
               }}
             >
-              {uninstallMutation.isPending ? "Uninstalling..." : "Uninstall"}
+              {uninstallMutation.isPending ? translateInstant("Uninstalling...") : translateInstant("Uninstall")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -566,10 +561,9 @@ export function PluginManager() {
       >
         <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Error Details</DialogTitle>
+            <DialogTitle>{translateInstant("Error Details")}</DialogTitle>
             <DialogDescription>
-              {errorDetailsPlugin?.manifestJson.displayName ?? errorDetailsPlugin?.packageName ?? "Plugin"} hit an error state.
-            </DialogDescription>
+              {errorDetailsPlugin?.manifestJson.displayName ?? errorDetailsPlugin?.packageName ?? translateInstant("Plugin")} {translateInstant("hit an error state.")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className={`rounded-md border ${uiStyle("border-red-500/25 bg-red-500/[0.06]", "border-destructive/30 bg-danger-surface")} px-4 py-3`}>
@@ -577,25 +571,24 @@ export function PluginManager() {
                 <AlertTriangle className={uiStyle("mt-0.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-300", "mt-0.5 h-4 w-4 shrink-0 text-destructive")} />
                 <div className="space-y-1 text-sm">
                   <p className={uiStyle("font-medium text-red-700 dark:text-red-300", "font-medium text-destructive")}>
-                    What errored
+                    {translateInstant("What errored", { defaultValue: "What errored" })}
                   </p>
                   <p className={uiStyle("text-red-700/90 dark:text-red-200/90 break-words", "text-destructive break-words")}>
-                    {errorDetailsPlugin ? getPluginErrorSummary(errorDetailsPlugin) : "No error summary available."}
+                    {errorDetailsPlugin ? getPluginErrorSummary(errorDetailsPlugin) : translateInstant("No error summary available.", { defaultValue: "No error summary available." })}
                   </p>
                 </div>
               </div>
             </div>
             <div className="space-y-2">
-              <p className="text-sm font-medium">Full error output</p>
+              <p className="text-sm font-medium">{translateInstant("Full error output")}</p>
               <pre className={cn("max-h-(--sz-50vh) overflow-auto rounded-md border bg-muted/40 p-3 text-xs leading-5 whitespace-pre-wrap break-words", ANALYTICS_MASK_CLASS)}>
-                {errorDetailsPlugin?.lastError ?? "No stored error message."}
+                {errorDetailsPlugin?.lastError ?? translateInstant("No stored error message.")}
               </pre>
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setErrorDetailsPlugin(null)}>
-              Close
-            </Button>
+              {translateInstant("Close")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

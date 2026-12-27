@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { errorCodes, isTransientError } from "@/api/errors";
 import { useQueryView } from "@/components/QueryView";
@@ -416,7 +417,7 @@ export function FailedRunInboxRow({
     : interruption?.state === "retry_scheduled" ? `Trying again in ${retrySeconds}s…`
       : interruption?.state === "failed" ? "Couldn’t finish this attempt. Your message is saved."
         : interruption?.state === "waiting_for_user" ? ({
-          approval: "Approval required", question: "Respond to the pending question", reconnect: "Sign in to AI account", provider_billing: "Review provider billing and usage", assign_agent: "Assign an agent", choose_model: "Choose a supported model",
+          approval: "Approval required", question: translateInstant("inbox.interruption.question", { defaultValue: "Respond to the pending question" }), reconnect: "Sign in to AI account", provider_billing: "Review provider billing and usage", assign_agent: "Assign an agent", choose_model: "Choose a supported model",
           resume: "Work is paused", budget: "Budget limit reached",
           project_access: "Agent needs project access",
           confirm_owner_stop: "Confirm the previous server stopped",
@@ -443,7 +444,7 @@ export function FailedRunInboxRow({
                   "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
                   uiStyle("hover:bg-blue-500/20", "hover:bg-selected"),
                 )}
-                aria-label="Mark as read"
+                aria-label={translateInstant("Mark as read", { defaultValue: "Mark as read" })}
               >
                 <span className={cn(
                   "block h-2 w-2 rounded-full transition-opacity duration-300",
@@ -478,7 +479,7 @@ export function FailedRunInboxRow({
                   <span className={ANALYTICS_WORK_CONTENT_CLASS}>{issue.title}</span>
                 </>
               ) : (
-                <>Failed run{linkedAgentName ? ` — ${linkedAgentName}` : ""}</>
+                <>{translateInstant("Failed run", { defaultValue: "Failed run" })}{linkedAgentName ? ` — ${linkedAgentName}` : ""}</>
               )}
             </span>
             <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
@@ -502,14 +503,14 @@ export function FailedRunInboxRow({
             disabled={isRetrying}
           >
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-            {isRetrying ? "Thinking" : "Retry"}
+            {isRetrying ? translateInstant("Thinking", { defaultValue: "Thinking" }) : translateInstant("Retry", { defaultValue: "Retry" })}
           </Button>}
           {!showUnreadSlot && (
             <button
               type="button"
               onClick={onDismiss}
               className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground group-hover:opacity-100"
-              aria-label="Dismiss"
+              aria-label={translateInstant("Dismiss", { defaultValue: "Dismiss" })}
             >
               <X className="h-4 w-4" />
             </button>
@@ -526,14 +527,14 @@ export function FailedRunInboxRow({
           disabled={isRetrying}
         >
           <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-          {isRetrying ? "Thinking" : "Retry"}
+          {isRetrying ? translateInstant("Thinking", { defaultValue: "Thinking" }) : translateInstant("Retry", { defaultValue: "Retry" })}
         </Button>}
         {!showUnreadSlot && (
           <button
             type="button"
             onClick={onDismiss}
             className="rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
-            aria-label="Dismiss"
+            aria-label={translateInstant("Dismiss", { defaultValue: "Dismiss" })}
           >
             <X className="h-4 w-4" />
           </button>
@@ -592,7 +593,7 @@ function ApprovalInboxRow({
                   "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
                   uiStyle("hover:bg-blue-500/20", "hover:bg-selected"),
                 )}
-                aria-label="Mark as read"
+                aria-label={translateInstant("Mark as read", { defaultValue: "Mark as read" })}
               >
                 <span className={cn(
                   "block h-2 w-2 rounded-full transition-opacity duration-300",
@@ -623,8 +624,8 @@ function ApprovalInboxRow({
             </span>
             <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
               <span className="capitalize">{approvalStatusLabel(approval.status)}</span>
-              {requesterName ? <span>requested by {requesterName}</span> : null}
-              <span>updated {timeAgo(approval.updatedAt)}</span>
+              {requesterName ? <span>{translateInstant("requested by", { defaultValue: "requested by" })} {requesterName}</span> : null}
+              <span>{translateInstant("updated", { defaultValue: "updated" })} {timeAgo(approval.updatedAt)}</span>
             </span>
           </span>
         </Link>
@@ -641,7 +642,7 @@ function ApprovalInboxRow({
                   onClick={onApprove}
                   disabled={isPending}
                 >
-                  Approve
+                  {translateInstant("Approve", { defaultValue: "Approve" })}
                 </Button>
                 <Button
                   variant="destructive"
@@ -650,7 +651,7 @@ function ApprovalInboxRow({
                   onClick={onReject}
                   disabled={isPending}
                 >
-                  Reject
+                  {translateInstant("Reject", { defaultValue: "Reject" })}
                 </Button>
               </>
             ) : null}
@@ -665,7 +666,7 @@ function ApprovalInboxRow({
             onClick={onApprove}
             disabled={isPending}
           >
-            Approve
+            {translateInstant("Approve", { defaultValue: "Approve" })}
           </Button>
           <Button
             variant="destructive"
@@ -674,7 +675,7 @@ function ApprovalInboxRow({
             onClick={onReject}
             disabled={isPending}
           >
-            Reject
+            {translateInstant("Reject", { defaultValue: "Reject" })}
           </Button>
         </div>
       ) : null}
@@ -725,7 +726,7 @@ function JoinRequestInboxRow({
                   "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
                   uiStyle("hover:bg-blue-500/20", "hover:bg-selected"),
                 )}
-                aria-label="Mark as read"
+                aria-label={translateInstant("Mark as read", { defaultValue: "Mark as read" })}
               >
                 <span className={cn(
                   "block h-2 w-2 rounded-full transition-opacity duration-300",
@@ -749,8 +750,8 @@ function JoinRequestInboxRow({
               {label}
             </span>
             <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-              <span>requested {timeAgo(joinRequest.createdAt)} from IP {joinRequest.requestIp}</span>
-              {joinRequest.adapterType && <span>adapter: {joinRequest.adapterType}</span>}
+              <span>{translateInstant("requested", { defaultValue: "requested" })} {timeAgo(joinRequest.createdAt)} {translateInstant("from IP", { defaultValue: "from IP" })} {joinRequest.requestIp}</span>
+              {joinRequest.adapterType && <span>{translateInstant("adapter:", { defaultValue: "adapter:" })} {joinRequest.adapterType}</span>}
             </span>
           </span>
         </div>
@@ -764,7 +765,7 @@ function JoinRequestInboxRow({
             onClick={onApprove}
             disabled={isPending}
           >
-            Approve
+            {translateInstant("Approve", { defaultValue: "Approve" })}
           </Button>
           <Button
             variant="destructive"
@@ -773,7 +774,7 @@ function JoinRequestInboxRow({
             onClick={onReject}
             disabled={isPending}
           >
-            Reject
+            {translateInstant("Reject", { defaultValue: "Reject" })}
           </Button>
         </div>
       </div>
@@ -784,7 +785,7 @@ function JoinRequestInboxRow({
           onClick={onApprove}
           disabled={isPending}
         >
-          Approve
+          {translateInstant("Approve", { defaultValue: "Approve" })}
         </Button>
         <Button
           variant="destructive"
@@ -793,7 +794,7 @@ function JoinRequestInboxRow({
           onClick={onReject}
           disabled={isPending}
         >
-          Reject
+          {translateInstant("Reject", { defaultValue: "Reject" })}
         </Button>
       </div>
     </div>
@@ -809,9 +810,13 @@ function InboxCollectionToolbar({
   ariaLabel,
 }: CollectionToolbarProps & { streamlined: boolean }) {
   if (streamlined) {
+    const tasksControlsLabel = translateInstant("inbox.controls", {
+      surface: translateInstant("Tasks", { defaultValue: "Tasks" }),
+      defaultValue: "Tasks controls",
+    });
     return (
       <CollectionToolbar
-        className={ariaLabel === "Tasks controls" ? "mobile-task-toolbar" : undefined}
+        className={ariaLabel === "Tasks controls" || ariaLabel === tasksControlsLabel ? "mobile-task-toolbar" : undefined}
         ariaLabel={ariaLabel}
         context={context}
         search={search}
@@ -865,6 +870,16 @@ function StreamlinedInbox({
   surfaceLabel = "Inbox",
 }: InboxSurfaceProps) {
   const streamlinedUiEnabled = true;
+  const localizedSurfaceLabel = translateInstant(surfaceLabel, { defaultValue: surfaceLabel });
+  const surfaceForSentence = surfaceLabel === "Inbox"
+    ? translateInstant("inbox.surfaceInbox", { defaultValue: "inbox" })
+    : surfaceLabel === "Tasks"
+      ? translateInstant("inbox.surfaceTasks", { defaultValue: "tasks" })
+      : localizedSurfaceLabel;
+  const localizedToolbarAriaLabel = translateInstant("inbox.controls", {
+    surface: localizedSurfaceLabel,
+    defaultValue: `${surfaceLabel} controls`,
+  });
   const { selectedCompanyId } = useCompany();
   const { setBreadcrumbs } = useBreadcrumbs();
   const { openNewIssue } = useDialogActions();
@@ -957,8 +972,8 @@ function StreamlinedInbox({
   const isolatedWorkspacesEnabled = experimentalSettings?.enableIsolatedWorkspaces === true;
 
   useEffect(() => {
-    setBreadcrumbs([{ label: surfaceLabel }]);
-  }, [setBreadcrumbs, surfaceLabel]);
+    setBreadcrumbs([{ label: localizedSurfaceLabel }]);
+  }, [setBreadcrumbs, localizedSurfaceLabel]);
 
   useEffect(() => {
     saveLastInboxTab(tab);
@@ -1205,11 +1220,11 @@ function StreamlinedInbox({
 
   const companyUserLabelMap = useMemo(
     () => buildCompanyUserLabelMap(companyMembers?.users),
-    [companyMembers?.users],
+    [companyMembers?.users, getLocaleRevision()],
   );
   const companyUserProfileMap = useMemo(
     () => buildCompanyUserProfileMap(companyMembers?.users),
-    [companyMembers?.users],
+    [companyMembers?.users, getLocaleRevision()],
   );
 
   const mineIssues = useMemo(
@@ -1338,7 +1353,7 @@ function StreamlinedInbox({
     if (currentUserId) {
       options.set(`user:${currentUserId}`, {
         id: `user:${currentUserId}`,
-        label: currentUserId === "local-board" ? "Local user" : "Me",
+        label: currentUserId === "local-board" ? translateInstant("Local user", { defaultValue: "Local user" }) : translateInstant("Me", { defaultValue: "Me" }),
         kind: "user",
         searchText: currentUserId === "local-board" ? "board me human local-board" : `me user human ${currentUserId}`,
       });
@@ -1390,7 +1405,7 @@ function StreamlinedInbox({
       if (a.kind !== b.kind) return a.kind === "user" ? -1 : 1;
       return a.label.localeCompare(b.label);
     });
-  }, [agents, currentUserId, mineIssues, touchedIssues]);
+  }, [agents, currentUserId, mineIssues, touchedIssues, getLocaleRevision()]);
   const issuesToRender = useMemo(
     () => {
       if (tab === "mine") return visibleMineIssues;
@@ -2058,8 +2073,8 @@ function StreamlinedInbox({
     },
     onError: (error) => {
       pushToast({
-        title: "Run retry failed",
-        body: error instanceof Error ? error.message : "Unable to retry run",
+        title: translateInstant("Run retry failed", { defaultValue: "Run retry failed" }),
+        body: error instanceof Error ? error.message : translateInstant("Unable to retry run", { defaultValue: "Unable to retry run" }),
         tone: "error",
       });
     },
@@ -2741,7 +2756,10 @@ function StreamlinedInbox({
   );
 
   if (!selectedCompanyId) {
-    return <EmptyState placement={surfaceLabel === "Inbox" ? "upper" : "center"} icon={InboxIcon} message={`Select an organization to view ${surfaceLabel.toLowerCase()}.`} />;
+    return <EmptyState placement={surfaceLabel === "Inbox" ? "upper" : "center"} icon={InboxIcon} message={translateInstant("inbox.selectOrgGeneric", {
+      surface: surfaceForSentence,
+      defaultValue: `Select an organization to view ${surfaceLabel.toLowerCase()}.`,
+    })} />;
   }
 
   const markAllReadIssues = (tab === "mine" ? visibleMineIssues : unreadTouchedIssues)
@@ -2762,32 +2780,32 @@ function StreamlinedInbox({
       issueFilters.statuses.includes(status as IssueFilterState["statuses"][number]),
     );
   const issueFilterFeedback = issueFilters.liveOnly
-    ? "Live runs only — tasks currently connected to an agent run."
+    ? translateInstant("inbox.filterFeedback.liveOnly", { defaultValue: "Live runs only — tasks currently connected to an agent run." })
     : activeStatusFilterApplied
-      ? "Active statuses — open tasks, whether or not an agent is running."
+      ? translateInstant("inbox.filterFeedback.activeStatuses", { defaultValue: "Active statuses — open tasks, whether or not an agent is running." })
       : null;
   return (
     <div className="space-y-6">
       <IssueRowDetailsNotice
         error={optionalSourceError ?? rowDetailsError}
-        message={optionalSourceError ? "Some inbox items couldn’t load. Showing available items." : undefined}
-        retryLabel={optionalSourceError ? "Retry missing items" : undefined}
+        message={optionalSourceError ? translateInstant("inbox.partialLoadNotice", { defaultValue: "Some inbox items couldn’t load. Showing available items." }) : undefined}
+        retryLabel={optionalSourceError ? translateInstant("inbox.retryMissingItems", { defaultValue: "Retry missing items" }) : undefined}
         onRetry={optionalSourceError ? retryFailedSources : () => void retryRowDetails()}
       />
       <InboxCollectionToolbar
         streamlined={streamlinedUiEnabled}
-        ariaLabel={`${surfaceLabel} controls`}
+        ariaLabel={localizedToolbarAriaLabel}
         context={toolbarContext ?? (
           <Tabs value={tab} onValueChange={(value) => navigate(`/inbox/${value}`)}>
             <PageTabBar
               value={tab}
               onValueChange={(value) => navigate(`/inbox/${value}`)}
               items={[
-                { value: "mine", label: "Mine" },
-                { value: "recent", label: "Recent" },
-                { value: "unread", label: "Unread" },
-                { value: "blocked", label: "Blocked" },
-                { value: "all", label: "All" },
+                { value: "mine", label: translateInstant("Mine", { defaultValue: "Mine" }) },
+                { value: "recent", label: translateInstant("Recent", { defaultValue: "Recent" }) },
+                { value: "unread", label: translateInstant("Unread", { defaultValue: "Unread" }) },
+                { value: "blocked", label: translateInstant("Blocked", { defaultValue: "Blocked" }) },
+                { value: "all", label: translateInstant("All", { defaultValue: "All" }) },
               ]}
             />
           </Tabs>
@@ -2797,7 +2815,10 @@ function StreamlinedInbox({
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
-              placeholder={`Search ${surfaceLabel.toLowerCase()}…`}
+              placeholder={translateInstant("inbox.searchGenericPlaceholder", {
+                surface: surfaceForSentence,
+                defaultValue: `Search ${surfaceLabel.toLowerCase()}…`,
+              })}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => {
@@ -2848,7 +2869,7 @@ function StreamlinedInbox({
                     variant="outline"
                     size="icon"
                     className={cn("h-8 w-8 shrink-0", blockedGroupBy !== "none" && "bg-accent")}
-                    title="Group"
+                    title={translateInstant("Group", { defaultValue: "Group" })}
                   >
                     <Layers className="h-3.5 w-3.5" />
                   </Button>
@@ -2884,7 +2905,7 @@ function StreamlinedInbox({
                   }));
                 }}
                 onResetColumns={() => setIssueColumns(DEFAULT_INBOX_ISSUE_COLUMNS)}
-                title="Choose which columns stay visible"
+                title={translateInstant("Choose which columns stay visible", { defaultValue: "Choose which columns stay visible" })}
                 iconOnly
               />
               <Popover>
@@ -2894,7 +2915,7 @@ function StreamlinedInbox({
                     variant="outline"
                     size="icon"
                     className="h-8 w-8 shrink-0"
-                    title="Sort"
+                    title={translateInstant("Sort", { defaultValue: "Sort" })}
                   >
                     <ArrowUpDown className="h-3.5 w-3.5" />
                   </Button>
@@ -2927,7 +2948,7 @@ function StreamlinedInbox({
                 size="icon"
                 className={cn("inline-flex h-8 w-8 shrink-0", nestingEnabled && "bg-accent")}
                 onClick={toggleNesting}
-                title={nestingEnabled ? "Disable parent-child nesting" : "Enable parent-child nesting"}
+                title={nestingEnabled ? translateInstant("Disable parent-child nesting", { defaultValue: "Disable parent-child nesting" }) : translateInstant("Enable parent-child nesting", { defaultValue: "Enable parent-child nesting" })}
               >
                 <ListTree className="h-3.5 w-3.5" />
               </Button>
@@ -2967,7 +2988,7 @@ function StreamlinedInbox({
                     variant="outline"
                     size="icon"
                     className={cn("h-8 w-8 shrink-0", groupBy !== "none" && "bg-accent")}
-                    title="Group"
+                    title={translateInstant("Group", { defaultValue: "Group" })}
                   >
                     <Layers className="h-3.5 w-3.5" />
                   </Button>
@@ -3009,7 +3030,7 @@ function StreamlinedInbox({
                   }));
                 }}
                 onResetColumns={() => setIssueColumns(DEFAULT_INBOX_ISSUE_COLUMNS)}
-                title="Choose which columns stay visible"
+                title={translateInstant("Choose which columns stay visible", { defaultValue: "Choose which columns stay visible" })}
                 iconOnly
                 rowPresentation={streamlinedUiEnabled ? "task" : "legacy"}
               />
@@ -3023,19 +3044,25 @@ function StreamlinedInbox({
                     onClick={() => setShowMarkAllReadConfirm(true)}
                     disabled={markAllReadMutation.isPending}
                   >
-                    {markAllReadMutation.isPending ? "Marking…" : "Mark all as read"}
+                    {markAllReadMutation.isPending ? translateInstant("Marking…", { defaultValue: "Marking…" }) : translateInstant("Mark all as read", { defaultValue: "Mark all as read" })}
                   </Button>
                   <Dialog open={showMarkAllReadConfirm} onOpenChange={setShowMarkAllReadConfirm}>
                     <DialogContent className="sm:max-w-md">
                       <DialogHeader>
-                        <DialogTitle>Mark all as read?</DialogTitle>
+                        <DialogTitle>{translateInstant("Mark all as read?", { defaultValue: "Mark all as read?" })}</DialogTitle>
                         <DialogDescription>
-                          This will mark {unreadIssueIds.length} unread {unreadIssueIds.length === 1 ? "item" : "items"} as read.
+                          {translateInstant("inbox.markAllReadDescription", {
+                          count: unreadIssueIds.length,
+                          items: unreadIssueIds.length === 1
+                            ? translateInstant("builtInAgentPaused.item", { defaultValue: "item" })
+                            : translateInstant("pipelines.items", { defaultValue: "items" }),
+                          defaultValue: `This will mark ${unreadIssueIds.length} unread ${unreadIssueIds.length === 1 ? "item" : "items"} as read`,
+                        })}
                         </DialogDescription>
                       </DialogHeader>
                       <DialogFooter>
                         <Button variant="outline" onClick={() => setShowMarkAllReadConfirm(false)}>
-                          Cancel
+                          {translateInstant("Cancel", { defaultValue: "Cancel" })}
                         </Button>
                         <Button
                           onClick={() => {
@@ -3043,7 +3070,7 @@ function StreamlinedInbox({
                             markAllReadMutation.mutate(unreadIssueIds);
                           }}
                         >
-                          Mark all as read
+                          {translateInstant("Mark all as read", { defaultValue: "Mark all as read" })}
                         </Button>
                       </DialogFooter>
                     </DialogContent>
@@ -3063,8 +3090,8 @@ function StreamlinedInbox({
 
       {listError && (
         <div role="alert" className="flex items-center gap-2 text-sm text-destructive">
-          <p>Unable to load the inbox: {describeError(listError).body}</p>
-          <Button variant="outline" size="sm" onClick={() => { retryFailedSources(); if (externalObjectSummariesError) retryExternalObjectSummaries(); }}>Retry</Button>
+          <p>{translateInstant("Unable to load the inbox:", { defaultValue: "Unable to load the inbox:" })} {describeError(listError).body}</p>
+          <Button variant="outline" size="sm" onClick={() => { retryFailedSources(); if (externalObjectSummariesError) retryExternalObjectSummaries(); }}>{translateInstant("Retry", { defaultValue: "Retry" })}</Button>
         </div>
       )}
       {actionError && <p className="text-sm text-destructive">{actionError}</p>}
@@ -3103,14 +3130,14 @@ function StreamlinedInbox({
           icon={searchQuery.trim() ? Search : InboxIcon}
           message={
             searchQuery.trim()
-              ? "No inbox items match your search."
+              ? translateInstant("No inbox items match your search.", { defaultValue: "No inbox items match your search." })
               : tab === "mine"
-              ? "Inbox zero."
+              ? translateInstant("Inbox zero.", { defaultValue: "Inbox zero." })
               : tab === "unread"
-              ? "No new inbox items."
+              ? translateInstant("No new inbox items.", { defaultValue: "No new inbox items." })
               : tab === "recent"
-                ? "No recent inbox items."
-                : "No inbox items match these filters."
+                ? translateInstant("No recent inbox items.", { defaultValue: "No recent inbox items." })
+                : translateInstant("No inbox items match these filters.", { defaultValue: "No inbox items match these filters." })
           }
         />
       )}
@@ -3193,7 +3220,7 @@ function StreamlinedInbox({
                           type="button"
                           data-slot="icon-button"
                           className="inline-flex h-4 w-4 shrink-0 items-center justify-center"
-                          aria-label={isExpanded ? "Collapse sub-tasks" : "Expand sub-tasks"}
+                          aria-label={isExpanded ? translateInstant("issuesList.collapseSubtasks", { defaultValue: "Collapse sub-tasks" }) : translateInstant("issuesList.expandSubtasks", { defaultValue: "Expand sub-tasks" })}
                           onClick={(event) => {
                             event.preventDefault();
                             event.stopPropagation();
@@ -3228,7 +3255,7 @@ function StreamlinedInbox({
                                 type="button"
                                 data-slot="icon-button"
                                 className="inline-flex w-4 shrink-0 items-center justify-center"
-                                aria-label={isExpanded ? "Collapse sub-tasks" : "Expand sub-tasks"}
+                                aria-label={isExpanded ? translateInstant("issuesList.collapseSubtasks", { defaultValue: "Collapse sub-tasks" }) : translateInstant("issuesList.expandSubtasks", { defaultValue: "Expand sub-tasks" })}
                                 onClick={(event) => {
                                   event.preventDefault();
                                   event.stopPropagation();
@@ -3335,7 +3362,7 @@ function StreamlinedInbox({
                       >
                         <div className="h-px flex-1 bg-border/80" />
                         <span className="shrink-0 text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
-                          {group.searchSection === "archived" ? "Archived" : "Other results"}
+                          {group.searchSection === "archived" ? translateInstant("Archived", { defaultValue: "Archived" }) : translateInstant("Other results", { defaultValue: "Other results" })}
                         </span>
                         <div className="h-px flex-1 bg-border/80" />
                       </div>,
@@ -3372,8 +3399,8 @@ function StreamlinedInbox({
                               variant="ghost"
                               size="icon-xs"
                               className="-mr-2 text-muted-foreground"
-                              title={`New task in ${group.label}`}
-                              aria-label={`New task in ${group.label}`}
+                              title={translateInstant("inbox.newTaskInGroup", { group: group.label, defaultValue: `New task in ${group.label}` })}
+                              aria-label={translateInstant("inbox.newTaskInGroup", { group: group.label, defaultValue: `New task in ${group.label}` })}
                               onClick={(event) => {
                                 event.stopPropagation();
                                 openCreateIssueForGroup(group);
@@ -3443,7 +3470,7 @@ function StreamlinedInbox({
                             className={`shrink-0 text-(length:--text-micro) font-medium uppercase tracking-wider ${uiStyle("text-muted-foreground/70", "text-muted-foreground")}`}
                             data-date-group-label=""
                           >
-                            Earlier
+                            {translateInstant("Earlier", { defaultValue: "Earlier" })}
                           </span>
                         </div>,
                       );
@@ -3664,7 +3691,7 @@ function StreamlinedInbox({
           {showSeparatorBefore("alerts") && <Separator />}
           <div>
             <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Alerts
+              {translateInstant("Alerts", { defaultValue: "Alerts" })}
             </h3>
             <div className="divide-y divide-border border border-border">
               {showAggregateAgentError && (
@@ -3676,14 +3703,14 @@ function StreamlinedInbox({
                     <AlertTriangle className={uiStyle("h-4 w-4 shrink-0 text-red-600 dark:text-red-400", "h-4 w-4 shrink-0 text-destructive")} />
                     <span className="text-sm">
                       <span className="font-medium">{dashboard!.agents.error}</span>{" "}
-                      {dashboard!.agents.error === 1 ? "agent has" : "agents have"} errors
+                      {dashboard!.agents.error === 1 ? translateInstant("agent has", { defaultValue: "agent has" }) : translateInstant("agents have", { defaultValue: "agents have" })} {translateInstant("errors", { defaultValue: "errors" })}
                     </span>
                   </Link>
                   <button
                     type="button"
                     onClick={() => dismissAlert("alert:agent-errors")}
                     className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground group-hover/alert:opacity-100"
-                    aria-label="Dismiss"
+                    aria-label={translateInstant("Dismiss", { defaultValue: "Dismiss" })}
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -3697,16 +3724,17 @@ function StreamlinedInbox({
                   >
                     <AlertTriangle className={uiStyle("h-4 w-4 shrink-0 text-yellow-400", "h-4 w-4 shrink-0 text-warning")} />
                     <span className="text-sm">
-                      Budget at{" "}
-                      <span className="font-medium">{dashboard!.costs.monthUtilizationPercent}%</span>{" "}
-                      utilization this month
+                      {translateInstant("inbox.budgetUtilization", {
+                        percent: dashboard!.costs.monthUtilizationPercent,
+                        defaultValue: `Budget at ${dashboard!.costs.monthUtilizationPercent}% utilization this month`,
+                      })}
                     </span>
                   </Link>
                   <button
                     type="button"
                     onClick={() => dismissAlert("alert:budget")}
                     className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground group-hover/alert:opacity-100"
-                    aria-label="Dismiss"
+                    aria-label={translateInstant("Dismiss", { defaultValue: "Dismiss" })}
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>

@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { ArrowLeft, Layers, Package } from "lucide-react";
@@ -257,16 +258,16 @@ export function Artifacts() {
   useEffect(() => {
     if (viewingSelectedStack && selectedGroup) {
       setBreadcrumbs([
-        { label: "Artifacts", href: "/artifacts" },
+        { label: translateInstant("Artifacts", { defaultValue: "Artifacts" }), href: "/artifacts" },
         { label: `${selectedGroup.issue.identifier} · ${selectedGroup.title}` },
       ]);
     } else {
-      setBreadcrumbs([{ label: "Artifacts" }]);
+      setBreadcrumbs([{ label: translateInstant("Artifacts", { defaultValue: "Artifacts" }) }]);
     }
-  }, [setBreadcrumbs, viewingSelectedStack, selectedGroup]);
+  }, [setBreadcrumbs, viewingSelectedStack, selectedGroup, getLocaleRevision()]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Package} message="Select an organization to view artifacts." />;
+    return <EmptyState icon={Package} message={translateInstant("Select an organization to view artifacts.", { defaultValue: "Select an organization to view artifacts." })} />;
   }
 
   const showGroupCards = viewingStackList;
@@ -275,15 +276,15 @@ export function Artifacts() {
 
   const emptyMessage = showGroupCards
     ? searching
-      ? "No artifact stacks match this search."
-      : "No artifact stacks yet."
+      ? translateInstant("artifacts.emptyStackSearch", { defaultValue: "No artifact stacks match this search." })
+      : translateInstant("artifacts.emptyStacks", { defaultValue: "No artifact stacks yet." })
     : searching
-      ? "No artifacts match this search."
+      ? translateInstant("artifacts.emptySearch", { defaultValue: "No artifacts match this search." })
       : viewingSelectedStack
-        ? "No artifacts in this stack match the current filters."
+        ? translateInstant("artifacts.emptySelectedStack", { defaultValue: "No artifacts in this stack match the current filters." })
         : kind === "all"
-          ? "No artifacts yet. Outputs attached to tasks will appear here."
-          : "No artifacts of this type yet.";
+          ? translateInstant("artifacts.emptyAll", { defaultValue: "No artifacts yet. Outputs attached to issues will appear here." })
+          : translateInstant("artifacts.emptyKind", { defaultValue: "No artifacts of this type yet." });
 
   return (
     <div className="w-full max-w-6xl space-y-5">
@@ -306,7 +307,7 @@ export function Artifacts() {
             className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            All stacks
+            {translateInstant("artifacts.allStacks", { defaultValue: "All stacks" })}
           </Link>
           {selectedGroup ? (
             <span className="truncate text-muted-foreground">
@@ -364,7 +365,7 @@ export function Artifacts() {
           )}
           {preview.modal}
           <div ref={loadMoreRef} className="flex min-h-10 items-center justify-center pb-2 text-xs text-muted-foreground">
-            {isFetchingNextPage ? "Loading more artifacts..." : hasNextPage ? null : isFetching ? "Updating artifacts..." : null}
+            {isFetchingNextPage ? translateInstant("artifacts.loadingMore", { defaultValue: "Loading more artifacts..." }) : hasNextPage ? null : isFetching ? translateInstant("artifacts.updating", { defaultValue: "Updating artifacts..." }) : null}
           </div>
         </>
       ) : (
@@ -380,11 +381,11 @@ export function Artifacts() {
           </div>
           <div ref={loadMoreRef} className="flex min-h-10 items-center justify-center pb-2 text-xs text-muted-foreground">
             {isFetchingNextPage
-              ? "Loading more artifacts..."
+              ? translateInstant("artifacts.loadingMore", { defaultValue: "Loading more artifacts..." })
               : hasNextPage
                 ? null
                 : isFetching
-                  ? "Updating artifacts..."
+                  ? translateInstant("artifacts.updating", { defaultValue: "Updating artifacts..." })
                   : null}
           </div>
         </>

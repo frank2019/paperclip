@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -251,7 +252,7 @@ export function RecordDatabases({ folderPrefix = null }: RecordDatabasesProps) {
     <div className={cn("space-y-5 pb-16 md:pb-8", ANALYTICS_WORK_CONTENT_CLASS)}>
       <div className="space-y-1">
         <h1 className="text-xl font-semibold text-foreground">
-          {normalizedFolder ? normalizedFolder.split("/").pop() : "Databases"}
+          {normalizedFolder ? normalizedFolder.split("/").pop() : translateInstant("Databases", { defaultValue: "Databases" })}
         </h1>
       </div>
 
@@ -308,7 +309,7 @@ export function RecordDatabases({ folderPrefix = null }: RecordDatabasesProps) {
                     ? `No databases match "${search.trim()}".`
                     : `No active databases under "${normalizedFolder}/".`
                 }
-                action={search.trim() ? "Clear search" : "All databases"}
+                action={search.trim() ? translateInstant("Clear search", { defaultValue: "Clear search" }) : "All databases"}
                 hideActionIcon
                 onAction={() => {
                   if (search.trim()) {
@@ -326,9 +327,9 @@ export function RecordDatabases({ folderPrefix = null }: RecordDatabasesProps) {
                   <tr className="border-b border-border bg-muted/40 text-xs text-muted-foreground">
                     <th className="px-3.5 py-2.5 font-medium">Database</th>
                     <th className="px-3.5 py-2.5 text-right font-medium">Records</th>
-                    <th className="hidden px-3.5 py-2.5 text-right font-medium sm:table-cell">Updated</th>
+                    <th className="hidden px-3.5 py-2.5 text-right font-medium sm:table-cell">{translateInstant("Updated", { defaultValue: "Updated" })}</th>
                     <th className="w-10 px-2 py-2.5 text-right font-medium">
-                      <span className="sr-only">Actions</span>
+                      <span className="sr-only">{translateInstant("Actions", { defaultValue: "Actions" })}</span>
                     </th>
                   </tr>
                 </thead>
@@ -403,7 +404,7 @@ export function RecordDatabases({ folderPrefix = null }: RecordDatabasesProps) {
                                 }}
                               >
                                 <Users className="size-3.5" />
-                                {canManage ? "Share…" : "View access"}
+                                {canManage ? translateInstant("Share…", { defaultValue: "Share…" }) : translateInstant("View access", { defaultValue: "View access" })}
                               </DropdownMenuItem>
                               {canManage ? (
                                 isPrivate ? (
@@ -427,7 +428,7 @@ export function RecordDatabases({ folderPrefix = null }: RecordDatabasesProps) {
                                     }}
                                   >
                                     <Lock className="size-3.5" />
-                                    Make private
+                                    {translateInstant("Make private", { defaultValue: "Make private" })}
                                   </DropdownMenuItem>
                                 )
                               ) : null}
@@ -577,7 +578,7 @@ export function RecordDetail() {
 
   const userLabels = useMemo(
     () => buildCompanyUserLabelMap(membersQuery.data?.users ?? []),
-    [membersQuery.data?.users],
+    [membersQuery.data?.users, getLocaleRevision()],
   );
 
   const mentions = useMemo(
@@ -586,7 +587,7 @@ export function RecordDetail() {
         agents: agentsQuery.data,
         members: membersQuery.data?.users,
       }),
-    [agentsQuery.data, membersQuery.data?.users],
+    [agentsQuery.data, membersQuery.data?.users, getLocaleRevision()],
   );
 
   const breadcrumbs = useMemo(
@@ -736,11 +737,11 @@ export function RecordPathRoute() {
   useEffect(() => {
     if (resolution?.kind === "not_found") {
       setBreadcrumbs([
-        { label: "Databases", href: "/records" },
+        { label: translateInstant("Databases", { defaultValue: "Databases" }), href: "/records" },
         { label: normalizedSplat },
       ]);
     }
-  }, [normalizedSplat, resolution?.kind, setBreadcrumbs]);
+  }, [normalizedSplat, resolution?.kind, setBreadcrumbs, getLocaleRevision()]);
 
   if (!normalizedSplat) {
     return <Navigate to="/records" replace />;

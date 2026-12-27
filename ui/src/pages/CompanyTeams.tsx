@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ShieldAlert } from "lucide-react";
@@ -52,7 +53,7 @@ function BackToTeamsLink() {
     <Button asChild variant="ghost" size="sm" className="-ml-2 text-muted-foreground">
       <Link to="/company/settings/teams">
         <ArrowLeft className="size-3.5" aria-hidden="true" />
-        Teams
+        {translateInstant("teamCatalog.title", { defaultValue: "Teams" })}
       </Link>
     </Button>
   );
@@ -235,17 +236,17 @@ export function CompanyTeams() {
   useEffect(() => {
     if (enrichedTeamDetail) {
       setBreadcrumbs([
-        { label: selectedCompany?.name ?? "Settings", href: "/company/settings" },
-        { label: "Teams", href: "/company/settings/teams" },
+        { label: selectedCompany?.name ?? translateInstant("Settings", { defaultValue: "Settings" }), href: "/company/settings" },
+        { label: translateInstant("teamCatalog.title", { defaultValue: "Teams" }), href: "/company/settings/teams" },
         { label: enrichedTeamDetail.name },
       ]);
     } else {
       setBreadcrumbs([
-        { label: selectedCompany?.name ?? "Settings", href: "/company/settings" },
-        { label: "Teams" },
+        { label: selectedCompany?.name ?? translateInstant("Settings", { defaultValue: "Settings" }), href: "/company/settings" },
+        { label: translateInstant("teamCatalog.title", { defaultValue: "Teams" }) },
       ]);
     }
-  }, [setBreadcrumbs, selectedCompany?.name, enrichedTeamDetail]);
+  }, [setBreadcrumbs, selectedCompany?.name, enrichedTeamDetail, getLocaleRevision()]);
 
   const createMutation = useMutation({
     mutationFn: (input: CreateTeamInput) => teamsApi.create(companyId, input),
@@ -317,7 +318,7 @@ export function CompanyTeams() {
     mutationFn: (memberId: string) => teamsApi.removeMember(companyId, teamId!, memberId),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.teams.all(companyId) });
-      pushToast({ title: "Member removed", tone: "success" });
+      pushToast({ title: translateInstant("Member removed", { defaultValue: "Member removed" }), tone: "success" });
     },
   });
 
@@ -445,7 +446,7 @@ export function CompanyTeams() {
                 if (agentsFailed) agentsView.retry();
               }}
             >
-              Retry
+              {translateInstant("Retry", { defaultValue: "Retry" })}
             </Button>
           </div>
         ) : null}
@@ -494,7 +495,7 @@ export function CompanyTeams() {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className="sm:justify-between">
-              <AlertDialogCancel disabled={archiveMutation.isPending}>Cancel</AlertDialogCancel>
+              <AlertDialogCancel disabled={archiveMutation.isPending}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
               <AlertDialogAction
                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 disabled={archiveMutation.isPending}
@@ -503,7 +504,7 @@ export function CompanyTeams() {
                   archiveMutation.mutate();
                 }}
               >
-                {archiveMutation.isPending ? "Archiving…" : "Archive team"}
+                {archiveMutation.isPending ? translateInstant("apps.gateways.advanced.archiving", { defaultValue: "Archiving…" }) : "Archive team"}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

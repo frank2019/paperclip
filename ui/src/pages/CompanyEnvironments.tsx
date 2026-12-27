@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import {
   useCallback,
@@ -71,7 +72,12 @@ import { useToast } from "@/context/ToastContext";
 import { companyEnvironmentsQuery } from "@/lib/company-environments-query";
 import { describeAzureFoundryConfig, environmentConnectionDetail } from "@/lib/environment-connection-detail";
 import { microsoftFoundryConnectionsQuery } from "@/lib/microsoft-foundry-query";
-import { environmentDisplayLabel, isPlatformManagedEnvironment } from "@/lib/managed-sandbox-environment";
+import {
+  environmentDisplayDescription,
+  environmentDisplayLabel,
+  environmentDisplayName,
+  isPlatformManagedEnvironment,
+} from "@/lib/managed-sandbox-environment";
 import { queryKeys } from "@/lib/queryKeys";
 import { companySecretsQueryOptions } from "@/lib/secrets-queries";
 import { Link, useNavigate, useParams } from "@/lib/router";
@@ -122,19 +128,33 @@ function environmentEditPath(environmentId: string) {
 // the block before the user hits it.
 function environmentDeleteBlockMessage(impact: EnvironmentDeleteBlastRadius): string | null {
   if (impact.staticReferences.isManagedLocal) {
-    return "Cannot delete the managed local environment.";
+    return translateInstant("environment.deleteBlockManagedLocal", {
+      defaultValue: "Cannot delete the managed local environment.",
+    });
   }
   if (impact.staticReferences.isInstanceDefault) {
-    return "Cannot delete the current instance default environment. Set a new default environment before deleting this one.";
+    return translateInstant("environment.deleteBlockInstanceDefault", {
+      defaultValue:
+        "Cannot delete the current instance default environment. Set a new default environment before deleting this one.",
+    });
   }
   if (impact.pendingCleanupLeaseCount > 0) {
-    return "Cannot delete this environment while a sandbox cleanup is pending. Wait for the cleanup sweep to destroy the orphan sandbox, then retry.";
+    return translateInstant("environment.deleteBlockPendingCleanup", {
+      defaultValue:
+        "Cannot delete this environment while a sandbox cleanup is pending. Wait for the cleanup sweep to destroy the orphan sandbox, then retry.",
+    });
   }
   if (impact.reusableSandboxLeaseCount > 0) {
     if (impact.reusableSandboxLeaseHolders.some(holder => holder.leasePolicy === "retain_on_failure")) {
-      return "Cannot delete this environment while it keeps a failed run's workspace copy (a stopped sandbox kept for file recovery). Deleting the environment with consent destroys that sandbox and the files only it holds.";
+      return translateInstant("environment.deleteBlockRetainedWorkspace", {
+        defaultValue:
+          "Cannot delete this environment while it keeps a failed run's workspace copy (a stopped sandbox kept for file recovery). Deleting the environment with consent destroys that sandbox and the files only it holds.",
+      });
     }
-    return "Cannot delete this environment while it has a reusable sandbox lease. Remove the associated execution workspace or issue so Paperclip can destroy the sandbox, then retry.";
+    return translateInstant("environment.deleteBlockReusableLease", {
+      defaultValue:
+        "Cannot delete this environment while it has a reusable sandbox lease. Remove the associated execution workspace or issue so Paperclip can destroy the sandbox, then retry.",
+    });
   }
   return null;
 }
@@ -749,7 +769,7 @@ function EnvironmentCustomImageBrowserTerminal({
       setConnectionState("error");
       setErrorMessage(describeError(error).body);
     }
-  }, [closeSocket, fitTerminal, getTerminalDimensions, resetTerminalScreen, sendTerminalResize, sessionId]);
+  }, [closeSocket, fitTerminal, getTerminalDimensions, resetTerminalScreen, sendTerminalResize, sessionId, getLocaleRevision()]);
 
   useEffect(() => {
     if (!autoConnect || connectionState !== "idle") return;
@@ -773,13 +793,13 @@ function EnvironmentCustomImageBrowserTerminal({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 px-3 py-2">
         <div className="flex min-w-0 items-center gap-2 text-xs">
           <Terminal className="h-3.5 w-3.5 text-muted-foreground" />
-          <span className="font-medium">Browser terminal</span>
+          <span className="font-medium">{translateInstant("companySettings.customImage.browserTerminal", { defaultValue: "Browser terminal" })}</span>
           <span className="text-muted-foreground">{customImageTerminalStatusCopy(connectionState)}</span>
         </div>
         <div className="flex items-center gap-2">
           {terminalInteractive ? (
             <Button size="sm" variant="ghost" onClick={disconnectTerminal}>
-              Disconnect
+              {translateInstant("companySettings.customImage.disconnectTerminal", { defaultValue: "Disconnect" })}
             </Button>
           ) : (
             <Button
@@ -789,7 +809,7 @@ function EnvironmentCustomImageBrowserTerminal({
               disabled={connectionState === "connecting"}
             >
               <Terminal className="mr-1.5 h-3.5 w-3.5" />
-              {connectionState === "closed" || connectionState === "error" ? "Reconnect" : "Open terminal"}
+              {connectionState === "closed" || connectionState === "error" ? translateInstant("Reconnect", { defaultValue: "Reconnect" }) : translateInstant("companySettings.customImage.openTerminal", { defaultValue: "Open terminal" })}
             </Button>
           )}
         </div>
@@ -798,7 +818,7 @@ function EnvironmentCustomImageBrowserTerminal({
         <div
           ref={terminalElementRef}
           data-testid={`custom-image-terminal-screen-${sessionId}`}
-          aria-label="Custom image browser terminal"
+          aria-label={translateInstant("companySettings.customImage.browserTerminalAria", { defaultValue: "Custom image browser terminal" })}
           role="application"
           tabIndex={0}
           onFocus={() => xtermRef.current?.focus()}
@@ -819,7 +839,7 @@ function capabilityState(capability: EnvironmentProviderCapability | null | unde
   if (!capability || capability.status !== "supported" || !capability.supportsInteractiveSetup) {
     return {
       kind: "unsupported" as const,
-      label: "Unsupported provider",
+      label: translateInstant("companySettings.customImage.unsupportedProvider", { defaultValue: "Unsupported provider" }),
       reason: "This provider does not advertise interactive template setup.",
     };
   }
@@ -827,14 +847,14 @@ function capabilityState(capability: EnvironmentProviderCapability | null | unde
   if (!capability.supportsTemplateCapture) {
     return {
       kind: "capture_unavailable" as const,
-      label: "Setup capture unavailable",
+      label: translateInstant("companySettings.customImage.captureUnavailable", { defaultValue: "Setup capture unavailable" }),
       reason: "This provider advertises setup, but image capture is unavailable.",
     };
   }
 
   return {
     kind: "supported" as const,
-    label: "Template setup",
+    label: translateInstant("companySettings.customImage.templateSetup", { defaultValue: "Template setup" }),
     reason: null,
   };
 }
@@ -950,14 +970,14 @@ function EnvironmentImageTemplatePanel({
       }));
       setSessionResult(result);
       pushToast({
-        title: "Setup session started",
-        body: "Connect details are available while the session is active.",
+        title: translateInstant("companySettings.customImage.setupStartedTitle", { defaultValue: "Setup session started" }),
+        body: translateInstant("companySettings.customImage.setupStartedBody", { defaultValue: "Connect details are available while the session is active." }),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to start setup",
+        title: translateInstant("companySettings.customImage.setupStartFailedTitle", { defaultValue: "Failed to start setup" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -975,14 +995,14 @@ function EnvironmentImageTemplatePanel({
       setSessionResult({ session: result.session, connectionPayload: null });
       invalidateOverview();
       pushToast({
-        title: "Template captured",
-        body: "Future runs can use the promoted template.",
+        title: translateInstant("companySettings.customImage.status.promoted", { defaultValue: "Template captured" }),
+        body: translateInstant("companySettings.customImage.templateCapturedBody", { defaultValue: "Future runs can use the promoted template." }),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to capture template",
+        title: translateInstant("companySettings.customImage.templateCaptureFailedTitle", { defaultValue: "Failed to capture template" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1001,14 +1021,14 @@ function EnvironmentImageTemplatePanel({
       setSessionResult({ session, connectionPayload: null });
       invalidateOverview();
       pushToast({
-        title: "Setup cancelled",
-        body: "The active template was not changed.",
+        title: translateInstant("companySettings.customImage.setupCancelledTitle", { defaultValue: "Setup cancelled" }),
+        body: translateInstant("companySettings.customImage.setupCancelledBody", { defaultValue: "The active template was not changed." }),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to cancel setup",
+        title: translateInstant("companySettings.customImage.setupCancelFailedTitle", { defaultValue: "Failed to cancel setup" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1025,14 +1045,14 @@ function EnvironmentImageTemplatePanel({
       }));
       invalidateOverview();
       pushToast({
-        title: "Template rolled back",
-        body: "Future runs will use the previous template.",
+        title: translateInstant("companySettings.customImage.templateRolledBackTitle", { defaultValue: "Template rolled back" }),
+        body: translateInstant("companySettings.customImage.templateRolledBackBody", { defaultValue: "Future runs will use the previous template." }),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to roll back template",
+        title: translateInstant("companySettings.customImage.templateRollbackFailedTitle", { defaultValue: "Failed to roll back template" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1068,7 +1088,7 @@ function EnvironmentImageTemplatePanel({
       }));
       invalidateOverview();
       pushToast({
-        title: "Template relinked",
+        title: translateInstant("Template relinked", { defaultValue: "Template relinked" }),
         body: "Runs use the captured image again.",
         tone: "success",
       });
@@ -1076,7 +1096,7 @@ function EnvironmentImageTemplatePanel({
     onError: (error) => {
       if (error instanceof RelinkConfirmationDeclined) return;
       pushToast({
-        title: "Failed to relink template",
+        title: translateInstant("Failed to relink template", { defaultValue: "Failed to relink template" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1093,14 +1113,14 @@ function EnvironmentImageTemplatePanel({
       }));
       invalidateOverview();
       pushToast({
-        title: "Template disabled",
-        body: "Future runs will use the base provider configuration.",
+        title: translateInstant("companySettings.customImage.templateDisabledTitle", { defaultValue: "Template disabled" }),
+        body: translateInstant("companySettings.customImage.templateDisabledBody", { defaultValue: "Future runs will use the base provider configuration." }),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to disable template",
+        title: translateInstant("companySettings.customImage.templateDisableFailedTitle", { defaultValue: "Failed to disable template" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1119,7 +1139,7 @@ function EnvironmentImageTemplatePanel({
   if (overviewQuery.isLoading || overviewView.kind === "reconnecting") {
     return (
       <div className="mt-3 border-t border-border/60 pt-3 text-xs text-muted-foreground">
-        Loading template setup...
+        {translateInstant("companySettings.customImage.loading", { defaultValue: "Loading template setup..." })}
       </div>
     );
   }
@@ -1186,7 +1206,7 @@ function EnvironmentImageTemplatePanel({
               disabled={isMutating || session.status !== "waiting_for_user"}
             >
               <Check className="mr-1.5 h-3.5 w-3.5" />
-              Finished
+              {translateInstant("companySettings.customImage.finished", { defaultValue: "Finished" })}
             </Button>
             <Button
               size="sm"
@@ -1195,13 +1215,13 @@ function EnvironmentImageTemplatePanel({
               disabled={isMutating}
             >
               <X className="mr-1.5 h-3.5 w-3.5" />
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
           </div>
         </div>
         {isCapturing ? (
           <div className="mt-2 text-xs text-muted-foreground">
-            Capture is in progress. If this state remains after a refresh or interrupted request, cancel it to return to the active template controls.
+            {translateInstant("companyEnvironments.captureInProgress", { defaultValue: "Capture is in progress. If this state remains after a refresh or interrupted request, cancel it to return to the active template controls." })}
           </div>
         ) : null}
         {session.status === "waiting_for_user" && connectionPayload?.type === "ssh" ? (
@@ -1210,7 +1230,7 @@ function EnvironmentImageTemplatePanel({
         {session.status === "waiting_for_user" && connectionCommand ? (
           <details className="mt-2 rounded-md border border-border/60 bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
             <summary className="cursor-pointer select-none font-medium text-foreground">
-              SSH command fallback
+              {translateInstant("companyEnvironments.sshFallback", { defaultValue: "SSH command fallback" })}
             </summary>
             <code className={cn("mt-2 block overflow-x-auto whitespace-nowrap text-(length:--text-micro) leading-5", ANALYTICS_NO_CAPTURE_CLASS)}>
               {connectionCommand}
@@ -1237,7 +1257,7 @@ function EnvironmentImageTemplatePanel({
       <div className="mt-3 border-t border-border/60 pt-3" data-testid={`custom-image-template-state-${environment.id}`}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 space-y-1">
-            <div className="text-xs font-medium">Active template</div>
+            <div className="text-xs font-medium">{translateInstant("companySettings.customImage.activeTemplate", { defaultValue: "Active template" })}</div>
             <div className="text-xs text-muted-foreground">
               {providerDisplayName} · {activeTemplate.templateKind}
               {" · "}
@@ -1271,7 +1291,7 @@ function EnvironmentImageTemplatePanel({
               disabled={isMutating}
             >
               <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
-              Refresh
+              {translateInstant("Refresh", { defaultValue: "Refresh" })}
             </Button>
             <Button
               size="sm"
@@ -1281,7 +1301,7 @@ function EnvironmentImageTemplatePanel({
               data-testid={`custom-image-template-relink-${environment.id}`}
             >
               <Link2 className="mr-1.5 h-3.5 w-3.5" />
-              Relink
+              {translateInstant("Relink", { defaultValue: "Relink" })}
             </Button>
             <Button
               size="sm"
@@ -1290,7 +1310,7 @@ function EnvironmentImageTemplatePanel({
               disabled={isMutating}
             >
               <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-              Rollback
+              {translateInstant("companySettings.customImage.rollback", { defaultValue: "Rollback" })}
             </Button>
             <Button
               size="sm"
@@ -1299,7 +1319,7 @@ function EnvironmentImageTemplatePanel({
               disabled={isMutating}
             >
               <Trash2 className="mr-1.5 h-3.5 w-3.5" />
-              Disable
+              {translateInstant("Disable", { defaultValue: "Disable" })}
             </Button>
           </div>
         </div>
@@ -1311,7 +1331,7 @@ function EnvironmentImageTemplatePanel({
     <div className="mt-3 border-t border-border/60 pt-3" data-testid={`custom-image-template-state-${environment.id}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <div className="text-xs font-medium">Not configured</div>
+          <div className="text-xs font-medium">{translateInstant("agents.filters.unconfigured", { defaultValue: "Not configured" })}</div>
           <div className="text-xs text-muted-foreground">
             {latestSession
               ? sessionStatusCopy(latestSession.status)
@@ -1328,7 +1348,7 @@ function EnvironmentImageTemplatePanel({
           disabled={isMutating}
         >
           <Play className="mr-1.5 h-3.5 w-3.5" />
-          Configure image
+          {translateInstant("companySettings.customImage.configureImage", { defaultValue: "Configure image" })}
         </Button>
       </div>
     </div>
@@ -1365,15 +1385,15 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
 
   useEffect(() => {
     const crumbs = [
-      { label: "Settings", href: "/company/settings" },
+      { label: translateInstant("Settings", { defaultValue: "Settings" }), href: "/company/settings" },
       isEnvironmentFormPage
-        ? { label: "Environments", href: ENVIRONMENTS_PATH }
-        : { label: "Environments" },
+        ? { label: translateInstant("Environments", { defaultValue: "Environments" }), href: ENVIRONMENTS_PATH }
+        : { label: translateInstant("Environments", { defaultValue: "Environments" }) },
     ];
-    if (mode === "create") crumbs.push({ label: "Add environment" });
-    if (mode === "edit") crumbs.push({ label: "Edit environment" });
+    if (mode === "create") crumbs.push({ label: translateInstant("companySettings.addEnvironment", { defaultValue: "Add environment" }) });
+    if (mode === "edit") crumbs.push({ label: translateInstant("companySettings.editEnvironment", { defaultValue: "Edit environment" }) });
     setBreadcrumbs(crumbs);
-  }, [isEnvironmentFormPage, mode, setBreadcrumbs]);
+  }, [isEnvironmentFormPage, mode, setBreadcrumbs, getLocaleRevision()]);
 
   const { data: instanceSettings } = useQuery({
     queryKey: queryKeys.instance.settings,
@@ -1490,14 +1510,14 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
       setEnvironmentVariablesDirty(false);
       navigate(ENVIRONMENTS_PATH, { replace: true });
       pushToast({
-        title: "Environment variables updated",
+        title: translateInstant("Environment variables updated", { defaultValue: "Environment variables updated" }),
         body: `${environment.name} will inject the updated variables into future runs.`,
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to save environment variables",
+        title: translateInstant("Failed to save environment variables", { defaultValue: "Failed to save environment variables" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1533,20 +1553,20 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
       draftEnvironmentProbeMutation.reset();
       navigate(ENVIRONMENTS_PATH, { replace: true });
       pushToast({
-        title: wasEditing ? "Environment updated" : "Environment created",
+        title: wasEditing ? translateInstant("companySettings.environmentUpdated", { defaultValue: "Environment updated" }) : translateInstant("companySettings.environmentCreated", { defaultValue: "Environment created" }),
         body: `${environment.name} is ready.`,
         tone: "success",
       });
       const reconciliation = (environment as EnvironmentUpdateResult).customImageReconciliation;
       if (reconciliation?.action === "relinked") {
         pushToast({
-          title: "Custom image kept active",
+          title: translateInstant("Custom image kept active", { defaultValue: "Custom image kept active" }),
           body: "The captured image was re-linked to the updated configuration automatically.",
           tone: "info",
         });
       } else if (reconciliation?.action === "detached") {
         pushToast({
-          title: "Custom image no longer applies",
+          title: translateInstant("Custom image no longer applies", { defaultValue: "Custom image no longer applies" }),
           body: "This change alters what the captured image was built from. Runs use the base configuration until you capture a new image.",
           tone: "warn",
         });
@@ -1554,7 +1574,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to save environment",
+        title: translateInstant("companySettings.failedToSaveEnvironment", { defaultValue: "Failed to save environment" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1567,14 +1587,14 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.instance.settings });
       pushToast({
-        title: "Default environment updated",
-        body: "Agent inheritance now follows the updated instance default.",
+        title: translateInstant("companySettings.defaultEnvironmentUpdated", { defaultValue: "Default environment updated" }),
+        body: translateInstant("companySettings.defaultEnvironmentUpdatedBody", { defaultValue: "Agent inheritance now follows the updated instance default." }),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to update default environment",
+        title: translateInstant("companySettings.defaultEnvironmentUpdateFailed", { defaultValue: "Failed to update default environment" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1618,7 +1638,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
       navigate(ENVIRONMENTS_PATH, { replace: true });
       const destroyedCount = environment.destroyedReusableSandboxLeaseCount ?? 0;
       pushToast({
-        title: "Environment deleted",
+        title: translateInstant("Environment deleted", { defaultValue: "Environment deleted" }),
         body:
           destroyedCount > 0
             ? `${environment.name} was deleted. Destroyed ${destroyedCount === 1 ? "1 reusable sandbox" : `${destroyedCount} reusable sandboxes`}.`
@@ -1636,7 +1656,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
         queryKey: ["environment-delete-blast-radius", input.environment.id],
       });
       pushToast({
-        title: "Failed to delete environment",
+        title: translateInstant("Failed to delete environment", { defaultValue: "Failed to delete environment" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1657,7 +1677,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
         [environmentId]: probe,
       }));
       pushToast({
-        title: probe.ok ? "Environment probe passed" : "Environment probe failed",
+        title: probe.ok ? translateInstant("companySettings.environmentProbePassed", { defaultValue: "Environment probe passed" }) : translateInstant("companySettings.environmentProbeFailed", { defaultValue: "Environment probe failed" }),
         body: probe.summary,
         tone: probe.ok ? "success" : "error",
       });
@@ -1674,7 +1694,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
         },
       }));
       pushToast({
-        title: "Environment probe failed",
+        title: translateInstant("companySettings.environmentProbeFailed", { defaultValue: "Environment probe failed" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1689,14 +1709,14 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
     },
     onSuccess: (probe) => {
       pushToast({
-        title: probe.ok ? "Draft probe passed" : "Draft probe failed",
+        title: probe.ok ? translateInstant("companySettings.draftProbePassed", { defaultValue: "Draft probe passed" }) : translateInstant("companySettings.draftProbeFailed", { defaultValue: "Draft probe failed" }),
         body: probe.summary,
         tone: probe.ok ? "success" : "error",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Draft probe failed",
+        title: translateInstant("companySettings.draftProbeFailed", { defaultValue: "Draft probe failed" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -2006,7 +2026,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
   })();
 
   if (!selectedCompanyId) {
-    return <div className="text-sm text-muted-foreground">Select an organization context to manage environment secrets and bindings.</div>;
+    return <div className="text-sm text-muted-foreground">{translateInstant("Select an organization context to manage environment secrets and bindings.", { defaultValue: "Select an organization context to manage environment secrets and bindings." })}</div>;
   }
 
   return (
@@ -2015,10 +2035,10 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <label className="flex flex-wrap items-center gap-3 text-sm font-medium">
-            <span>Default</span>
+            <span>{translateInstant("Default", { defaultValue: "Default" })}</span>
             <span>
               <select
-                aria-label="Default environment"
+                aria-label={translateInstant("agentConfig.defaultEnvironment", { defaultValue: "Default environment" })}
                 className={`min-w-(--sz-12rem) max-w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm font-normal outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm font-normal")}`}
                 value={instanceDefaultEnvironmentId}
                 onChange={(event) =>
@@ -2031,11 +2051,11 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                   // placeholder only renders while no default is stamped yet.
                   instanceDefaultEnvironmentId === "" ? (
                     <option value="" disabled>
-                      Select environment
+                      {translateInstant("Select environment", { defaultValue: "Select environment" })}
                     </option>
                   ) : null
                 ) : (
-                  <option value="">Local</option>
+                  <option value="">{translateInstant("Local", { defaultValue: "Local" })}</option>
                 )}
                 {nonLocalEnvironments.map((environment) => (
                   <option key={environment.id} value={environment.id}>
@@ -2046,18 +2066,18 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
             </span>
           </label>
           <Button size="icon-sm" variant="ghost" asChild>
-            <Link to={`${ENVIRONMENTS_PATH}/new`} aria-label="Add environment" title="Add environment">
+            <Link to={`${ENVIRONMENTS_PATH}/new`} aria-label={translateInstant("companySettings.addEnvironment", { defaultValue: "Add environment" })} title={translateInstant("companySettings.addEnvironment", { defaultValue: "Add environment" })}>
               <Plus className="h-4 w-4" />
             </Link>
           </Button>
         </div>
 
         {environmentsQuery.isLoading || environmentsView.kind === "reconnecting" ? (
-          <QueryPlaceholder label="Loading environments" />
+          <QueryPlaceholder label={translateInstant("companyEnvironments.loading", { defaultValue: "Loading environments" })} />
         ) : environmentsView.kind === "error" ? (
           <QueryErrorState
             error={environmentsQuery.error}
-            action="load environments"
+            action={translateInstant("environment.loadAction", { defaultValue: "load environments" })}
             onRetry={environmentsView.retry}
             retrying={environmentsView.isFetching}
           />
@@ -2077,13 +2097,13 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                       <span>
                         {environment.name}
                         {isPlatformManagedEnvironment(environment) ? null : (
-                          <span className="text-muted-foreground"> · {environment.driver === "ssh" && environment.config.network === "tailscale" ? "ssh via Tailscale" : environment.driver}</span>
+                          <span className="text-muted-foreground"> · {environment.driver === "ssh" && environment.config.network === "tailscale" ? translateInstant("companyEnvironments.sshViaTailscale", { defaultValue: "ssh via Tailscale" }) : environment.driver}</span>
                         )}
                       </span>
                       {isPlatformManagedEnvironment(environment) ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">
                           <Lock className="h-3 w-3" aria-hidden />
-                          Managed by Paperclip
+                          {translateInstant("Managed by Paperclip", { defaultValue: "Managed by Paperclip" })}
                         </span>
                       ) : null}
                       {environment.driver === "sandbox" && environment.config.provider === "azure-foundry" ? (() => {
@@ -2098,8 +2118,8 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                         );
                       })() : null}
                     </div>
-                    {environment.description ? (
-                      <div className="text-xs text-muted-foreground">{environment.description}</div>
+                    {environmentDisplayDescription(environment) ? (
+                      <div className="text-xs text-muted-foreground">{environmentDisplayDescription(environment)}</div>
                     ) : null}
                     {connectionDetail ? (
                       <div className="text-xs text-muted-foreground">{connectionDetail}</div>
@@ -2114,14 +2134,14 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                         disabled={testingEnvironmentId === environment.id}
                       >
                         {testingEnvironmentId === environment.id
-                          ? "Testing..."
+                          ? translateInstant("Testing...", { defaultValue: "Testing..." })
                           : environment.driver === "ssh"
-                            ? "Test connection"
-                            : "Test provider"}
+                            ? translateInstant("companySettings.testConnection", { defaultValue: "Test connection" })
+                            : translateInstant("companySettings.testProvider", { defaultValue: "Test provider" })}
                       </Button>
                     ) : null}
                     <Button size="sm" variant="ghost" asChild>
-                      <Link to={environmentEditPath(environment.id)}>Edit</Link>
+                      <Link to={environmentEditPath(environment.id)}>{translateInstant("Edit", { defaultValue: "Edit" })}</Link>
                     </Button>
                   </div>
                 </div>
@@ -2157,17 +2177,17 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
           />
         ) : (
           <div className="text-sm text-muted-foreground">
-            Loading environment...
+            {translateInstant("companySettings.loadingEnvironment", { defaultValue: "Loading environment..." })}
           </div>
         )
       ) : null}
 
       {isEnvironmentFormPage && mode === "edit" && environments !== undefined && !editingEnvironment ? (
         <div className="space-y-3 text-sm">
-          <div className="font-medium">Environment not found</div>
-          <div className="text-muted-foreground">The environment may have been removed or is not available in this organization.</div>
+          <div className="font-medium">{translateInstant("companySettings.environmentNotFound", { defaultValue: "Environment not found" })}</div>
+          <div className="text-muted-foreground">{translateInstant("The environment may have been removed or is not available in this organization.", { defaultValue: "The environment may have been removed or is not available in this organization." })}</div>
           <Button size="sm" variant="outline" asChild>
-            <Link to={ENVIRONMENTS_PATH}>Back to environments</Link>
+            <Link to={ENVIRONMENTS_PATH}>{translateInstant("companySettings.backToEnvironments", { defaultValue: "Back to environments" })}</Link>
           </Button>
         </div>
       ) : null}
@@ -2180,29 +2200,39 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
               <Button size="sm" variant="ghost" asChild>
                 <Link to={ENVIRONMENTS_PATH}>
                   <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />
-                  Environments
+                  {translateInstant("Environments", { defaultValue: "Environments" })}
                 </Link>
               </Button>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg font-semibold">{editingEnvironment.name}</h1>
+              <h1 className="text-lg font-semibold">
+              {environmentDisplayName(editingEnvironment)}
+            </h1>
               <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                 <Lock className="h-3 w-3" aria-hidden />
-                Managed by Paperclip
+                {translateInstant("Managed by Paperclip", { defaultValue: "Managed by Paperclip" })}
               </span>
             </div>
             <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-              {editingEnvironment.description ?? "Your agent runs on a computer managed by Paperclip."}
+              {environmentDisplayDescription(editingEnvironment) ??
+                translateInstant("companyEnvironments.managedEnvironmentDescription", {
+                  defaultValue: "Your agent runs on a computer managed by Paperclip.",
+                })}
             </p>
             <p className="mt-1 max-w-3xl text-xs text-muted-foreground">
-              This environment is provisioned and maintained for you. You can add environment
-              variables for your agents; its name and configuration are managed by Paperclip.
+              {translateInstant("companyEnvironments.managedEnvironmentConfigDescription", {
+                defaultValue:
+                  "This environment is provisioned and maintained for you. You can add environment variables for your agents; its name and configuration are managed by Paperclip.",
+              })}
             </p>
           </div>
           <div className="py-4">
             <Field
-              label="Environment variables"
-              hint="Injected into runs that resolve through this environment. Use plain values or organization secrets."
+              label={translateInstant("agentConfig.environmentVariables", { defaultValue: "Environment variables" })}
+              hint={translateInstant("companyEnvironments.envVarsHint", {
+                defaultValue:
+                  "Injected into runs that resolve through this environment. Use plain values or organization secrets.",
+              })}
             >
               <EnvironmentVariablesEditor
                 ref={environmentVariablesEditorRef}
@@ -2228,7 +2258,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
               onClick={closeEnvironmentForm}
               disabled={managedEnvironmentEnvVarsMutation.isPending}
             >
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button
               onClick={() => {
@@ -2237,7 +2267,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
               }}
               disabled={managedEnvironmentEnvVarsMutation.isPending}
             >
-              {managedEnvironmentEnvVarsMutation.isPending ? "Saving..." : "Save environment variables"}
+              {managedEnvironmentEnvVarsMutation.isPending ? translateInstant("Saving...", { defaultValue: "Saving..." }) : "Save environment variables"}
             </Button>
           </div>
         </div>
@@ -2253,7 +2283,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
               <Button size="sm" variant="ghost" asChild>
                 <Link to={ENVIRONMENTS_PATH}>
                   <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />
-                  Environments
+                  {translateInstant("Environments", { defaultValue: "Environments" })}
                 </Link>
               </Button>
               {editingEnvironment ? (
@@ -2262,7 +2292,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                   variant="ghost"
                   className="text-muted-foreground hover:text-destructive"
                   aria-label={`Delete ${editingEnvironment.name}`}
-                  title="Delete environment"
+                  title={translateInstant("Delete environment", { defaultValue: "Delete environment" })}
                   data-testid="environment-delete-button"
                   onClick={() => {
                     setReassignEnvironmentTargetId("");
@@ -2273,12 +2303,12 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                 </Button>
               ) : null}
             </div>
-            <h1 className="text-lg font-semibold">{editingEnvironmentId ? "Edit environment" : "Add environment"}</h1>
+            <h1 className="text-lg font-semibold">{editingEnvironmentId ? translateInstant("companySettings.editEnvironment", { defaultValue: "Edit environment" }) : translateInstant("companySettings.addEnvironment", { defaultValue: "Add environment" })}</h1>
           </div>
 
           <div className="py-4">
             <div className="space-y-4">
-              <Field label="Name" hint="Operator-facing name for this execution target.">
+              <Field label={translateInstant("Name", { defaultValue: "Name" })} hint={translateInstant("companySettings.environmentNameHint", { defaultValue: "Operator-facing name for this execution target." })}>
                 <input
                   className={`w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm")}`}
                   type="text"
@@ -2286,7 +2316,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                   onChange={(e) => setEnvironmentForm((current) => ({ ...current, name: e.target.value }))}
                 />
               </Field>
-              <Field label="Description" hint="Optional note about what this machine is for.">
+              <Field label={translateInstant("Description", { defaultValue: "Description" })} hint={translateInstant("companySettings.environmentDescriptionHint", { defaultValue: "Optional note about what this machine is for." })}>
                 <input
                   className={`w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm")}`}
                   type="text"
@@ -2294,7 +2324,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                   onChange={(e) => setEnvironmentForm((current) => ({ ...current, description: e.target.value }))}
                 />
               </Field>
-              <Field label="Driver" hint="Choose where agent tasks run. SSH connects to a machine you own.">
+              <Field label={translateInstant("companySettings.driver", { defaultValue: "Driver" })} hint="Choose where agent tasks run. SSH connects to a machine you own.">
                 <select
                   className={`w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm")}`}
                   value={environmentForm.driver}
@@ -2319,11 +2349,11 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                     }))}
                 >
                   {sandboxCreationEnabled || environmentForm.driver === "sandbox" ? (
-                    <option value="sandbox">Sandbox</option>
+                    <option value="sandbox">{translateInstant("companySettings.sandbox", { defaultValue: "Sandbox" })}</option>
                   ) : null}
                   <option value="ssh">SSH</option>
                   {environmentForm.driver === "local" ? (
-                    <option value="local">Local</option>
+                    <option value="local">{translateInstant("Local", { defaultValue: "Local" })}</option>
                   ) : null}
                 </select>
               </Field>
@@ -2331,17 +2361,17 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
               {environmentForm.driver === "ssh" ? (
                 <div className="grid gap-3 md:grid-cols-2">
                   <div className="md:col-span-2">
-                    {environmentForm.sshNetwork === "tailscale" || hasConnectedTailnet ? <Field label="Network" hint="Choose how Paperclip reaches this SSH server.">
-                      <select aria-label="SSH network" className={`w-full rounded-md border ${uiStyle("border-border", "field-outline")} bg-transparent px-2.5 py-1.5 text-sm`} value={environmentForm.sshNetwork}
+                    {environmentForm.sshNetwork === "tailscale" || hasConnectedTailnet ? <Field label={translateInstant("companyEnvironments.network", { defaultValue: "Network" })} hint={translateInstant("companyEnvironments.networkHint", { defaultValue: "Choose how Paperclip reaches this SSH server." })}>
+                      <select aria-label={translateInstant("companyEnvironments.sshNetworkAria", { defaultValue: "SSH network" })} className={`w-full rounded-md border ${uiStyle("border-border", "field-outline")} bg-transparent px-2.5 py-1.5 text-sm`} value={environmentForm.sshNetwork}
                         onChange={event => setEnvironmentForm(current => ({ ...current, sshNetwork: event.target.value === "tailscale" ? "tailscale" : "direct",
                           tailscaleConnectionId: "", tailscaleDeviceId: "", tailscaleAuthKeySecretId: "", sshHost: "", sshPrivateKey: "", sshPrivateKeySecretId: "", sshKnownHosts: "" }))}>
-                        <option value="direct">Direct connection</option>
+                        <option value="direct">{translateInstant("companyEnvironments.directConnection", { defaultValue: "Direct connection" })}</option>
                         <option value="tailscale">Tailscale</option>
                       </select>
                     </Field> : null}
                     {tailscaleConnections.error ? <p role="alert" className="text-sm text-destructive">{describeError(tailscaleConnections.error, { action: "load Tailscale connections" }).body}</p> : null}
                     {tailscaleConnections.data !== undefined && !hasConnectedTailnet && environmentForm.sshNetwork === "direct" ?
-                      <p className="text-sm text-muted-foreground"><Link className="underline" to="/apps/tailscale">Connect Tailscale Network</Link> to choose machines from your tailnet.</p> : null}
+                      <p className="text-sm text-muted-foreground"><Link className="underline" to="/apps/tailscale">{translateInstant("companyEnvironments.connectTailscaleNetwork", { defaultValue: "Connect Tailscale Network" })}</Link> {translateInstant("companyEnvironments.connectTailscaleSuffix", { defaultValue: "to choose machines from your tailnet." })}</p> : null}
                   </div>
                   {environmentForm.sshNetwork === "tailscale" && selectedCompanyId ? (
                     <div className="md:col-span-2">
@@ -2353,7 +2383,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                         onChange={selection => setEnvironmentForm(current => ({ ...current, tailscaleConnectionId: selection.connectionId, tailscaleDeviceId: selection.deviceId, sshHost: selection.host, sshPrivateKey: "", sshPrivateKeySecretId: "", sshKnownHosts: "" }))} />
                     </div>
                   ) : null}
-                  <Field label="Host" hint={environmentForm.sshNetwork === "tailscale" ? "Tailscale IP address or MagicDNS name of your machine." : "DNS name or IP address for the remote machine."}>
+                  <Field label={translateInstant("companySettings.host", { defaultValue: "Host" })} hint={environmentForm.sshNetwork === "tailscale" ? translateInstant("companyEnvironments.tailscaleHostHint", { defaultValue: "Tailscale IP address or MagicDNS name of your machine." }) : translateInstant("companySettings.hostHint", { defaultValue: "DNS name or IP address for the remote machine." })}>
                     <input
                       className={`w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm")}`}
                       type="text"
@@ -2362,7 +2392,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                       onChange={(e) => setEnvironmentForm((current) => ({ ...current, sshHost: e.target.value }))}
                     />
                   </Field>
-                  <Field label="Port" hint="Defaults to 22.">
+                  <Field label={translateInstant("companySettings.port", { defaultValue: "Port" })} hint={translateInstant("companySettings.portHint", { defaultValue: "Defaults to 22." })}>
                     <input
                       className={`w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm")}`}
                       type="number"
@@ -2372,7 +2402,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                       onChange={(e) => setEnvironmentForm((current) => ({ ...current, sshPort: e.target.value }))}
                     />
                   </Field>
-                  <Field label="Username" hint="SSH username.">
+                  <Field label={translateInstant("companySettings.username", { defaultValue: "Username" })} hint="SSH username.">
                     <input
                       className={`w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm")}`}
                       type="text"
@@ -2387,7 +2417,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                     the platform-managed environment owns; an SSH environment the
                     user configured is outside that contract.
                   */}
-                  <Field label="Remote workspace path" hint="Absolute path that Paperclip will verify during SSH connection tests.">
+                  <Field label={translateInstant("companySettings.remoteWorkspacePath", { defaultValue: "Remote workspace path" })} hint={translateInstant("companySettings.remoteWorkspacePathHint", { defaultValue: "Absolute path that Paperclip will verify during SSH connection tests." })}>
                     <input
                       className={`w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm")}`}
                       type="text"
@@ -2397,7 +2427,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                         setEnvironmentForm((current) => ({ ...current, sshRemoteWorkspacePath: e.target.value }))}
                     />
                   </Field>
-                  <Field label="Private key" hint="Optional PEM private key. Leave blank to rely on the server's SSH agent or default keychain.">
+                  <Field label={translateInstant("companySettings.privateKey", { defaultValue: "Private key" })} hint={translateInstant("companySettings.privateKeyHint", { defaultValue: "Optional PEM private key. Leave blank to rely on the server's SSH agent or default keychain." })}>
                     <div className="space-y-2">
                       <select
                         className={`w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm")}`}
@@ -2409,7 +2439,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                             sshPrivateKey: e.target.value ? "" : current.sshPrivateKey,
                           }))}
                       >
-                        <option value="">No saved secret</option>
+                        <option value="">{translateInstant("companySettings.noSavedSecret", { defaultValue: "No saved secret" })}</option>
                         {(secrets ?? []).map((secret) => (
                           <option key={secret.id} value={secret.id}>{secret.name}</option>
                         ))}
@@ -2422,7 +2452,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                       />
                     </div>
                   </Field>
-                  <Field label="Known hosts" hint="Optional known_hosts block used when strict host key checking is enabled.">
+                  <Field label={translateInstant("Known hosts", { defaultValue: "Known hosts" })} hint={translateInstant("companySettings.knownHostsHint", { defaultValue: "Optional known_hosts block used when strict host key checking is enabled." })}>
                     <textarea
                       className={`h-32 w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-xs font-mono outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-xs font-mono")}`}
                       value={environmentForm.sshKnownHosts}
@@ -2430,11 +2460,11 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                     />
                   </Field>
                   <details className="md:col-span-2">
-                    <summary className="cursor-pointer text-sm font-medium">Advanced</summary>
+                    <summary className="cursor-pointer text-sm font-medium">{translateInstant("Advanced", { defaultValue: "Advanced" })}</summary>
                     <div className="pt-3">
                       <ToggleField
-                        label="Use authentication configured on the remote machine"
-                        hint="Use the remote user's provider login instead of the agent's Paperclip AI account."
+                        label={translateInstant("companyEnvironments.sshUseHostAuth", { defaultValue: "Use authentication configured on the remote machine" })}
+                        hint={translateInstant("companyEnvironments.sshUseHostAuthHint", { defaultValue: "Use the remote user's provider login instead of the agent's Paperclip AI account." })}
                         checked={environmentForm.sshUseHostAuth}
                         onChange={(checked) => setEnvironmentForm((current) => ({ ...current, sshUseHostAuth: checked }))}
                       />
@@ -2442,8 +2472,8 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                   </details>
                   <div className="md:col-span-2">
                     <ToggleField
-                      label="Strict host key checking"
-                      hint="Keep this on unless you deliberately want probe-time host key acceptance disabled."
+                      label={translateInstant("companySettings.strictHostKeyChecking", { defaultValue: "Strict host key checking" })}
+                      hint={translateInstant("companySettings.strictHostKeyCheckingHint", { defaultValue: "Keep this on unless you deliberately want probe-time host key acceptance disabled." })}
                       checked={environmentForm.sshStrictHostKeyChecking}
                       onChange={(checked) =>
                         setEnvironmentForm((current) => ({ ...current, sshStrictHostKeyChecking: checked }))}
@@ -2454,7 +2484,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
 
               {environmentForm.driver === "sandbox" ? (
                 <div className="space-y-3">
-                  <Field label="Provider" hint="Installed run-capable sandbox provider plugins appear here.">
+                  <Field label={translateInstant("Provider", { defaultValue: "Provider" })} hint="Installed run-capable sandbox provider plugins appear here.">
                     <select
                       className={`w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm")}`}
                       value={environmentForm.sandboxProvider}
@@ -2597,11 +2627,11 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                     />
                   ) : (
                     <div className="text-xs text-muted-foreground">
-                      This provider does not declare additional configuration fields.
+                      {translateInstant("This provider does not declare additional configuration fields.", { defaultValue: "This provider does not declare additional configuration fields." })}
                     </div>
                   )}
                   <ToggleField
-                    label="Stream run logs"
+                    label={translateInstant("companyEnvironments.streamLogs", { defaultValue: "Stream run logs" })}
                     hint="Stream the agent CLI's output live while runs execute (recommended). Turn off to deliver output only when the run finishes."
                     checked={environmentForm.sandboxConfig.streamRunLogs !== false}
                     onChange={(checked) =>
@@ -2618,7 +2648,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
               environmentForm.driver === "sandbox" &&
               selectedCompanyId ? (
                 <div className="space-y-2 py-3">
-                  <div className="text-sm font-medium">Custom image</div>
+                  <div className="text-sm font-medium">{translateInstant("companySettings.customImage.title", { defaultValue: "Custom image" })}</div>
                   <div className="text-xs text-muted-foreground">
                     Start a setup sandbox, SSH in to customize the instance, then capture the
                     running machine as a reusable image for future runs.
@@ -2633,8 +2663,11 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
               ) : null}
 
               <Field
-                label="Environment variables"
-                hint="Injected into runs that resolve through this environment. Use plain values or organization secrets."
+                label={translateInstant("agentConfig.environmentVariables", { defaultValue: "Environment variables" })}
+                hint={translateInstant("companyEnvironments.envVarsHint", {
+                defaultValue:
+                  "Injected into runs that resolve through this environment. Use plain values or organization secrets.",
+              })}
               >
                 <EnvironmentVariablesEditor
                   ref={environmentVariablesEditorRef}
@@ -2668,7 +2701,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
               onClick={closeEnvironmentForm}
               disabled={environmentMutation.isPending}
             >
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             {environmentForm.driver !== "local" ? (
               <Button
@@ -2678,9 +2711,9 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                   if (flushed) draftEnvironmentProbeMutation.mutate(flushed);
                 }}
                 disabled={draftEnvironmentProbeMutation.isPending || !environmentFormValid || (environmentForm.driver === "ssh" && environmentForm.sshNetwork === "tailscale")}
-                title={environmentForm.driver === "ssh" && environmentForm.sshNetwork === "tailscale" ? "Save this environment, then test its connection from the list." : undefined}
+                title={environmentForm.driver === "ssh" && environmentForm.sshNetwork === "tailscale" ? translateInstant("companyEnvironments.tailscaleTestHint", { defaultValue: "Save this environment, then test its connection from the list." }) : undefined}
               >
-                {draftEnvironmentProbeMutation.isPending ? "Testing..." : "Test"}
+                {draftEnvironmentProbeMutation.isPending ? translateInstant("Testing...", { defaultValue: "Testing..." }) : translateInstant("Test", { defaultValue: "Test" })}
               </Button>
             ) : null}
             <Button
@@ -2692,11 +2725,11 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
             >
               {environmentMutation.isPending
                 ? editingEnvironmentId
-                  ? "Saving..."
-                  : "Creating..."
+                  ? translateInstant("Saving...", { defaultValue: "Saving..." })
+                  : translateInstant("Creating...", { defaultValue: "Creating..." })
                 : editingEnvironmentId
-                  ? "Save environment"
-                  : "Create environment"}
+                  ? translateInstant("companySettings.saveEnvironment", { defaultValue: "Save environment" })
+                  : translateInstant("companySettings.createEnvironment", { defaultValue: "Create environment" })}
             </Button>
           </div>
 
@@ -2735,7 +2768,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                 </AlertDialogHeader>
                 {reusableLeaseHolderGroups.length > 0 ? (
                   <div className="space-y-1.5" data-testid="environment-delete-lease-holders">
-                    <div className="text-xs font-medium text-muted-foreground">Sandbox leases held by</div>
+                    <div className="text-xs font-medium text-muted-foreground">{translateInstant("Sandbox leases held by", { defaultValue: "Sandbox leases held by" })}</div>
                     <ul className="space-y-1">
                       {reusableLeaseHolderGroups.map((group) => (
                         <li key={group.workspaceId ?? group.label} className="text-sm">
@@ -2769,10 +2802,10 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                     {agentsUsingEnvironment.length > 0 ? (
                       <label className="block space-y-1.5 text-sm">
                         <span className="font-medium">
-                          Reassign {agentsUsingEnvironment.length === 1 ? "agent" : "agents"} to
+                          Reassign {agentsUsingEnvironment.length === 1 ? translateInstant("agent", { defaultValue: "agent" }) : translateInstant("agents", { defaultValue: "agents" })} to
                         </span>
                         <select
-                          aria-label="Reassign agents to environment"
+                          aria-label={translateInstant("Reassign agents to environment", { defaultValue: "Reassign agents to environment" })}
                           data-testid="environment-delete-reassign-select"
                           className={`w-full rounded-md border ${uiStyle("border-border bg-transparent px-2.5 py-1.5 text-sm font-normal outline-none", "field-outline bg-transparent px-2.5 py-1.5 text-sm font-normal")}`}
                           value={reassignEnvironmentTargetId}
@@ -2781,7 +2814,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                           <option value="">
                             Default: {instanceDefaultEnvironment
                               ? `${instanceDefaultEnvironment.name} · ${instanceDefaultEnvironment.driver}`
-                              : "Local"}
+                              : translateInstant("Local", { defaultValue: "Local" })}
                           </option>
                           {reassignTargetEnvironments.map((environment) => (
                             <option key={environment.id} value={environment.id}>
@@ -2804,7 +2837,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                   </div>
                 ) : null}
                 <AlertDialogFooter>
-                  <AlertDialogCancel disabled={deleteEnvironmentMutation.isPending}>Cancel</AlertDialogCancel>
+                  <AlertDialogCancel disabled={deleteEnvironmentMutation.isPending}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
                   <AlertDialogAction
                     className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     data-testid="environment-delete-confirm"
@@ -2825,10 +2858,10 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                     }}
                   >
                     {deleteEnvironmentMutation.isPending
-                      ? "Deleting..."
+                      ? translateInstant("Deleting...", { defaultValue: "Deleting..." })
                       : reusableLeaseOnlyBlock && deleteBlastRadius
                         ? `Destroy ${deleteBlastRadius.reusableSandboxLeaseCount === 1 ? "1 sandbox" : `${deleteBlastRadius.reusableSandboxLeaseCount} sandboxes`} and delete`
-                        : "Delete environment"}
+                        : translateInstant("Delete environment", { defaultValue: "Delete environment" })}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

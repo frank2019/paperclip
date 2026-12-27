@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { PrimaryAgentIndicator } from "@/components/primary-agent/PrimaryAgentPresentation";
 import { AgentBulkRoster } from "@/components/agents/AgentBulkRoster";
@@ -136,7 +137,7 @@ function describeEnvironment(
 
 function describeMissingEnvironment(environmentId: string): EnvironmentDescriptor {
   return {
-    label: "Unknown environment",
+    label: translateInstant("agents.env.unknown", { defaultValue: "Unknown environment" }),
     detail: environmentId.slice(0, 8),
     title: `Unknown environment - ${environmentId}`,
   };
@@ -282,8 +283,8 @@ export function Agents() {
   }, [agents, environmentsById, environmentCapabilities, instanceDefaultEnvironmentId, instanceDefaultEnvironmentStatus]);
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Agents" }]);
-  }, [setBreadcrumbs]);
+    setBreadcrumbs([{ label: translateInstant("Agents", { defaultValue: "Agents" }) }]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   useEffect(() => {
     if (requestedTab !== "all") {
@@ -292,7 +293,7 @@ export function Agents() {
   }, [navigate, requestedTab]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Bot} message="Select a company to view agents." />;
+    return <EmptyState icon={Bot} message={translateInstant("Select a company to view agents.", { defaultValue: "Select a company to view agents." })} />;
   }
 
   const environmentsLoading = environments === undefined && environmentsQuery.isLoading;
@@ -352,7 +353,7 @@ export function Agents() {
               variant="outline"
               onClick={() => setConfigureState(builtInState)}
             >
-              Set up
+              {translateInstant("Set up", { defaultValue: "Set up" })}
             </Button>
           </span>
         )}
@@ -375,7 +376,7 @@ export function Agents() {
         to={agentUrl(agent)}
         className="agent-roster-identity group py-3"
         leading={hasInvalidOrgChain ? (
-          <AlertTriangle className={uiStyle("h-3.5 w-3.5 text-amber-500", "h-3.5 w-3.5 text-warning")} aria-label="Invalid reporting chain" />
+          <AlertTriangle className={uiStyle("h-3.5 w-3.5 text-amber-500", "h-3.5 w-3.5 text-warning")} aria-label={translateInstant("agentDetail.invalidReportingChain", { defaultValue: "Invalid reporting chain" })} />
         ) : (
           <AgentAvatar agent={agent} size={32} />
         )}
@@ -386,7 +387,7 @@ export function Agents() {
             {showEnvironmentColumn && <span className="text-xs text-muted-foreground" title={resolveRenderedEnvironment(agent.id).title}>
               {resolveRenderedEnvironment(agent.id).label} · {resolveRenderedEnvironment(agent.id).detail}
             </span>}
-            {agent.lastHeartbeatAt && <span className="text-xs text-muted-foreground" title="Last heartbeat">{relativeTime(agent.lastHeartbeatAt)}</span>}
+            {agent.lastHeartbeatAt && <span className="text-xs text-muted-foreground" title={translateInstant("agents.lastHeartbeat", { defaultValue: "Last heartbeat" })}>{relativeTime(agent.lastHeartbeatAt)}</span>}
           </div>
         )}
       />
@@ -412,15 +413,15 @@ export function Agents() {
         <div className="flex items-center gap-2">
           {/* View toggle */}
           {!forceListView && (
-            <div className="flex items-center border border-border" role="group" aria-label="View mode">
+            <div className="flex items-center border border-border" role="group" aria-label={translateInstant("View mode", { defaultValue: "View mode" })}>
               <button
                 className={cn(
                   "p-1.5 transition-colors",
                   effectiveView === "list" ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent/50"
                 )}
                 onClick={() => setView("list")}
-                title="List view"
-                aria-label="List view"
+                title={translateInstant("List view", { defaultValue: "List view" })}
+                aria-label={translateInstant("List view", { defaultValue: "List view" })}
                 aria-pressed={effectiveView === "list"}
               >
                 <List className="h-3.5 w-3.5" />
@@ -431,8 +432,8 @@ export function Agents() {
                   effectiveView === "org" ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent/50"
                 )}
                 onClick={() => setView("org")}
-                title="Org chart view"
-                aria-label="Org chart view"
+                title={translateInstant("agents.orgChartView", { defaultValue: "Org chart view" })}
+                aria-label={translateInstant("agents.orgChartView", { defaultValue: "Org chart view" })}
                 aria-pressed={effectiveView === "org"}
               >
                 <GitBranch className="h-3.5 w-3.5" />
@@ -441,7 +442,7 @@ export function Agents() {
           )}
           <Button size="sm" variant="outline" onClick={openNewAgent}>
             <Plus className="h-3.5 w-3.5 mr-1.5" />
-            New Agent
+            {translateInstant("New Agent", { defaultValue: "New Agent" })}
           </Button>
         </div>
       </div>
@@ -451,8 +452,8 @@ export function Agents() {
       {agents && agents.length === 0 && (
         <EmptyState
           icon={Bot}
-          message="Create your first agent to get started."
-          action="New Agent"
+          message={translateInstant("Create your first agent to get started.", { defaultValue: "Create your first agent to get started." })}
+          action={translateInstant("New Agent", { defaultValue: "New Agent" })}
           onAction={openNewAgent}
         />
       )}
@@ -494,7 +495,7 @@ export function Agents() {
 
       {effectiveView === "org" && orgTree && orgTree.length === 0 && (
         <p className="text-sm text-muted-foreground text-center py-8">
-          No organizational hierarchy defined.
+          {translateInstant("No organizational hierarchy defined.", { defaultValue: "No organizational hierarchy defined." })}
         </p>
       )}
       {effectiveView === "org" && orgTreeView.kind === "error" && (
@@ -554,7 +555,7 @@ function OrgTreeNode({
         className="group flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-accent/50 transition-colors w-full text-left no-underline text-inherit"
       >
         {hasInvalidOrgChain ? (
-          <AlertTriangle className={uiStyle("h-3.5 w-3.5 shrink-0 text-amber-500", "h-3.5 w-3.5 shrink-0 text-warning")} aria-label="Invalid reporting chain" />
+          <AlertTriangle className={uiStyle("h-3.5 w-3.5 shrink-0 text-amber-500", "h-3.5 w-3.5 shrink-0 text-warning")} aria-label={translateInstant("agentDetail.invalidReportingChain", { defaultValue: "Invalid reporting chain" })} />
         ) : (
           <AgentAvatar agent={agent ?? node} size={24} />
         )}
@@ -580,7 +581,7 @@ function OrgTreeNode({
                   }}
                 >
                   <Button size="xs" variant="outline" onClick={() => onConfigureBuiltIn(builtInState)}>
-                    Set up
+                    {translateInstant("Set up", { defaultValue: "Set up" })}
                   </Button>
                 </span>
               )}

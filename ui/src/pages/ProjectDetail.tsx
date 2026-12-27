@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { useShowAgentCreatedTasks } from "../hooks/useShowAgentCreatedTasks";
 import { usePageContentReady } from "../hooks/usePageContentReady";
@@ -121,17 +122,17 @@ function ProjectTilePicker({
         <button
           type="button"
           className="shrink-0 rounded-lg cursor-pointer hover:ring-2 hover:ring-foreground/20 transition-(--tp-box-shadow)"
-          aria-label="Change project icon and color"
+          aria-label={translateInstant("projectDetail.changeIconAndColor", { defaultValue: "Change project icon and color" })}
         >
           <ProjectTile color={color} icon={icon} size="md" />
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-72 p-3" align="start">
         {/* Icon search + grid */}
-        <p className="text-xs font-medium text-muted-foreground mb-2">Icon</p>
+        <p className="text-xs font-medium text-muted-foreground mb-2">{translateInstant("Icon", { defaultValue: "Icon" })}</p>
         <Input
           aria-label={uiRefresh ? "Search icons" : undefined}
-          placeholder="Search icons..."
+          placeholder={translateInstant("agentIconPicker.searchPlaceholder", { defaultValue: "Search icons..." })}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="mb-2 h-8 text-sm"
@@ -154,13 +155,13 @@ function ProjectTilePicker({
             </button>
           ))}
           {filteredIcons.length === 0 && (
-            <p className={`${uiStyle("col-span-7", "col-span-full")} text-xs text-muted-foreground text-center py-2`}>No icons match</p>
+            <p className={`${uiStyle("col-span-7", "col-span-full")} text-xs text-muted-foreground text-center py-2`}>{translateInstant("agentIconPicker.noIconsMatch", { defaultValue: "No icons match" })}</p>
           )}
         </div>
 
         {/* Color swatches */}
         <div className="mt-3 border-t border-border pt-3">
-          <p className="text-xs font-medium text-muted-foreground mb-2">Color</p>
+          <p className="text-xs font-medium text-muted-foreground mb-2">{translateInstant("common.color", { defaultValue: "Color" })}</p>
           <div className="grid grid-cols-5 gap-1.5">
             {[null, ...PROJECT_COLORS].map((swatch) => (
               <ColorSwatch
@@ -169,8 +170,8 @@ function ProjectTilePicker({
                 color={swatch}
                 selected={swatch === color}
                 onSelect={() => onSelectColor(swatch)}
-                label={swatch ? `Select color ${swatch}` : "Reset to neutral gray"}
-                title={swatch ? undefined : "Neutral (default)"}
+                label={swatch ? `Select color ${swatch}` : translateInstant("projectDetail.resetToNeutralGray", { defaultValue: "Reset to neutral gray" })}
+                title={swatch ? undefined : translateInstant("projectDetail.neutralDefault", { defaultValue: "Neutral (default)" })}
               >
                 {!swatch && <ProjectTile color={null} size="sm" />}
               </ColorSwatch>
@@ -486,7 +487,7 @@ export function ProjectDetail() {
       projectsApi.update(projectLookupRef, data, resolvedCompanyId ?? lookupCompanyId),
     onSuccess: (updated, data) => {
       const notice = configurationWarningMessages(updated);
-      if (notice) pushToast({ title: "Project saved", body: notice, tone: "warn" });
+      if (notice) pushToast({ title: translateInstant("Project saved", { defaultValue: "Project saved" }), body: notice, tone: "warn" });
       invalidateProject(updated);
       if (data.visibility !== undefined) queryClient.invalidateQueries({ queryKey: ["issues"] });
     },
@@ -511,7 +512,7 @@ export function ProjectDetail() {
     },
     onError: (_, archived) => {
       pushToast({
-        title: archived ? "Failed to archive project" : "Failed to unarchive project",
+        title: archived ? translateInstant("Failed to archive project", { defaultValue: "Failed to archive project" }) : translateInstant("Failed to unarchive project", { defaultValue: "Failed to unarchive project" }),
         tone: "error",
       });
     },
@@ -553,10 +554,10 @@ export function ProjectDetail() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Projects", href: "/projects" },
-      { label: project?.name ?? routeProjectRef ?? "Project" },
+      { label: translateInstant("Projects", { defaultValue: "Projects" }), href: "/projects" },
+      { label: project?.name ?? routeProjectRef ?? translateInstant("Project", { defaultValue: "Project" }) },
     ]);
-  }, [setBreadcrumbs, project, routeProjectRef]);
+  }, [setBreadcrumbs, project, routeProjectRef, getLocaleRevision()]);
 
   useEffect(() => {
     if (!project) return;
@@ -639,7 +640,7 @@ export function ProjectDetail() {
     try {
       const updated = await projectsApi.update(projectLookupRef, data, resolvedCompanyId ?? lookupCompanyId);
       const notice = configurationWarningMessages(updated);
-      if (notice) pushToast({ title: "Project saved", body: notice, tone: "warn" });
+      if (notice) pushToast({ title: translateInstant("Project saved", { defaultValue: "Project saved" }), body: notice, tone: "warn" });
       invalidateProject(updated);
       if (data.visibility !== undefined) queryClient.invalidateQueries({ queryKey: ["issues"] });
       if (fieldSaveRequestIds.current[field] !== requestId) return;
@@ -651,7 +652,7 @@ export function ProjectDetail() {
       scheduleFieldReset(field, 3000);
       throw error;
     }
-  }, [invalidateProject, lookupCompanyId, projectLookupRef, pushToast, queryClient, resolvedCompanyId, scheduleFieldReset, setFieldState]);
+  }, [invalidateProject, lookupCompanyId, projectLookupRef, pushToast, queryClient, resolvedCompanyId, scheduleFieldReset, setFieldState, getLocaleRevision()]);
 
   const projectBudgetSummary = useMemo(() => {
     const matched = budgetOverview?.policies.find(
@@ -785,7 +786,7 @@ export function ProjectDetail() {
       {showLeftProjectNotice ? (
         <div className={`flex flex-wrap items-center gap-3 border ${uiStyle("border-yellow-300/35 bg-yellow-300/10 px-3 py-2 text-sm text-yellow-900 dark:text-yellow-100", "border-warning/30 bg-warning-surface px-3 py-2 text-sm text-warning")}`}>
           <p className="min-w-0 flex-1">
-            You left this project. It no longer appears in your sidebar.
+            {translateInstant("projectDetail.leftProject", { defaultValue: "You left this project. It no longer appears in your sidebar." })}
           </p>
           <MembershipAction
             compact
@@ -809,7 +810,7 @@ export function ProjectDetail() {
           <button
             type="button"
             className={uiStyle("h-6 w-6 shrink-0 text-yellow-900/70 hover:text-yellow-900 dark:text-yellow-100/70 dark:hover:text-yellow-100", "h-6 w-6 shrink-0 text-warning hover:text-foreground")}
-            aria-label="Dismiss project membership notice"
+            aria-label={translateInstant("projectDetail.dismissMembershipNotice", { defaultValue: "Dismiss project membership notice" })}
             onClick={() => setDismissedLeftProjectIds((current) => new Set(current).add(project.id))}
           >
             ×
@@ -835,7 +836,7 @@ export function ProjectDetail() {
           {project.pauseReason === "budget" ? (
             <div className={`inline-flex items-center gap-2 rounded-full border ${uiStyle("border-red-500/30 bg-red-500/10 px-3 py-1 text-(length:--text-micro) font-medium uppercase tracking-(--tracking-caps) text-red-800 dark:text-red-200", "border-destructive/30 bg-danger-surface px-3 py-1 text-(length:--text-micro) font-medium uppercase tracking-(--tracking-caps) text-destructive")}`}>
               <span className={uiStyle("h-2 w-2 rounded-full bg-red-400", "h-2 w-2 rounded-full bg-destructive")} />
-              Paused by budget hard stop
+              {translateInstant("Paused by budget hard stop", { defaultValue: "Paused by budget hard stop" })}
             </div>
           ) : null}
           {project.managedByPlugin ? (
@@ -881,11 +882,11 @@ export function ProjectDetail() {
       <Tabs value={activeTab ?? "list"} onValueChange={(value) => handleTabChange(value as ProjectTab)}>
         <PageTabBar
           items={[
-            { value: "list", label: "Tasks" },
-            ...(project.managedByPlugin ? [{ value: "plugin-operations", label: "Plugin operations" }] : []),
-            ...(showWorkspacesTab ? [{ value: "workspaces", label: "Workspaces" }] : []),
-            { value: "configuration", label: "Configuration" },
-            { value: "budget", label: "Budget" },
+            { value: "list", label: translateInstant("Tasks", { defaultValue: "Tasks" }) },
+            ...(project.managedByPlugin ? [{ value: "plugin-operations", label: translateInstant("Plugin operations", { defaultValue: "Plugin operations" }) }] : []),
+            ...(showWorkspacesTab ? [{ value: "workspaces", label: translateInstant("Workspaces", { defaultValue: "Workspaces" }) }] : []),
+            { value: "configuration", label: translateInstant("Configuration", { defaultValue: "Configuration" }) },
+            { value: "budget", label: translateInstant("Budget", { defaultValue: "Budget" }) },
             ...pluginTabItems.map((item) => ({ value: item.value, label: item.label })),
           ]}
           align="start"
@@ -925,7 +926,7 @@ export function ProjectDetail() {
             />
           )
         ) : (
-          <p className="text-sm text-muted-foreground">Loading workspaces...</p>
+          <p className="text-sm text-muted-foreground">{translateInstant("Loading workspaces...", { defaultValue: "Loading workspaces..." })}</p>
         )
       ) : null}
 

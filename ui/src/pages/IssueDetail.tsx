@@ -1,3 +1,4 @@
+import { translateInstant, useUiLocale, getLocaleRevision } from "@/i18n";
 import { bindTaskViewport } from "@/hooks/task-viewport";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { createUuid } from "@/lib/uuid";
@@ -863,18 +864,18 @@ function ActorIdentity({
     const agent = agentMap.get(id);
     return <AgentIdentity agent={agent ?? { id, name: id.slice(0, 8) }} size="sm" />;
   }
-  if (evt.actorType === "system") return <Identity name="System" size="sm" />;
+  if (evt.actorType === "system") return <Identity name={translateInstant("System", { defaultValue: "System" })} size="sm" />;
   if (evt.actorType === "user") {
     const profile = userProfileMap?.get(id);
     return (
       <Identity
-        name={profile?.label ?? "User"}
+        name={profile?.label ?? translateInstant("User", { defaultValue: "User" })}
         avatarUrl={profile?.image}
         size="sm"
       />
     );
   }
-  return <Identity name={id || "Unknown"} size="sm" />;
+  return <Identity name={id || translateInstant("Unknown", { defaultValue: "Unknown" })} size="sm" />;
 }
 
 export type AttributionActor = {
@@ -901,9 +902,18 @@ function AttributionAvatar({
   actor: AttributionActor;
   via?: string | null;
 }) {
+  const localizedLabel = translateInstant(
+    label === "Assignee" ? "issueDetail.attribution.assignee" : "issueDetail.attribution.originating",
+    { defaultValue: label },
+  );
   const accessibleLabel = via
-    ? `${label}: ${actor.name} · via ${via}`
-    : `${label}: ${actor.name}`;
+    ? translateInstant("issueDetail.attribution.accessibleVia", {
+        label: localizedLabel,
+        name: actor.name,
+        via,
+        defaultValue: `${label}: ${actor.name} · via ${via}`,
+      })
+    : `${localizedLabel}: ${actor.name}`;
   const testIdLabel = label.toLowerCase();
 
   return (
@@ -941,14 +951,14 @@ function AttributionAvatar({
           )}
           <div className="min-w-0">
             <div className="text-(length:--text-nano) font-medium uppercase leading-none text-background/70">
-              {label}
+              {localizedLabel}
             </div>
             <div className="max-w-48 truncate text-xs font-medium leading-4 text-background">
               {actor.name}
             </div>
             {via ? (
               <div className="max-w-48 truncate text-(length:--text-nano) leading-3 text-background/60">
-                via {via}
+                {translateInstant("via", { defaultValue: "via" })} {via}
               </div>
             ) : null}
           </div>
@@ -988,7 +998,7 @@ function IssueAttributionByline({
           name:
             formatUserLabel(issue.assigneeUserId, userLabelMap) ??
             userProfileMap.get(issue.assigneeUserId)?.label ??
-            "User",
+            translateInstant("User", { defaultValue: "User" }),
           avatarUrl: userProfileMap.get(issue.assigneeUserId)?.image ?? null,
         }
       : null;
@@ -1009,7 +1019,7 @@ function IssueAttributionByline({
           name:
             formatUserLabel(originatingActor.id, userLabelMap) ??
             userProfileMap.get(originatingActor.id)?.label ??
-            "User",
+            translateInstant("User", { defaultValue: "User" }),
           avatarUrl: userProfileMap.get(originatingActor.id)?.image ?? null,
         }
     : null;
@@ -1020,9 +1030,9 @@ function IssueAttributionByline({
       : null;
   if (!assignee && !originator) return null;
 
-  const assigneeAvatar = assignee && <AttributionAvatar label="Assignee" actor={assignee} />;
+  const assigneeAvatar = assignee && <AttributionAvatar label={"Assignee"} actor={assignee} />;
   const originatorAvatar = originator && (
-    <AttributionAvatar label="Originating" actor={originator} via={originatorVia} />
+    <AttributionAvatar label={"Originating"} actor={originator} via={originatorVia} />
   );
   const userFirst = uiRefresh && assignee?.kind === "agent" && originator?.kind === "user";
 
@@ -1030,7 +1040,7 @@ function IssueAttributionByline({
     <TooltipProvider>
       <AvatarGroup
         className="-space-x-1.5"
-        aria-label="Task people"
+        aria-label={translateInstant("issueDetail.attribution.taskPeople", { defaultValue: "Task people" })}
         data-testid="issue-attribution-avatar-stack"
       >
         {userFirst ? originatorAvatar : assigneeAvatar}
@@ -1107,7 +1117,7 @@ function TaskLiveBadge({ motionSafe }: { motionSafe: boolean }) {
         <span className={`${motionSafe ? "motion-safe:animate-pulse" : "animate-pulse"} absolute inline-flex h-full w-full rounded-full ${uiStyle("bg-blue-400", "bg-interactive")} opacity-75`} />
         <span className={`relative inline-flex rounded-full h-1.5 w-1.5 ${uiStyle("bg-blue-500", "bg-interactive")}`} />
       </span>
-      Live
+      {translateInstant("Live", { defaultValue: "Live" })}
     </Badge>
   );
 }
@@ -1167,13 +1177,13 @@ export function IssueDetailLoadingState({
   if (titleEditor) {
     return <div className="max-w-3xl space-y-6">
       <div data-testid="issue-detail-header">{titleEditor}</div>
-      <div role="status" aria-label="Loading conversation" className="flex items-center justify-center">
+      <div role="status" aria-label={translateInstant("Loading conversation", { defaultValue: "Loading conversation" })} className="flex items-center justify-center">
         <Skeleton aria-hidden="true" className="h-4 w-24" />
       </div>
     </div>;
   }
   if (!loaded) {
-    return <div data-testid="task-detail-presentation-loading" role="status" aria-label="Loading conversation" className="flex h-full min-h-0 w-full flex-1 items-center justify-center">
+    return <div data-testid="task-detail-presentation-loading" role="status" aria-label={translateInstant("Loading conversation", { defaultValue: "Loading conversation" })} className="flex h-full min-h-0 w-full flex-1 items-center justify-center">
       <Skeleton aria-hidden="true" className="h-4 w-24" />
     </div>;
   }
@@ -1207,10 +1217,10 @@ export function IssueDetailLoadingState({
                 <Badge
                   variant="outline"
                   className={uiStyle("border-violet-500/30 bg-violet-500/10 text-(length:--text-nano) text-violet-600 dark:text-violet-400", "border-review/30 bg-review-surface text-(length:--text-nano) text-review")}
-                  title={`Routine execution from routine ${headerSeed.originId}`}
+                  title={translateInstant("issueDetail.routineExecutionTitle", { routine: headerSeed.originId, defaultValue: `Routine execution from routine ${headerSeed.originId}` })}
                 >
                   <Repeat className="h-3 w-3" />
-                  Routine
+                  {translateInstant("Routine", { defaultValue: "Routine" })}
                 </Badge>
               ) : null}
               {/* Seeded header — same anatomy as the resolved one below, so the
@@ -1225,7 +1235,7 @@ export function IssueDetailLoadingState({
               ) : (
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground opacity-50 px-1 -mx-1 py-0.5">
                   <ProjectTile size="xs" />
-                  No project
+                  {translateInstant("No project", { defaultValue: "No project" })}
                 </span>
               )}
             </>
@@ -1313,7 +1323,7 @@ function InboxMobileToolbar({
             navigate(backHref);
           }
         }}
-        aria-label="Back to inbox"
+        aria-label={translateInstant("Back to inbox", { defaultValue: "Back to inbox" })}
       >
         <ArrowLeft className="h-5 w-5" />
       </Button>
@@ -1325,7 +1335,7 @@ function InboxMobileToolbar({
             size="icon-sm"
             onClick={onArchive}
             disabled={archivePending}
-            aria-label="Archive from inbox"
+            aria-label={translateInstant("Archive from inbox", { defaultValue: "Archive from inbox" })}
           >
             <Archive className="h-5 w-5" />
           </Button>
@@ -1333,7 +1343,7 @@ function InboxMobileToolbar({
 
         <Popover open={menuOpen} onOpenChange={setMenuOpen}>
           <PopoverTrigger asChild>
-            <Button variant="ghost" size="icon-sm" aria-label="More actions">
+            <Button variant="ghost" size="icon-sm" aria-label={translateInstant("More actions", { defaultValue: "More actions" })}>
               <MoreVertical className="h-5 w-5" />
             </Button>
           </PopoverTrigger>
@@ -1346,7 +1356,7 @@ function InboxMobileToolbar({
               }}
             >
               <Copy className="h-3 w-3" />
-              Copy as markdown
+              {translateInstant("Copy as markdown", { defaultValue: "Copy as markdown" })}
             </button>
             <button
               className="flex items-center gap-2 w-full px-2 py-1.5 text-xs rounded hover:bg-accent/50"
@@ -1356,7 +1366,7 @@ function InboxMobileToolbar({
               }}
             >
               <SlidersHorizontal className="h-3 w-3" />
-              Properties
+              {translateInstant("Properties", { defaultValue: "Properties" })}
             </button>
             {issueIdProp && (
               <button
@@ -1367,7 +1377,7 @@ function InboxMobileToolbar({
                 }}
               >
                 <EyeOff className="h-3 w-3" />
-                Hide this task
+                {translateInstant("issueDetail.hideTask", { defaultValue: "Hide this task" })}
               </button>
             )}
           </PopoverContent>
@@ -1684,6 +1694,7 @@ const IssueDetailChatTab = memo(function IssueDetailChatTab({
   tryAgainNoLiveExecutionPathPending,
   externalReferences,
 }: IssueDetailChatTabProps) {
+  useUiLocale();
   const welcome = useContext(OnboardingWelcomeContext);
   const welcomeChoice = welcome ? interactions.find(isOnboardingWelcomeChoice) : undefined;
   const firstUserComment = welcome ? comments.find(comment =>
@@ -3331,18 +3342,18 @@ function IssueDetailActivityTab({
       {shouldShowCostSummary && (
         <div className="mb-3 px-3 py-2 rounded-lg border border-border">
           <div className="text-sm font-medium text-muted-foreground mb-1">
-            Cost Summary
+            {translateInstant("Cost Summary", { defaultValue: "Cost Summary" })}
           </div>
           {!issueCostSummary.hasCost &&
           !issueCostSummary.hasTokens &&
           !hasIssueTreeCost ? (
             <div className="text-xs text-muted-foreground">
-              No cost data yet.
+              {translateInstant("No cost data yet.", { defaultValue: "No cost data yet." })}
             </div>
           ) : (
             <div className="space-y-1 text-xs text-muted-foreground tabular-nums">
               <div className="flex flex-wrap gap-3">
-                <span className="font-medium text-foreground">This task</span>
+                <span className="font-medium text-foreground">{translateInstant("issueDetail.thisTask", { defaultValue: "This task" })}</span>
                 {issueCostSummary.hasCost ? (
                   <span className="font-medium text-foreground">
                     ${issueCostSummary.cost.toFixed(4)}
@@ -3350,28 +3361,45 @@ function IssueDetailActivityTab({
                 ) : null}
                 {issueCostSummary.hasTokens ? (
                   <span>
-                    Tokens {formatTokens(issueCostSummary.totalTokens)}
+                    {translateInstant("issueDetail.cost.tokens", {
+                      count: formatTokens(issueCostSummary.totalTokens),
+                      defaultValue: `Tokens ${formatTokens(issueCostSummary.totalTokens)}`,
+                    })}
                     {issueCostSummary.cached > 0
-                      ? ` (in ${formatTokens(issueCostSummary.input)}, out ${formatTokens(issueCostSummary.output)}, cached ${formatTokens(issueCostSummary.cached)})`
-                      : ` (in ${formatTokens(issueCostSummary.input)}, out ${formatTokens(issueCostSummary.output)})`}
+                      ? translateInstant("issueDetail.cost.tokenBreakdownWithCached", {
+                          input: formatTokens(issueCostSummary.input),
+                          output: formatTokens(issueCostSummary.output),
+                          cached: formatTokens(issueCostSummary.cached),
+                          defaultValue: ` (in ${formatTokens(issueCostSummary.input)}, out ${formatTokens(issueCostSummary.output)}, cached ${formatTokens(issueCostSummary.cached)})`,
+                        })
+                      : translateInstant("issueDetail.cost.tokenBreakdown", {
+                          input: formatTokens(issueCostSummary.input),
+                          output: formatTokens(issueCostSummary.output),
+                          defaultValue: ` (in ${formatTokens(issueCostSummary.input)}, out ${formatTokens(issueCostSummary.output)})`,
+                        })}
                   </span>
                 ) : null}
                 {issueCostSummary.hasRuntime ? (
                   <span>
-                    Runtime {formatDurationMs(issueCostSummary.runtimeMs)}
-                    {` (${issueCostSummary.runCount} run${issueCostSummary.runCount === 1 ? "" : "s"})`}
+                    {translateInstant("issueDetail.cost.runtime", {
+                      duration: formatDurationMs(issueCostSummary.runtimeMs),
+                      defaultValue: `Runtime ${formatDurationMs(issueCostSummary.runtimeMs)}`,
+                    })}
+                    {` ${issueCostSummary.runCount === 1
+                      ? translateInstant("issueDetail.cost.runsOne", { count: issueCostSummary.runCount, defaultValue: "{{count}} run" })
+                      : translateInstant("issueDetail.cost.runsOther", { count: issueCostSummary.runCount, defaultValue: "{{count}} runs" })}`}
                   </span>
                 ) : null}
                 {!issueCostSummary.hasCost &&
                 !issueCostSummary.hasTokens &&
                 !issueCostSummary.hasRuntime ? (
-                  <span>No direct cost data.</span>
+                  <span>{translateInstant("No direct cost data.", { defaultValue: "No direct cost data." })}</span>
                 ) : null}
               </div>
               {hasIssueTreeCost && issueTreeCostSummary ? (
                 <div className="flex flex-wrap gap-3">
                   <span className="font-medium text-foreground">
-                    Including sub-tasks{" "}
+                    {translateInstant("issueDetail.cost.includingSubtasks", { defaultValue: "Including sub-tasks" })}{" "}
                     {(issueTreeCostSummary.costCents / 100).toLocaleString(
                       undefined,
                       {
@@ -3383,20 +3411,38 @@ function IssueDetailActivityTab({
                     )}
                   </span>
                   <span>
-                    Tokens {formatTokens(issueTreeCostTokens)}
+                    {translateInstant("issueDetail.cost.tokens", {
+                      count: formatTokens(issueTreeCostTokens),
+                      defaultValue: `Tokens ${formatTokens(issueTreeCostTokens)}`,
+                    })}
                     {issueTreeCostSummary.cachedInputTokens > 0
-                      ? ` (in ${formatTokens(issueTreeCostSummary.inputTokens)}, out ${formatTokens(issueTreeCostSummary.outputTokens)}, cached ${formatTokens(issueTreeCostSummary.cachedInputTokens)})`
-                      : ` (in ${formatTokens(issueTreeCostSummary.inputTokens)}, out ${formatTokens(issueTreeCostSummary.outputTokens)})`}
+                      ? translateInstant("issueDetail.cost.tokenBreakdownWithCached", {
+                          input: formatTokens(issueTreeCostSummary.inputTokens),
+                          output: formatTokens(issueTreeCostSummary.outputTokens),
+                          cached: formatTokens(issueTreeCostSummary.cachedInputTokens),
+                          defaultValue: ` (in ${formatTokens(issueTreeCostSummary.inputTokens)}, out ${formatTokens(issueTreeCostSummary.outputTokens)}, cached ${formatTokens(issueTreeCostSummary.cachedInputTokens)})`,
+                        })
+                      : translateInstant("issueDetail.cost.tokenBreakdown", {
+                          input: formatTokens(issueTreeCostSummary.inputTokens),
+                          output: formatTokens(issueTreeCostSummary.outputTokens),
+                          defaultValue: ` (in ${formatTokens(issueTreeCostSummary.inputTokens)}, out ${formatTokens(issueTreeCostSummary.outputTokens)})`,
+                        })}
                   </span>
                   {issueTreeCostSummary.runCount > 0 ? (
                     <span>
-                      Runtime {formatDurationMs(issueTreeCostSummary.runtimeMs)}
-                      {` (${issueTreeCostSummary.runCount} run${issueTreeCostSummary.runCount === 1 ? "" : "s"})`}
+                      {translateInstant("issueDetail.cost.runtime", {
+                        duration: formatDurationMs(issueTreeCostSummary.runtimeMs),
+                        defaultValue: `Runtime ${formatDurationMs(issueTreeCostSummary.runtimeMs)}`,
+                      })}
+                      {` ${issueTreeCostSummary.runCount === 1
+                        ? translateInstant("issueDetail.cost.runsOne", { count: issueTreeCostSummary.runCount, defaultValue: "{{count}} run" })
+                        : translateInstant("issueDetail.cost.runsOther", { count: issueTreeCostSummary.runCount, defaultValue: "{{count}} runs" })}`}
                     </span>
                   ) : null}
                   <span>
-                    {issueTreeCostSummary.issueCount} task
-                    {issueTreeCostSummary.issueCount === 1 ? "" : "s"}
+                    {issueTreeCostSummary.issueCount === 1
+                      ? translateInstant("issueDetail.cost.tasksOne", { count: issueTreeCostSummary.issueCount, defaultValue: "{{count}} task" })
+                      : translateInstant("issueDetail.cost.tasksOther", { count: issueTreeCostSummary.issueCount, defaultValue: "{{count}} tasks" })}
                   </span>
                 </div>
               ) : null}
@@ -4134,10 +4180,10 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
   const sourceBreadcrumb = useMemo(
     () =>
       readIssueDetailBreadcrumb(issueId, location.state, location.search) ?? {
-        label: "Tasks",
+        label: translateInstant("Tasks", { defaultValue: "Tasks" }),
         href: "/issues",
       },
-    [issueId, location.state, location.search],
+    [issueId, location.state, location.search, getLocaleRevision()],
   );
 
   const {
@@ -4415,11 +4461,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
   }, [agents]);
   const userProfileMap = useMemo(
     () => buildCompanyUserProfileMap(companyMembers?.users),
-    [companyMembers?.users],
+    [companyMembers?.users, getLocaleRevision()],
   );
   const userLabelMap = useMemo(
     () => buildCompanyUserLabelMap(companyMembers?.users),
-    [companyMembers?.users],
+    [companyMembers?.users, getLocaleRevision()],
   );
   const canManagePrivacy = canManageIssuePrivacy(issue, currentUserId, boardAccess);
   // Role-based principals for the share sheet's implicit rows (no revoke).
@@ -4460,7 +4506,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       members: companyMembers?.users,
       issues: mentionIssues,
     });
-  }, [agents, companyMembers?.users, orderedProjects, mentionIssues]);
+  }, [agents, companyMembers?.users, orderedProjects, mentionIssues, getLocaleRevision()]);
 
   const resolvedProject = useMemo(
     () =>
@@ -4795,10 +4841,10 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       options.push({ id: `agent:${agent.id}`, label: agent.name });
     }
     if (currentUserId) {
-      options.push({ id: `user:${currentUserId}`, label: "Me" });
+      options.push({ id: `user:${currentUserId}`, label: translateInstant("Me", { defaultValue: "Me" }) });
     }
     return options;
-  }, [agents, companyMembers?.users, currentUserId]);
+  }, [agents, companyMembers?.users, currentUserId, getLocaleRevision()]);
 
   const actualAssigneeValue = useMemo(
     () => assigneeValueFromSelection(issue ?? {}),
@@ -5203,13 +5249,13 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       pendingFocusDecisionOnSheetCloseRef.current = false;
       if (!focusNote() && !focusedNow) {
         pushToast({
-          title: "Decision note required",
-          body: "Add a decision note to record your decision for this stage.",
+          title: translateInstant("Decision note required", { defaultValue: "Decision note required" }),
+          body: translateInstant("Add a decision note to record your decision for this stage.", { defaultValue: "Add a decision note to record your decision for this stage." }),
           tone: "info",
         });
       }
     });
-  }, [pushToast]);
+  }, [pushToast, getLocaleRevision()]);
   const handleExecutionStageDecisionSubmit = useCallback(
     async (data: Record<string, unknown>): Promise<boolean> => {
       try {
@@ -5248,11 +5294,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     },
     onError: (err) => {
       pushToast({
-        title: "Recovery resolution failed",
+        title: translateInstant("runWorkspaceRecovery.resolveFailedTitle", { defaultValue: "Recovery resolution failed" }),
         body:
           err instanceof Error
             ? err.message
-            : "Unable to resolve recovery action",
+            : translateInstant("runWorkspaceRecovery.resolveFailedBody", { defaultValue: "Unable to resolve recovery action" }),
         tone: "error",
       });
     },
@@ -5488,8 +5534,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       pushToast({
         title:
           status === "done"
-            ? "Run stopped and task done"
-            : "Run stopped and task cancelled",
+            ? translateInstant("issueDetail.runStoppedTaskDone", { defaultValue: "Run stopped and task done" })
+            : translateInstant("issueDetail.runStoppedTaskCancelled", { defaultValue: "Run stopped and task cancelled" }),
         tone: "success",
       });
     },
@@ -5497,20 +5543,20 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       if (err instanceof TaskCancellationDismissedError) return;
       if (err instanceof SubtaskCancellationError) {
         invalidateIssueRunState();
-        pushToast({ title: "Some subtasks could not be canceled", body: err.message, tone: "error" });
+        pushToast({ title: translateInstant("Some subtasks could not be canceled", { defaultValue: "Some subtasks could not be canceled" }), body: err.message, tone: "error" });
         return;
       }
       const runWasStopped = didRunCancelBeforeStatusUpdateFail(err);
       pushToast({
         title: runWasStopped
-          ? "Run stopped; task update failed"
+          ? translateInstant("issueDetail.runStoppedTaskUpdateFailedTitle", { defaultValue: "Run stopped; task update failed" })
           : status === "done"
-            ? "Stop and done failed"
-            : "Stop and cancel failed",
+            ? translateInstant("issueDetail.stopAndDoneFailed", { defaultValue: "Stop and done failed" })
+            : translateInstant("issueDetail.stopAndCancelFailed", { defaultValue: "Stop and cancel failed" }),
         body:
           err instanceof Error
             ? err.message
-            : "Unable to stop the run and update the task",
+            : translateInstant("issueDetail.unableToStopRunAndUpdateTask", { defaultValue: "Unable to stop the run and update the task" }),
         tone: "error",
       });
     },
@@ -5636,17 +5682,17 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       invalidateIssueRunState();
       invalidateIssueCollections();
       pushToast({
-        title: "outcome" in result ? result.message : "Monitor check queued",
+        title: "outcome" in result ? result.message : translateInstant("Monitor check queued", { defaultValue: "Monitor check queued" }),
         tone: "outcome" in result && result.outcome !== "promoted" && result.outcome !== "already_promoted" ? "info" : "success",
       });
     },
     onError: (err, source) => {
       pushToast({
-        title: source === "scheduled-retry" ? "Couldn’t start the retry" : "Monitor check failed",
+        title: source === "scheduled-retry" ? translateInstant("Couldn’t start the retry", { defaultValue: "Couldn’t start the retry" }) : translateInstant("Monitor check failed", { defaultValue: "Monitor check failed" }),
         body:
           err instanceof Error
             ? err.message
-            : "Unable to trigger the monitor right now",
+            : translateInstant("Unable to trigger the monitor right now", { defaultValue: "Unable to trigger the monitor right now" }),
         tone: "error",
       });
     },
@@ -5687,8 +5733,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       pushToast({
         title:
           variables.action === "approve"
-            ? "Approval approved"
-            : "Approval rejected",
+            ? translateInstant("Approval approved", { defaultValue: "Approval approved" })
+            : translateInstant("Approval rejected", { defaultValue: "Approval rejected" }),
         tone: "success",
       });
     },
@@ -5696,9 +5742,9 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       pushToast({
         title:
           variables.action === "approve"
-            ? "Approval failed"
-            : "Rejection failed",
-        body: err instanceof Error ? err.message : "Unable to update approval",
+            ? translateInstant("Approval failed", { defaultValue: "Approval failed" })
+            : translateInstant("Rejection failed", { defaultValue: "Rejection failed" }),
+        body: err instanceof Error ? err.message : translateInstant("Unable to update approval", { defaultValue: "Unable to update approval" }),
         tone: "error",
       });
     },
@@ -5807,11 +5853,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
           return;
         } catch (err) {
           pushToast({
-            title: "Cancel failed",
+            title: translateInstant("Cancel failed", { defaultValue: "Cancel failed" }),
             body:
               err instanceof Error
                 ? err.message
-                : "Unable to cancel the queued comment",
+                : translateInstant("issueThreadInteraction.unableToCancelQueuedComment", { defaultValue: "Unable to cancel the queued comment" }),
             tone: "error",
           });
         }
@@ -5964,19 +6010,21 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       pushToast({
         title:
           interaction.kind === "request_confirmation"
-            ? "Request confirmed"
+            ? translateInstant("issueThreadInteraction.requestConfirmed", { defaultValue: "Request confirmed" })
             : interaction.kind === "request_checkbox_confirmation"
-              ? "Selection confirmed"
+              ? translateInstant("issueThreadInteraction.selectionConfirmed", { defaultValue: "Selection confirmed" })
               : skippedCount > 0
-                ? `Accepted ${createdCount} draft${createdCount === 1 ? "" : "s"} and skipped ${skippedCount}`
-                : "Suggested tasks accepted",
+                ? createdCount === 1
+                  ? translateInstant("issueDetail.acceptedDraftsSkipped_one", { created: createdCount, skipped: skippedCount, defaultValue: `Accepted ${createdCount} draft and skipped ${skippedCount}` })
+                  : translateInstant("issueDetail.acceptedDraftsSkipped_other", { created: createdCount, skipped: skippedCount, defaultValue: `Accepted ${createdCount} drafts and skipped ${skippedCount}` })
+                : translateInstant("issueThreadInteraction.suggestedTasksAccepted", { defaultValue: "Suggested tasks accepted" }),
         tone: "success",
       });
     },
     onError: (err) => {
       if (describeInteractionResolutionFailure(err).kind === "settled") invalidateIssueDetail();
       pushToast({
-        title: "Accept failed",
+        title: translateInstant("issueThreadInteraction.acceptFailed", { defaultValue: "Accept failed" }),
         body: interactionResolutionErrorMessage(err),
         tone: "error",
       });
@@ -6003,14 +6051,14 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
         title:
           interaction.kind === "request_confirmation"
             ? buildIssueThreadInteractionSummary(interaction)
-            : "Suggestion rejected",
+            : translateInstant("issueThreadInteraction.suggestionRejected", { defaultValue: "Suggestion rejected" }),
         tone: "success",
       });
     },
     onError: (err) => {
       if (describeInteractionResolutionFailure(err).kind === "settled") invalidateIssueDetail();
       pushToast({
-        title: "Reject failed",
+        title: translateInstant("Reject failed", { defaultValue: "Reject failed" }),
         body: interactionResolutionErrorMessage(err),
         tone: "error",
       });
@@ -6041,13 +6089,13 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       invalidateIssueDetail();
       invalidateIssueCollections();
       pushToast({
-        title: "Answers submitted",
+        title: translateInstant("issueThreadInteraction.answersSubmitted", { defaultValue: "Answers submitted" }),
         tone: "success",
       });
     },
     onError: (err) => {
       pushToast({
-        title: "Submit failed",
+        title: translateInstant("issueThreadInteraction.submitFailed", { defaultValue: "Submit failed" }),
         body: interactionResolutionErrorMessage(err),
         tone: "error",
       });
@@ -6082,16 +6130,18 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
           : false;
       pushToast({
         title: complete
-          ? "All verdicts applied"
-          : `Applied ${applied} decision${applied === 1 ? "" : "s"}`,
+          ? translateInstant("issueThreadInteraction.verdict.allApplied", { defaultValue: "All verdicts applied" })
+          : applied === 1
+            ? translateInstant("issueThreadInteraction.verdict.appliedDecisions_one", { count: applied, defaultValue: `Applied ${applied} decision` })
+            : translateInstant("issueThreadInteraction.verdict.appliedDecisions_other", { count: applied, defaultValue: `Applied ${applied} decisions` }),
         tone: "success",
       });
     },
     onError: (err) => {
       pushToast({
-        title: "Apply failed",
+        title: translateInstant("issueThreadInteraction.verdict.applyFailed", { defaultValue: "Apply failed" }),
         body:
-          err instanceof Error ? err.message : "Unable to apply the verdicts",
+          err instanceof Error ? err.message : translateInstant("issueThreadInteraction.verdict.unableToApply", { defaultValue: "Unable to apply the verdicts" }),
         tone: "error",
       });
     },
@@ -6116,7 +6166,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     },
     onError: (err) => {
       pushToast({
-        title: "Submit failed",
+        title: translateInstant("issueThreadInteraction.submitFailed", { defaultValue: "Submit failed" }),
         body: interactionResolutionErrorMessage(err),
         tone: "error",
       });
@@ -6192,15 +6242,15 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       invalidateIssueDetail();
       invalidateIssueCollections();
       pushToast({
-        title: "Question cancelled",
+        title: translateInstant("Question cancelled", { defaultValue: "Question cancelled" }),
         tone: "success",
       });
     },
     onError: (err) => {
       pushToast({
-        title: "Cancel failed",
+        title: translateInstant("Cancel failed", { defaultValue: "Cancel failed" }),
         body:
-          err instanceof Error ? err.message : "Unable to cancel the question",
+          err instanceof Error ? err.message : translateInstant("Unable to cancel the question", { defaultValue: "Unable to cancel the question" }),
         tone: "error",
       });
     },
@@ -6225,9 +6275,9 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     },
     onError: (err) => {
       pushToast({
-        title: "Skip failed",
+        title: translateInstant("Skip failed", { defaultValue: "Skip failed" }),
         body:
-          err instanceof Error ? err.message : "Unable to skip this request",
+          err instanceof Error ? err.message : translateInstant("Unable to skip this request", { defaultValue: "Unable to skip this request" }),
         tone: "error",
       });
     },
@@ -6354,11 +6404,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
           return;
         } catch (err) {
           pushToast({
-            title: "Cancel failed",
+            title: translateInstant("Cancel failed", { defaultValue: "Cancel failed" }),
             body:
               err instanceof Error
                 ? err.message
-                : "Unable to cancel the queued comment",
+                : translateInstant("issueThreadInteraction.unableToCancelQueuedComment", { defaultValue: "Unable to cancel the queued comment" }),
             tone: "error",
           });
         }
@@ -6475,18 +6525,18 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       invalidateIssueThreadLazily();
       invalidateIssueCollections();
       pushToast({
-        title: "Queued comment canceled",
-        body: "The queued message was restored to the composer.",
+        title: translateInstant("issueThreadInteraction.queuedCommentCanceled", { defaultValue: "Queued comment canceled" }),
+        body: translateInstant("issueThreadInteraction.queuedMessageRestored", { defaultValue: "The queued message was restored to the composer." }),
         tone: "success",
       });
     },
     onError: (err) => {
       pushToast({
-        title: "Cancel failed",
+        title: translateInstant("Cancel failed", { defaultValue: "Cancel failed" }),
         body:
           err instanceof Error
             ? err.message
-            : "Unable to cancel the queued comment",
+            : translateInstant("issueThreadInteraction.unableToCancelQueuedComment", { defaultValue: "Unable to cancel the queued comment" }),
         tone: "error",
       });
     },
@@ -6503,16 +6553,16 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       invalidateIssueCollections();
       invalidateIssueDocumentAnnotationState();
       pushToast({
-        title: "Comment deleted",
-        body: "The thread now shows a deleted-comment marker.",
+        title: translateInstant("Comment deleted", { defaultValue: "Comment deleted" }),
+        body: translateInstant("issueChat.commentDeletedBody", { defaultValue: "The thread now shows a deleted-comment marker." }),
         tone: "success",
       });
     },
     onError: (err) => {
       pushToast({
-        title: "Delete failed",
+        title: translateInstant("Delete failed", { defaultValue: "Delete failed" }),
         body:
-          err instanceof Error ? err.message : "Unable to delete the comment",
+          err instanceof Error ? err.message : translateInstant("issueChat.unableToDeleteComment", { defaultValue: "Unable to delete the comment" }),
         tone: "error",
       });
     },
@@ -6531,8 +6581,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
         if (cancelledCommentBody) {
           restoreQueuedCommentDraft(cancelledCommentBody);
           pushToast({
-            title: "Queued comment canceled",
-            body: "The queued message was restored to the composer.",
+            title: translateInstant("issueThreadInteraction.queuedCommentCanceled", { defaultValue: "Queued comment canceled" }),
+            body: translateInstant("issueThreadInteraction.queuedMessageRestored", { defaultValue: "The queued message was restored to the composer." }),
             tone: "success",
           });
         }
@@ -6541,7 +6591,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
 
       void cancelQueuedComment.mutateAsync({ commentId });
     },
-    [cancelQueuedComment, restoreQueuedCommentDraft, pushToast],
+    [cancelQueuedComment, restoreQueuedCommentDraft, pushToast, getLocaleRevision()],
   );
 
   const feedbackVoteMutation = useMutation({
@@ -6595,11 +6645,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
         title:
           variables.sharingPreferenceAtSubmit === "prompt"
             ? variables.allowSharing
-              ? "Feedback saved. Future votes will share"
-              : "Feedback saved. Future votes will stay local"
+              ? translateInstant("Feedback saved. Future votes will share", { defaultValue: "Feedback saved. Future votes will share" })
+              : translateInstant("Feedback saved. Future votes will stay local", { defaultValue: "Feedback saved. Future votes will stay local" })
             : variables.allowSharing
-              ? "Feedback saved and sharing enabled"
-              : "Feedback saved",
+              ? translateInstant("Feedback saved and sharing enabled", { defaultValue: "Feedback saved and sharing enabled" })
+              : translateInstant("Feedback saved", { defaultValue: "Feedback saved" }),
         tone: "success",
       });
     },
@@ -6611,8 +6661,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
         );
       }
       pushToast({
-        title: "Failed to save feedback",
-        body: err instanceof Error ? err.message : "Unknown error",
+        title: translateInstant("Failed to save feedback", { defaultValue: "Failed to save feedback" }),
+        body: err instanceof Error ? err.message : translateInstant("Unknown error", { defaultValue: "Unknown error" }),
         tone: "error",
       });
     },
@@ -6736,11 +6786,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
         restoreIssueToInboxCaches(queryClient, context.previousData, id);
       }
       pushToast({
-        title: "Archive failed",
+        title: translateInstant("Archive failed", { defaultValue: "Archive failed" }),
         body:
           err instanceof Error
             ? err.message
-            : "Unable to archive this task from the inbox",
+            : translateInstant("issueDetail.unableToArchiveFromInbox", { defaultValue: "Unable to archive this task from the inbox" }),
         tone: "error",
       });
     },
@@ -6786,7 +6836,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     if (isAgentChatRoute) {
       setBreadcrumbs([
         {
-          label: "Chat",
+          label: translateInstant("Chat", { defaultValue: "Chat" }),
           documentTitle: conversationAgentName
             ? `${conversationAgentName}${DOCUMENT_TITLE_SEPARATOR}Chat`
             : undefined,
@@ -6797,7 +6847,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     setBreadcrumbs([
       sourceBreadcrumb,
       ...(breadcrumbParent ? [{
-        label: isLockedIssueStub(breadcrumbParent) ? "Private task" : breadcrumbParent.title,
+        label: isLockedIssueStub(breadcrumbParent) ? translateInstant("Private task", { defaultValue: "Private task" }) : breadcrumbParent.title,
         href: isLockedIssueStub(breadcrumbParent)
           ? undefined
           : createIssueDetailPath(breadcrumbParent.identifier ?? breadcrumbParent.id),
@@ -7632,15 +7682,15 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     try {
       await copyTextToClipboard(md);
       setCopied(true);
-      pushToast({ title: "Copied to clipboard", tone: "success" });
+      pushToast({ title: translateInstant("Copied to clipboard", { defaultValue: "Copied to clipboard" }), tone: "success" });
       setTimeout(() => setCopied(false), 2000);
     } catch (error) {
       pushToast({
-        title: "Copy failed",
+        title: translateInstant("Copy failed", { defaultValue: "Copy failed" }),
         body:
           error instanceof Error
             ? error.message
-            : "Unable to copy task markdown",
+            : translateInstant("issueDetail.unableToCopyTaskMarkdown", { defaultValue: "Unable to copy task markdown" }),
         tone: "error",
       });
     }
@@ -7849,7 +7899,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     () => [
       {
         id: "cancel",
-        label: "Stop and cancel",
+        label: translateInstant("issueDetail.stopAndCancel", { defaultValue: "Stop and cancel" }),
         pendingLabel: "Stopping and cancelling...",
         isPending:
           stopAndFinalizeRun.isPending &&
@@ -7863,7 +7913,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       },
       {
         id: "done",
-        label: "Stop and done",
+        label: translateInstant("issueDetail.stopAndDone", { defaultValue: "Stop and done" }),
         pendingLabel: "Stopping and marking done...",
         isPending:
           stopAndFinalizeRun.isPending &&
@@ -7880,7 +7930,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       stopAndFinalizeRun.isPending,
       stopAndFinalizeRun.mutateAsync,
       stopAndFinalizeRun.variables?.status,
-    ],
+    , getLocaleRevision()],
   );
   const handleAcceptInteraction = useCallback(
     async (
@@ -8146,10 +8196,10 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       recordLocalTaskActivity(created);
       invalidateIssueCollections();
       pushToast({
-        title: "Isolated re-issue created",
+        title: translateInstant("runWorkspaceRecovery.reissueCreatedTitle", { defaultValue: "Isolated re-issue created" }),
         body: created.identifier
           ? `${created.identifier} will run on a fresh isolated workspace.`
-          : "A fresh isolated re-issue was created.",
+          : translateInstant("runWorkspaceRecovery.reissueCreatedBody", { defaultValue: "A fresh isolated re-issue was created." }),
         tone: "success",
       });
       if (created.identifier) {
@@ -8158,11 +8208,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     },
     onError: (err) => {
       pushToast({
-        title: "Re-issue failed",
+        title: translateInstant("runWorkspaceRecovery.reissueFailedTitle", { defaultValue: "Re-issue failed" }),
         body:
           err instanceof Error
             ? err.message
-            : "Unable to create an isolated re-issue.",
+            : translateInstant("runWorkspaceRecovery.reissueFailedBody", { defaultValue: "Unable to create an isolated re-issue." }),
         tone: "error",
       });
     },
@@ -8202,24 +8252,24 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       pushToast(
         variables.mode === "quarantine_restore"
           ? {
-              title: "Workspace repaired",
-              body: "Dirty changes were quarantined onto a rescue branch and the recorded branch restored; the task will resume.",
+              title: translateInstant("runWorkspaceRecovery.repairedTitle", { defaultValue: "Workspace repaired" }),
+              body: translateInstant("runWorkspaceRecovery.repairedBody", { defaultValue: "Dirty changes were quarantined onto a rescue branch and the recorded branch restored; the task will resume." }),
               tone: "success",
             }
           : {
-              title: "Workspace branch reconciled",
-              body: "The recorded branch now matches the live branch; the task will resume.",
+              title: translateInstant("runWorkspaceRecovery.reconciledTitle", { defaultValue: "Workspace branch reconciled" }),
+              body: translateInstant("runWorkspaceRecovery.reconciledBody", { defaultValue: "The recorded branch now matches the live branch; the task will resume." }),
               tone: "success",
             },
       );
     },
     onError: (err) => {
       pushToast({
-        title: "Reconcile failed",
+        title: translateInstant("runWorkspaceRecovery.reconcileFailedTitle", { defaultValue: "Reconcile failed" }),
         body:
           err instanceof Error
             ? err.message
-            : "Unable to reconcile the workspace branch.",
+            : translateInstant("runWorkspaceRecovery.reconcileFailedBody", { defaultValue: "Unable to reconcile the workspace branch." }),
         tone: "error",
       });
     },
@@ -8237,8 +8287,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
   const handleReconcileForwardRecoveryAction = useCallback(() => {
     if (!reconcileExecutionWorkspaceId) {
       pushToast({
-        title: "Reconcile failed",
-        body: "This task has no execution workspace to reconcile.",
+        title: translateInstant("runWorkspaceRecovery.reconcileFailedTitle", { defaultValue: "Reconcile failed" }),
+        body: translateInstant("runWorkspaceRecovery.noWorkspaceToReconcile", { defaultValue: "This task has no execution workspace to reconcile." }),
         tone: "error",
       });
       return;
@@ -8251,13 +8301,13 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     reconcileExecutionWorkspaceId,
     reconcileRecoveryAction.mutateAsync,
     pushToast,
-  ]);
+  , getLocaleRevision()]);
   const handleBreakGlassOverrideRecoveryAction = useCallback(
     (reason: string) => {
       if (!reconcileExecutionWorkspaceId) {
         pushToast({
-          title: "Reconcile failed",
-          body: "This task has no execution workspace to reconcile.",
+          title: translateInstant("runWorkspaceRecovery.reconcileFailedTitle", { defaultValue: "Reconcile failed" }),
+          body: translateInstant("runWorkspaceRecovery.noWorkspaceToReconcile", { defaultValue: "This task has no execution workspace to reconcile." }),
           tone: "error",
         });
         return;
@@ -8272,15 +8322,15 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       reconcileExecutionWorkspaceId,
       reconcileRecoveryAction.mutateAsync,
       pushToast,
-    ],
+    , getLocaleRevision()],
   );
   // Repair action (workspace_validation, dirty divergence): quarantine the dirty worktree onto a
   // rescue branch and restore the recorded branch. Lossless — no reason required.
   const handleQuarantineRestoreRecoveryAction = useCallback(() => {
     if (!reconcileExecutionWorkspaceId) {
       pushToast({
-        title: "Repair failed",
-        body: "This task has no execution workspace to repair.",
+        title: translateInstant("runWorkspaceRecovery.repairFailedTitle", { defaultValue: "Repair failed" }),
+        body: translateInstant("runWorkspaceRecovery.noWorkspaceToRepair", { defaultValue: "This task has no execution workspace to repair." }),
         tone: "error",
       });
       return;
@@ -8293,7 +8343,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
     reconcileExecutionWorkspaceId,
     reconcileRecoveryAction.mutateAsync,
     pushToast,
-  ]);
+  , getLocaleRevision()]);
 
   const treePreviewAffectedIssues = useMemo(
     () =>
@@ -8505,11 +8555,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       >
         <Paperclip className="h-3.5 w-3.5 mr-1.5" />
         {uploadAttachment.isPending || importMarkdownDocument.isPending ? (
-          "Uploading..."
+          translateInstant("Uploading...", { defaultValue: "Uploading..." })
         ) : (
           <>
-            <span className="hidden sm:inline">Upload attachment</span>
-            <span className="sm:hidden">Upload</span>
+            <span className="hidden sm:inline">{translateInstant("Upload attachment", { defaultValue: "Upload attachment" })}</span>
+            <span className="sm:hidden">{translateInstant("Upload", { defaultValue: "Upload" })}</span>
           </>
         )}
       </Button>
@@ -8680,10 +8730,10 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
           <Link
             to={routinePath(originRoutineId)}
             className={`inline-flex items-center gap-1 rounded-full ${uiStyle("bg-violet-500/10 border border-violet-500/30 px-2 py-0.5 text-(length:--text-nano) font-medium text-violet-600 dark:text-violet-400 shrink-0 hover:bg-violet-500/20", "bg-review-surface border border-review/30 px-2 py-0.5 text-(length:--text-nano) font-medium text-review shrink-0 hover:bg-review/15")} transition-colors`}
-            title={`Routine execution from routine ${originRoutineId}`}
+            title={translateInstant("issueDetail.routineExecutionTitle", { routine: originRoutineId, defaultValue: `Routine execution from routine ${originRoutineId}` })}
           >
             <Repeat className="h-3 w-3" />
-            Routine
+            {translateInstant("Routine", { defaultValue: "Routine" })}
           </Link>
         )}
 
@@ -8691,10 +8741,10 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
           <Badge
             variant="outline"
             className={uiStyle("border-sky-500/40 bg-sky-500/10 text-(length:--text-nano) text-sky-700 dark:text-sky-300", "border-info/30 bg-info-surface text-(length:--text-nano) text-info")}
-            title="This task is a generated watchdog task. It verifies whether stopped work in the watched task tree is legitimate."
+            title={translateInstant("issueDetail.watchdogGeneratedDescription", { defaultValue: "This task is a generated watchdog task. It verifies whether stopped work in the watched task tree is legitimate." })}
           >
             <ScanEye className="h-3 w-3" />
-            Watchdog
+            {translateInstant("issueDetail.watchdog", { defaultValue: "Watchdog" })}
           </Badge>
         ) : null}
 
@@ -8714,7 +8764,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                     "text-(length:--text-nano)",
                     workModeMeta.classes.badge,
                   )}
-                  title={`This task is in ${workModeMeta.label.toLowerCase()}.`}
+                  title={translateInstant("issueDetail.workModeTitle", { mode: workModeMeta.label, defaultValue: `This task is in ${workModeMeta.label.toLowerCase()}.` })}
                 >
                   <WorkModeIcon className="h-3 w-3" aria-hidden />
                   {workModeMeta.label}
@@ -8728,10 +8778,10 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
             variant="outline"
             data-testid="issue-detail-parked-blocker"
             className={uiStyle("border-amber-500/60 bg-amber-500/15 text-(length:--text-nano) text-amber-700 dark:text-amber-300", "border-warning/30 bg-warning-surface text-(length:--text-nano) text-warning")}
-            title="Blocked by parked work — at least one assigned blocker is in backlog and will not wake its assignee."
+            title={translateInstant("issueDetail.blockedByParkedWorkDescription", { defaultValue: "Blocked by parked work — at least one assigned blocker is in backlog and will not wake its assignee." })}
           >
             <Flag className="h-3 w-3" />
-            Blocked by parked work
+            {translateInstant("issueBlocked.parkedWork", { defaultValue: "Blocked by parked work" })}
           </Badge>
         ) : null}
 
@@ -8760,7 +8810,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
         ) : (
           <span className="inline-flex items-center gap-1 text-xs text-muted-foreground opacity-50 px-1 -mx-1 py-0.5">
             <ProjectTile size="xs" />
-            No project
+            {translateInstant("No project", { defaultValue: "No project" })}
           </span>
         )}
 
@@ -8801,7 +8851,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
               variant="ghost"
               size="icon-xs"
               onClick={copyIssueToClipboard}
-              title="Copy task as markdown"
+              title={translateInstant("issueDetail.copyIssueAsMarkdown", { defaultValue: "Copy task as markdown" })}
             >
               {copied ? (
                 <Check className={uiStyle("h-4 w-4 text-green-500", "h-4 w-4 text-success")} />
@@ -8813,7 +8863,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
               variant="ghost"
               size="icon-xs"
               onClick={() => setMobilePropsOpen(true)}
-              title="Properties"
+              title={translateInstant("Properties", { defaultValue: "Properties" })}
             >
               <SlidersHorizontal className="h-4 w-4" />
             </Button>
@@ -8830,8 +8880,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                   archiveFromInbox.mutate(issue.id);
               }}
               disabled={archivePending}
-              title="Archive from inbox"
-              aria-label="Archive from inbox"
+              title={translateInstant("Archive from inbox", { defaultValue: "Archive from inbox" })}
+              aria-label={translateInstant("Archive from inbox", { defaultValue: "Archive from inbox" })}
             >
               <Archive className="h-4 w-4" />
             </Button>
@@ -8841,8 +8891,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
               variant="ghost"
               size="icon-xs"
               onClick={() => setFileViewerPromptOpen(true)}
-              title="Open file... (g f)"
-              aria-label="Open file in this issue"
+              title={translateInstant("Open file... (g f)", { defaultValue: "Open file... (g f)" })}
+              aria-label={translateInstant("issueDetail.openFileInIssue", { defaultValue: "Open file in this issue" })}
             >
               <FileCode2 className="h-4 w-4" />
             </Button>
@@ -8852,7 +8902,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
               variant="ghost"
               size="icon-xs"
               onClick={copyIssueToClipboard}
-              title="Copy task as markdown"
+              title={translateInstant("issueDetail.copyIssueAsMarkdown", { defaultValue: "Copy task as markdown" })}
             >
               {copied ? (
                 <Check className={uiStyle("h-4 w-4 text-green-500", "h-4 w-4 text-success")} />
@@ -8891,8 +8941,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
               size="icon-xs"
               className="md:hidden shrink-0"
               onClick={() => setMobilePropsOpen(true)}
-              aria-label="Properties"
-              title="Properties"
+              aria-label={translateInstant("Properties", { defaultValue: "Properties" })}
+              title={translateInstant("Properties", { defaultValue: "Properties" })}
             >
               <SlidersHorizontal className="h-4 w-4" />
             </Button>
@@ -8911,8 +8961,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                   variant="ghost"
                   size="icon-xs"
                   className="shrink-0"
-                  aria-label="More task actions"
-                  title="More task actions"
+                  aria-label={translateInstant("issueDetail.moreIssueActions", { defaultValue: "More task actions" })}
+                  title={translateInstant("issueDetail.moreIssueActions", { defaultValue: "More task actions" })}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" || event.key === " ") {
                       event.preventDefault();
@@ -8933,7 +8983,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                     }}
                   >
                     <ActivityIcon className="h-3 w-3" />
-                    Show task activity
+                    {translateInstant("issueDetail.showTaskActivity", { defaultValue: "Show task activity" })}
                   </button>
                 ) : null}
                 {streamlinedTaskDetailEnabled ? (
@@ -8946,7 +8996,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                       }}
                     >
                       <Plus className="h-3 w-3" />
-                      Add subtask
+                      {translateInstant("Add subtask", { defaultValue: "Add subtask" })}
                     </button>
                     <button
                       className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-xs hover:bg-accent/50"
@@ -8960,7 +9010,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                       ) : (
                         <Copy className="h-3 w-3" />
                       )}
-                      Copy as markdown
+                      {translateInstant("Copy as markdown", { defaultValue: "Copy as markdown" })}
                     </button>
                     {canArchiveFromInbox ? (
                       <button
@@ -8973,7 +9023,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                         }}
                       >
                         <Archive className="h-3 w-3" />
-                        Archive from inbox
+                        {translateInstant("Archive from inbox", { defaultValue: "Archive from inbox" })}
                       </button>
                     ) : null}
                   </>
@@ -9032,7 +9082,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                   }}
                 >
                   <EyeOff className="h-3 w-3" />
-                  Hide this task
+                  {translateInstant("issueDetail.hideTask", { defaultValue: "Hide this task" })}
                 </button>
               </PopoverContent>
             </Popover>
@@ -9085,7 +9135,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
             readCurrentValue={() => readCurrentIssueText(issue, "description")}
             as="p"
             className="text-sm leading-7 text-foreground"
-            placeholder="Add a description..."
+            placeholder={translateInstant("Add a description...", { defaultValue: "Add a description..." })}
             multiline
             foldable
             replayContent="work"
@@ -9239,8 +9289,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
         >
           {error && coreIssueQuery.data && !isTransientError(error) ? (
             <div role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-              Some task details could not be loaded.
-              <Button type="button" variant="ghost" size="sm" onClick={() => void refetchIssueDetail()}>Retry</Button>
+              {translateInstant("Some task details could not be loaded.", { defaultValue: "Some task details could not be loaded." })}
+              <Button type="button" variant="ghost" size="sm" onClick={() => void refetchIssueDetail()}>{translateInstant("Retry", { defaultValue: "Retry" })}</Button>
             </div>
           ) : null}
           {/* Parent chain breadcrumb (redesign: rendered inside the thread viewport) */}
@@ -9272,7 +9322,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
           )}
 
           {issue.status === "in_review" && issue.externalConversationState === "waiting" && (
-            <p role="status" className="text-sm text-muted-foreground">Reply sent. Send a message to continue.</p>
+            <p role="status" className="text-sm text-muted-foreground">{translateInstant("Reply sent. Send a message to continue.", { defaultValue: "Reply sent. Send a message to continue." })}</p>
           )}
 
           {issue.hiddenAt && (
@@ -9284,7 +9334,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
               )}
             >
               <EyeOff className="h-4 w-4 shrink-0" />
-              This task is hidden
+              {translateInstant("issueDetail.hidden", { defaultValue: "This task is hidden" })}
             </div>
           )}
           {treeControlWakeWarning ? (
@@ -9319,7 +9369,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-medium text-muted-foreground">
-                  Sub-tasks
+                  {translateInstant("issueDetail.subTasks", { defaultValue: "Sub-tasks" })}
                 </h3>
               </div>
               <Suspense fallback={null}>
@@ -9360,7 +9410,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                 className="shrink-0 shadow-none"
               >
                 <Plus className="mr-1.5 h-3.5 w-3.5" />
-                New Sub-task
+                {translateInstant("issueDetail.newSubtask", { defaultValue: "New Sub-task" })}
               </Button>
             </div>
           )}
@@ -9496,7 +9546,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-sm font-medium text-muted-foreground">
-                      Artifacts
+                      {translateInstant("Artifacts", { defaultValue: "Artifacts" })}
                     </h3>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -9534,15 +9584,15 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
               >
                 <TabsTrigger value="chat" className="gap-1.5">
                   <MessageSquare className="h-3.5 w-3.5" />
-                  Chat
+                  {translateInstant("Chat", { defaultValue: "Chat" })}
                 </TabsTrigger>
                 <TabsTrigger value="activity" className="gap-1.5">
                   <ActivityIcon className="h-3.5 w-3.5" />
-                  Activity
+                  {translateInstant("Activity", { defaultValue: "Activity" })}
                 </TabsTrigger>
                 <TabsTrigger value="related-work" className="gap-1.5">
                   <ListTree className="h-3.5 w-3.5" />
-                  Related work
+                  {translateInstant("Related work", { defaultValue: "Related work" })}
                 </TabsTrigger>
                 {issuePluginTabItems.map((item) => (
                   <TabsTrigger key={item.value} value={item.value}>
@@ -9571,12 +9621,18 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
             >
               {resolvedDetailTab === "chat" ? (
                 <WorkspaceBaseRefRecoveryProvider issue={issue} agentMap={agentMap} onRepaired={() => { invalidateIssueDetail(); invalidateIssueCollections(); }}
-                  baseRefUnavailableReason={!canManageBoardRuntime ? "You don’t have permission to repair this task’s workspace." : null}
-                  unavailableReason={!canResolveBoardRecoveryAction ? "You don’t have permission to retry this task."
-                    : treeControlStateError ? "Couldn’t check whether this task is paused. Refresh to try again."
-                    : activePauseHold ? "Resume the task before retrying."
-                    : issue.project?.pausedAt ? "Resume the project before retrying."
-                    : hasPendingInteraction ? "Respond to the pending question or confirmation before retrying." : null}>
+                  baseRefUnavailableReason={!canManageBoardRuntime ? translateInstant("issueDetail.permissionRepairWorkspace", { defaultValue: "You don’t have permission to repair this task’s workspace." }) : null}
+                  unavailableReason={!canResolveBoardRecoveryAction
+                    ? translateInstant("issueDetail.permissionRetryTask", { defaultValue: "You don’t have permission to retry this task." })
+                    : treeControlStateError
+                      ? translateInstant("issueDetail.treePausedCheckFailed", { defaultValue: "Couldn’t check whether this task is paused. Refresh to try again." })
+                      : activePauseHold
+                        ? translateInstant("issueDetail.resumeTaskBeforeRetry", { defaultValue: "Resume the task before retrying." })
+                        : issue.project?.pausedAt
+                          ? translateInstant("issueDetail.resumeProjectBeforeRetry", { defaultValue: "Resume the project before retrying." })
+                          : hasPendingInteraction
+                            ? translateInstant("issueDetail.respondPendingBeforeRetry", { defaultValue: "Respond to the pending question or confirmation before retrying." })
+                            : null}>
                 <DispositionRecoveryProvider value={{
                   issue,
                   agentMap,
@@ -9628,11 +9684,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                   ) : null}
                     {(childIssuesError || createdTasksQuery.isError) && (
                       <div role="alert" className="flex items-center gap-2 px-4 text-sm text-destructive">
-                        <span>Could not load created tasks.</span>
+                        <span>{translateInstant("Could not load created tasks.", { defaultValue: "Could not load created tasks." })}</span>
                         <Button variant="ghost" size="sm" onClick={() => {
                           void refetchChildIssues();
                           void createdTasksQuery.refetch();
-                        }}>Retry</Button>
+                        }}>{translateInstant("Retry", { defaultValue: "Retry" })}</Button>
                       </div>
                     )}
                   </>}
@@ -9841,11 +9897,11 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                   } : null}
                   composerDisabledReason={
                     issue.conversationAgentId && !instanceExperimentalSettings?.enableAgentChat
-                      ? "Agent Chat is disabled in Experimental settings."
+                      ? translateInstant("issueDetail.agentChatDisabled", { defaultValue: "Agent Chat is disabled in Experimental settings." })
                       : cloudTrial.llmBlocked
-                        ? "Connect a model provider to send messages."
+                        ? translateInstant("issueDetail.connectProviderToSend", { defaultValue: "Connect a model provider to send messages." })
                         : treeControlStateError
-                          ? "Couldn’t check whether this task is paused. Refresh to try again."
+                          ? translateInstant("issueDetail.treePausedCheckFailed", { defaultValue: "Couldn’t check whether this task is paused. Refresh to try again." })
                           : null
                   }
                   composerHint={composerHint}
@@ -10106,7 +10162,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
               {taskChatShellEnabled ? (
                 <>
                   <SheetHeader className="sr-only">
-                    <SheetTitle>Task side panel</SheetTitle>
+                    <SheetTitle>{translateInstant("Task side panel", { defaultValue: "Task side panel" })}</SheetTitle>
                   </SheetHeader>
                   <Suspense fallback={null}>
                   <LazyTaskSidePanel
@@ -10192,8 +10248,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                   <SheetHeader>
                     <SheetTitle className="text-sm">
                       {documentDeepLink?.documentKey === "plan"
-                        ? "Plan"
-                        : "Properties"}
+                        ? translateInstant("Plan", { defaultValue: "Plan" })
+                        : translateInstant("Properties", { defaultValue: "Properties" })}
                     </SheetTitle>
                   </SheetHeader>
                   <ScrollArea className="flex-1 overflow-y-auto">

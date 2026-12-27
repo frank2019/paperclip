@@ -1,3 +1,5 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useEffect, useId, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Camera, LoaderCircle, Save, Trash2, UserRoundPen } from "lucide-react";
@@ -25,6 +27,7 @@ function deriveInitials(name: string) {
 }
 
 export function ProfileSettings() {
+  useTranslation();
   const { setBreadcrumbs } = useBreadcrumbs();
   const { selectedCompanyId, selectedCompany } = useCompany();
   const queryClient = useQueryClient();
@@ -43,15 +46,21 @@ export function ProfileSettings() {
   const isWaitingForSession =
     sessionQuery.isLoading || !isQueryViewSettled(sessionView.kind);
   usePageContentReady(!isWaitingForSession);
-  const name = nameDraft ?? sessionQuery.data?.user.name ?? "";
+  const locale = getLocaleRevision();
+  const savedName = sessionQuery.data?.user.name ?? "";
+  const displayName = (value: string) =>
+    value === "Local user"
+      ? translateInstant("Local user", { defaultValue: "Local user" })
+      : value;
+  const name = nameDraft ?? displayName(savedName);
   const image = imageDraft ?? sessionQuery.data?.user.image ?? "";
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Settings", href: "/company/settings" },
-      { label: "Profile" },
+      { label: translateInstant("Settings"), href: "/company/settings" },
+      { label: translateInstant("Profile") },
     ]);
-  }, [setBreadcrumbs]);
+  }, [locale, setBreadcrumbs]);
 
   useEffect(() => {
     setName(null);
@@ -83,14 +92,19 @@ export function ProfileSettings() {
   }
 
   function resolveProfileName() {
-    return name.trim() || sessionQuery.data?.user.name || "User";
+    const draft = nameDraft === null ? savedName.trim() : nameDraft.trim();
+    return (
+      draft ||
+      savedName ||
+      translateInstant("userProfile.defaultName", { defaultValue: "User" })
+    );
   }
 
   const updateMutation = useAccountBoundMutation({
     mutationFn: (input: UpdateCurrentUserProfile, { assertCurrentAccount }) => persistProfile(input, assertCurrentAccount),
     onSuccess: (profile) => {
       setActionError(null);
-      setName(profile.name ?? "");
+      setName(profile.name && profile.name !== "Local user" ? profile.name : null);
       setImage(profile.image ?? "");
     },
     onError: (error) => {
@@ -101,7 +115,11 @@ export function ProfileSettings() {
   const uploadAvatarMutation = useAccountBoundMutation({
     mutationFn: async (file: File, { assertCurrentAccount }) => {
       if (!selectedCompanyId) {
-        throw new Error("Select an organization before uploading a profile avatar.");
+        throw new Error(
+          translateInstant("userProfile.selectOrganizationForAvatar", {
+            defaultValue: "Select an organization before uploading a profile avatar.",
+          }),
+        );
       }
 
       const asset = await assetsApi.uploadImage(
@@ -113,7 +131,7 @@ export function ProfileSettings() {
     },
     onSuccess: (profile) => {
       setActionError(null);
-      setName(profile.name ?? "");
+      setName(profile.name && profile.name !== "Local user" ? profile.name : null);
       setImage(profile.image ?? "");
     },
     onError: (error) => {
@@ -125,7 +143,7 @@ export function ProfileSettings() {
     mutationFn: (_input, { assertCurrentAccount }) => persistProfile({ name: resolveProfileName(), image: null }, assertCurrentAccount),
     onSuccess: (profile) => {
       setActionError(null);
-      setName(profile.name ?? "");
+      setName(profile.name && profile.name !== "Local user" ? profile.name : null);
       setImage(profile.image ?? "");
     },
     onError: (error) => {
@@ -134,7 +152,7 @@ export function ProfileSettings() {
   });
 
   if (isWaitingForSession) {
-    return <div className="text-sm text-muted-foreground">Loading profile...</div>;
+    return <div className="text-sm text-muted-foreground">{translateInstant("Loading profile...", { defaultValue: "Loading profile..." })}</div>;
   }
 
   if (sessionView.kind === "error") {
@@ -142,7 +160,7 @@ export function ProfileSettings() {
       <QueryErrorState
         size="page"
         error={sessionQuery.error}
-        action="load your profile"
+        action={translateInstant("userProfile.loadAction", { defaultValue: "load your profile" })}
         onRetry={sessionView.retry}
         retrying={sessionView.isFetching}
       />
@@ -150,26 +168,39 @@ export function ProfileSettings() {
   }
 
   if (!sessionQuery.data) {
-    return <div className="text-sm text-destructive">Failed to load profile.</div>;
+    return (
+      <div className="text-sm text-destructive">{translateInstant("Failed to load profile.", { defaultValue: "Failed to load profile." })}</div>
+    );
   }
 
-  const currentName = name.trim() || sessionQuery.data.user.name || "User";
+  const currentName =
+    name.trim() ||
+    displayName(sessionQuery.data.user.name ?? "") ||
+    translateInstant("userProfile.defaultName", { defaultValue: "User" });
   const currentImage = image.trim() || null;
   const initials = deriveInitials(currentName);
   const isSavingProfile = updateMutation.isPending || uploadAvatarMutation.isPending || removeAvatarMutation.isPending;
   const uploadHint = selectedCompany
-    ? `Stored in Paperclip file storage for ${selectedCompany.name}.`
-    : "Select an organization to upload an avatar into Paperclip storage.";
+    ? translateInstant("Stored in Paperclip file storage for {{name}}.", {
+        name: selectedCompany.name,
+      })
+    : translateInstant(
+        "Select a company to upload an avatar into Paperclip storage.",
+      );
 
   return (
     <div className="min-w-0 max-w-6xl space-y-6">
       <div className="space-y-2">
         <div className="flex items-center gap-2">
           <UserRoundPen className="h-5 w-5 text-muted-foreground" />
-          <h1 className="text-lg font-semibold">Profile</h1>
+          <h1 className="text-lg font-semibold">
+            {translateInstant("Profile")}
+          </h1>
         </div>
         <p className="text-sm text-muted-foreground">
-          Control how your account appears across the app.
+          {translateInstant("userProfile.description", {
+            defaultValue: "Control how your account appears across the app.",
+          })}
         </p>
       </div>
 
@@ -220,8 +251,14 @@ export function ProfileSettings() {
                     onClick={() => avatarInputRef.current?.click()}
                     disabled={!selectedCompanyId || isSavingProfile}
                   >
-                    {uploadAvatarMutation.isPending ? <LoaderCircle className="size-4 animate-spin" /> : <Camera className="size-4" />}
-                    {currentImage ? "Change photo" : "Upload photo"}
+                    {uploadAvatarMutation.isPending ? (
+                      <LoaderCircle className="size-4 animate-spin" />
+                    ) : (
+                      <Camera className="size-4" />
+                    )}
+                    {currentImage
+                      ? translateInstant("Change photo")
+                      : translateInstant("Upload photo")}
                   </Button>
                   {currentImage ? (
                     <Button
@@ -230,8 +267,12 @@ export function ProfileSettings() {
                       onClick={() => removeAvatarMutation.mutate()}
                       disabled={isSavingProfile}
                     >
-                      {removeAvatarMutation.isPending ? <LoaderCircle className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
-                      Remove
+                      {removeAvatarMutation.isPending ? (
+                        <LoaderCircle className="size-4 animate-spin" />
+                      ) : (
+                        <Trash2 className="size-4" />
+                      )}
+                      {translateInstant("Remove")}
                     </Button>
                   ) : null}
                 </div>
@@ -239,11 +280,17 @@ export function ProfileSettings() {
 
               <div className="min-w-0 flex-1 space-y-2 pb-1">
                 <div>
-                  <h2 className="truncate text-2xl font-semibold text-foreground">{currentName}</h2>
-                  <p className="truncate text-sm text-muted-foreground">{sessionQuery.data.user.email ?? "No email"}</p>
+                  <h2 className="truncate text-2xl font-semibold text-foreground">
+                    {currentName}
+                  </h2>
+                  <p className="truncate text-sm text-muted-foreground">
+                    {sessionQuery.data.user.email ??
+                      translateInstant("No email")}
+                  </p>
                 </div>
                 <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
-                  Click the avatar to upload a new image. {uploadHint}
+                  {translateInstant("Click the avatar to upload a new image.")}{" "}
+                  {uploadHint}
                 </p>
               </div>
             </div>
@@ -258,21 +305,23 @@ export function ProfileSettings() {
           }}
         >
           <div className="min-w-0 space-y-2">
-            <Label htmlFor="profile-name">Display name</Label>
+            <Label htmlFor="profile-name">{translateInstant("Display name", { defaultValue: "Display name" })}</Label>
             <Input
               id="profile-name"
               value={name}
               onChange={(event) => setName(event.target.value)}
               maxLength={120}
-              placeholder="Display name"
+              placeholder={translateInstant("Display name", { defaultValue: "Display name" })}
             />
             <p className="text-xs text-muted-foreground">
-              Shown in the sidebar account footer and comment author surfaces.
+              {translateInstant(
+                "Shown in the sidebar account footer and comment author surfaces.",
+              )}
             </p>
           </div>
 
           <div className="min-w-0 space-y-2">
-            <Label htmlFor="profile-email">Email</Label>
+            <Label htmlFor="profile-email">{translateInstant("Email", { defaultValue: "Email" })}</Label>
             <Input
               id="profile-email"
               value={sessionQuery.data.user.email ?? ""}
@@ -280,14 +329,22 @@ export function ProfileSettings() {
               disabled
             />
             <p className="text-xs text-muted-foreground">
-              Email is managed by your auth session and is read-only here.
+              {translateInstant(
+                "Email is managed by your auth session and is read-only here.",
+              )}
             </p>
           </div>
 
           <div className="md:col-span-2 flex justify-end">
             <Button type="submit" disabled={isSavingProfile || !name.trim()}>
-              {updateMutation.isPending ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}
-              {updateMutation.isPending ? "Saving..." : "Save profile"}
+              {updateMutation.isPending ? (
+                <LoaderCircle className="size-4 animate-spin" />
+              ) : (
+                <Save className="size-4" />
+              )}
+              {updateMutation.isPending
+                ? translateInstant("Saving...")
+                : translateInstant("Save profile")}
             </Button>
           </div>
         </form>

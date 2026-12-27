@@ -1,3 +1,5 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { Link } from "@/lib/router";
 import { useQuery } from "@tanstack/react-query";
@@ -86,12 +88,13 @@ function OrgTreeNode({
 }
 
 export function Org() {
+  useTranslation();
   const { selectedCompanyId } = useCompany();
   const { setBreadcrumbs } = useBreadcrumbs();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Org Chart" }]);
-  }, [setBreadcrumbs]);
+    setBreadcrumbs([{ label: translateInstant("Org Chart") }]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const orgQuery = useQuery({
     queryKey: queryKeys.org(selectedCompanyId!),
@@ -104,7 +107,7 @@ export function Org() {
   const orgView = useQueryView(orgQuery);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={GitBranch} message="Select an organization to view org chart." />;
+    return <EmptyState icon={GitBranch} message={translateInstant("Select an organization to view org chart.")} />;
   }
 
   // Keep a loaded chart on screen through a failed refetch; only a real
@@ -129,7 +132,7 @@ export function Org() {
       {data && data.length === 0 && (
         <EmptyState
           icon={GitBranch}
-          message="No agents in the organization. Create agents to build your org chart."
+          message={translateInstant("orgChart.empty")}
         />
       )}
 

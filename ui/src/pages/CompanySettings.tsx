@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { isQueryViewSettled, QueryErrorState, useQueryView } from "@/components/QueryView";
 import { ChangeEvent, type ReactNode, useEffect, useId, useState } from "react";
@@ -266,8 +267,8 @@ export function CompanySettings() {
       }
       if (departure.kind === "company") {
         toastActions?.pushToast({
-          title: `${archivedName} is archived`,
-          body: `Switched to ${departure.company.name}.`,
+          title: translateInstant("layout.companyArchivedTitle", { name: archivedName, defaultValue: `${archivedName} is archived` }),
+          body: translateInstant("layout.companyArchivedSwitched", { company: departure.company.name, defaultValue: `Switched to ${departure.company.name}.` }),
           tone: "info",
           dedupeKey: `company-archive-departure:${companyId}`,
         });
@@ -275,8 +276,8 @@ export function CompanySettings() {
         navigate(`/${departure.company.issuePrefix}/dashboard`, { replace: true });
       } else {
         toastActions?.pushToast({
-          title: `${archivedName} is archived`,
-          body: "You can unarchive it from this list.",
+          title: translateInstant("layout.companyArchivedTitle", { name: archivedName, defaultValue: `${archivedName} is archived` }),
+          body: translateInstant("companySettings.unarchiveFromList", { defaultValue: "You can unarchive it from this list." }),
           tone: "info",
           dedupeKey: `company-archive-departure:${companyId}`,
         });
@@ -293,15 +294,15 @@ export function CompanySettings() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: selectedCompany?.name ?? "Company", href: "/dashboard" },
-      { label: "Settings" }
+      { label: selectedCompany?.name ?? translateInstant("Company", { defaultValue: "Company" }), href: "/dashboard" },
+      { label: translateInstant("Settings", { defaultValue: "Settings" }) }
     ]);
-  }, [setBreadcrumbs, selectedCompany?.name]);
+  }, [setBreadcrumbs, selectedCompany?.name, getLocaleRevision()]);
 
   if (!selectedCompany) {
     return (
       <div className="text-sm text-muted-foreground">
-        No organization selected. Select an organization from the switcher above.
+        {translateInstant("No organization selected. Select an organization from the switcher above.", { defaultValue: "No organization selected. Select an organization from the switcher above." })}
       </div>
     );
   }
@@ -317,18 +318,18 @@ export function CompanySettings() {
     <div className="max-w-6xl space-y-8">
       <div className="flex items-center gap-2">
         <SlidersHorizontal className="h-5 w-5 text-muted-foreground" />
-        <h1 className="text-lg font-semibold">General</h1>
+        <h1 className="text-lg font-semibold">{translateInstant("General", { defaultValue: "General" })}</h1>
       </div>
 
       {/* General */}
       <div className="max-w-2xl space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          General
+          {translateInstant("General", { defaultValue: "General" })}
         </div>
         <div className="space-y-3">
-          <Field label="Organization name" hint="The display name for your organization.">
+          <Field label={translateInstant("Organization name", { defaultValue: "Organization name" })} hint={translateInstant("companySettings.general.nameHint", { defaultValue: "The display name for your organization." })}>
             <input
-              aria-label={uiRefresh ? "Organization name" : undefined}
+              aria-label={uiRefresh ? translateInstant("Organization name", { defaultValue: "Organization name" }) : undefined}
               className={`w-full rounded-md border ${uiStyle("border-border outline-none", "field-outline")} bg-transparent px-2.5 py-1.5 text-sm`}
               type="text"
               value={companyName}
@@ -342,15 +343,15 @@ export function CompanySettings() {
             )}
           </Field>
           <Field
-            label="Description"
-            hint="Optional description shown in the organization profile."
+            label={translateInstant("Description", { defaultValue: "Description" })}
+            hint={translateInstant("companySettings.general.descriptionHint", { defaultValue: "Optional description shown in the organization profile." })}
           >
             <input
-              aria-label={uiRefresh ? "Description" : undefined}
+              aria-label={uiRefresh ? translateInstant("Description", { defaultValue: "Description" }) : undefined}
               className={`w-full rounded-md border ${uiStyle("border-border outline-none", "field-outline")} bg-transparent px-2.5 py-1.5 text-sm`}
               type="text"
               value={description}
-              placeholder="Optional organization description"
+              placeholder={translateInstant("Optional organization description", { defaultValue: "Optional organization description" })}
               onChange={(e) => setDescription(e.target.value)}
             />
           </Field>
@@ -360,7 +361,7 @@ export function CompanySettings() {
       {/* Appearance */}
       <div className="max-w-2xl space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Appearance
+          {translateInstant("Appearance", { defaultValue: "Appearance" })}
         </div>
         <div className="space-y-3">
           <div className="flex flex-wrap items-start gap-4">
@@ -373,15 +374,15 @@ export function CompanySettings() {
             </div>
             <div className="min-w-0 flex-1 space-y-3">
               <Field
-                label="Logo"
-                hint="Upload a PNG, JPEG, WEBP, GIF, or SVG logo image."
+                label={translateInstant("Logo", { defaultValue: "Logo" })}
+                hint={translateInstant("Upload a PNG, JPEG, WEBP, GIF, or SVG logo image.", { defaultValue: "Upload a PNG, JPEG, WEBP, GIF, or SVG logo image." })}
               >
                 <div className="space-y-2">
                   <input
                     type="file"
                     accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
                     onChange={handleLogoFileChange}
-                    aria-label={uiRefresh ? "Logo" : undefined}
+                    aria-label={uiRefresh ? translateInstant("Logo", { defaultValue: "Logo" }) : undefined}
                     className={`w-full rounded-md border ${uiStyle("border-border outline-none", "field-outline")} bg-transparent px-2.5 py-1.5 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-muted file:px-2.5 file:py-1 file:text-xs`}
                   />
                   {logoUrl && (
@@ -392,7 +393,7 @@ export function CompanySettings() {
                         onClick={handleClearLogo}
                         disabled={clearLogoMutation.isPending}
                       >
-                        {clearLogoMutation.isPending ? "Removing..." : "Remove logo"}
+                        {clearLogoMutation.isPending ? translateInstant("Removing...", { defaultValue: "Removing..." }) : translateInstant("Remove logo", { defaultValue: "Remove logo" })}
                       </Button>
                     </div>
                   )}
@@ -407,7 +408,7 @@ export function CompanySettings() {
                     </span>
                   )}
                   {logoUploadMutation.isPending && (
-                    <span className="text-xs text-muted-foreground">Uploading logo...</span>
+                    <span className="text-xs text-muted-foreground">{translateInstant("Uploading logo...", { defaultValue: "Uploading logo..." })}</span>
                   )}
                 </div>
               </Field>
@@ -424,10 +425,10 @@ export function CompanySettings() {
             onClick={handleSaveGeneral}
             disabled={generalMutation.isPending || !companyName.trim()}
           >
-            {generalMutation.isPending ? "Saving..." : "Save changes"}
+            {generalMutation.isPending ? translateInstant("Saving...", { defaultValue: "Saving..." }) : translateInstant("Save changes", { defaultValue: "Save changes" })}
           </Button>
           {generalMutation.isSuccess && (
-            <span className="text-xs text-muted-foreground">Saved</span>
+            <span className="text-xs text-muted-foreground">{translateInstant("Saved", { defaultValue: "Saved" })}</span>
           )}
           {generalMutation.error && (
             <span className="text-xs text-destructive">
@@ -440,12 +441,12 @@ export function CompanySettings() {
       {/* Hiring */}
       <div className="max-w-2xl space-y-4" data-testid="company-settings-team-section">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Hiring
+          {translateInstant("Hiring", { defaultValue: "Hiring" })}
         </div>
         <div>
           <ToggleField
-            label="Require approval for new hires"
-            hint="An authorized user must approve each hire before the agent can run."
+            label={translateInstant("Require approval for new hires", { defaultValue: "Require approval for new hires" })}
+            hint={translateInstant("An authorized user must approve each hire before the agent can run.", { defaultValue: "An authorized user must approve each hire before the agent can run." })}
             checked={!!selectedCompany.requireBoardApprovalForNewAgents}
             onChange={(v) => settingsMutation.mutate(v)}
             toggleTestId="company-settings-team-approval-toggle"
@@ -457,33 +458,33 @@ export function CompanySettings() {
       <div className="max-w-2xl space-y-4" data-testid="company-settings-decisions-section">
         <div className="space-y-1">
           <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-            Decisions
+            {translateInstant("companySettings.decisions.title", { defaultValue: "Decisions" })}
           </div>
           <p className="text-xs text-muted-foreground">
-            Each owner saves as soon as you choose it.
+            {translateInstant("companySettings.decisions.description", { defaultValue: "Each owner saves as soon as you choose it." })}
           </p>
         </div>
         {membersView.kind === "error" ? <QueryErrorState error={membersView.error} onRetry={membersView.retry} /> : null}
         <DecisionOwnerField
-          label="Default decision owner"
-          hint="When a card needs a person but has no explicit owner, it goes to this user's For you list. Leave as Unassigned to keep ownerless cards in the claimable pool."
+          label={translateInstant("companySettings.decisions.defaultOwnerLabel", { defaultValue: "Default decision owner" })}
+          hint={translateInstant("companySettings.decisions.defaultOwnerHint", { defaultValue: "When a card needs a person but has no explicit owner, it goes to this user's For you list. Leave as Unassigned to keep ownerless cards in the claimable pool." })}
           testId="company-settings-default-decision-owner"
-          unsetLabel="Unassigned (no default owner)"
+          unsetLabel={translateInstant("companySettings.decisions.defaultOwnerUnset", { defaultValue: "Unassigned (no default owner)" })}
           savedUserId={selectedCompany.defaultDecisionOwnerUserId ?? null}
           memberOptions={memberOptions}
           membersLoading={membersQuery.isLoading}
-          fallbackError="Couldn't save the default decision owner."
+          fallbackError={translateInstant("companySettings.decisions.defaultOwnerError", { defaultValue: "Couldn't save the default decision owner." })}
           save={saveDefaultDecisionOwner}
         />
         <DecisionOwnerField
-          label="Budget owner"
-          hint="A budget hard stop also goes to this user's For you list, with Raise limit and Keep paused. The Company view still shows it to every operator."
+          label={translateInstant("companySettings.decisions.budgetOwnerLabel", { defaultValue: "Budget owner" })}
+          hint={translateInstant("companySettings.decisions.budgetOwnerHint", { defaultValue: "A budget hard stop also goes to this user's For you list, with Raise limit and Keep paused. The Company view still shows it to every operator." })}
           testId="company-settings-budget-owner"
-          unsetLabel="No budget owner (Company view only)"
+          unsetLabel={translateInstant("companySettings.decisions.budgetOwnerUnset", { defaultValue: "No budget owner (Company view only)" })}
           savedUserId={selectedCompany.budgetOwnerUserId ?? null}
           memberOptions={memberOptions}
           membersLoading={membersQuery.isLoading}
-          fallbackError="Couldn't save the budget owner."
+          fallbackError={translateInstant("companySettings.decisions.budgetOwnerError", { defaultValue: "Couldn't save the budget owner." })}
           save={saveBudgetOwner}
         />
       </div>
@@ -577,16 +578,21 @@ export function CompanySettings() {
       {/* Danger Zone */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-destructive uppercase tracking-wide">
-          Danger Zone
+          {translateInstant("Danger Zone", { defaultValue: "Danger Zone" })}
         </div>
         <div className="space-y-3 bg-destructive/5 px-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Archive this organization to hide it from the sidebar. This persists in
-            the database.
+            {translateInstant(
+              "Archive this organization to hide it from the sidebar. This persists in the database.",
+              {
+                defaultValue:
+                  "Archive this organization to hide it from the sidebar. This persists in the database.",
+              },
+            )}
           </p>
           {lifecycleAccess.isKnown && !canArchive && (
             <p className="text-sm text-muted-foreground">
-              Only an organization owner or admin can archive this organization.
+              {translateInstant("Only an organization owner or admin can archive this organization.", { defaultValue: "Only an organization owner or admin can archive this organization." })}
             </p>
           )}
           <div className="flex items-center gap-2">
@@ -601,17 +607,20 @@ export function CompanySettings() {
               onClick={() => {
                 if (!selectedCompanyId) return;
                 const confirmed = window.confirm(
-                  `Archive organization "${selectedCompany.name}"? It will be hidden from the sidebar.`
+                  translateInstant("companySettings.archiveOrganizationConfirm", {
+                    name: selectedCompany.name,
+                    defaultValue: `Archive organization "${selectedCompany.name}"? It will be hidden from the sidebar.`,
+                  })
                 );
                 if (!confirmed) return;
                 archiveMutation.mutate({ companyId: selectedCompanyId });
               }}
             >
               {archiveMutation.isPending
-                ? "Archiving..."
+                ? translateInstant("Archiving...", { defaultValue: "Archiving..." })
                 : selectedCompany.status === "archived"
-                ? "Already archived"
-                : "Archive organization"}
+                ? translateInstant("Already archived", { defaultValue: "Already archived" })
+                : translateInstant("companySettings.archiveOrganization", { defaultValue: "Archive organization" })}
             </Button>
             {archiveMutation.error && (
               <span className="text-xs text-destructive">
@@ -692,7 +701,7 @@ function DecisionOwnerField({
         </p>
       ) : (
         <p role="status" className="min-h-4 text-xs text-muted-foreground">
-          {mutation.isPending ? "Saving…" : mutation.isSuccess ? "Saved" : null}
+          {mutation.isPending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : mutation.isSuccess ? translateInstant("Saved", { defaultValue: "Saved" }) : null}
         </p>
       )}
     </div>

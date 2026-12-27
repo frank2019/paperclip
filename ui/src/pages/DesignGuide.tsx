@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { ToolbarSearch } from "@/components/ToolbarSearch";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { SpekoPhoneLineForm } from "@/components/voice/SpekoPhoneLine";
@@ -456,7 +457,7 @@ function TaskExecutionControlsExample() {
     </div>
     <p className="text-sm text-muted-foreground">{running ? "Running: type to switch Stop to Send." : "Paused: resume from the menu."}</p>
     <TaskChatProjectCreatedCard item={{ id: "design-project", kind: "project_created", projectId: "example-project", name: "Onboarding improvements", description: "Help new teams reach their first useful result.", timestamp: "2026-09-11T00:00:00Z", repositories: [{ id: "1", name: "paperclipai/paperclip", url: "https://github.com/paperclipai/paperclip" }] }} />
-    {!running ? <TaskChatMarker item={{ id: "design-cancelled", kind: "marker", variant: "interrupted", tone: "neutral", label: "Run cancelled", detail: "The run was cancelled before returning an answer.", collapsible: true }} /> : null}
+    {!running ? <TaskChatMarker item={{ id: "design-cancelled", kind: "marker", variant: "interrupted", tone: "neutral", label: translateInstant("Run cancelled", { defaultValue: "Run cancelled" }), detail: "The run was cancelled before returning an answer.", collapsible: true }} /> : null}
     <TaskChatComposer pause={!running ? { scope: "subtree", onResume: () => setDialogMode("resume") } : null} onAdd={async () => {}} workMode="standard" stopScope="subtree" onStop={running ? async () => setRunning(false) : undefined} />
     <TaskTreeControlDialog open={dialogMode !== null} onOpenChange={(open) => { if (!open) setDialogMode(null); }}
       mode={dialogMode ?? "cancel"} scope="subtree" affectedCount={3} affectedAgentCount={2} loading={false} pending={false} valid
@@ -474,7 +475,7 @@ function TaskPendingInputExample() {
       workMode="standard"
       takeover={pending && open ? {
         id: "design-question",
-        label: "Question",
+        label: translateInstant("issueThreadInteraction.question", { defaultValue: "Question" }),
         pendingCount: 1,
         content: <div className="space-y-3 text-sm">
           <p>Should the agent use the existing draft?</p>
@@ -486,7 +487,7 @@ function TaskPendingInputExample() {
         onDismiss: () => setOpen(false),
         onSkip: () => setPending(false),
       } : null}
-      pendingTakeover={pending ? { count: 1, label: "Question", onOpen: () => setOpen(true) } : null}
+      pendingTakeover={pending ? { count: 1, label: translateInstant("issueThreadInteraction.question", { defaultValue: "Question" }), onOpen: () => setOpen(true) } : null}
     />
   </div>;
 }
@@ -526,10 +527,10 @@ export function DesignGuide() {
     "This is an editable description. Click to edit it — the textarea auto-sizes to fit the content without layout shift."
   );
   const [filters, setFilters] = useState<FilterValue[]>([
-    { key: "status", label: "Status", value: "Active" },
+    { key: "status", label: translateInstant("Status", { defaultValue: "Status" }), value: "Active" },
     // PAP-411: priority filter demo row suppressed while SHOW_TASK_PRIORITY_UI is off.
     ...(SHOW_TASK_PRIORITY_UI
-      ? [{ key: "priority", label: "Priority", value: "High" } as FilterValue]
+      ? [{ key: "priority", label: translateInstant("Priority", { defaultValue: "Priority" }), value: "High" } as FilterValue]
       : []),
   ]);
   const [allowExternal, setAllowExternal] = useState(false);
@@ -540,7 +541,7 @@ export function DesignGuide() {
     <div className="space-y-10 max-w-4xl">
       {/* Page header */}
       <div>
-        <h2 className="text-xl font-bold">Design Guide</h2>
+        <h2 className="text-xl font-bold">{translateInstant("Design Guide", { defaultValue: "Design Guide" })}</h2>
         <p className="text-sm text-muted-foreground mt-1">
           Every component, style, and pattern used across Paperclip.
         </p>
@@ -549,12 +550,12 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  COVERAGE                                                     */}
       {/* ============================================================ */}
-      <Section title="Component Coverage">
+      <Section title={translateInstant("Component Coverage", { defaultValue: "Component Coverage" })}>
         <p className="text-sm text-muted-foreground">
           This page should be updated when new UI primitives or app-level patterns ship.
         </p>
         <div className="grid gap-6 md:grid-cols-2">
-          <SubSection title="UI primitives">
+          <SubSection title={translateInstant("UI primitives", { defaultValue: "UI primitives" })}>
             <div className="flex flex-wrap gap-2">
               {[
                 "avatar", "badge", "breadcrumb", "button", "card", "checkbox", "collapsible",
@@ -567,7 +568,7 @@ export function DesignGuide() {
               ))}
             </div>
           </SubSection>
-          <SubSection title="App components">
+          <SubSection title={translateInstant("App components", { defaultValue: "App components" })}>
             <div className="flex flex-wrap gap-2">
               {[
                 "StatusBadge", "StatusIcon", "PriorityIcon", "EntityRow", "EmptyState", "MetricCard",
@@ -608,12 +609,12 @@ export function DesignGuide() {
           title emphasis, metadata remains stable, and the task identifier trails.
         </p>
         <CollectionToolbar
-          context={<span className="text-sm font-medium">Recent tasks</span>}
+          context={<span className="text-sm font-medium">{translateInstant("Recent tasks", { defaultValue: "Recent tasks" })}</span>}
           search={uiRefresh
-            ? <ToolbarSearch query={taskQuery} onQueryChange={setTaskQuery} label="Search task collection example" placeholder="Search tasks…" />
-            : <Input aria-label="Search task collection example" placeholder="Search tasks..." />}
-          controls={<Button variant="outline" size="sm">Filter</Button>}
-          actions={<Button size="sm" data-toolbar-primary={uiRefresh || undefined}>New task</Button>}
+            ? <ToolbarSearch query={taskQuery} onQueryChange={setTaskQuery} label="Search task collection example" placeholder={translateInstant("issuesList.searchPlaceholder", { defaultValue: "Search tasks…" })} />
+            : <Input aria-label="Search task collection example" placeholder={translateInstant("issueProperties.searchTasks", { defaultValue: "Search tasks..." })} />}
+          controls={<Button variant="outline" size="sm">{translateInstant("Filter", { defaultValue: "Filter" })}</Button>}
+          actions={<Button size="sm" data-toolbar-primary={uiRefresh || undefined}>{translateInstant("New task", { defaultValue: "New task" })}</Button>}
           feedback={<span className="text-xs text-muted-foreground">1 task · Updated newest first</span>}
         />
         <div className="overflow-hidden rounded-lg border border-border">
@@ -622,13 +623,13 @@ export function DesignGuide() {
             presentation="task"
             unreadState="visible"
             metadata={<span className="text-xs text-muted-foreground">Updated 12m ago</span>}
-            actions={<Button variant="ghost" size="xs">More</Button>}
+            actions={<Button variant="ghost" size="xs">{translateInstant("More", { defaultValue: "More" })}</Button>}
           />
         </div>
       </Section>
 
       <Section title="Theme Toggle">
-        <SubSection title="Variants">
+        <SubSection title={translateInstant("Variants", { defaultValue: "Variants" })}>
           <div className="flex max-w-sm flex-col items-start gap-3">
             <ThemeToggle />
             <ThemeToggle variant="menu-action" />
@@ -640,8 +641,8 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  COLORS                                                       */}
       {/* ============================================================ */}
-      <Section title="Colors">
-        <SubSection title="Core">
+      <Section title={translateInstant("Colors", { defaultValue: "Colors" })}>
+        <SubSection title={translateInstant("Core", { defaultValue: "Core" })}>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             <Swatch name="Background" cssVar="--background" />
             <Swatch name="Foreground" cssVar="--foreground" />
@@ -679,14 +680,14 @@ export function DesignGuide() {
           </SubSection>
         )}
 
-        <SubSection title="Sidebar">
+        <SubSection title={translateInstant("Sidebar", { defaultValue: "Sidebar" })}>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             <Swatch name="Sidebar" cssVar="--sidebar" />
             <Swatch name="Sidebar border" cssVar="--sidebar-border" />
           </div>
         </SubSection>
 
-        <SubSection title="Chart">
+        <SubSection title={translateInstant("Chart", { defaultValue: "Chart" })}>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             <Swatch name="Chart 1" cssVar="--chart-1" />
             <Swatch name="Chart 2" cssVar="--chart-2" />
@@ -711,7 +712,7 @@ export function DesignGuide() {
         ] }} />
       </Section>
 
-      <Section title="Typography">
+      <Section title={translateInstant("Typography", { defaultValue: "Typography" })}>
         <div className="space-y-3">
           {uiRefresh ? <>
             <h2 className="text-section font-semibold tracking-title">Page title</h2>
@@ -742,7 +743,7 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  SPACING & RADIUS                                             */}
       {/* ============================================================ */}
-      <Section title="Radius">
+      <Section title={translateInstant("Radius", { defaultValue: "Radius" })}>
         <div className="flex items-end gap-4 flex-wrap">
           {[
             ["sm", "var(--radius-sm)"],
@@ -765,28 +766,28 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  BUTTONS                                                      */}
       {/* ============================================================ */}
-      <Section title="Buttons">
-        <SubSection title="Variants">
+      <Section title={translateInstant("Buttons", { defaultValue: "Buttons" })}>
+        <SubSection title={translateInstant("Variants", { defaultValue: "Variants" })}>
           <div className="flex items-center gap-2 flex-wrap">
-            <Button variant="default">Default</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="ghost">Ghost</Button>
-            <Button variant="destructive">Destructive</Button>
-            <Button variant="link">Link</Button>
+            <Button variant="default">{translateInstant("Default", { defaultValue: "Default" })}</Button>
+            <Button variant="secondary">{translateInstant("Secondary", { defaultValue: "Secondary" })}</Button>
+            <Button variant="outline">{translateInstant("Outline", { defaultValue: "Outline" })}</Button>
+            <Button variant="ghost">{translateInstant("Ghost", { defaultValue: "Ghost" })}</Button>
+            <Button variant="destructive">{translateInstant("Destructive", { defaultValue: "Destructive" })}</Button>
+            <Button variant="link">{translateInstant("Link", { defaultValue: "Link" })}</Button>
           </div>
         </SubSection>
 
-        <SubSection title="Sizes">
+        <SubSection title={translateInstant("Sizes", { defaultValue: "Sizes" })}>
           <div className="flex items-center gap-2 flex-wrap">
-            <Button size="xs">Extra Small</Button>
-            <Button size="sm">Small</Button>
-            <Button size="default">Default</Button>
-            <Button size="lg">Large</Button>
+            <Button size="xs">{translateInstant("Extra Small", { defaultValue: "Extra Small" })}</Button>
+            <Button size="sm">{translateInstant("Small", { defaultValue: "Small" })}</Button>
+            <Button size="default">{translateInstant("Default", { defaultValue: "Default" })}</Button>
+            <Button size="lg">{translateInstant("Large", { defaultValue: "Large" })}</Button>
           </div>
         </SubSection>
 
-        <SubSection title="Icon buttons">
+        <SubSection title={translateInstant("Icon buttons", { defaultValue: "Icon buttons" })}>
           <div className="flex items-center gap-2 flex-wrap">
             <Button variant="ghost" size="icon-xs"><Search /></Button>
             <Button variant="ghost" size="icon-sm"><Search /></Button>
@@ -795,19 +796,19 @@ export function DesignGuide() {
           </div>
         </SubSection>
 
-        <SubSection title="With icons">
+        <SubSection title={translateInstant("With icons", { defaultValue: "With icons" })}>
           <div className="flex items-center gap-2 flex-wrap">
-            <Button><Plus /> New Issue</Button>
-            <Button variant="outline"><Upload /> Upload</Button>
-            <Button variant="destructive"><Trash2 /> Delete</Button>
-            <Button size="sm"><Plus /> Add</Button>
+            <Button><Plus /> {translateInstant("New Issue", { defaultValue: "New Issue" })}</Button>
+            <Button variant="outline"><Upload /> {translateInstant("Upload", { defaultValue: "Upload" })}</Button>
+            <Button variant="destructive"><Trash2 /> {translateInstant("Delete", { defaultValue: "Delete" })}</Button>
+            <Button size="sm"><Plus /> {translateInstant("Add", { defaultValue: "Add" })}</Button>
           </div>
         </SubSection>
 
-        <SubSection title="States">
+        <SubSection title={translateInstant("States", { defaultValue: "States" })}>
           <div className="flex items-center gap-2 flex-wrap">
-            <Button disabled>Disabled</Button>
-            <Button variant="outline" disabled>Disabled Outline</Button>
+            <Button disabled>{translateInstant("Disabled", { defaultValue: "Disabled" })}</Button>
+            <Button variant="outline" disabled>{translateInstant("Disabled Outline", { defaultValue: "Disabled Outline" })}</Button>
           </div>
         </SubSection>
       </Section>
@@ -815,7 +816,7 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  BADGES                                                       */}
       {/* ============================================================ */}
-      <Section title="Badges">
+      <Section title={translateInstant("Badges", { defaultValue: "Badges" })}>
         {uiRefresh && (
           <SubSection title="Counts">
             <div className="flex flex-wrap items-center gap-2">
@@ -826,13 +827,13 @@ export function DesignGuide() {
             </div>
           </SubSection>
         )}
-        <SubSection title="Variants">
+        <SubSection title={translateInstant("Variants", { defaultValue: "Variants" })}>
           <div className="flex items-center gap-2 flex-wrap">
-            <Badge variant="default">Default</Badge>
-            <Badge variant="secondary">Secondary</Badge>
-            <Badge variant="outline">Outline</Badge>
-            <Badge variant="destructive">Destructive</Badge>
-            <Badge variant="ghost">Ghost</Badge>
+            <Badge variant="default">{translateInstant("Default", { defaultValue: "Default" })}</Badge>
+            <Badge variant="secondary">{translateInstant("Secondary", { defaultValue: "Secondary" })}</Badge>
+            <Badge variant="outline">{translateInstant("Outline", { defaultValue: "Outline" })}</Badge>
+            <Badge variant="destructive">{translateInstant("Destructive", { defaultValue: "Destructive" })}</Badge>
+            <Badge variant="ghost">{translateInstant("Ghost", { defaultValue: "Ghost" })}</Badge>
           </div>
         </SubSection>
       </Section>
@@ -840,8 +841,8 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  STATUS BADGES & ICONS                                        */}
       {/* ============================================================ */}
-      <Section title="Status System">
-        <SubSection title="StatusBadge (all statuses)">
+      <Section title={translateInstant("Status System", { defaultValue: "Status System" })}>
+        <SubSection title={translateInstant("StatusBadge (all statuses)", { defaultValue: "StatusBadge (all statuses)" })}>
           <div className="flex items-center gap-2 flex-wrap">
             {[
               "active", "running", "paused", "idle", "archived", "planned",
@@ -873,7 +874,7 @@ export function DesignGuide() {
           <StatusIcon status="in_review" externalConversationState="waiting" showLabel />
           <IssueStatusBadge status="in_review" externalConversationState="waiting" />
         </SubSection>
-        <SubSection title="StatusIcon (interactive)">
+        <SubSection title={translateInstant("StatusIcon (interactive)", { defaultValue: "StatusIcon (interactive)" })}>
           <div className="flex items-center gap-3 flex-wrap">
             {["backlog", "todo", "in_progress", "in_review", "done", "cancelled", "blocked"].map(
               (s) => (
@@ -892,7 +893,7 @@ export function DesignGuide() {
 
         {/* PAP-411: PriorityIcon showcase gated behind SHOW_TASK_PRIORITY_UI per board decision. */}
         {SHOW_TASK_PRIORITY_UI && (
-        <SubSection title="PriorityIcon (interactive)">
+        <SubSection title={translateInstant("PriorityIcon (interactive)", { defaultValue: "PriorityIcon (interactive)" })}>
           <div className="flex items-center gap-3 flex-wrap">
             {["critical", "high", "medium", "low"].map((p) => (
               <div key={p} className="flex items-center gap-1.5">
@@ -908,7 +909,7 @@ export function DesignGuide() {
         </SubSection>
         )}
 
-        <SubSection title="Agent status dots">
+        <SubSection title={translateInstant("Agent status dots", { defaultValue: "Agent status dots" })}>
           <div className="flex items-center gap-4 flex-wrap">
             {(["running", "active", "paused", "error", "archived"] as const).map((label) => (
               <div key={label} className="flex items-center gap-2">
@@ -921,7 +922,7 @@ export function DesignGuide() {
           </div>
         </SubSection>
 
-        <SubSection title="Run invocation badges">
+        <SubSection title={translateInstant("Run invocation badges", { defaultValue: "Run invocation badges" })}>
           <div className="flex items-center gap-2 flex-wrap">
             {[
               ["timer", uiStyle("bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300", brandChipBadge.blue)],
@@ -979,7 +980,7 @@ export function DesignGuide() {
           <code className="font-mono">--agent-Nb</code>); <code className="font-mono">prefers-reduced-motion</code>{" "}
           skips the liquid rise and pulses and renders the final state.
         </p>
-        <SubSection title="States">
+        <SubSection title={translateInstant("States", { defaultValue: "States" })}>
           <div className="flex items-end gap-10">
             <div className="flex flex-col items-center gap-2">
               <AgentCapsule state="slot" />
@@ -999,7 +1000,7 @@ export function DesignGuide() {
             </div>
           </div>
         </SubSection>
-        <SubSection title="Sizes">
+        <SubSection title={translateInstant("Sizes", { defaultValue: "Sizes" })}>
           <div className="flex items-end gap-8">
             <div className="flex flex-col items-center gap-2">
               <AgentCapsule state="online" size="sm" gradient={1} />
@@ -1034,38 +1035,38 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  FORM ELEMENTS                                                */}
       {/* ============================================================ */}
-      <Section title="Form Elements">
+      <Section title={translateInstant("Form Elements", { defaultValue: "Form Elements" })}>
         <div className="grid gap-6 md:grid-cols-2">
-          <SubSection title="Input">
-            <Input placeholder="Default input" />
-            <Input placeholder="Disabled input" disabled className="mt-2" />
+          <SubSection title={translateInstant("Input", { defaultValue: "Input" })}>
+            <Input placeholder={translateInstant("Default input", { defaultValue: "Default input" })} />
+            <Input placeholder={translateInstant("Disabled input", { defaultValue: "Disabled input" })} disabled className="mt-2" />
           </SubSection>
 
-          <SubSection title="Textarea">
-            <Textarea placeholder="Write something..." />
+          <SubSection title={translateInstant("Textarea", { defaultValue: "Textarea" })}>
+            <Textarea placeholder={translateInstant("Write something...", { defaultValue: "Write something..." })} />
           </SubSection>
 
           <SubSection title="Checkbox & Label">
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <Checkbox id="check1" defaultChecked />
-                <Label htmlFor="check1">Checked item</Label>
+                <Label htmlFor="check1">{translateInstant("Checked item", { defaultValue: "Checked item" })}</Label>
               </div>
               <div className="flex items-center gap-2">
                 <Checkbox id="check2" />
-                <Label htmlFor="check2">Unchecked item</Label>
+                <Label htmlFor="check2">{translateInstant("Unchecked item", { defaultValue: "Unchecked item" })}</Label>
               </div>
               <div className="flex items-center gap-2">
                 <Checkbox id="check3" disabled />
-                <Label htmlFor="check3">Disabled item</Label>
+                <Label htmlFor="check3">{translateInstant("Disabled item", { defaultValue: "Disabled item" })}</Label>
               </div>
             </div>
           </SubSection>
 
-          <SubSection title="Inline Editor">
+          <SubSection title={translateInstant("Inline Editor", { defaultValue: "Inline Editor" })}>
             <div className="space-y-4">
               <div>
-                <p className="text-xs text-muted-foreground mb-1">Title (single-line)</p>
+                <p className="text-xs text-muted-foreground mb-1">{translateInstant("Title (single-line)", { defaultValue: "Title (single-line)" })}</p>
                 <InlineEditor
                   value={inlineTitle}
                   onSave={setInlineTitle}
@@ -1074,7 +1075,7 @@ export function DesignGuide() {
                 />
               </div>
               <div>
-                <p className="text-xs text-muted-foreground mb-1">Body text (single-line)</p>
+                <p className="text-xs text-muted-foreground mb-1">{translateInstant("Body text (single-line)", { defaultValue: "Body text (single-line)" })}</p>
                 <InlineEditor
                   value={inlineText}
                   onSave={setInlineText}
@@ -1083,13 +1084,13 @@ export function DesignGuide() {
                 />
               </div>
               <div>
-                <p className="text-xs text-muted-foreground mb-1">Description (multiline, auto-sizing)</p>
+                <p className="text-xs text-muted-foreground mb-1">{translateInstant("Description (multiline, auto-sizing)", { defaultValue: "Description (multiline, auto-sizing)" })}</p>
                 <InlineEditor
                   value={inlineDesc}
                   onSave={setInlineDesc}
                   as="p"
                   className="text-sm text-muted-foreground"
-                  placeholder="Add a description..."
+                  placeholder={translateInstant("Add a description...", { defaultValue: "Add a description..." })}
                   multiline
                 />
               </div>
@@ -1101,34 +1102,34 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  SELECT                                                       */}
       {/* ============================================================ */}
-      <Section title="Select">
+      <Section title={translateInstant("Select", { defaultValue: "Select" })}>
         <p className="mb-4 text-sm text-muted-foreground">Native single-value dropdowns share an inset, theme-aware caret and reserve room for it in the base stylesheet. Multiple-selection lists and controls with a custom icon keep their own appearance.</p>
         <div className="grid gap-6 md:grid-cols-2">
-          <SubSection title="Default size">
+          <SubSection title={translateInstant("Default size", { defaultValue: "Default size" })}>
             <Select value={selectValue} onValueChange={setSelectValue}>
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select status" />
+                <SelectValue placeholder={translateInstant("Select status", { defaultValue: "Select status" })} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="backlog">Backlog</SelectItem>
-                <SelectItem value="todo">Todo</SelectItem>
-                <SelectItem value="in_progress">In Progress</SelectItem>
-                <SelectItem value="in_review">In Review</SelectItem>
-                <SelectItem value="done">Done</SelectItem>
+                <SelectItem value="backlog">{translateInstant("Backlog", { defaultValue: "Backlog" })}</SelectItem>
+                <SelectItem value="todo">{translateInstant("Todo", { defaultValue: "Todo" })}</SelectItem>
+                <SelectItem value="in_progress">{translateInstant("In Progress", { defaultValue: "In Progress" })}</SelectItem>
+                <SelectItem value="in_review">{translateInstant("In Review", { defaultValue: "In Review" })}</SelectItem>
+                <SelectItem value="done">{translateInstant("Done", { defaultValue: "Done" })}</SelectItem>
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">Current value: {selectValue}</p>
           </SubSection>
-          <SubSection title="Small trigger">
+          <SubSection title={translateInstant("Small trigger", { defaultValue: "Small trigger" })}>
             <Select defaultValue="high">
               <SelectTrigger size="sm" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="critical">Critical</SelectItem>
-                <SelectItem value="high">High</SelectItem>
-                <SelectItem value="medium">Medium</SelectItem>
-                <SelectItem value="low">Low</SelectItem>
+                <SelectItem value="critical">{translateInstant("Critical", { defaultValue: "Critical" })}</SelectItem>
+                <SelectItem value="high">{translateInstant("High", { defaultValue: "High" })}</SelectItem>
+                <SelectItem value="medium">{translateInstant("Medium", { defaultValue: "Medium" })}</SelectItem>
+                <SelectItem value="low">{translateInstant("Low", { defaultValue: "Low" })}</SelectItem>
               </SelectContent>
             </Select>
           </SubSection>
@@ -1138,34 +1139,34 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  DROPDOWN MENU                                                */}
       {/* ============================================================ */}
-      <Section title="Dropdown Menu">
+      <Section title={translateInstant("Dropdown Menu", { defaultValue: "Dropdown Menu" })}>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm">
-              Quick Actions
+              {translateInstant("Quick Actions", { defaultValue: "Quick Actions" })}
               <ChevronDown className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-56">
             <DropdownMenuItem>
               <Check className="h-4 w-4" />
-              Mark as done
+              {translateInstant("Mark as done", { defaultValue: "Mark as done" })}
               <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem>
               <BookOpen className="h-4 w-4" />
-              Open docs
+              {translateInstant("Open docs", { defaultValue: "Open docs" })}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuCheckboxItem
               checked={menuChecked}
               onCheckedChange={(value) => setMenuChecked(value === true)}
             >
-              Watch issue
+              {translateInstant("Watch issue", { defaultValue: "Watch issue" })}
             </DropdownMenuCheckboxItem>
             <DropdownMenuItem variant="destructive">
               <Trash2 className="h-4 w-4" />
-              Delete issue
+              {translateInstant("Delete issue", { defaultValue: "Delete issue" })}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -1174,17 +1175,17 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  POPOVER                                                      */}
       {/* ============================================================ */}
-      <Section title="Popover">
+      <Section title={translateInstant("Popover", { defaultValue: "Popover" })}>
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="sm">Open Popover</Button>
+            <Button variant="outline" size="sm">{translateInstant("Open Popover", { defaultValue: "Open Popover" })}</Button>
           </PopoverTrigger>
           <PopoverContent className="space-y-2">
-            <p className="text-sm font-medium">Agent heartbeat</p>
+            <p className="text-sm font-medium">{translateInstant("Agent heartbeat", { defaultValue: "Agent heartbeat" })}</p>
             <p className="text-xs text-muted-foreground">
-              Last run succeeded 24s ago. Next timer run in 9m.
+              {translateInstant("Last run succeeded 24s ago. Next timer run in 9m.", { defaultValue: "Last run succeeded 24s ago. Next timer run in 9m." })}
             </p>
-            <Button size="xs">Wake now</Button>
+            <Button size="xs">{translateInstant("Wake now", { defaultValue: "Wake now" })}</Button>
           </PopoverContent>
         </Popover>
       </Section>
@@ -1192,17 +1193,17 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  COLLAPSIBLE                                                  */}
       {/* ============================================================ */}
-      <Section title="Collapsible">
+      <Section title={translateInstant("Collapsible", { defaultValue: "Collapsible" })}>
         <Collapsible open={collapsibleOpen} onOpenChange={setCollapsibleOpen} className="space-y-2">
           <CollapsibleTrigger asChild>
             <Button variant="outline" size="sm">
-              {collapsibleOpen ? "Hide" : "Show"} advanced filters
+              {collapsibleOpen ? translateInstant("Hide", { defaultValue: "Hide" }) : translateInstant("Show", { defaultValue: "Show" })} advanced filters
             </Button>
           </CollapsibleTrigger>
           <CollapsibleContent className="rounded-md border border-border p-3">
             <div className="space-y-2">
-              <Label htmlFor="owner-filter">Owner</Label>
-              <Input id="owner-filter" placeholder="Filter by agent name" />
+              <Label htmlFor="owner-filter">{translateInstant("Owner", { defaultValue: "Owner" })}</Label>
+              <Input id="owner-filter" placeholder={translateInstant("Filter by agent name", { defaultValue: "Filter by agent name" })} />
             </div>
           </CollapsibleContent>
         </Collapsible>
@@ -1211,29 +1212,29 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  SHEET                                                        */}
       {/* ============================================================ */}
-      <Section title="Sheet">
+      <Section title={translateInstant("Sheet", { defaultValue: "Sheet" })}>
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" size="sm">Open Side Panel</Button>
+            <Button variant="outline" size="sm">{translateInstant("Open Side Panel", { defaultValue: "Open Side Panel" })}</Button>
           </SheetTrigger>
           <SheetContent side="right">
             <SheetHeader>
-              <SheetTitle>Issue Properties</SheetTitle>
-              <SheetDescription>Edit metadata without leaving the current page.</SheetDescription>
+              <SheetTitle>{translateInstant("Issue Properties", { defaultValue: "Issue Properties" })}</SheetTitle>
+              <SheetDescription>{translateInstant("Edit metadata without leaving the current page.", { defaultValue: "Edit metadata without leaving the current page." })}</SheetDescription>
             </SheetHeader>
             <div className="space-y-4 px-4">
               <div className="space-y-1">
-                <Label htmlFor="sheet-title">Title</Label>
+                <Label htmlFor="sheet-title">{translateInstant("Title", { defaultValue: "Title" })}</Label>
                 <Input id="sheet-title" defaultValue="Improve onboarding docs" />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="sheet-description">Description</Label>
+                <Label htmlFor="sheet-description">{translateInstant("Description", { defaultValue: "Description" })}</Label>
                 <Textarea id="sheet-description" defaultValue="Capture setup pitfalls and screenshots." />
               </div>
             </div>
             <SheetFooter>
-              <Button variant="outline">Cancel</Button>
-              <Button>Save</Button>
+              <Button variant="outline">{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
+              <Button>{translateInstant("Save", { defaultValue: "Save" })}</Button>
             </SheetFooter>
           </SheetContent>
         </Sheet>
@@ -1242,7 +1243,7 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  SCROLL AREA                                                  */}
       {/* ============================================================ */}
-      <Section title="Scroll Area">
+      <Section title={translateInstant("Scroll Area", { defaultValue: "Scroll Area" })}>
         <ScrollArea className="h-36 rounded-md border border-border">
           <div className="space-y-2 p-3">
             {Array.from({ length: 12 }).map((_, i) => (
@@ -1257,27 +1258,27 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  COMMAND                                                      */}
       {/* ============================================================ */}
-      <Section title="Command (CMDK)">
+      <Section title={translateInstant("Command (CMDK)", { defaultValue: "Command (CMDK)" })}>
         <div className="rounded-md border border-border">
           <Command>
-            <CommandInput placeholder="Type a command or search..." />
+            <CommandInput placeholder={translateInstant("Type a command or search...", { defaultValue: "Type a command or search..." })} />
             <CommandList>
-              <CommandEmpty>No results found.</CommandEmpty>
-              <CommandGroup heading="Pages">
+              <CommandEmpty>{translateInstant("No results found.", { defaultValue: "No results found." })}</CommandEmpty>
+              <CommandGroup heading={translateInstant("Pages", { defaultValue: "Pages" })}>
                 <CommandItem>
                   <LayoutDashboard className="h-4 w-4" />
-                  Dashboard
+                  {translateInstant("Dashboard", { defaultValue: "Dashboard" })}
                 </CommandItem>
                 <CommandItem>
                   <CircleDot className="h-4 w-4" />
-                  Issues
+                  {translateInstant("Issues", { defaultValue: "Issues" })}
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
-              <CommandGroup heading="Actions">
+              <CommandGroup heading={translateInstant("Actions", { defaultValue: "Actions" })}>
                 <CommandItem>
                   <CommandIcon className="h-4 w-4" />
-                  Open command palette
+                  {translateInstant("Open command palette", { defaultValue: "Open command palette" })}
                 </CommandItem>
                 <CommandItem>
                   <Plus className="h-4 w-4" />
@@ -1292,11 +1293,11 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  BREADCRUMB                                                   */}
       {/* ============================================================ */}
-      <Section title="Breadcrumb">
+      <Section title={translateInstant("Breadcrumb", { defaultValue: "Breadcrumb" })}>
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#">Projects</BreadcrumbLink>
+              <BreadcrumbLink href="#">{translateInstant("Projects", { defaultValue: "Projects" })}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -1304,7 +1305,7 @@ export function DesignGuide() {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Issue List</BreadcrumbPage>
+              <BreadcrumbPage>{translateInstant("Issue List", { defaultValue: "Issue List" })}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -1313,7 +1314,7 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  CARDS                                                        */}
       {/* ============================================================ */}
-      <Section title="Cards">
+      <Section title={translateInstant("Cards", { defaultValue: "Cards" })}>
         <SubSection title="Dashboard agent runs">
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {["running", "queued", "succeeded", "failed", "timed_out", "cancelled", "interrupted"].map((status) => (
@@ -1331,28 +1332,28 @@ export function DesignGuide() {
           </div>
           <p className="text-xs text-muted-foreground">The dashboard and Live runs page use the same compact cards. In-progress task icons animate across the app, including between runs, to represent task workflow status. Live indicators report active execution. Open a run to view its status and transcript.</p>
         </SubSection>
-        <SubSection title="Standard Card">
+        <SubSection title={translateInstant("Standard Card", { defaultValue: "Standard Card" })}>
           <Card>
             <CardHeader>
-              <CardTitle>Card Title</CardTitle>
-              <CardDescription>Card description with supporting text.</CardDescription>
+              <CardTitle>{translateInstant("Card Title", { defaultValue: "Card Title" })}</CardTitle>
+              <CardDescription>{translateInstant("Card description with supporting text.", { defaultValue: "Card description with supporting text." })}</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-sm">Card content goes here. This is the main body area.</p>
+              <p className="text-sm">{translateInstant("Card content goes here. This is the main body area.", { defaultValue: "Card content goes here. This is the main body area." })}</p>
             </CardContent>
             <CardFooter className="gap-2">
-              <Button size="sm">Action</Button>
-              <Button variant="outline" size="sm">Cancel</Button>
+              <Button size="sm">{translateInstant("Action", { defaultValue: "Action" })}</Button>
+              <Button variant="outline" size="sm">{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
             </CardFooter>
           </Card>
         </SubSection>
 
-        <SubSection title="Metric Cards">
+        <SubSection title={translateInstant("Metric Cards", { defaultValue: "Metric Cards" })}>
           <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
-            <MetricCard icon={Bot} value={12} label="Active Agents" description="+3 this week" />
-            <MetricCard icon={CircleDot} value={48} label="Open Issues" />
-            <MetricCard icon={DollarSign} value="$1,234" label="Monthly Cost" description="Under budget" />
-            <MetricCard icon={Zap} value="99.9%" label="Uptime" />
+            <MetricCard icon={Bot} value={12} label={translateInstant("Active Agents", { defaultValue: "Active Agents" })} description={translateInstant("+3 this week", { defaultValue: "+3 this week" })} />
+            <MetricCard icon={CircleDot} value={48} label={translateInstant("Open Issues", { defaultValue: "Open Issues" })} />
+            <MetricCard icon={DollarSign} value="$1,234" label={translateInstant("Monthly Cost", { defaultValue: "Monthly Cost" })} description={translateInstant("Under budget", { defaultValue: "Under budget" })} />
+            <MetricCard icon={Zap} value="99.9%" label={translateInstant("Uptime", { defaultValue: "Uptime" })} />
           </div>
         </SubSection>
       </Section>
@@ -1360,45 +1361,45 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  TABS                                                         */}
       {/* ============================================================ */}
-      <Section title="Tabs">
-        <SubSection title="Default (pill) variant">
+      <Section title={translateInstant("Tabs", { defaultValue: "Tabs" })}>
+        <SubSection title={translateInstant("Default (pill) variant", { defaultValue: "Default (pill) variant" })}>
           <Tabs defaultValue="overview">
             <TabsList>
-              <TabsTrigger value="overview">Overview</TabsTrigger>
-              <TabsTrigger value="runs">Runs</TabsTrigger>
-              <TabsTrigger value="config">Config</TabsTrigger>
-              <TabsTrigger value="costs">Costs</TabsTrigger>
+              <TabsTrigger value="overview">{translateInstant("Overview", { defaultValue: "Overview" })}</TabsTrigger>
+              <TabsTrigger value="runs">{translateInstant("Runs", { defaultValue: "Runs" })}</TabsTrigger>
+              <TabsTrigger value="config">{translateInstant("Config", { defaultValue: "Config" })}</TabsTrigger>
+              <TabsTrigger value="costs">{translateInstant("Costs", { defaultValue: "Costs" })}</TabsTrigger>
             </TabsList>
             <TabsContent value="overview">
-              <p className="text-sm text-muted-foreground py-4">Overview tab content.</p>
+              <p className="text-sm text-muted-foreground py-4">{translateInstant("Overview tab content.", { defaultValue: "Overview tab content." })}</p>
             </TabsContent>
             <TabsContent value="runs">
-              <p className="text-sm text-muted-foreground py-4">Runs tab content.</p>
+              <p className="text-sm text-muted-foreground py-4">{translateInstant("Runs tab content.", { defaultValue: "Runs tab content." })}</p>
             </TabsContent>
             <TabsContent value="config">
-              <p className="text-sm text-muted-foreground py-4">Config tab content.</p>
+              <p className="text-sm text-muted-foreground py-4">{translateInstant("Config tab content.", { defaultValue: "Config tab content." })}</p>
             </TabsContent>
             <TabsContent value="costs">
-              <p className="text-sm text-muted-foreground py-4">Costs tab content.</p>
+              <p className="text-sm text-muted-foreground py-4">{translateInstant("Costs tab content.", { defaultValue: "Costs tab content." })}</p>
             </TabsContent>
           </Tabs>
         </SubSection>
 
-        <SubSection title="Line variant">
+        <SubSection title={translateInstant("Line variant", { defaultValue: "Line variant" })}>
           <Tabs defaultValue="summary">
             <TabsList variant="line">
-              <TabsTrigger value="summary">Summary</TabsTrigger>
-              <TabsTrigger value="details">Details</TabsTrigger>
-              <TabsTrigger value="comments">Comments</TabsTrigger>
+              <TabsTrigger value="summary">{translateInstant("Summary", { defaultValue: "Summary" })}</TabsTrigger>
+              <TabsTrigger value="details">{translateInstant("Details", { defaultValue: "Details" })}</TabsTrigger>
+              <TabsTrigger value="comments">{translateInstant("Comments", { defaultValue: "Comments" })}</TabsTrigger>
             </TabsList>
             <TabsContent value="summary">
-              <p className="text-sm text-muted-foreground py-4">Summary content with underline tabs.</p>
+              <p className="text-sm text-muted-foreground py-4">{translateInstant("Summary content with underline tabs.", { defaultValue: "Summary content with underline tabs." })}</p>
             </TabsContent>
             <TabsContent value="details">
-              <p className="text-sm text-muted-foreground py-4">Details content.</p>
+              <p className="text-sm text-muted-foreground py-4">{translateInstant("Details content.", { defaultValue: "Details content." })}</p>
             </TabsContent>
             <TabsContent value="comments">
-              <p className="text-sm text-muted-foreground py-4">Comments content.</p>
+              <p className="text-sm text-muted-foreground py-4">{translateInstant("Comments content.", { defaultValue: "Comments content." })}</p>
             </TabsContent>
           </Tabs>
         </SubSection>
@@ -1407,7 +1408,7 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  ENTITY ROWS                                                  */}
       {/* ============================================================ */}
-      <Section title="Entity Rows">
+      <Section title={translateInstant("Entity Rows", { defaultValue: "Entity Rows" })}>
         <div className="border border-border rounded-md">
           <EntityRow
             leading={
@@ -1418,7 +1419,7 @@ export function DesignGuide() {
               </>
             }
             identifier="PAP-001"
-            title="Implement authentication flow"
+            title={translateInstant("Implement authentication flow", { defaultValue: "Implement authentication flow" })}
             subtitle="Responsible: Agent Alpha"
             trailing={<IssueStatusBadge status="in_progress" />}
             onClick={() => {}}
@@ -1431,8 +1432,8 @@ export function DesignGuide() {
               </>
             }
             identifier="PAP-002"
-            title="Set up CI/CD pipeline"
-            subtitle="Completed 2 days ago"
+            title={translateInstant("Set up CI/CD pipeline", { defaultValue: "Set up CI/CD pipeline" })}
+            subtitle={translateInstant("Completed 2 days ago", { defaultValue: "Completed 2 days ago" })}
             trailing={<IssueStatusBadge status="done" />}
             onClick={() => {}}
           />
@@ -1444,7 +1445,7 @@ export function DesignGuide() {
               </>
             }
             identifier="PAP-003"
-            title="Write API documentation"
+            title={translateInstant("Write API documentation", { defaultValue: "Write API documentation" })}
             trailing={<IssueStatusBadge status="todo" />}
             onClick={() => {}}
           />
@@ -1456,8 +1457,8 @@ export function DesignGuide() {
               </>
             }
             identifier="PAP-004"
-            title="Deploy to production"
-            subtitle="Blocked by PAP-001"
+            title={translateInstant("Deploy to production", { defaultValue: "Deploy to production" })}
+            subtitle={translateInstant("Blocked by PAP-001", { defaultValue: "Blocked by PAP-001" })}
             trailing={<IssueStatusBadge status="blocked" />}
             selected
           />
@@ -1527,7 +1528,7 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  FILTER BAR                                                   */}
       {/* ============================================================ */}
-      <Section title="Filter Bar">
+      <Section title={translateInstant("Filter Bar", { defaultValue: "Filter Bar" })}>
         <FilterBar
           filters={filters}
           onRemove={(key) => setFilters((f) => f.filter((x) => x.key !== key))}
@@ -1539,15 +1540,15 @@ export function DesignGuide() {
             size="sm"
             onClick={() =>
               setFilters([
-                { key: "status", label: "Status", value: "Active" },
+                { key: "status", label: translateInstant("Status", { defaultValue: "Status" }), value: "Active" },
                 // PAP-411: priority filter demo row suppressed while SHOW_TASK_PRIORITY_UI is off.
                 ...(SHOW_TASK_PRIORITY_UI
-                  ? [{ key: "priority", label: "Priority", value: "High" } as FilterValue]
+                  ? [{ key: "priority", label: translateInstant("Priority", { defaultValue: "Priority" }), value: "High" } as FilterValue]
                   : []),
               ])
             }
           >
-            Reset filters
+            {translateInstant("Reset filters", { defaultValue: "Reset filters" })}
           </Button>
         )}
       </Section>
@@ -1555,8 +1556,8 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  AVATARS                                                      */}
       {/* ============================================================ */}
-      <Section title="Avatars">
-        <SubSection title="Sizes">
+      <Section title={translateInstant("Avatars", { defaultValue: "Avatars" })}>
+        <SubSection title={translateInstant("Sizes", { defaultValue: "Sizes" })}>
           <div className="flex items-center gap-3">
             <Avatar size="sm"><AvatarFallback>SM</AvatarFallback></Avatar>
             <Avatar><AvatarFallback>DF</AvatarFallback></Avatar>
@@ -1564,7 +1565,7 @@ export function DesignGuide() {
           </div>
         </SubSection>
 
-        <SubSection title="Group">
+        <SubSection title={translateInstant("Group", { defaultValue: "Group" })}>
           <AvatarGroup>
             <Avatar><AvatarFallback>A1</AvatarFallback></Avatar>
             <Avatar><AvatarFallback>A2</AvatarFallback></Avatar>
@@ -1613,7 +1614,7 @@ export function DesignGuide() {
         </SubSection>
       </Section>
       <Section title="Human identity">
-        <SubSection title="Sizes">
+        <SubSection title={translateInstant("Sizes", { defaultValue: "Sizes" })}>
           <div className="flex items-center gap-6">
             <Identity name="Alex Morgan" size="sm" />
             <Identity name="Alex Morgan" />
@@ -1621,7 +1622,7 @@ export function DesignGuide() {
           </div>
         </SubSection>
 
-        <SubSection title="Initials derivation">
+        <SubSection title={translateInstant("Initials derivation", { defaultValue: "Initials derivation" })}>
           <div className="flex flex-col gap-2">
             <Identity name="Casey Jordan" size="sm" />
             <Identity name="Alpha" size="sm" />
@@ -1629,7 +1630,7 @@ export function DesignGuide() {
           </div>
         </SubSection>
 
-        <SubSection title="Custom initials">
+        <SubSection title={translateInstant("Custom initials", { defaultValue: "Custom initials" })}>
           <Identity name="Backend Service" initials="BS" size="sm" />
         </SubSection>
       </Section>
@@ -1637,19 +1638,19 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  TOOLTIPS                                                     */}
       {/* ============================================================ */}
-      <Section title="Tooltips">
+      <Section title={translateInstant("Tooltips", { defaultValue: "Tooltips" })}>
         <div className="flex items-center gap-4">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="outline" size="sm">Hover me</Button>
+              <Button variant="outline" size="sm">{translateInstant("Hover me", { defaultValue: "Hover me" })}</Button>
             </TooltipTrigger>
-            <TooltipContent>This is a tooltip</TooltipContent>
+            <TooltipContent>{translateInstant("This is a tooltip", { defaultValue: "This is a tooltip" })}</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon-sm"><Settings /></Button>
             </TooltipTrigger>
-            <TooltipContent>Settings</TooltipContent>
+            <TooltipContent>{translateInstant("Settings", { defaultValue: "Settings" })}</TooltipContent>
           </Tooltip>
         </div>
       </Section>
@@ -1657,31 +1658,31 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  DIALOG                                                       */}
       {/* ============================================================ */}
-      <Section title="Dialog">
+      <Section title={translateInstant("Dialog", { defaultValue: "Dialog" })}>
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="outline">Open Dialog</Button>
+            <Button variant="outline">{translateInstant("Open Dialog", { defaultValue: "Open Dialog" })}</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Dialog Title</DialogTitle>
+              <DialogTitle>{translateInstant("Dialog Title", { defaultValue: "Dialog Title" })}</DialogTitle>
               <DialogDescription>
-                This is a sample dialog showing the standard layout with header, content, and footer.
+                {translateInstant("This is a sample dialog showing the standard layout with header, content, and footer.", { defaultValue: "This is a sample dialog showing the standard layout with header, content, and footer." })}
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-3">
               <div>
-                <Label>Name</Label>
-                <Input placeholder="Enter a name" className="mt-1.5" />
+                <Label>{translateInstant("Name", { defaultValue: "Name" })}</Label>
+                <Input placeholder={translateInstant("Enter a name", { defaultValue: "Enter a name" })} className="mt-1.5" />
               </div>
               <div>
-                <Label>Description</Label>
-                <Textarea placeholder="Describe..." className="mt-1.5" />
+                <Label>{translateInstant("Description", { defaultValue: "Description" })}</Label>
+                <Textarea placeholder={translateInstant("Describe...", { defaultValue: "Describe..." })} className="mt-1.5" />
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline">Cancel</Button>
-              <Button>Save</Button>
+              <Button variant="outline">{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
+              <Button>{translateInstant("Save", { defaultValue: "Save" })}</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -1690,12 +1691,12 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  EMPTY STATE                                                  */}
       {/* ============================================================ */}
-      <Section title="Empty State">
+      <Section title={translateInstant("Empty State", { defaultValue: "Empty State" })}>
         <div className="border border-border rounded-md">
           <EmptyState
             icon={Inbox}
-            message="No items to show. Create your first one to get started."
-            action="Create Item"
+            message={translateInstant("No items to show. Create your first one to get started.", { defaultValue: "No items to show. Create your first one to get started." })}
+            action={translateInstant("Create Item", { defaultValue: "Create Item" })}
             onAction={() => {}}
           />
         </div>
@@ -1704,12 +1705,12 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  PROGRESS BARS                                                */}
       {/* ============================================================ */}
-      <Section title="Progress Bars (Budget)">
+      <Section title={translateInstant("Progress Bars (Budget)", { defaultValue: "Progress Bars (Budget)" })}>
         <div className="space-y-3">
           {[
-            { label: "Under budget (40%)", pct: 40, color: "bg-green-400" },
-            { label: "Warning (75%)", pct: 75, color: "bg-yellow-400" },
-            { label: "Over budget (95%)", pct: 95, color: "bg-red-400" },
+            { label: translateInstant("Under budget (40%)", { defaultValue: "Under budget (40%)" }), pct: 40, color: "bg-green-400" },
+            { label: translateInstant("Warning (75%)", { defaultValue: "Warning (75%)" }), pct: 75, color: "bg-yellow-400" },
+            { label: translateInstant("Over budget (95%)", { defaultValue: "Over budget (95%)" }), pct: 95, color: "bg-red-400" },
           ].map(({ label, pct, color }) => (
             <div key={label} className="space-y-1">
               <div className="flex items-center justify-between">
@@ -1730,7 +1731,7 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  LOG VIEWER                                                   */}
       {/* ============================================================ */}
-      <Section title="Log Viewer">
+      <Section title={translateInstant("Log Viewer", { defaultValue: "Log Viewer" })}>
         <div className="bg-neutral-950 rounded-lg p-3 font-mono text-xs max-h-80 overflow-y-auto">
           <div className="text-foreground">[12:00:01] INFO  Agent started successfully</div>
           <div className="text-foreground">[12:00:02] INFO  Processing task PAP-001</div>
@@ -1744,7 +1745,7 @@ export function DesignGuide() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-blue-400 animate-pulse" />
               <span className="inline-flex h-full w-full rounded-full bg-blue-500" />
             </span>
-            <span className="text-blue-600 dark:text-blue-400">Live</span>
+            <span className="text-blue-600 dark:text-blue-400">{translateInstant("Live", { defaultValue: "Live" })}</span>
           </div>
         </div>
       </Section>
@@ -1752,28 +1753,28 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  PROPERTY ROW PATTERN                                         */}
       {/* ============================================================ */}
-      <Section title="Property Row Pattern">
+      <Section title={translateInstant("Property Row Pattern", { defaultValue: "Property Row Pattern" })}>
         <div className="border border-border rounded-md p-4 space-y-1 max-w-sm">
           <div className="flex items-center justify-between py-1.5">
-            <span className="text-xs text-muted-foreground">Status</span>
+            <span className="text-xs text-muted-foreground">{translateInstant("Status", { defaultValue: "Status" })}</span>
             <StatusBadge status="active" />
           </div>
           {/* PAP-411: priority metadata row hidden behind SHOW_TASK_PRIORITY_UI. */}
           {SHOW_TASK_PRIORITY_UI && (
             <div className="flex items-center justify-between py-1.5">
-              <span className="text-xs text-muted-foreground">Priority</span>
+              <span className="text-xs text-muted-foreground">{translateInstant("Priority", { defaultValue: "Priority" })}</span>
               <PriorityIcon priority="high" />
             </div>
           )}
           <div className="flex items-center justify-between py-1.5">
-            <span className="text-xs text-muted-foreground">Responsible</span>
+            <span className="text-xs text-muted-foreground">{translateInstant("Responsible", { defaultValue: "Responsible" })}</span>
             <div className="flex items-center gap-1.5">
               <Avatar size="sm"><AvatarFallback>A</AvatarFallback></Avatar>
               <span className="text-xs">Agent Alpha</span>
             </div>
           </div>
           <div className="flex items-center justify-between py-1.5">
-            <span className="text-xs text-muted-foreground">Created</span>
+            <span className="text-xs text-muted-foreground">{translateInstant("Created", { defaultValue: "Created" })}</span>
             <span className="text-xs">Jan 15, 2025</span>
           </div>
         </div>
@@ -1782,7 +1783,7 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  NAVIGATION PATTERNS                                          */}
       {/* ============================================================ */}
-      <Section title="Navigation Patterns">
+      <Section title={translateInstant("Navigation Patterns", { defaultValue: "Navigation Patterns" })}>
         <SubSection title="Independent MCP connections">
           <p className="text-sm text-muted-foreground">Zapier, Arcade, Composio and Executor each own a connection. Their controlled setup views share Access → Connect. Tool discovery completes setup. Saved connections reuse the standard Permissions action list and per-action Test dialog. Storybook’s Apps / Connections groups use in-memory provider fixtures.</p>
           <RemoteMcpDesignExample />
@@ -1791,7 +1792,7 @@ export function DesignGuide() {
           <p className="text-sm text-muted-foreground">Shared by connection setup and trigger previews. Setup navigation takes over the section sidebar; each step owns a single footer.</p>
           <div className="max-w-sm space-y-6">
             <SetupWizardNavigation inline labels={["Choose trigger", "Configure", "Review"]} step={wizardStep} availableStep={2} onSelect={setWizardStep} />
-            <SetupWizardFooter onSaveExit={() => setWizardStep(0)}><Button onClick={() => setWizardStep((wizardStep + 1) % 3)}>Continue</Button></SetupWizardFooter>
+            <SetupWizardFooter onSaveExit={() => setWizardStep(0)}><Button onClick={() => setWizardStep((wizardStep + 1) % 3)}>{translateInstant("Continue", { defaultValue: "Continue" })}</Button></SetupWizardFooter>
           </div>
         </SubSection>
         <SubSection title="Agent chat picker">
@@ -1804,7 +1805,7 @@ export function DesignGuide() {
             </div>
           </SubSection>
         </SubSection>
-        <SubSection title="Sidebar nav items">
+        <SubSection title={translateInstant("Sidebar nav items", { defaultValue: "Sidebar nav items" })}>
           <p className="text-sm text-muted-foreground">
             Layout accepts sidebarSections to compose additional SidebarSection groups inside the shared sidebar.
             Use SidebarNavItem for each row, with sibling action buttons for starring or menus.
@@ -1813,35 +1814,35 @@ export function DesignGuide() {
           <Card className="block w-60 p-3 space-y-0.5">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium bg-accent text-accent-foreground">
               <LayoutDashboard className="h-4 w-4" />
-              Dashboard
+              {translateInstant("Dashboard", { defaultValue: "Dashboard" })}
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground cursor-pointer">
               <CircleDot className="h-4 w-4" />
-              Issues
+              {translateInstant("Issues", { defaultValue: "Issues" })}
               <Badge variant="ghost" className="ml-auto bg-primary text-primary-foreground px-1.5">
                 12
               </Badge>
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground cursor-pointer">
               <Bot className="h-4 w-4" />
-              Agents
+              {translateInstant("Agents", { defaultValue: "Agents" })}
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground cursor-pointer">
               <Hexagon className="h-4 w-4" />
-              Projects
+              {translateInstant("Projects", { defaultValue: "Projects" })}
             </div>
           </Card>
         </SubSection>
 
-        <SubSection title="View toggle">
+        <SubSection title={translateInstant("View toggle", { defaultValue: "View toggle" })}>
           <div className="flex items-center border border-border rounded-md w-fit">
             <button className="px-3 py-1.5 text-xs font-medium bg-accent text-foreground rounded-l-md">
               <ListTodo className="h-3.5 w-3.5 inline mr-1" />
-              List
+              {translateInstant("List", { defaultValue: "List" })}
             </button>
             <button className="px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-accent/50 rounded-r-md">
               <Target className="h-3.5 w-3.5 inline mr-1" />
-              Org
+              {translateInstant("Org", { defaultValue: "Org" })}
             </button>
           </div>
         </SubSection>
@@ -1850,11 +1851,11 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  GROUPED LIST (Issues pattern)                                */}
       {/* ============================================================ */}
-      <Section title="Grouped List (Issues pattern)">
+      <Section title={translateInstant("Grouped List (Issues pattern)", { defaultValue: "Grouped List (Issues pattern)" })}>
         <div>
           <div className="flex items-center gap-2 px-4 py-2 bg-muted/50 rounded-t-md">
             <StatusIcon status="in_progress" />
-            <span className="text-sm font-medium">In Progress</span>
+            <span className="text-sm font-medium">{translateInstant("In Progress", { defaultValue: "In Progress" })}</span>
             <span className="text-xs text-muted-foreground ml-1">2</span>
           </div>
           <div className="border border-border rounded-b-md">
@@ -1862,13 +1863,13 @@ export function DesignGuide() {
             <EntityRow
               leading={SHOW_TASK_PRIORITY_UI ? <PriorityIcon priority="high" /> : undefined}
               identifier="PAP-101"
-              title="Build agent heartbeat system"
+              title={translateInstant("Build agent heartbeat system", { defaultValue: "Build agent heartbeat system" })}
               onClick={() => {}}
             />
             <EntityRow
               leading={SHOW_TASK_PRIORITY_UI ? <PriorityIcon priority="medium" /> : undefined}
               identifier="PAP-102"
-              title="Add cost tracking dashboard"
+              title={translateInstant("Add cost tracking dashboard", { defaultValue: "Add cost tracking dashboard" })}
               onClick={() => {}}
             />
           </div>
@@ -1878,28 +1879,28 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  COMMENT THREAD PATTERN                                       */}
       {/* ============================================================ */}
-      <Section title="Comment Thread Pattern">
+      <Section title={translateInstant("Comment Thread Pattern", { defaultValue: "Comment Thread Pattern" })}>
         <div className="space-y-3 max-w-2xl">
-          <h3 className="text-sm font-semibold">Comments (2)</h3>
+          <h3 className="text-sm font-semibold">{translateInstant("Comments (2)", { defaultValue: "Comments (2)" })}</h3>
           <div className="space-y-3">
             <div className="rounded-md border border-border p-3">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-medium text-muted-foreground">Agent</span>
+                <span className="text-xs font-medium text-muted-foreground">{translateInstant("Agent", { defaultValue: "Agent" })}</span>
                 <span className="text-xs text-muted-foreground">Jan 15, 2025</span>
               </div>
-              <p className="text-sm">Started working on the authentication module. Will need API keys configured.</p>
+              <p className="text-sm">{translateInstant("Started working on the authentication module. Will need API keys configured.", { defaultValue: "Started working on the authentication module. Will need API keys configured." })}</p>
             </div>
             <div className="rounded-md border border-border p-3">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-medium text-muted-foreground">Human</span>
+                <span className="text-xs font-medium text-muted-foreground">{translateInstant("Human", { defaultValue: "Human" })}</span>
                 <span className="text-xs text-muted-foreground">Jan 16, 2025</span>
               </div>
-              <p className="text-sm">API keys have been added to the vault. Please proceed.</p>
+              <p className="text-sm">{translateInstant("API keys have been added to the vault. Please proceed.", { defaultValue: "API keys have been added to the vault. Please proceed." })}</p>
             </div>
           </div>
           <div className="space-y-2">
-            <Textarea placeholder="Leave a comment..." rows={3} />
-            <Button size="sm">Comment</Button>
+            <Textarea placeholder={translateInstant("Leave a comment...", { defaultValue: "Leave a comment..." })} rows={3} />
+            <Button size="sm">{translateInstant("Comment", { defaultValue: "Comment" })}</Button>
           </div>
         </div>
       </Section>
@@ -1907,14 +1908,14 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  COST TABLE PATTERN                                           */}
       {/* ============================================================ */}
-      <Section title="Cost Table Pattern">
+      <Section title={translateInstant("Cost Table Pattern", { defaultValue: "Cost Table Pattern" })}>
         <div className="border border-border rounded-lg overflow-hidden">
           <table className="w-full text-xs">
             <thead className="border-b border-border bg-accent/20">
               <tr>
-                <th className="text-left px-3 py-2 font-medium text-muted-foreground">Model</th>
-                <th className="text-left px-3 py-2 font-medium text-muted-foreground">Tokens</th>
-                <th className="text-left px-3 py-2 font-medium text-muted-foreground">Cost</th>
+                <th className="text-left px-3 py-2 font-medium text-muted-foreground">{translateInstant("Model", { defaultValue: "Model" })}</th>
+                <th className="text-left px-3 py-2 font-medium text-muted-foreground">{translateInstant("Tokens", { defaultValue: "Tokens" })}</th>
+                <th className="text-left px-3 py-2 font-medium text-muted-foreground">{translateInstant("Cost", { defaultValue: "Cost" })}</th>
               </tr>
             </thead>
             <tbody>
@@ -1929,7 +1930,7 @@ export function DesignGuide() {
                 <td className="px-3 py-2 font-mono">$1.25</td>
               </tr>
               <tr>
-                <td className="px-3 py-2 font-medium">Total</td>
+                <td className="px-3 py-2 font-medium">{translateInstant("Total", { defaultValue: "Total" })}</td>
                 <td className="px-3 py-2 font-mono">1.7M</td>
                 <td className="px-3 py-2 font-mono font-medium">$19.25</td>
               </tr>
@@ -1941,8 +1942,8 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  SKELETONS                                                    */}
       {/* ============================================================ */}
-      <Section title="Skeletons">
-        <SubSection title="Individual">
+      <Section title={translateInstant("Skeletons", { defaultValue: "Skeletons" })}>
+        <SubSection title={translateInstant("Individual", { defaultValue: "Individual" })}>
           <div className="space-y-2">
             <Skeleton className="h-4 w-48" />
             <Skeleton className="h-8 w-full max-w-sm" />
@@ -1950,13 +1951,13 @@ export function DesignGuide() {
           </div>
         </SubSection>
 
-        <SubSection title="Page Skeleton (list)">
+        <SubSection title={translateInstant("Page Skeleton (list)", { defaultValue: "Page Skeleton (list)" })}>
           <div className="border border-border rounded-md p-4">
             <PageSkeleton variant="list" />
           </div>
         </SubSection>
 
-        <SubSection title="Page Skeleton (detail)">
+        <SubSection title={translateInstant("Page Skeleton (detail)", { defaultValue: "Page Skeleton (detail)" })}>
           <div className="border border-border rounded-md p-4">
             <PageSkeleton variant="detail" />
           </div>
@@ -1976,14 +1977,14 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  SEPARATOR                                                    */}
       {/* ============================================================ */}
-      <Section title="Separator">
+      <Section title={translateInstant("Separator", { defaultValue: "Separator" })}>
         <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">Horizontal</p>
+          <p className="text-sm text-muted-foreground">{translateInstant("Horizontal", { defaultValue: "Horizontal" })}</p>
           <Separator />
           <div className="flex items-center gap-4 h-8">
-            <span className="text-sm">Left</span>
+            <span className="text-sm">{translateInstant("Left", { defaultValue: "Left" })}</span>
             <Separator orientation="vertical" />
-            <span className="text-sm">Right</span>
+            <span className="text-sm">{translateInstant("Right", { defaultValue: "Right" })}</span>
           </div>
         </div>
       </Section>
@@ -2079,7 +2080,7 @@ export function DesignGuide() {
       </Section>
 
       {/* ============================================================ */}
-      <Section title="Common Icons (Lucide)">
+      <Section title={translateInstant("Common Icons (Lucide)", { defaultValue: "Common Icons (Lucide)" })}>
         <div className="grid grid-cols-4 md:grid-cols-6 gap-4">
           {[
             ["Inbox", Inbox],
@@ -2114,7 +2115,7 @@ export function DesignGuide() {
       {/* ============================================================ */}
       {/*  KEYBOARD SHORTCUTS                                           */}
       {/* ============================================================ */}
-      <Section title="Keyboard Shortcuts">
+      <Section title={translateInstant("Keyboard Shortcuts", { defaultValue: "Keyboard Shortcuts" })}>
         <div className="border border-border rounded-md divide-y divide-border text-sm">
           {[
             ["Cmd+K / Ctrl+K", "Open Command Palette"],
@@ -2263,10 +2264,10 @@ export function DesignGuide() {
         <SubSection title="BindingsTable (reused in the audit row drilldown)">
           <BindingsTable
             rows={[
-              { label: "Application", value: "Slack · manifest v2.4.1" },
-              { label: "Connection", value: "https://slack.com/api · acme-workspace", mono: true },
-              { label: "Catalog", value: "sha256:9f86d081…f00a08", mono: true },
-              { label: "Payload", value: "sha256:2c26b46b…66e7ae", mono: true },
+              { label: translateInstant("actionCard.application", { defaultValue: "Application" }), value: "Slack · manifest v2.4.1" },
+              { label: translateInstant("Connection", { defaultValue: "Connection" }), value: "https://slack.com/api · acme-workspace", mono: true },
+              { label: translateInstant("Catalog", { defaultValue: "Catalog" }), value: "sha256:9f86d081…f00a08", mono: true },
+              { label: translateInstant("actionCard.payload", { defaultValue: "Payload" }), value: "sha256:2c26b46b…66e7ae", mono: true },
             ]}
           />
           <p className="mt-2 text-xs text-muted-foreground">
@@ -2420,7 +2421,7 @@ export function DesignGuide() {
         <MuseConnectionChecks state={{ paired: true, receiverDetected: true, backgroundReplyVerified: true, ready: true }} />
         <MuseConnectionDetails connection={{ enabled: false, publicOrigin: null, agentStatus: "idle", agentLifecycleState: "ready", canConfigureConnection: true, binding: null, usage: null, cost: null }} onTest={() => {}} onRepair={() => {}} onPause={() => {}} onDisconnect={() => {}} onRefresh={() => {}} onAttest={() => {}} />
         <Dialog><DialogTrigger asChild><Button variant="outline">Preview invitation modal</Button></DialogTrigger>
-          <AnimatedDialogContent><div className="space-y-4 p-6"><DialogTitle>Invite an external agent</DialogTitle><DialogDescription>Choose an agent you already use.</DialogDescription><ExternalAgentPresetPicker onSelect={() => {}} /></div></AnimatedDialogContent>
+          <AnimatedDialogContent><div className="space-y-4 p-6"><DialogTitle>{translateInstant("newAgent.inviteExternalAgent", { defaultValue: "Invite an external agent" })}</DialogTitle><DialogDescription>Choose an agent you already use.</DialogDescription><ExternalAgentPresetPicker onSelect={() => {}} /></div></AnimatedDialogContent>
         </Dialog>
       </Section>
 
@@ -2428,7 +2429,7 @@ export function DesignGuide() {
         <p className="text-sm text-muted-foreground">Use AgentSetupPrompt for prompts handed to an external agent: connections, webhook setup, onboarding, and task handoffs. One click copies the complete prompt, opens its preview, and confirms success inline; clipboard failures offer selectable text.</p>
         <SetupPrompt prompt="Design guide example. This is a preview, not a real provider setup request." />
         <p className="text-sm text-muted-foreground">For a named recipient, pass the optional agent name and logo. The same copy feedback, preview, and manual clipboard recovery apply.</p>
-        <SetupPrompt prompt="Design guide example for Dot. No live pairing code." label="Copy setup prompt" title="Connect your Dot" agent={{ name: "Dot", src: "/brands/adapters/openai-dot.svg" }} />
+        <SetupPrompt prompt="Design guide example for Dot. No live pairing code." label={translateInstant("newAgent.copySetupPrompt", { defaultValue: "Copy setup prompt" })} title={translateInstant("Connect your Dot", { defaultValue: "Connect your Dot" })} agent={{ name: "Dot", src: "/brands/adapters/openai-dot.svg" }} />
       </Section>
 
       <Section title="Connection Intent">
@@ -2508,7 +2509,7 @@ export function DesignGuide() {
         <p className="text-sm text-muted-foreground">
           Token-backed full-width notice (<span className="font-mono">brandBanner</span> tones). Use{" "}
           <span className="font-mono">info</span> for provenance/context and{" "}
-          <span className="font-mono">warning</span> for paused/attention. Supports an optional bold
+          <span className="font-mono">{translateInstant("companyExport.warning", { defaultValue: "warning" })}</span> for paused/attention. Supports an optional bold
           title and a trailing actions slot. Replaces hand-rolled{" "}
           <span className="font-mono">bg-yellow-*</span>/<span className="font-mono">bg-blue-*</span>{" "}
           banners.
@@ -2516,18 +2517,18 @@ export function DesignGuide() {
         <div className="space-y-3">
           <InlineBanner
             tone="info"
-            title="Built-in agent"
-            actions={<Button variant="outline" size="sm">Reset to defaults</Button>}
+            title={translateInstant("agentDetail.builtIn.title", { defaultValue: "Built-in agent" })}
+            actions={<Button variant="outline" size="sm">{translateInstant("agentDetail.builtIn.resetToDefaults", { defaultValue: "Reset to defaults" })}</Button>}
           >
-            Ships with Paperclip and powers <strong>Briefs</strong>. It can be paused but not deleted.
+            {translateInstant("agentDetail.builtInPrefix", { defaultValue: "Ships with Paperclip and powers" })} <strong>{translateInstant("builtInAgents.features.briefs", { defaultValue: "Briefs" })}</strong>. It can be paused but not deleted.
           </InlineBanner>
           <InlineBanner
             tone="warning"
             title="Briefs is paused."
             actions={
               <>
-                <Button variant="ghost" size="sm">View agent</Button>
-                <Button size="sm">Resume agent</Button>
+                <Button variant="ghost" size="sm">{translateInstant("builtInAgentPaused.viewAgent", { defaultValue: "View agent" })}</Button>
+                <Button size="sm">{translateInstant("Resume agent", { defaultValue: "Resume agent" })}</Button>
               </>
             }
           >
@@ -2536,7 +2537,7 @@ export function DesignGuide() {
           <InlineBanner
             tone="danger"
             title="Summary generation failed."
-            actions={<Button size="sm">Retry</Button>}
+            actions={<Button size="sm">{translateInstant("Retry", { defaultValue: "Retry" })}</Button>}
           >
             The linked issue reached a terminal state before a summary was written.
           </InlineBanner>
@@ -2606,7 +2607,7 @@ export function DesignGuide() {
         <p className="text-sm text-muted-foreground">Images and videos use gallery tiles. The whole tile opens the task gallery; files and links keep compact, fully clickable rows. Task/Artifact Gallery in Storybook covers playable videos, mixed files, narrow panels, and unavailable previews.</p>
         <div className="grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
           <MediaArtifactCard id="design-image" title="Launch artwork" contentPath="/announcement-preview.svg" contentType="image/svg+xml" originalFilename="launch.svg" detail="Image" />
-          <MediaArtifactCard id="design-video" title="Video preview unavailable" contentPath="" contentType="video/mp4" originalFilename="preview.mp4" detail="Video" />
+          <MediaArtifactCard id="design-video" title={translateInstant("Video preview unavailable", { defaultValue: "Video preview unavailable" })} contentPath="" contentType="video/mp4" originalFilename="preview.mp4" detail="Video" />
         </div>
       </Section>
 

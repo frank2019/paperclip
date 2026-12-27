@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { auditSectionHref, type AuditSection } from "./audit/audit-navigation";
 
 export type AgentAuditView = Extract<AuditSection, "activity" | "runs" | "costs" | "budgets">;
@@ -62,6 +63,40 @@ export function isAgentAuditView(view: AgentDetailView): view is AgentAuditView 
 export function agentDetailViewLabel(view: AgentLocalDetailView): string {
   const item = AGENT_DETAIL_NAVIGATION.flatMap((section) => section.items).find((entry) => entry.value === view);
   return item?.label ?? HIDDEN_VIEW_LABELS[view] ?? "Overview";
+}
+
+const AGENT_VIEW_LABEL_KEYS: Partial<Record<AgentLocalDetailView, string>> = {
+  overview: "agentDetail.nav.overview",
+  instructions: "agentDetail.nav.identity",
+  runtime: "agentDetail.harnessRuntime",
+  secrets: "agentDetail.secretsAndVariables",
+  permissions: "agentDetail.permissionsTrust",
+  advanced: "agentDetail.nav.advanced",
+  activity: "agentDetail.nav.activity",
+  runs: "agentDetail.runs",
+  costs: "agentDetail.costs",
+  budgets: "agentDetail.nav.budgets",
+  skills: "agentDetail.skills",
+  tools: "agentDetail.tools",
+  channels: "agentDetail.channels",
+  "api-keys": "agentDetail.apiKeys",
+  revisions: "agentDetail.header.agentHistory",
+};
+
+export function agentDetailViewLabelText(view: AgentLocalDetailView): string {
+  const label = agentDetailViewLabel(view);
+  const key = AGENT_VIEW_LABEL_KEYS[view];
+  return key ? translateInstant(key, { defaultValue: label }) : label;
+}
+
+const AGENT_SECTION_LABEL_KEYS: Record<string, string> = {
+  Agent: "agentDetail.nav.agent",
+  Audit: "agentDetail.nav.audit",
+};
+
+export function agentDetailSectionLabelText(label: string): string {
+  const key = AGENT_SECTION_LABEL_KEYS[label];
+  return key ? translateInstant(key, { defaultValue: label }) : translateInstant(label, { defaultValue: label });
 }
 
 export function parseAgentDetailView(value: string | null): AgentLocalDetailView {

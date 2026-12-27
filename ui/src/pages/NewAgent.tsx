@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { agentHarnessType } from "@paperclipai/shared";
@@ -50,10 +51,10 @@ export function NewAgent() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Agents", href: "/agents" },
-      { label: "New agent" },
+      { label: translateInstant("Agents", { defaultValue: "Agents" }), href: "/agents" },
+      { label: translateInstant("New agent", { defaultValue: "New agent" }) },
     ]);
-  }, [setBreadcrumbs]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const setupAgentId = params.get("setupAgentId") ?? undefined;
   const createdAgentId = params.get("createdAgentId") ?? undefined;
@@ -98,7 +99,7 @@ export function NewAgent() {
   if (!selectedCompanyId) {
     return (
       <p className="text-sm text-muted-foreground">
-        Select an organization to create an agent.
+        {translateInstant("Select an organization to create an agent.", { defaultValue: "Select an organization to create an agent." })}
       </p>
     );
   }
@@ -121,7 +122,7 @@ export function NewAgent() {
   if (targetAgentId && existingQuery.isPending) {
     return (
       <p role="status" className="text-sm text-muted-foreground">
-        Loading agent setup…
+        {translateInstant("Loading agent setup…", { defaultValue: "Loading agent setup…" })}
       </p>
     );
   }

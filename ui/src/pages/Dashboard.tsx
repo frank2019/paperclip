@@ -1,3 +1,4 @@
+import { translateInstant, useTranslation, getLocaleRevision } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { DashboardListRow } from "../components/DashboardListRow";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
@@ -184,6 +185,7 @@ export function Dashboard() {
   const { selectedCompanyId, companies } = useCompany();
   const { openOnboarding } = useDialogActions();
   const { setBreadcrumbs } = useBreadcrumbs();
+  const { i18n } = useTranslation();
   const [animatedActivityIds, setAnimatedActivityIds] = useState<Set<string>>(new Set());
   const seenActivityIdsRef = useRef<Set<string>>(new Set());
   const hydratedActivityRef = useRef(false);
@@ -228,8 +230,8 @@ export function Dashboard() {
   useAgentlessOnboardingAutoOpen();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Dashboard" }]);
-  }, [setBreadcrumbs]);
+    setBreadcrumbs([{ label: translateInstant("Dashboard", { defaultValue: "Dashboard" }) }]);
+  }, [setBreadcrumbs, i18n.resolvedLanguage]);
 
   const dashboardQueryKey = queryKeys.dashboard(selectedCompanyId!);
   const sharedDashboard = useSharedPollingQuery({
@@ -414,7 +416,7 @@ export function Dashboard() {
 
   const userProfileMap = useMemo(
     () => buildCompanyUserProfileMap(companyMembers?.users),
-    [companyMembers?.users],
+    [companyMembers?.users, getLocaleRevision()],
   );
 
   const mergedRecentSummaries = useMemo(() => {
@@ -527,14 +529,14 @@ export function Dashboard() {
       return (
         <EmptyState
           icon={LayoutDashboard}
-          message="Welcome to Paperclip. Set up your first organization and agent to get started."
-          action="Get Started"
+          message={translateInstant("Welcome to Paperclip. Set up your first organization and agent to get started.", { defaultValue: "Welcome to Paperclip. Set up your first organization and agent to get started." })}
+          action={translateInstant("dashboard.getStarted", { defaultValue: "Get Started" })}
           onAction={openOnboarding}
         />
       );
     }
     return (
-      <EmptyState icon={LayoutDashboard} message="Create or select an organization to view the dashboard." />
+      <EmptyState icon={LayoutDashboard} message={translateInstant("Create or select an organization to view the dashboard.", { defaultValue: "Create or select an organization to view the dashboard." })} />
     );
   }
 
@@ -572,7 +574,9 @@ export function Dashboard() {
         <InlineBanner
           tone="warning"
           icon={PauseCircle}
-          title={`${pausedImportedCount} imported agent${pausedImportedCount === 1 ? " is" : "s are"} paused and will not run.`}
+          title={pausedImportedCount === 1
+            ? translateInstant("dashboard.importedAgentsPaused", { count: pausedImportedCount, defaultValue: `${pausedImportedCount} imported agent is paused and will not run.` })
+            : translateInstant("dashboard.importedAgentsPaused_other", { count: pausedImportedCount, defaultValue: `${pausedImportedCount} imported agents are paused and will not run.` })}
           actions={
             <Button
               size="sm"
@@ -580,24 +584,24 @@ export function Dashboard() {
               disabled={resumeImportedAgents.isPending}
               data-testid="dashboard-resume-imported-agents"
             >
-              {resumeImportedAgents.isPending ? "Resuming…" : "Resume all"}
+              {resumeImportedAgents.isPending ? translateInstant("Resuming…", { defaultValue: "Resuming…" }) : translateInstant("dashboard.resumeAll", { defaultValue: "Resume all" })}
             </Button>
           }
         >
-          Agents from an organization import arrive paused as a safety default. Resume them so assigned tasks can start.
+          {translateInstant("Agents from an organization import arrive paused as a safety default. Resume them so assigned tasks can start.", { defaultValue: "Agents from an organization import arrive paused as a safety default. Resume them so assigned tasks can start." })}
         </InlineBanner>
       ) : pausedBanner?.kind === "all-paused" ? (
         <InlineBanner
           tone="warning"
           icon={PauseCircle}
-          title="All agents in this organization are paused — nothing will run."
+          title={translateInstant("All agents in this organization are paused — nothing will run.", { defaultValue: "All agents in this organization are paused — nothing will run." })}
           actions={
             <Button variant="ghost" size="sm" asChild>
-              <Link to="/agents">Review agents</Link>
+              <Link to="/agents">{translateInstant("Review agents", { defaultValue: "Review agents" })}</Link>
             </Button>
           }
         >
-          Resume at least one agent to let assigned tasks start.
+          {translateInstant("Resume at least one agent to let assigned tasks start.", { defaultValue: "Resume at least one agent to let assigned tasks start." })}
         </InlineBanner>
       ) : null}
 
@@ -606,14 +610,14 @@ export function Dashboard() {
           <div className="flex items-center gap-2.5">
             <Bot className={uiStyle("h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0", "h-4 w-4 text-warning shrink-0")} />
             <p className={uiStyle("text-sm text-amber-900 dark:text-amber-100", "text-sm text-warning")}>
-              You have no agents.
+              {translateInstant("dashboard.noAgents", { defaultValue: "You have no agents." })}
             </p>
           </div>
           <button
             onClick={() => openOnboarding({ initialStep: 3, companyId: selectedCompanyId! })}
             className={`text-sm font-medium ${uiStyle("text-amber-700 hover:text-amber-900 dark:text-amber-300 dark:hover:text-amber-100", "text-warning hover:text-foreground")} underline underline-offset-2 shrink-0`}
           >
-            Create one here
+            {translateInstant("dashboard.createOneHere", { defaultValue: "Create one here" })}
           </button>
         </div>
       )}
@@ -628,15 +632,17 @@ export function Dashboard() {
                 <PauseCircle className={uiStyle("mt-0.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-300", "mt-0.5 h-4 w-4 shrink-0 text-destructive")} />
                 <div>
                   <p className={uiStyle("text-sm font-medium text-red-950 dark:text-red-50", "text-sm font-medium text-destructive")}>
-                    {data.budgets.activeIncidents} active budget incident{data.budgets.activeIncidents === 1 ? "" : "s"}
+                    {data.budgets.activeIncidents === 1
+                    ? translateInstant("dashboard.activeBudgetIncidentOne", { count: data.budgets.activeIncidents, defaultValue: "{{count}} active budget incident" })
+                    : translateInstant("dashboard.activeBudgetIncidentOther", { count: data.budgets.activeIncidents, defaultValue: "{{count}} active budget incidents" })}
                   </p>
                   <p className={uiStyle("text-xs text-red-900/70 dark:text-red-100/70", "text-xs text-destructive")}>
-                    {data.budgets.pausedAgents} agents paused · {data.budgets.pausedProjects} projects paused · {data.budgets.pendingApprovals} pending budget approvals
+                    {data.budgets.pausedAgents} {translateInstant("agents paused ·", { defaultValue: "agents paused ·" })} {data.budgets.pausedProjects} {translateInstant("projects paused ·", { defaultValue: "projects paused ·" })} {data.budgets.pendingApprovals} {translateInstant("pending budget approvals", { defaultValue: "pending budget approvals" })}
                   </p>
                 </div>
               </div>
               <Link to="/costs" className={`text-sm underline underline-offset-2 ${uiStyle("text-red-900 dark:text-red-100", "text-destructive")}`}>
-                Open budgets
+                {translateInstant("dashboard.openBudgets", { defaultValue: "Open budgets" })}
               </Link>
             </div>
           ) : null}
@@ -646,13 +652,16 @@ export function Dashboard() {
               appearance={designSandbox ? "card" : "plain"}
               icon={Bot}
               value={data.agents.active + data.agents.running + data.agents.paused + data.agents.error}
-              label="Agents Enabled"
+              label={translateInstant("dashboard.agentsEnabled", { defaultValue: "Agents Enabled" })}
               to="/agents"
               description={
                 <span>
-                  {data.agents.running} running{", "}
-                  {data.agents.paused} paused{", "}
-                  {data.agents.error} errors
+                  {translateInstant("dashboard.agentSummary", {
+                    running: data.agents.running,
+                    paused: data.agents.paused,
+                    errors: data.agents.error,
+                    defaultValue: "{{running}} running, {{paused}} paused, {{errors}} errors",
+                  })}
                 </span>
               }
             />
@@ -660,12 +669,15 @@ export function Dashboard() {
               appearance={designSandbox ? "card" : "plain"}
               icon={CircleDot}
               value={data.tasks.inProgress}
-              label="Tasks In Progress"
+              label={translateInstant("dashboard.tasksInProgress", { defaultValue: "Tasks In Progress" })}
               to="/issues"
               description={
                 <span>
-                  {data.tasks.open} open{", "}
-                  {data.tasks.blocked} blocked
+                  {translateInstant("dashboard.taskSummary", {
+                    open: data.tasks.open,
+                    blocked: data.tasks.blocked,
+                    defaultValue: "{{open}} open, {{blocked}} blocked",
+                  })}
                 </span>
               }
             />
@@ -673,13 +685,17 @@ export function Dashboard() {
               appearance={designSandbox ? "card" : "plain"}
               icon={DollarSign}
               value={formatCents(data.costs.monthSpendCents)}
-              label="Month Spend"
+              label={translateInstant("dashboard.monthSpend", { defaultValue: "Month Spend" })}
               to="/costs"
               description={
                 <span>
                   {data.costs.monthBudgetCents > 0
-                    ? `${data.costs.monthUtilizationPercent}% of ${formatCents(data.costs.monthBudgetCents)} budget`
-                    : "Unlimited budget"}
+                    ? translateInstant("dashboard.budgetUsage", {
+                        percent: data.costs.monthUtilizationPercent,
+                        budget: formatCents(data.costs.monthBudgetCents),
+                        defaultValue: "{{percent}}% of {{budget}} budget",
+                      })
+                    : translateInstant("Unlimited budget", { defaultValue: "Unlimited budget" })}
                 </span>
               }
             />
@@ -687,32 +703,35 @@ export function Dashboard() {
               appearance={designSandbox ? "card" : "plain"}
               icon={ShieldCheck}
               value={data.pendingApprovals + data.budgets.pendingApprovals}
-              label="Pending Approvals"
+              label={translateInstant("dashboard.pendingApprovals", { defaultValue: "Pending Approvals" })}
               to="/approvals"
               description={
                 <span>
                   {data.budgets.pendingApprovals > 0
-                    ? `${data.budgets.pendingApprovals} budget overrides awaiting review`
-                    : "Awaiting review"}
+                    ? translateInstant("dashboard.budgetOverridesAwaitingReviewCount", {
+                        count: data.budgets.pendingApprovals,
+                        defaultValue: "{{count}} budget overrides awaiting review",
+                      })
+                    : translateInstant("dashboard.awaitingReview", { defaultValue: "Awaiting review" })}
                 </span>
               }
             />
           </div>
 
           <div className={cn("grid grid-cols-1 gap-4 sm:grid-cols-2", SHOW_TASK_PRIORITY_UI ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
-            <ChartCard title="Run Activity" subtitle="Last 14 days">
+            <ChartCard title={translateInstant("Run Activity", { defaultValue: "Run Activity" })} subtitle={translateInstant("Last 14 days", { defaultValue: "Last 14 days" })}>
               <RunActivityChart activity={data.runActivity} />
             </ChartCard>
             {/* PAP-411: "Tasks by Priority" chart hidden behind SHOW_TASK_PRIORITY_UI. */}
             {SHOW_TASK_PRIORITY_UI && (
-              <ChartCard title="Tasks by Priority" subtitle="Last 14 days">
+              <ChartCard title={translateInstant("Tasks by Priority", { defaultValue: "Tasks by Priority" })} subtitle={translateInstant("Last 14 days", { defaultValue: "Last 14 days" })}>
                 <PriorityChart issues={issues ?? []} />
               </ChartCard>
             )}
-            <ChartCard title="Tasks by Status" subtitle="Last 14 days">
+            <ChartCard title={translateInstant("Tasks by Status", { defaultValue: "Tasks by Status" })} subtitle={translateInstant("Last 14 days", { defaultValue: "Last 14 days" })}>
               <IssueStatusChart issues={issues ?? []} />
             </ChartCard>
-            <ChartCard title="Success Rate" subtitle="Last 14 days">
+            <ChartCard title={translateInstant("Success Rate", { defaultValue: "Success Rate" })} subtitle={translateInstant("Last 14 days", { defaultValue: "Last 14 days" })}>
               <SuccessRateChart activity={data.runActivity} />
             </ChartCard>
           </div>
@@ -729,7 +748,7 @@ export function Dashboard() {
             {/* Recent Activity */}
             <div className="min-w-0">
               <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-                Recent Activity
+                {translateInstant("dashboard.recentActivity", { defaultValue: "Recent Activity" })}
               </h3>
               {activity === undefined && activityView.kind === "error" ? (
                 <QueryErrorState
@@ -753,7 +772,7 @@ export function Dashboard() {
                 </Card>
               ) : recentActivity.length === 0 ? (
                 <Card className="block p-4">
-                  <p className="text-sm text-muted-foreground">No recent activity yet.</p>
+                  <p className="text-sm text-muted-foreground">{translateInstant("No recent activity yet.", { defaultValue: "No recent activity yet." })}</p>
                 </Card>
               ) : (
                 <Card className="@container block py-0 divide-y divide-border overflow-hidden">
@@ -776,11 +795,11 @@ export function Dashboard() {
             {/* Recent Tasks */}
             <div className="min-w-0">
               <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-                Recent Tasks
+                {translateInstant("dashboard.recentTasks", { defaultValue: "Recent Tasks" })}
               </h3>
               {recentIssues.length === 0 ? (
                 <Card className="block p-4">
-                  <p className="text-sm text-muted-foreground">No tasks yet.</p>
+                  <p className="text-sm text-muted-foreground">{translateInstant("dashboard.noTasksYet", { defaultValue: "No tasks yet." })}</p>
                 </Card>
               ) : (
                 uiRefresh ? (

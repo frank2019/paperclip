@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { ToolbarSearch } from "@/components/ToolbarSearch";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -350,7 +351,7 @@ function ProvenanceBadge({ team }: { team: CatalogTeam }) {
           {team.packageVersion ? `@${team.packageVersion}` : ""}
         </Badge>
       </TooltipTrigger>
-      <TooltipContent>Catalog package provenance</TooltipContent>
+      <TooltipContent>{translateInstant("teamCatalog.catalogPackageProvenance", { defaultValue: "Catalog package provenance" })}</TooltipContent>
     </Tooltip>
   );
 }
@@ -535,7 +536,7 @@ export function TeamHierarchyPreview({ team }: { team: CatalogTeam }) {
           >
             <Crown className={uiStyle("h-3.5 w-3.5 text-amber-500", "h-3.5 w-3.5 text-warning")} />
             <span className="font-medium">{titleCase(slug)}</span>
-            <span className="text-xs text-muted-foreground">root agent</span>
+            <span className="text-xs text-muted-foreground">{translateInstant("teamCatalog.rootAgent", { defaultValue: "root agent" })}</span>
           </li>
         ))}
         {members.map((slug) => (
@@ -545,7 +546,7 @@ export function TeamHierarchyPreview({ team }: { team: CatalogTeam }) {
           </li>
         ))}
         {team.agentSlugs.length === 0 && (
-          <li className="px-3 py-2 text-xs text-muted-foreground">No agents in this team.</li>
+          <li className="px-3 py-2 text-xs text-muted-foreground">{translateInstant("teamCatalog.noAgentsInTeam", { defaultValue: "No agents in this team." })}</li>
         )}
       </ul>
     </div>
@@ -585,7 +586,7 @@ function MetricTile({
 }
 
 export function RequiredSkillsList({ skills }: { skills: CatalogTeamSkillRequirement[] }) {
-  if (skills.length === 0) return <p className="text-sm text-muted-foreground">No required skills.</p>;
+  if (skills.length === 0) return <p className="text-sm text-muted-foreground">{translateInstant("teamCatalog.noRequiredSkills", { defaultValue: "No required skills." })}</p>;
   return (
     <ul className="space-y-1">
       {skills.map((skill) => (
@@ -600,11 +601,11 @@ export function RequiredSkillsList({ skills }: { skills: CatalogTeamSkillRequire
           </Badge>
           {skill.resolved ? (
             <Badge variant="outline" className={`text-(length:--text-nano) ${uiStyle("text-emerald-600 dark:text-emerald-300 border-emerald-500/30", "text-success border-success/30")}`}>
-              resolved
+              {translateInstant("issueRecoveryAction.ariaState.resolved", { defaultValue: "resolved" })}
             </Badge>
           ) : (
             <Badge variant="outline" className={`text-(length:--text-nano) ${uiStyle("text-amber-600 dark:text-amber-300 border-amber-500/30", "text-warning border-warning/30")}`}>
-              external
+              {translateInstant("teamCatalog.external", { defaultValue: "external" })}
             </Badge>
           )}
         </li>
@@ -638,7 +639,7 @@ export function EnvInputsList({ inputs }: { inputs: CatalogTeamEnvInputSummary[]
               {input.kind}
             </Badge>
             {input.requirement === "required" && (
-              <Badge variant="outline" className="text-(length:--text-nano)">required</Badge>
+              <Badge variant="outline" className="text-(length:--text-nano)">{translateInstant("adapterConfig.dotRunner.subscriptionRequired", { defaultValue: "required" })}</Badge>
             )}
           </li>
         ))}
@@ -678,13 +679,13 @@ export function ExternalSourcesList({ sources }: { sources: CatalogTeamSourceRef
                 <span className="font-mono text-xs truncate">{source.ref}</span>
                 <span className="ml-auto text-(length:--text-micro)">
                   {code === "ok" && (
-                    <span className={uiStyle("text-emerald-600 dark:text-emerald-300", "text-success")}>Pinned</span>
+                    <span className={uiStyle("text-emerald-600 dark:text-emerald-300", "text-success")}>{translateInstant("teamCatalog.pinned", { defaultValue: "Pinned" })}</span>
                   )}
                   {code === "unpinned" && (
-                    <span className={uiStyle("text-amber-600 dark:text-amber-300", "text-warning")}>Unpinned</span>
+                    <span className={uiStyle("text-amber-600 dark:text-amber-300", "text-warning")}>{translateInstant("teamCatalog.unpinned", { defaultValue: "Unpinned" })}</span>
                   )}
                   {code === "unsupported_in_ui" && (
-                    <span className="text-rose-600 dark:text-rose-300">Unsupported in browser install</span>
+                    <span className="text-rose-600 dark:text-rose-300">{translateInstant("teamCatalog.unsupportedInBrowserInstall", { defaultValue: "Unsupported in browser install" })}</span>
                   )}
                 </span>
               </li>
@@ -743,7 +744,7 @@ export function TeamDetailPane({
       ) : (
         <Download className="h-4 w-4" />
       )}
-      {isInstalled ? "Re-install latest" : "Install team"}
+      {isInstalled ? translateInstant("teamCatalog.reinstallLatest", { defaultValue: "Re-install latest" }) : translateInstant("teamCatalog.installTeam", { defaultValue: "Install team" })}
     </Button>
   );
 
@@ -764,7 +765,7 @@ export function TeamDetailPane({
               <ProvenanceBadge team={team} />
               {isInstalled && !outOfDate && (
                 <Badge variant="secondary" className="gap-1 text-(length:--text-nano)">
-                  <CheckCircle2 className="h-3 w-3" /> Installed
+                  <CheckCircle2 className="h-3 w-3" /> {translateInstant("Installed", { defaultValue: "Installed" })}
                 </Badge>
               )}
               {outOfDate && (
@@ -772,7 +773,7 @@ export function TeamDetailPane({
                   variant="outline"
                   className={uiStyle("gap-1 border-amber-500/40 bg-amber-500/10 text-(length:--text-nano) text-amber-600 dark:text-amber-300", "gap-1 border-warning/30 bg-warning-surface text-(length:--text-nano) text-warning")}
                 >
-                  <ChevronUp className="h-3 w-3" /> Update available
+                  <ChevronUp className="h-3 w-3" /> {translateInstant("companySkills.updateAvailable", { defaultValue: "Update available" })}
                 </Badge>
               )}
             </div>
@@ -782,7 +783,7 @@ export function TeamDetailPane({
               <TooltipTrigger asChild>
                 <span tabIndex={0}>{installButton}</span>
               </TooltipTrigger>
-              <TooltipContent>This team cannot be installed — the package manifest is invalid.</TooltipContent>
+              <TooltipContent>{translateInstant("teamCatalog.invalidPackageManifest", { defaultValue: "This team cannot be installed — the package manifest is invalid." })}</TooltipContent>
             </Tooltip>
           ) : !canInstall ? (
             <Tooltip>
@@ -807,22 +808,22 @@ export function TeamDetailPane({
 
         {/* Summary grid */}
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-          <MetricTile label="Agents" value={team.counts.agents} Icon={Users2} />
-          <MetricTile label="Projects" value={team.counts.projects} Icon={FolderKanban} />
-          <MetricTile label="Routines" value={team.counts.routines} Icon={Repeat} />
-          <MetricTile label="Required skills" value={skillCount(team)} Icon={Boxes} />
+          <MetricTile label={translateInstant("Agents", { defaultValue: "Agents" })} value={team.counts.agents} Icon={Users2} />
+          <MetricTile label={translateInstant("Projects", { defaultValue: "Projects" })} value={team.counts.projects} Icon={FolderKanban} />
+          <MetricTile label={translateInstant("Routines", { defaultValue: "Routines" })} value={team.counts.routines} Icon={Repeat} />
+          <MetricTile label={translateInstant("teamCatalog.requiredSkills", { defaultValue: "Required skills" })} value={skillCount(team)} Icon={Boxes} />
         </div>
 
         {/* Agent hierarchy */}
         <div className="space-y-2">
-          <SectionHeader>Agent hierarchy</SectionHeader>
+          <SectionHeader>{translateInstant("teamCatalog.agentHierarchy", { defaultValue: "Agent hierarchy" })}</SectionHeader>
           <TeamHierarchyPreview team={team} />
         </div>
 
         {/* Projects */}
         {team.projectSlugs.length > 0 && (
           <div className="space-y-2">
-            <SectionHeader>Projects</SectionHeader>
+            <SectionHeader>{translateInstant("Projects", { defaultValue: "Projects" })}</SectionHeader>
             <ul className="space-y-1">
               {team.projectSlugs.map((slug) => (
                 <li key={slug} className="flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm">
@@ -837,7 +838,7 @@ export function TeamDetailPane({
 
         {/* Required skills */}
         <div className="space-y-2">
-          <SectionHeader>Required skills</SectionHeader>
+          <SectionHeader>{translateInstant("teamCatalog.requiredSkills", { defaultValue: "Required skills" })}</SectionHeader>
           <RequiredSkillsList skills={team.requiredSkills} />
         </div>
 
@@ -849,7 +850,7 @@ export function TeamDetailPane({
 
         {/* File inventory */}
         <div className="space-y-2">
-          <SectionHeader>Files</SectionHeader>
+          <SectionHeader>{translateInstant("Files", { defaultValue: "Files" })}</SectionHeader>
           <div className="rounded-md border border-border p-1.5">
             <TeamFileTree
               nodes={tree}
@@ -868,7 +869,7 @@ export function TeamDetailPane({
                   className="text-xs text-muted-foreground hover:text-foreground"
                   onClick={() => onSelectFile(null)}
                 >
-                  Close
+                  {translateInstant("Close", { defaultValue: "Close" })}
                 </button>
               </div>
               <div className="max-h-96 overflow-auto p-3">
@@ -1413,10 +1414,10 @@ export function TeamInstallerDialog({
             <div role="alert" className="flex items-start gap-2 rounded-md border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-sm text-rose-700 dark:text-rose-300">
               <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
-                <p className="font-medium">Install failed</p>
+                <p className="font-medium">{translateInstant("Install failed", { defaultValue: "Install failed" })}</p>
                 <p className="mt-0.5 text-xs">{applyError}</p>
                 <p className="mt-1 text-xs opacity-80">
-                  Partial state is not rolled back. Review the organization activity log before retrying.
+                  {translateInstant("Partial state is not rolled back. Review the organization activity log before retrying.", { defaultValue: "Partial state is not rolled back. Review the organization activity log before retrying." })}
                 </p>
               </div>
             </div>
@@ -1430,9 +1431,9 @@ export function TeamInstallerDialog({
       <div className="flex items-center justify-between gap-3">
         <div>
           {stepIndex > 0 ? (
-            <Button variant="ghost" onClick={goBack}>Back</Button>
+            <Button variant="ghost" onClick={goBack}>{translateInstant("Back", { defaultValue: "Back" })}</Button>
           ) : (
-            <Button variant="ghost" onClick={onClose}>Cancel</Button>
+            <Button variant="ghost" onClick={onClose}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
           )}
         </div>
         <div className="flex items-center gap-3">
@@ -1448,29 +1449,29 @@ export function TeamInstallerDialog({
           )}
           {currentStep === "preview" && !hasErrors && missingRequiredSecretCount === 0 && missingEnabledAdapter && (
             <span className="text-xs text-rose-600 dark:text-rose-300">
-              Enable a legacy adapter to install this team
+              {translateInstant("Enable a legacy adapter to install this team", { defaultValue: "Enable a legacy adapter to install this team" })}
             </span>
           )}
           {currentStep === "preview" ? (
             needsScriptsConfirm && confirmScripts ? (
               <Button variant="destructive" onClick={submitInstall} disabled={installBlocked || previewMutation.isPending}>
                 <AlertTriangle className="h-4 w-4" />
-                Confirm — install with executables
+                {translateInstant("teamCatalog.confirmInstallWithExecutables", { defaultValue: "Confirm — install with executables" })}
               </Button>
             ) : (
               <Button onClick={submitInstall} disabled={installBlocked || previewMutation.isPending || !previewResult}>
                 {needsScriptsConfirm ? <AlertTriangle className="h-4 w-4" /> : <Download className="h-4 w-4" />}
-                {needsScriptsConfirm ? "Install with executables" : "Install team"}
+                {needsScriptsConfirm ? translateInstant("teamCatalog.installWithExecutables", { defaultValue: "Install with executables" }) : translateInstant("teamCatalog.installTeam", { defaultValue: "Install team" })}
               </Button>
             )
           ) : (
-            <Button onClick={goNext} disabled={!canContinue(currentStep)}>Continue</Button>
+            <Button onClick={goNext} disabled={!canContinue(currentStep)}>{translateInstant("Continue", { defaultValue: "Continue" })}</Button>
           )}
         </div>
       </div>
     ) : phase === "error" ? (
       <div className="flex justify-end">
-        <Button variant="ghost" onClick={onClose}>Close</Button>
+        <Button variant="ghost" onClick={onClose}>{translateInstant("Close", { defaultValue: "Close" })}</Button>
       </div>
     ) : null;
 
@@ -1534,7 +1535,7 @@ export function StepTargetManager({
       </div>
 
       <div className="space-y-1.5">
-        <SectionHeader>Root agents</SectionHeader>
+        <SectionHeader>{translateInstant("teamCatalog.rootAgents", { defaultValue: "Root agents" })}</SectionHeader>
         <ul className="rounded-md border border-border">
           {team.rootAgentSlugs.map((slug) => (
             <li key={slug} className="flex items-center gap-2 border-b border-border/60 px-3 py-2 text-sm last:border-b-0">
@@ -1550,11 +1551,11 @@ export function StepTargetManager({
 
       {!fullCompany && (
         <div className="space-y-1.5" aria-describedby="target-manager-help">
-          <SectionHeader>Target manager</SectionHeader>
+          <SectionHeader>{translateInstant("teamCatalog.targetManager", { defaultValue: "Target manager" })}</SectionHeader>
           {agents.length === 0 ? <p role="status" className="rounded-md border border-border p-3 text-sm text-muted-foreground">No agents are available to manage this team. Create an agent in your company, then try again.</p> : <Command className="rounded-md border border-border">
-            <CommandInput placeholder="Search agents…" />
+            <CommandInput placeholder={translateInstant("Search agents…", { defaultValue: "Search agents…" })} />
             <CommandList>
-              <CommandEmpty>No agents found.</CommandEmpty>
+              <CommandEmpty>{translateInstant("No agents found.", { defaultValue: "No agents found." })}</CommandEmpty>
               <CommandGroup>
                 {agents.map((agent) => (
                   <CommandItem
@@ -1583,7 +1584,7 @@ export function StepTargetManager({
             checked={fullCompany}
             onChange={(e) => onToggleFullCompany(e.target.checked)}
           />
-          Use this team as a full-organization package (no target manager)
+          {translateInstant("Use this team as a full-organization package (no target manager)", { defaultValue: "Use this team as a full-organization package (no target manager)" })}
         </label>
       )}
     </div>
@@ -1623,8 +1624,8 @@ export function StepSourcePolicy({
                 <p className="font-mono text-xs truncate">{source.ref}</p>
                 <p className="text-(length:--text-micro) text-muted-foreground">
                   {code === "ok" && "pinned"}
-                  {code === "unpinned" && "unpinned reference"}
-                  {code === "unsupported_in_ui" && "not installable from the browser"}
+                  {code === "unpinned" && translateInstant("teamCatalog.unpinnedReference", { defaultValue: "unpinned reference" })}
+                  {code === "unsupported_in_ui" && translateInstant("teamCatalog.notInstallableFromBrowser", { defaultValue: "not installable from the browser" })}
                 </p>
               </div>
               <Badge
@@ -1647,20 +1648,20 @@ export function StepSourcePolicy({
 
       <div className="space-y-2.5 rounded-md border border-border p-3">
         <PolicyToggle
-          label="Allow external sources"
-          description="Resolve github/url skill and team sources at install time."
+          label={translateInstant("teamCatalog.allowExternalSources", { defaultValue: "Allow external sources" })}
+          description={translateInstant("teamCatalog.allowExternalSourcesDescription", { defaultValue: "Resolve github/url skill and team sources at install time." })}
           checked={allowExternalSources}
           onChange={(v) => onChange("external", v)}
         />
         <PolicyToggle
-          label="Allow unpinned optional sources"
-          description="Permit optional sources that are not pinned to a ref or checksum."
+          label={translateInstant("teamCatalog.allowUnpinnedOptionalSources", { defaultValue: "Allow unpinned optional sources" })}
+          description={translateInstant("teamCatalog.allowUnpinnedOptionalSourcesDescription", { defaultValue: "Permit optional sources that are not pinned to a ref or checksum." })}
           checked={allowUnpinnedOptionalSources}
           onChange={(v) => onChange("unpinned", v)}
         />
         <PolicyToggle
-          label="Allow local-path sources"
-          description="Required for local_path / agent_package sources. Development use only."
+          label={translateInstant("teamCatalog.allowLocalPathSources", { defaultValue: "Allow local-path sources" })}
+          description={translateInstant("teamCatalog.allowLocalPathSourcesDescription", { defaultValue: "Required for local_path / agent_package sources. Development use only." })}
           checked={allowLocalPathSources}
           onChange={(v) => onChange("localPath", v)}
         />
@@ -1852,7 +1853,7 @@ export function StepPreview({
   if (loading && !result) {
     return (
       <div className="flex items-center gap-2 py-12 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" /> Preparing preview…
+        <Loader2 className="h-4 w-4 animate-spin" /> {translateInstant("issueProperties.artifacts.preparingPreview", { defaultValue: "Preparing preview…" })}
       </div>
     );
   }
@@ -1864,7 +1865,7 @@ export function StepPreview({
           {error}
         </div>
         <Button variant="outline" onClick={onRetry}>
-          <RotateCcw className="h-4 w-4" /> Retry
+          <RotateCcw className="h-4 w-4" /> {translateInstant("Retry", { defaultValue: "Retry" })}
         </Button>
       </div>
     );
@@ -1880,25 +1881,25 @@ export function StepPreview({
     <div className="space-y-4">
       {/* Summary */}
       <div className="space-y-2">
-        <SectionHeader>Summary</SectionHeader>
+        <SectionHeader>{translateInstant("Summary", { defaultValue: "Summary" })}</SectionHeader>
         <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
-          <SummaryCount label="Agents" value={plan.agentPlans.length} />
-          <SummaryCount label="Projects" value={plan.projectPlans.length} />
-          <SummaryCount label="Starter tasks" value={plan.issuePlans.length} />
-          <SummaryCount label="Required skills" value={result.skillPreparations.length} />
+          <SummaryCount label={translateInstant("Agents", { defaultValue: "Agents" })} value={plan.agentPlans.length} />
+          <SummaryCount label={translateInstant("Projects", { defaultValue: "Projects" })} value={plan.projectPlans.length} />
+          <SummaryCount label={translateInstant("teamCatalog.starterTasks", { defaultValue: "Starter tasks" })} value={plan.issuePlans.length} />
+          <SummaryCount label={translateInstant("teamCatalog.requiredSkills", { defaultValue: "Required skills" })} value={result.skillPreparations.length} />
         </div>
       </div>
 
       {/* Collision strategy */}
       <div className="flex items-center gap-3">
-        <span className="text-sm font-medium">Collision strategy</span>
+        <span className="text-sm font-medium">{translateInstant("companyImport.collisionStrategy", { defaultValue: "Collision strategy" })}</span>
         <Select value={collisionStrategy} onValueChange={(v) => onCollisionStrategyChange(v as CompanyPortabilityCollisionStrategy)}>
           <SelectTrigger className="h-8 w-40">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="rename">Rename collisions</SelectItem>
-            <SelectItem value="skip">Skip collisions</SelectItem>
+            <SelectItem value="rename">{translateInstant("teamCatalog.renameCollisions", { defaultValue: "Rename collisions" })}</SelectItem>
+            <SelectItem value="skip">{translateInstant("teamCatalog.skipCollisions", { defaultValue: "Skip collisions" })}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -1906,7 +1907,7 @@ export function StepPreview({
       {/* Errors / warnings */}
       {result.errors.length > 0 && (
         <div role="alert" className="rounded-md border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-sm text-rose-700 dark:text-rose-300">
-          <p className="font-medium">Install blocked</p>
+          <p className="font-medium">{translateInstant("teamCatalog.installBlocked", { defaultValue: "Install blocked" })}</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs">
             {result.errors.map((e, i) => <li key={i}>{e}</li>)}
           </ul>
@@ -1997,7 +1998,7 @@ export function StepPreview({
                   </Select>
                 ) : (
                   <span className="ml-auto text-xs text-rose-600 dark:text-rose-300">
-                    No enabled legacy adapter
+                    {translateInstant("No enabled legacy adapter", { defaultValue: "No enabled legacy adapter" })}
                   </span>
                 )}
               </li>
@@ -2024,7 +2025,7 @@ export function StepPreview({
                   <span className="font-mono text-xs uppercase tracking-wide">{input.key}</span>
                   {input.description && <span className="truncate text-xs text-muted-foreground">{input.description}</span>}
                   {input.requirement === "required" && (
-                    <Badge variant="outline" className="text-(length:--text-nano)">required</Badge>
+                    <Badge variant="outline" className="text-(length:--text-nano)">{translateInstant("adapterConfig.dotRunner.subscriptionRequired", { defaultValue: "required" })}</Badge>
                   )}
                   <Badge
                     variant="outline"
@@ -2038,7 +2039,7 @@ export function StepPreview({
                     type={visible ? "text" : "password"}
                     value={secretValues[formKey] ?? ""}
                     onChange={(event) => onSecretChange(formKey, event.target.value)}
-                    placeholder={input.requirement === "required" ? "Required" : "Optional"}
+                    placeholder={input.requirement === "required" ? translateInstant("Required", { defaultValue: "Required" }) : translateInstant("Optional", { defaultValue: "Optional" })}
                     aria-label={`${input.key} value`}
                     aria-invalid={missingRequired || undefined}
                     className={cn("h-8 min-w-0", missingRequired && "border-rose-500/60 focus-visible:ring-rose-500/30")}
@@ -2056,7 +2057,7 @@ export function StepPreview({
                         {visible ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>{visible ? "Hide value" : "Show value"}</TooltipContent>
+                    <TooltipContent>{visible ? translateInstant("secrets.hideValue", { defaultValue: "Hide value" }) : translateInstant("secrets.showValue", { defaultValue: "Show value" })}</TooltipContent>
                   </Tooltip>
                 </div>
               </li>
@@ -2105,7 +2106,7 @@ export function ApplyProgress({ team }: { team: CatalogTeam }) {
       <div>
         <p className="font-medium">Installing {team.name}…</p>
         <p className="text-xs text-muted-foreground">
-          Resolving skills, importing agents, projects, and routines. This may take a moment.
+          {translateInstant("teamCatalog.installingDescription", { defaultValue: "Resolving skills, importing agents, projects, and routines. This may take a moment." })}
         </p>
       </div>
     </div>
@@ -2140,16 +2141,16 @@ export function ApplySuccess({
     <div className="space-y-4 py-2">
       <div className="flex items-center gap-2">
         <CheckCircle2 className={uiStyle("h-6 w-6 text-emerald-500", "h-6 w-6 text-success")} />
-        <p className="text-base font-semibold">Team installed</p>
+        <p className="text-base font-semibold">{translateInstant("teamCatalog.teamInstalled", { defaultValue: "Team installed" })}</p>
       </div>
       <p className="text-sm text-muted-foreground">
         {team.name} was imported into your organization. Imported entities are stamped with catalog provenance.
       </p>
       {result && (
         <ul className="divide-y divide-border/60 rounded-md border border-border px-3">
-          <ResultRow label="Agents imported" count={agentsCreated} />
-          <ResultRow label="Projects imported" count={projectsCreated} />
-          <ResultRow label="Skills resolved" count={skillsResolved} />
+          <ResultRow label={translateInstant("teamCatalog.agentsImported", { defaultValue: "Agents imported" })} count={agentsCreated} />
+          <ResultRow label={translateInstant("teamCatalog.projectsImported", { defaultValue: "Projects imported" })} count={projectsCreated} />
+          <ResultRow label={translateInstant("teamCatalog.skillsResolved", { defaultValue: "Skills resolved" })} count={skillsResolved} />
         </ul>
       )}
       {warnings.length > 0 && (
@@ -2160,13 +2161,13 @@ export function ApplySuccess({
         </div>
       )}
       <ul className="space-y-1 text-sm">
-        <li><a className="text-primary hover:underline" href="/agents/all">View imported agents →</a></li>
-        <li><a className="text-primary hover:underline" href="/projects">View imported projects →</a></li>
-        <li><a className="text-primary hover:underline" href="/routines">View routines →</a></li>
-        <li><a className="text-primary hover:underline" href="/activity">View activity log →</a></li>
+        <li><a className="text-primary hover:underline" href="/agents/all">{translateInstant("View imported agents →", { defaultValue: "View imported agents →" })}</a></li>
+        <li><a className="text-primary hover:underline" href="/projects">{translateInstant("View imported projects →", { defaultValue: "View imported projects →" })}</a></li>
+        <li><a className="text-primary hover:underline" href="/routines">{translateInstant("View routines →", { defaultValue: "View routines →" })}</a></li>
+        <li><a className="text-primary hover:underline" href="/activity">{translateInstant("View activity log →", { defaultValue: "View activity log →" })}</a></li>
       </ul>
       <div className="flex justify-end">
-        <Button onClick={onClose}>Done</Button>
+        <Button onClick={onClose}>{translateInstant("Done", { defaultValue: "Done" })}</Button>
       </div>
     </div>
   );
@@ -2207,13 +2208,13 @@ export function TeamRow({
           <Tooltip>
             <TooltipTrigger asChild>
               <span
-                aria-label="Update available"
+                aria-label={translateInstant("companySkills.updateAvailable", { defaultValue: "Update available" })}
                 className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${uiStyle("border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300", "border-warning/30 bg-warning-surface text-warning")}`}
               >
                 <ChevronUp className="h-3 w-3" />
               </span>
             </TooltipTrigger>
-            <TooltipContent>Update available — installed team is out of date</TooltipContent>
+            <TooltipContent>{translateInstant("teamCatalog.installedTeamOutOfDate", { defaultValue: "Update available — installed team is out of date" })}</TooltipContent>
           </Tooltip>
         )}
         {risk !== "safe" && (
@@ -2221,7 +2222,7 @@ export function TeamRow({
             <TooltipTrigger asChild>
               <AlertTriangle className={cn("ml-auto h-3.5 w-3.5", risk === "blocked" ? "text-rose-500" : uiStyle("text-amber-500", "text-warning"))} />
             </TooltipTrigger>
-            <TooltipContent>Has external sources</TooltipContent>
+            <TooltipContent>{translateInstant("teamCatalog.hasExternalSources", { defaultValue: "Has external sources" })}</TooltipContent>
           </Tooltip>
         )}
       </div>
@@ -2347,10 +2348,10 @@ export function TeamCatalog() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Org Chart", href: "/org" },
-      { label: "Teams", href: TEAM_CATALOG_ROUTE_ROOT },
+      { label: translateInstant("Org Chart", { defaultValue: "Org Chart" }), href: "/org" },
+      { label: translateInstant("teamCatalog.title", { defaultValue: "Teams" }), href: TEAM_CATALOG_ROUTE_ROOT },
     ]);
-  }, [setBreadcrumbs]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const catalogQuery = useQuery({
     queryKey: queryKeys.teamCatalog.catalog({ kind: kindFilter === "all" ? undefined : kindFilter }),
@@ -2445,7 +2446,7 @@ export function TeamCatalog() {
   if (!selectedCompanyId) {
     return (
       <div className="p-8">
-        <EmptyState icon={Users2} message="Select an organization to browse the team catalog." />
+        <EmptyState icon={Users2} message={translateInstant("Select an organization to browse the team catalog.", { defaultValue: "Select an organization to browse the team catalog." })} />
       </div>
     );
   }
@@ -2454,16 +2455,16 @@ export function TeamCatalog() {
     <div className="flex h-full flex-col">
       {/* Toolbar */}
       <div data-canonical-toolbar="teams" role="toolbar" aria-label="Teams controls" className="flex flex-wrap items-center gap-2 border-b border-border px-5 py-3">
-        <h1 className="text-lg font-semibold">Teams</h1>
+        <h1 className="text-lg font-semibold">{translateInstant("teamCatalog.title", { defaultValue: "Teams" })}</h1>
         {uiRefresh ? (
-          <ToolbarSearch query={q} onQueryChange={value => setFilterParam("search", value)} label="Search teams" placeholder="Search teams" />
+          <ToolbarSearch query={q} onQueryChange={value => setFilterParam("search", value)} label={translateInstant("teamCatalog.searchTeams", { defaultValue: "Search teams" })} placeholder={translateInstant("teamCatalog.searchTeams", { defaultValue: "Search teams" })} />
         ) : (
           <div className="relative">
             <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={q}
               onChange={(e) => setFilterParam("search", e.target.value)}
-              placeholder="Search teams"
+              placeholder={translateInstant("teamCatalog.searchTeams", { defaultValue: "Search teams" })}
               className="h-8 w-56 pl-8"
             />
           </div>
@@ -2473,16 +2474,16 @@ export function TeamCatalog() {
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" className="h-8">
               <Filter className="h-3.5 w-3.5" />
-              {kindFilter === "all" ? "All kinds" : kindFilter === "bundled" ? "Bundled" : "Optional"}
+              {kindFilter === "all" ? translateInstant("teamCatalog.kind.all", { defaultValue: "All kinds" }) : kindFilter === "bundled" ? translateInstant("Bundled", { defaultValue: "Bundled" }) : translateInstant("Optional", { defaultValue: "Optional" })}
               <ChevronDown className="h-3.5 w-3.5" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
-            <DropdownMenuLabel>Kind</DropdownMenuLabel>
+            <DropdownMenuLabel>{translateInstant("Kind", { defaultValue: "Kind" })}</DropdownMenuLabel>
             <DropdownMenuRadioGroup value={kindFilter} onValueChange={(v) => setFilterParam("kind", v)}>
-              <DropdownMenuRadioItem value="all">All kinds</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="bundled">Bundled</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="optional">Optional</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="all">{translateInstant("teamCatalog.kind.all", { defaultValue: "All kinds" })}</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="bundled">{translateInstant("Bundled", { defaultValue: "Bundled" })}</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="optional">{translateInstant("Optional", { defaultValue: "Optional" })}</DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -2491,14 +2492,14 @@ export function TeamCatalog() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm" className="h-8">
-                {categoryFilter ? `Category · ${titleCase(categoryFilter)}` : "All categories"}
+                {categoryFilter ? `Category · ${titleCase(categoryFilter)}` : translateInstant("All categories", { defaultValue: "All categories" })}
                 <ChevronDown className="h-3.5 w-3.5" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
-              <DropdownMenuLabel>Category</DropdownMenuLabel>
+              <DropdownMenuLabel>{translateInstant("Category", { defaultValue: "Category" })}</DropdownMenuLabel>
               <DropdownMenuRadioGroup value={categoryFilter} onValueChange={(v) => setFilterParam("category", v)}>
-                <DropdownMenuRadioItem value="">All categories</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="">{translateInstant("All categories", { defaultValue: "All categories" })}</DropdownMenuRadioItem>
                 {categories.map((cat) => (
                   <DropdownMenuRadioItem key={cat} value={cat}>{titleCase(cat)}</DropdownMenuRadioItem>
                 ))}
@@ -2510,17 +2511,17 @@ export function TeamCatalog() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" className="h-8">
-              {riskFilter === "any" ? "Any risk" : riskFilter === "safe" ? "Safe only" : riskFilter === "has_warnings" ? "Has warnings" : "Blocked"}
+              {riskFilter === "any" ? translateInstant("teamCatalog.risk.any", { defaultValue: "Any risk" }) : riskFilter === "safe" ? translateInstant("teamCatalog.risk.safe", { defaultValue: "Safe only" }) : riskFilter === "has_warnings" ? translateInstant("teamCatalog.risk.hasWarnings", { defaultValue: "Has warnings" }) : translateInstant("Blocked", { defaultValue: "Blocked" })}
               <ChevronDown className="h-3.5 w-3.5" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
-            <DropdownMenuLabel>Risk</DropdownMenuLabel>
+            <DropdownMenuLabel>{translateInstant("teamCatalog.risk.label", { defaultValue: "Risk" })}</DropdownMenuLabel>
             <DropdownMenuRadioGroup value={riskFilter} onValueChange={(v) => setFilterParam("risk", v)}>
-              <DropdownMenuRadioItem value="any">Any risk</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="safe">Safe only</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="has_warnings">Has warnings</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="blocked">Blocked</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="any">{translateInstant("teamCatalog.risk.any", { defaultValue: "Any risk" })}</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="safe">{translateInstant("teamCatalog.risk.safe", { defaultValue: "Safe only" })}</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="has_warnings">{translateInstant("teamCatalog.risk.hasWarnings", { defaultValue: "Has warnings" })}</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="blocked">{translateInstant("Blocked", { defaultValue: "Blocked" })}</DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
             {anyFilterActive && (
               <>
@@ -2530,7 +2531,7 @@ export function TeamCatalog() {
                   className="flex w-full items-center gap-1.5 px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground"
                   onClick={() => setSearchParams(new URLSearchParams())}
                 >
-                  <RotateCcw className="h-3 w-3" /> Reset filters
+                  <RotateCcw className="h-3 w-3" /> {translateInstant("Reset filters", { defaultValue: "Reset filters" })}
                 </button>
               </>
             )}
@@ -2539,7 +2540,7 @@ export function TeamCatalog() {
 
         {anyFilterActive && (
           <Button variant="ghost" size="sm" className="h-8 text-xs" onClick={() => setSearchParams(new URLSearchParams())}>
-            Reset filters
+            {translateInstant("Reset filters", { defaultValue: "Reset filters" })}
           </Button>
         )}
       </div>
@@ -2568,12 +2569,12 @@ export function TeamCatalog() {
               />
             </div>
           ) : teams.length === 0 ? (
-            <EmptyState icon={Users2} message="No team catalog configured." />
+            <EmptyState icon={Users2} message={translateInstant("teamCatalog.emptyCatalog", { defaultValue: "No team catalog configured." })} />
           ) : filtered.length === 0 ? (
             <EmptyState
               icon={Search}
-              message="No teams match this filter."
-              action="Reset filters"
+              message={translateInstant("teamCatalog.noTeamsMatchFilter", { defaultValue: "No teams match this filter." })}
+              action={translateInstant("Reset filters", { defaultValue: "Reset filters" })}
               onAction={() => setSearchParams(new URLSearchParams())}
             />
           ) : (
@@ -2642,7 +2643,7 @@ export function TeamCatalog() {
                 onClick={() => navigate(withFilters(TEAM_CATALOG_ROUTE_ROOT))}
                 className="flex items-center gap-1.5 border-b border-border px-4 py-2 text-sm text-muted-foreground hover:text-foreground"
               >
-                <ChevronLeft className="h-4 w-4" /> Back to catalog
+                <ChevronLeft className="h-4 w-4" /> {translateInstant("teamCatalog.backToCatalog", { defaultValue: "Back to catalog" })}
               </button>
             )}
             {selectedTeam ? (
@@ -2659,7 +2660,7 @@ export function TeamCatalog() {
               />
             ) : (
               <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground">
-                Select a team to view details.
+                {translateInstant("teamCatalog.selectTeamDetails", { defaultValue: "Select a team to view details." })}
               </div>
             )}
           </div>
@@ -2674,7 +2675,7 @@ export function TeamCatalog() {
           open={installOpen}
           onClose={() => setInstallOpen(false)}
           onInstalled={() => {
-            pushToast({ tone: "success", title: "Team installed", body: `${selectedTeam.name} was imported.` });
+            pushToast({ tone: "success", title: translateInstant("teamCatalog.teamInstalled", { defaultValue: "Team installed" }), body: `${selectedTeam.name} was imported.` });
             // Provenance now lives on the new agents — refresh installed/out-of-date state.
             void queryClient.invalidateQueries({
               queryKey: queryKeys.teamCatalog.installed(selectedCompanyId),

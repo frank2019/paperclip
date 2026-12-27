@@ -1,3 +1,5 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { PERSONAL_ARCHIVE_QUERY_KEY } from "@/lib/inboxArchiveCache";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
 import { QueryErrorState, useQueryView } from "@/components/QueryView";
@@ -172,9 +174,16 @@ function StreamlinedTasks() {
         toolbarContext={(
           <div className="flex min-w-0 items-center gap-2">
             {viewsMenu}
-            <Button size="sm" variant="outline" aria-label="New Task" onClick={() => openNewIssue()}>
+            <Button
+              size="sm"
+              variant="outline"
+              aria-label={translateInstant("sidebar.newTask")}
+              onClick={() => openNewIssue()}
+            >
               <Plus className="h-4 w-4 sm:mr-1" />
-              <span className="hidden sm:inline">New Task</span>
+              <span className="hidden sm:inline">
+                {translateInstant("sidebar.newTask")}
+              </span>
             </Button>
           </div>
         )}
@@ -190,6 +199,7 @@ function OrganizationIssues({
   initialStatuses,
   archiveView,
 }: { toolbarContext?: ReactNode; initialStatuses?: string[]; archiveView?: "archived" | "include" } = {}) {
+  useTranslation();
   const { enabled: streamlinedUiEnabled } = useStreamlinedUiEnabled();
   const issuesPresentation = resolveIssuesPresentation(streamlinedUiEnabled);
   const { selectedCompanyId } = useCompany();
@@ -334,9 +344,9 @@ function OrganizationIssues({
             leading: <AgentAvatar agent={filteredAgent} size={uiRefresh ? 32 : 24} />,
             leadingKey: `agent-tasks:${filteredAgentLeadingKey}`,
           }
-        : { label: "Tasks" },
+        : { label: translateInstant("Tasks", { defaultValue: "Tasks" }) },
     ]);
-  }, [setBreadcrumbs, filteredAgent?.id, filteredAgent?.name, filteredAgentLeadingKey]);
+  }, [setBreadcrumbs, filteredAgent?.id, filteredAgent?.name, filteredAgentLeadingKey, getLocaleRevision()]);
 
   const issuePageSize = workspaceIdFilter ? WORKSPACE_FILTER_ISSUE_LIMIT : ISSUES_PAGE_SIZE;
 
@@ -413,16 +423,31 @@ function OrganizationIssues({
     return (
       <EmptyState
         icon={CircleDot}
-        message={streamlinedUiEnabled
-          ? "Select an organization to view tasks."
-          : "Select a company to view tasks."}
+        message={
+          streamlinedUiEnabled
+            ? translateInstant("coordinatorTasks.selectOrg", { defaultValue: "Select an organization to view tasks." })
+            : translateInstant("issuesList.selectCompany", { defaultValue: "Select a company to view tasks." })
+        }
       />
     );
   }
 
-  if (archiveView === "archived" && !userId) return identitySettled
-    ? <EmptyState icon={CircleDot} message="Sign in to view archived tasks." />
-    : <p role="status">Loading archived tasks…</p>;
+  if (archiveView === "archived" && !userId) {
+    return identitySettled ? (
+      <EmptyState
+        icon={CircleDot}
+        message={translateInstant("issuesList.signInToViewArchived", {
+          defaultValue: "Sign in to view archived tasks.",
+        })}
+      />
+    ) : (
+      <p role="status">
+        {translateInstant("issuesList.loadingArchived", {
+          defaultValue: "Loading archived tasks…",
+        })}
+      </p>
+    );
+  }
 
   if (issuesView.kind === "error") return <QueryErrorState size="page" error={issuesView.error} action="load tasks" onRetry={issuesView.retry} retrying={issuesView.isFetching} />;
 

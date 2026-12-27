@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ShieldAlert } from "lucide-react";
@@ -131,10 +132,10 @@ export function TeamProfile() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Teams", href: "/company/settings/teams" },
-      { label: enrichedTeam?.name ?? "Team" },
+      { label: translateInstant("teamCatalog.title", { defaultValue: "Teams" }), href: "/company/settings/teams" },
+      { label: enrichedTeam?.name ?? translateInstant("goalLevel.team", { defaultValue: "Team" }) },
     ]);
-  }, [enrichedTeam?.name, setBreadcrumbs]);
+  }, [enrichedTeam?.name, setBreadcrumbs, getLocaleRevision()]);
 
   const canManageSettings = Boolean(
     isCompanyAdmin || enrichedTeam?.currentActorRole === "lead",

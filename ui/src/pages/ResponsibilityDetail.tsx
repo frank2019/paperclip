@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
@@ -151,7 +152,7 @@ function ResponsibilityView({ responsibility, companyId }: { responsibility: Res
         <div role="status" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <span>Removed “{removed.label}” from this responsibility. It still exists, and stays under any other responsibility it is filed under.</span>
           <Button size="xs" variant="ghost" disabled={relink.isPending} onClick={() => relink.mutate(removed.relink)}>
-            Undo
+            {translateInstant("common.undo", { defaultValue: "Undo" })}
           </Button>
         </div>
       ) : null}
@@ -190,7 +191,7 @@ function ResponsibilityView({ responsibility, companyId }: { responsibility: Res
         {visiting ? (
           <div className="mx-auto flex w-full max-w-5xl justify-end">
             <Button variant="ghost" onClick={leave} data-responsibility-back="">
-              Back
+              {translateInstant("Back", { defaultValue: "Back" })}
             </Button>
           </div>
         ) : null}
@@ -237,7 +238,7 @@ function ResponsibilityView({ responsibility, companyId }: { responsibility: Res
           <AlertDialogFooter className="items-center sm:justify-between">
             <AlertDialogCancel>Keep it</AlertDialogCancel>
             <Button variant="destructive" disabled={remove.isPending} onClick={() => remove.mutate()}>
-              {remove.isPending ? "Deleting…" : "Delete responsibility"}
+              {remove.isPending ? translateInstant("Deleting…", { defaultValue: "Deleting…" }) : "Delete responsibility"}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -271,10 +272,10 @@ function LegacyResponsibilityDetail({
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Dashboard", href: "/responsibilities" },
+      { label: translateInstant("Dashboard", { defaultValue: "Dashboard" }), href: "/responsibilities" },
       ...(title ? [{ label: title }] : []),
     ]);
-  }, [setBreadcrumbs, title]);
+  }, [setBreadcrumbs, title, getLocaleRevision()]);
 
   if (viewer.error) {
     return (

@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -171,8 +172,8 @@ function ClassicWhatNeedsMe() {
   );
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Decisions" }]);
-  }, [setBreadcrumbs]);
+    setBreadcrumbs([{ label: translateInstant("companySettings.decisions.title", { defaultValue: "Decisions" }) }]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   // Re-hydrate per-company preferences when the company changes.
   useEffect(() => {
@@ -232,8 +233,8 @@ function ClassicWhatNeedsMe() {
     queryFn: () => accessApi.listUserDirectory(selectedCompanyId!),
     enabled: !!selectedCompanyId,
   });
-  const userLabelMap = useMemo(() => buildCompanyUserLabelMap(userDirectory?.users), [userDirectory?.users]);
-  const userProfileMap = useMemo(() => buildCompanyUserProfileMap(userDirectory?.users), [userDirectory?.users]);
+  const userLabelMap = useMemo(() => buildCompanyUserLabelMap(userDirectory?.users), [userDirectory?.users, getLocaleRevision()]);
+  const userProfileMap = useMemo(() => buildCompanyUserProfileMap(userDirectory?.users), [userDirectory?.users, getLocaleRevision()]);
 
   // Every Close… verb goes through the one close API (PAP-749 plan §2). The row
   // hides at once; it comes back if the server refuses.
@@ -297,7 +298,7 @@ function ClassicWhatNeedsMe() {
     };
   }, [activeItems, archivedView]);
 
-  const filterOptions = useMemo(() => buildAttentionFilterOptions(deskItems), [deskItems]);
+  const filterOptions = useMemo(() => buildAttentionFilterOptions(deskItems), [deskItems, getLocaleRevision()]);
 
   const {
     prioritizationActive,
@@ -325,7 +326,7 @@ function ClassicWhatNeedsMe() {
     }
     const sorted = sortAttentionItems(filtered, sortOrder);
     return groupAttentionItems(sorted, groupBy);
-  }, [deskItems, filters, searchQuery, sortOrder, prioritizationActive, groupBy, now]);
+  }, [deskItems, filters, searchQuery, sortOrder, prioritizationActive, groupBy, now, getLocaleRevision()]);
 
   const visibleStaleItems = useMemo(
     () => sortAttentionItems(filterAttentionItems(staleItems, filters, searchQuery), sortOrder),
@@ -591,7 +592,7 @@ function ClassicWhatNeedsMe() {
   }, [handleDismiss, keyboardItems, navigate, selectedAttentionId]);
 
   if (!selectedCompanyId) {
-    return <p className="text-sm text-muted-foreground">Select an organization first.</p>;
+    return <p className="text-sm text-muted-foreground">{translateInstant("Select an organization first.", { defaultValue: "Select an organization first." })}</p>;
   }
 
   // Keep a loaded feed on screen through a failed refetch; only a real
@@ -621,7 +622,7 @@ function ClassicWhatNeedsMe() {
       <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
         <SheetContent side="right" className="w-full gap-0 overflow-y-auto sm:max-w-md" data-classic-decision-history>
           <SheetHeader>
-            <SheetTitle>Decision history</SheetTitle>
+            <SheetTitle>{translateInstant("whatNeedsMe.decisionHistory", { defaultValue: "Decision history" })}</SheetTitle>
           </SheetHeader>
           <div className="p-4">
             {historyOpen && <DecisionHistoryPanel companyId={selectedCompanyId} agents={agents ?? []} userLabelMap={userLabelMap} />}
@@ -630,10 +631,10 @@ function ClassicWhatNeedsMe() {
       </Sheet>
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <h1 className="text-xl font-bold">Decisions</h1>
+          <h1 className="text-xl font-bold">{translateInstant("companySettings.decisions.title", { defaultValue: "Decisions" })}</h1>
           <Button variant="ghost" size="sm" onClick={() => setHistoryOpen(true)}>
             <History className="h-4 w-4" />
-            Decision history
+            {translateInstant("whatNeedsMe.decisionHistory", { defaultValue: "Decision history" })}
           </Button>
         </div>
         <AttentionViewSwitch value={view} counts={viewCounts} onChange={setView} everyone={everyone} />
@@ -830,7 +831,7 @@ function ClassicWhatNeedsMe() {
 
           {agingItems.length > 0 && (
             <Curtain
-              label="Aging"
+              label={translateInstant("whatNeedsMe.curtains.aging", { defaultValue: "Aging" })}
               count={agingItems.length}
               open={agingOpen}
               onToggle={() => setAgingOpen((prev) => !prev)}
@@ -862,13 +863,13 @@ function ClassicWhatNeedsMe() {
 
       <div className="space-y-4">
         <Curtain
-          label="Decided"
+          label={translateInstant("whatNeedsMe.decided", { defaultValue: "Decided" })}
           count={decisionHistoryCount(decidedDecisions?.length)}
           open={decidedOpen}
           onToggle={() => setDecidedOpen((prev) => !prev)}
         >
           {decidedDecisionsLoading ? (
-            <p className="text-xs text-muted-foreground">Loading decided decisions…</p>
+            <p className="text-xs text-muted-foreground">{translateInstant("whatNeedsMe.loadingDecided", { defaultValue: "Loading decided decisions…" })}</p>
           ) : (decidedDecisions?.length ?? 0) > 0 ? (
             decidedDecisions!.slice(0, DECISION_HISTORY_VISIBLE_LIMIT).map((decision) => (
               <DecisionResolver
@@ -880,18 +881,18 @@ function ClassicWhatNeedsMe() {
               />
             ))
           ) : (
-            <p className="text-xs text-muted-foreground">No decided decisions.</p>
+            <p className="text-xs text-muted-foreground">{translateInstant("whatNeedsMe.noDecided", { defaultValue: "No decided decisions." })}</p>
           )}
         </Curtain>
 
         <Curtain
-          label="Expired"
+          label={translateInstant("Expired", { defaultValue: "Expired" })}
           count={decisionHistoryCount(expiredDecisions?.length)}
           open={expiredOpen}
           onToggle={() => setExpiredOpen((prev) => !prev)}
         >
           {expiredDecisionsLoading ? (
-            <p className="text-xs text-muted-foreground">Loading expired decisions…</p>
+            <p className="text-xs text-muted-foreground">{translateInstant("whatNeedsMe.loadingExpired", { defaultValue: "Loading expired decisions…" })}</p>
           ) : (expiredDecisions?.length ?? 0) > 0 ? (
             expiredDecisions!.slice(0, DECISION_HISTORY_VISIBLE_LIMIT).map((decision) => (
               <DecisionResolver
@@ -903,7 +904,7 @@ function ClassicWhatNeedsMe() {
               />
             ))
           ) : (
-            <p className="text-xs text-muted-foreground">No expired decisions.</p>
+            <p className="text-xs text-muted-foreground">{translateInstant("whatNeedsMe.noExpired", { defaultValue: "No expired decisions." })}</p>
           )}
         </Curtain>
       </div>
@@ -931,11 +932,11 @@ export function DecisionBundleHeader({
   return (
     <div className={`flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-sm border-l-2 ${uiStyle("border-violet-500/60 bg-violet-500/5", "border-review/30 bg-review-surface")} px-3 py-1.5 text-xs`}>
       <span className={uiStyle("font-semibold text-violet-800 dark:text-violet-200", "font-semibold text-review")}>
-        {agentName ?? "An agent"} proposed {count} {noun}
+        {agentName ?? translateInstant("apps.detail.activity.actor.anAgent", { defaultValue: "An agent" })} proposed {count} {noun}
       </span>
       {originIssue && (originIssue.identifier || originIssue.title) && (
         <span className="text-muted-foreground">
-          {"· from "}
+          {translateInstant("· from ", { defaultValue: "· from " })}
           {originIssue.href ? (
             <a href={originIssue.href} className="hover:underline">
               {originIssue.identifier ?? originIssue.title}
@@ -964,8 +965,8 @@ function CaughtUpNote({ filtered, view, snoozedBelow = false }: { filtered: bool
     <div className="rounded-xl border border-dashed border-border py-10 text-center">
       <p className="text-sm font-medium text-foreground">
         {filtered
-          ? "No decisions match your search or filters."
-          : snoozedBelow ? "No archived cards. Snoozed cards are below." : CAUGHT_UP_TEXT[view]}
+          ? translateInstant("whatNeedsMe.empty.noSearchMatches", { defaultValue: "No decisions match your search or filters." })
+          : snoozedBelow ? translateInstant("whatNeedsMe.empty.snoozedBelow", { defaultValue: "No archived cards. Snoozed cards are below." }) : CAUGHT_UP_TEXT[view]}
       </p>
       {filtered && (
         <p className="mt-1 text-xs text-muted-foreground">Adjust or clear your search and filters to see the rest.</p>
@@ -988,7 +989,7 @@ function ZeroState({ view }: { view: AttentionPersonalView }) {
       <div className={uiStyle("mb-4 rounded-full bg-green-500/10 p-4", "mb-4 rounded-full bg-success-surface p-4")}>
         <CheckCircle2 className={uiStyle("h-10 w-10 text-green-500", "h-10 w-10 text-success")} />
       </div>
-      <p className="text-lg font-semibold text-foreground">{view === "mine" ? "You're all caught up" : CAUGHT_UP_TEXT[view]}</p>
+      <p className="text-lg font-semibold text-foreground">{view === "mine" ? translateInstant("whatNeedsMe.empty.caughtUp", { defaultValue: "You're all caught up" }) : CAUGHT_UP_TEXT[view]}</p>
       <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
         <Inbox className="h-4 w-4" />
         {ZERO_STATE_DETAIL[view]}

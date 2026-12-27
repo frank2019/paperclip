@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useInfiniteQuery, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Database, Kanban, Lock } from "lucide-react";
@@ -140,7 +141,7 @@ export function RecordDatabaseDetail({ databasePath }: RecordDatabaseDetailProps
 
   const userLabels = useMemo(
     () => buildCompanyUserLabelMap(membersQuery.data?.users ?? []),
-    [membersQuery.data?.users],
+    [membersQuery.data?.users, getLocaleRevision()],
   );
 
   const mentions = useMemo(
@@ -149,7 +150,7 @@ export function RecordDatabaseDetail({ databasePath }: RecordDatabaseDetailProps
         agents: agentsQuery.data,
         members: membersQuery.data?.users,
       }),
-    [agentsQuery.data, membersQuery.data?.users],
+    [agentsQuery.data, membersQuery.data?.users, getLocaleRevision()],
   );
 
   const database = databaseQuery.data;
@@ -1117,7 +1118,7 @@ export function RecordDatabaseDetail({ databasePath }: RecordDatabaseDetailProps
               onClick={() => setShareDatabaseOpen(true)}
             >
               <Lock className="size-3" aria-hidden="true" />
-              <span>{canManageSchema ? "Share" : "Access"}</span>
+              <span>{canManageSchema ? translateInstant("standaloneBrowser.share", { defaultValue: "Share" }) : translateInstant("Access", { defaultValue: "Access" })}</span>
             </Button>
           ) : canManageSchema ? (
             <Button
@@ -1128,7 +1129,7 @@ export function RecordDatabaseDetail({ databasePath }: RecordDatabaseDetailProps
               onClick={() => setShareDatabaseOpen(true)}
               className="text-muted-foreground hover:text-foreground"
             >
-              Share
+              {translateInstant("standaloneBrowser.share", { defaultValue: "Share" })}
             </Button>
           ) : null}
 

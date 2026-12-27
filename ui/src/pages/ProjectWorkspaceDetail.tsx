@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "@/lib/router";
@@ -332,12 +333,12 @@ export function ProjectWorkspaceDetail() {
   useEffect(() => {
     if (!project) return;
     setBreadcrumbs([
-      { label: "Projects", href: "/projects" },
+      { label: translateInstant("Projects", { defaultValue: "Projects" }), href: "/projects" },
       { label: project.name, href: `/projects/${canonicalProjectRef}` },
-      { label: "Workspaces", href: `/projects/${canonicalProjectRef}/workspaces` },
+      { label: translateInstant("Workspaces", { defaultValue: "Workspaces" }), href: `/projects/${canonicalProjectRef}/workspaces` },
       { label: workspace?.name ?? routeWorkspaceId },
     ]);
-  }, [setBreadcrumbs, project, canonicalProjectRef, workspace?.name, routeWorkspaceId]);
+  }, [setBreadcrumbs, project, canonicalProjectRef, workspace?.name, routeWorkspaceId, getLocaleRevision()]);
 
   useEffect(() => {
     if (!project) return;
@@ -400,7 +401,7 @@ export function ProjectWorkspaceDetail() {
   });
 
   if (projectQuery.isLoading || projectView.kind === "reconnecting") {
-    return <p className="text-sm text-muted-foreground">Loading workspace…</p>;
+    return <p className="text-sm text-muted-foreground">{translateInstant("projectWorkspace.loadingWorkspace", { defaultValue: "Loading workspace…" })}</p>;
   }
   if (projectView.kind === "error") {
     return (
@@ -414,7 +415,7 @@ export function ProjectWorkspaceDetail() {
     );
   }
   if (!project || !workspace || !form || !initialState) {
-    return <p className="text-sm text-muted-foreground">Workspace not found for this project.</p>;
+    return <p className="text-sm text-muted-foreground">{translateInstant("projectWorkspace.workspaceNotFound", { defaultValue: "Workspace not found for this project." })}</p>;
   }
 
   const canRunWorkspaceCommands = Boolean(workspace.cwd);
@@ -454,7 +455,7 @@ export function ProjectWorkspaceDetail() {
         <Button variant="ghost" size="sm" asChild>
           <Link to={`/projects/${canonicalProjectRef}/workspaces`}>
             <ArrowLeft className="mr-1 h-4 w-4" />
-            Back to workspaces
+            {translateInstant("projectWorkspace.backToWorkspaces", { defaultValue: "Back to workspaces" })}
           </Link>
         </Button>
       </div>
@@ -462,7 +463,7 @@ export function ProjectWorkspaceDetail() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 space-y-2">
           <div className="text-xs font-medium uppercase tracking-(--tracking-eyebrow) text-muted-foreground">
-            Project workspace
+            {translateInstant("executionWorkspace.projectWorkspace", { defaultValue: "Project workspace" })}
           </div>
           <h1 className="truncate text-xl font-semibold sm:text-2xl">{workspace.name}</h1>
         </div>
@@ -481,7 +482,7 @@ export function ProjectWorkspaceDetail() {
         ) : (
           <div className={`inline-flex items-center gap-2 rounded-xl border ${uiStyle("border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300", "border-success/30 bg-success-surface px-3 py-2 text-sm text-success")} sm:max-w-sm`}>
             <Sparkles className="h-4 w-4" />
-            This is the project’s primary codebase workspace.
+            {translateInstant("This is the project’s primary codebase workspace.", { defaultValue: "This is the project’s primary codebase workspace." })}
           </div>
         )}
       </div>
@@ -508,16 +509,16 @@ export function ProjectWorkspaceDetail() {
             <Separator className="my-5" />
 
             <div className="grid gap-4 md:grid-cols-2">
-              <Field label="Workspace name">
+              <Field label={translateInstant("executionWorkspace.workspaceName", { defaultValue: "Workspace name" })}>
                 <input
                   className={`w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 text-sm outline-none", "field-outline bg-background px-3 py-2 text-sm")}`}
                   value={form.name}
                   onChange={(event) => setForm((current) => current ? { ...current, name: event.target.value } : current)}
-                  placeholder="Workspace name"
+                  placeholder={translateInstant("executionWorkspace.workspaceName", { defaultValue: "Workspace name" })}
                 />
               </Field>
 
-              <Field label="Visibility">
+              <Field label={translateInstant("projectWorkspace.visibility", { defaultValue: "Visibility" })}>
                 <select
                   className={`w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 text-sm outline-none", "field-outline bg-background px-3 py-2 text-sm")}`}
                   value={form.visibility}
@@ -533,7 +534,7 @@ export function ProjectWorkspaceDetail() {
             </div>
 
             <div className="mt-4 grid gap-4">
-              <Field label="Source type" hint={sourceTypeDescription ?? undefined}>
+              <Field label={translateInstant("projectWorkspace.sourceType", { defaultValue: "Source type" })} hint={sourceTypeDescription ?? undefined}>
                 <select
                   className={`w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 text-sm outline-none", "field-outline bg-background px-3 py-2 text-sm")}`}
                   value={form.sourceType}
@@ -555,7 +556,7 @@ export function ProjectWorkspaceDetail() {
               */}
               {!hideHostPaths && (
                 <div className="grid gap-4 md:grid-cols-(--gtc-13)">
-                  <Field label="Local path">
+                  <Field label={translateInstant("Local path", { defaultValue: "Local path" })}>
                     <input
                       className={`w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 font-mono text-sm outline-none", "field-outline bg-background px-3 py-2 font-mono text-sm")}`}
                       value={form.cwd}
@@ -570,7 +571,7 @@ export function ProjectWorkspaceDetail() {
               )}
 
               <div className="grid gap-4 md:grid-cols-2">
-                <Field label="Repo URL">
+                <Field label={translateInstant("executionWorkspace.repoUrl", { defaultValue: "Repo URL" })}>
                   <input
                     className={`w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 text-sm outline-none", "field-outline bg-background px-3 py-2 text-sm")}`}
                     value={form.repoUrl}
@@ -578,7 +579,7 @@ export function ProjectWorkspaceDetail() {
                     placeholder="https://github.com/org/repo"
                   />
                 </Field>
-                <Field label="Repo ref">
+                <Field label={translateInstant("projectWorkspace.repoRef", { defaultValue: "Repo ref" })}>
                   <input
                     className={`w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 font-mono text-sm outline-none", "field-outline bg-background px-3 py-2 font-mono text-sm")}`}
                     value={form.repoRef}
@@ -589,7 +590,7 @@ export function ProjectWorkspaceDetail() {
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
-                <Field label="Default ref">
+                <Field label={translateInstant("projectWorkspace.defaultRef", { defaultValue: "Default ref" })}>
                   <input
                     className={`w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 font-mono text-sm outline-none", "field-outline bg-background px-3 py-2 font-mono text-sm")}`}
                     value={form.defaultRef}
@@ -597,7 +598,7 @@ export function ProjectWorkspaceDetail() {
                     placeholder="origin/main"
                   />
                 </Field>
-                <Field label="Shared workspace key">
+                <Field label={translateInstant("projectWorkspace.sharedWorkspaceKey", { defaultValue: "Shared workspace key" })}>
                   <input
                     className={`w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 font-mono text-sm outline-none", "field-outline bg-background px-3 py-2 font-mono text-sm")}`}
                     value={form.sharedWorkspaceKey}
@@ -608,7 +609,7 @@ export function ProjectWorkspaceDetail() {
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
-                <Field label="Remote provider">
+                <Field label={translateInstant("projectWorkspace.remoteProvider", { defaultValue: "Remote provider" })}>
                   <input
                     className={`w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 text-sm outline-none", "field-outline bg-background px-3 py-2 text-sm")}`}
                     value={form.remoteProvider}
@@ -616,7 +617,7 @@ export function ProjectWorkspaceDetail() {
                     placeholder="codespaces"
                   />
                 </Field>
-                <Field label="Remote workspace ref">
+                <Field label={translateInstant("projectWorkspace.remoteWorkspaceRef", { defaultValue: "Remote workspace ref" })}>
                   <input
                     className={`w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 font-mono text-sm outline-none", "field-outline bg-background px-3 py-2 font-mono text-sm")}`}
                     value={form.remoteWorkspaceRef}
@@ -627,7 +628,7 @@ export function ProjectWorkspaceDetail() {
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
-                <Field label="Setup command" hint="Runs when this workspace needs custom bootstrap">
+                <Field label={translateInstant("projectWorkspace.setupCommand", { defaultValue: "Setup command" })} hint={translateInstant("projectWorkspace.setupCommandHint", { defaultValue: "Runs when this workspace needs custom bootstrap" })}>
                   <textarea
                     className={`min-h-28 w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 font-mono text-sm outline-none", "field-outline bg-background px-3 py-2 font-mono text-sm")}`}
                     value={form.setupCommand}
@@ -635,7 +636,7 @@ export function ProjectWorkspaceDetail() {
                     placeholder="pnpm install && pnpm dev"
                   />
                 </Field>
-                <Field label="Cleanup command" hint="Runs before project-level execution workspace teardown">
+                <Field label={translateInstant("executionWorkspace.cleanupCommand", { defaultValue: "Cleanup command" })} hint={translateInstant("projectWorkspace.cleanupCommandHint", { defaultValue: "Runs before project-level execution workspace teardown" })}>
                   <textarea
                     className={`min-h-28 w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 font-mono text-sm outline-none", "field-outline bg-background px-3 py-2 font-mono text-sm")}`}
                     value={form.cleanupCommand}
@@ -646,12 +647,12 @@ export function ProjectWorkspaceDetail() {
               </div>
 
               <details className="rounded-xl border border-dashed border-border/70 bg-background px-3 py-3">
-                <summary className="cursor-pointer text-sm font-medium">Advanced runtime JSON</summary>
+                <summary className="cursor-pointer text-sm font-medium">{translateInstant("executionWorkspace.advancedRuntimeJson", { defaultValue: "Advanced runtime JSON" })}</summary>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Paperclip derives Services and Jobs from this JSON. Prefer editing named commands first; use raw JSON for advanced lifecycle, port, readiness, or environment settings.
+                  {translateInstant("projectWorkspace.advancedRuntimeJsonHint", { defaultValue: "Paperclip derives Services and Jobs from this JSON. Prefer editing named commands first; use raw JSON for advanced lifecycle, port, readiness, or environment settings." })}
                 </p>
                 <div className="mt-3">
-                  <Field label="Workspace commands JSON" hint="Execution workspaces inherit this config unless they override it. Legacy `services` arrays still work, but `commands` supports both services and jobs.">
+                  <Field label={translateInstant("executionWorkspace.workspaceCommandsJson", { defaultValue: "Workspace commands JSON" })} hint={translateInstant("projectWorkspace.workspaceCommandsJsonHint", { defaultValue: "Execution workspaces inherit this config unless they override it. Legacy `services` arrays still work, but `commands` supports both services and jobs." })}>
                     <textarea
                       className={`min-h-96 w-full rounded-lg border ${uiStyle("border-border bg-background px-3 py-2 font-mono text-sm outline-none", "field-outline bg-background px-3 py-2 font-mono text-sm")}`}
                       value={form.runtimeConfig}
@@ -677,11 +678,11 @@ export function ProjectWorkspaceDetail() {
                   setErrorMessage(null);
                 }}
               >
-                Reset
+                {translateInstant("Reset", { defaultValue: "Reset" })}
               </Button>
               {errorMessage ? <p className="text-sm text-destructive">{errorMessage}</p> : null}
               {!errorMessage && runtimeActionMessage ? <p className="text-sm text-muted-foreground">{runtimeActionMessage}</p> : null}
-              {!errorMessage && !isDirty ? <p className="text-sm text-muted-foreground">No unsaved changes.</p> : null}
+              {!errorMessage && !isDirty ? <p className="text-sm text-muted-foreground">{translateInstant("executionWorkspace.noUnsavedChanges", { defaultValue: "No unsaved changes." })}</p> : null}
             </div>
           </Card>
         </div>
@@ -689,22 +690,22 @@ export function ProjectWorkspaceDetail() {
         <div className="space-y-6">
           <Card className="block p-5">
             <div className="space-y-1">
-              <div className="text-xs font-medium uppercase tracking-(--tracking-eyebrow) text-muted-foreground">Workspace facts</div>
-              <h2 className="text-lg font-semibold">Current state</h2>
+              <div className="text-xs font-medium uppercase tracking-(--tracking-eyebrow) text-muted-foreground">{translateInstant("projectWorkspace.workspaceFacts", { defaultValue: "Workspace facts" })}</div>
+              <h2 className="text-lg font-semibold">{translateInstant("projectWorkspace.currentState", { defaultValue: "Current state" })}</h2>
             </div>
             <Separator className="my-4" />
-            <DetailRow label="Project">
+            <DetailRow label={translateInstant("Project", { defaultValue: "Project" })}>
               <Link to={`/projects/${canonicalProjectRef}`} className="hover:underline">{project.name}</Link>
             </DetailRow>
-            <DetailRow label="Workspace ID">
+            <DetailRow label={translateInstant("executionWorkspace.workspaceId", { defaultValue: "Workspace ID" })}>
               <span className="break-all font-mono text-xs">{workspace.id}</span>
             </DetailRow>
             {hideHostPaths ? null : (
-              <DetailRow label="Local path">
-                <span className="break-all font-mono text-xs">{workspace.cwd ?? "None"}</span>
+              <DetailRow label={translateInstant("Local path", { defaultValue: "Local path" })}>
+                <span className="break-all font-mono text-xs">{workspace.cwd ?? translateInstant("None", { defaultValue: "None" })}</span>
               </DetailRow>
             )}
-            <DetailRow label="Repo">
+            <DetailRow label={translateInstant("projectProperties.repo", { defaultValue: "Repo" })}>
               {workspace.repoUrl && safeExternalHttpUrl(workspace.repoUrl) ? (
                 <a href={workspace.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:underline">
                   {workspace.repoUrl}
@@ -712,19 +713,19 @@ export function ProjectWorkspaceDetail() {
                 </a>
               ) : workspace.repoUrl ? (
                 <span className="break-all font-mono text-xs">{workspace.repoUrl}</span>
-              ) : "None"}
+              ) : translateInstant("None", { defaultValue: "None" })}
             </DetailRow>
-            <DetailRow label="Default ref">{workspace.defaultRef ?? "None"}</DetailRow>
-            <DetailRow label="Updated">{new Date(workspace.updatedAt).toLocaleString()}</DetailRow>
+            <DetailRow label={translateInstant("projectWorkspace.defaultRef", { defaultValue: "Default ref" })}>{workspace.defaultRef ?? translateInstant("None", { defaultValue: "None" })}</DetailRow>
+            <DetailRow label={translateInstant("Updated", { defaultValue: "Updated" })}>{new Date(workspace.updatedAt).toLocaleString()}</DetailRow>
           </Card>
 
           <Card className="block p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="space-y-1">
-                <div className="text-xs font-medium uppercase tracking-(--tracking-eyebrow) text-muted-foreground">Workspace commands</div>
-                <h2 className="text-lg font-semibold">Services and jobs</h2>
+                <div className="text-xs font-medium uppercase tracking-(--tracking-eyebrow) text-muted-foreground">{translateInstant("projectWorkspace.workspaceCommands", { defaultValue: "Workspace commands" })}</div>
+                <h2 className="text-lg font-semibold">{translateInstant("projectWorkspace.servicesAndJobs", { defaultValue: "Services and jobs" })}</h2>
                 <p className="text-sm text-muted-foreground">
-                  Long-running services stay supervised here, while one-shot jobs run on demand against this workspace. Execution workspaces inherit this config unless they override it.
+                  {translateInstant("projectWorkspace.servicesAndJobsDesc", { defaultValue: "Long-running services stay supervised here, while one-shot jobs run on demand against this workspace. Execution workspaces inherit this config unless they override it." })}
                 </p>
               </div>
             </div>
@@ -762,7 +763,7 @@ export function ProjectWorkspaceDetail() {
           />
         ) : pluginDetailSlotsDiscoveryLoading || pluginDetailSlotsError ? (
           <div className="rounded-lg border border-dashed border-border bg-background px-4 py-8 text-sm text-muted-foreground">
-            {pluginDetailSlotsError ? pluginDetailSlotsError : "Loading workspace plugin..."}
+            {pluginDetailSlotsError ? pluginDetailSlotsError : translateInstant("executionWorkspace.loadingPlugin", { defaultValue: "Loading workspace plugin..." })}
           </div>
         ) : (
           <MissingPluginTabPlaceholder

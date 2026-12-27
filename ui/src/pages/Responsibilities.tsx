@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useResolvedViewerId } from "@/hooks/useResolvedViewerId";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -127,8 +128,8 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
   useAgentlessOnboardingAutoOpen();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Dashboard" }]);
-  }, [setBreadcrumbs]);
+    setBreadcrumbs([{ label: translateInstant("Dashboard", { defaultValue: "Dashboard" }) }]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const overviewQuery = useQuery({
     queryKey: queryKeys.responsibilities.overview(selectedCompanyId ?? "__none__", { includeLetGo, ownerUserId }),
@@ -203,7 +204,7 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
                   query={search}
                   onQueryChange={setSearch}
                   label="Search your dashboard"
-                  placeholder="Search"
+                  placeholder={translateInstant("Search", { defaultValue: "Search" })}
                   inputType="search"
                 />
                 <ToolbarFilterPopover
@@ -216,7 +217,7 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
                   triggerDataAttr="data-outline-v2-filter"
                 >
                   <div className="task-filters-grid">
-                    <FilterGroup title="Routines" optionsKey="routines">
+                    <FilterGroup title={translateInstant("Routines", { defaultValue: "Routines" })} optionsKey="routines">
                       <FilterRow
                         label="Has routines"
                         checked={routineFilter === "has_routines"}
@@ -236,7 +237,7 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
           ) : null
         ) : (
           <div className="flex min-w-0 flex-col gap-1">
-            <h1 className="text-2xl font-semibold text-foreground">Dashboard</h1>
+            <h1 className="text-2xl font-semibold text-foreground">{translateInstant("Dashboard", { defaultValue: "Dashboard" })}</h1>
             {view === "full" ? (
               <>
                 <p className="text-sm text-muted-foreground">What you own, whether each one is meeting its bar, and the work underneath.</p>
@@ -248,7 +249,7 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
         <div className="flex flex-wrap items-center justify-end gap-2">
           {visiting ? (
             <Button variant="ghost" onClick={leave} data-dashboard-back="">
-              Back
+              {translateInstant("Back", { defaultValue: "Back" })}
             </Button>
           ) : null}
           {view === "outline_v2" ? (

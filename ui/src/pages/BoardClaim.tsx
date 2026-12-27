@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams, useSearchParams } from "@/lib/router";
@@ -10,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 export function BoardClaimPage() {
+  useTranslation();
   const queryClient = useQueryClient();
   const params = useParams();
   const [searchParams] = useSearchParams();
@@ -47,7 +50,7 @@ export function BoardClaimPage() {
   }
 
   if (statusQuery.isLoading || sessionQuery.isLoading) {
-    return <div className="mx-auto max-w-xl py-10 text-sm text-muted-foreground">Loading claim challenge...</div>;
+    return <div className="mx-auto max-w-xl py-10 text-sm text-muted-foreground">{translateInstant("boardClaim.loading")}</div>;
   }
 
   if (statusView.kind === "error") {
@@ -68,7 +71,7 @@ export function BoardClaimPage() {
 
   const status = statusQuery.data;
   if (!status) {
-    return <div className="mx-auto max-w-xl py-10 text-sm text-destructive">Claim challenge unavailable.</div>;
+    return <div className="mx-auto max-w-xl py-10 text-sm text-destructive">{translateInstant("Claim challenge unavailable.")}</div>;
   }
 
   if (status.status === "claimed") {
@@ -77,8 +80,7 @@ export function BoardClaimPage() {
         <Card className="block p-6">
           <h1 className="text-lg font-semibold">Instance ownership claimed</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            This instance is now linked to your authenticated user.
-          </p>
+            {translateInstant("boardClaim.claimedBody")}</p>
           <Button asChild className="mt-4">
             <Link to="/">Open Paperclip</Link>
           </Button>
@@ -91,12 +93,12 @@ export function BoardClaimPage() {
     return (
       <div className="mx-auto max-w-xl py-10">
         <Card className="block p-6">
-          <h1 className="text-lg font-semibold">Sign in required</h1>
+          <h1 className="text-lg font-semibold">{translateInstant("boardClaim.signInRequired")}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Sign in or create an account, then return to this page to claim Instance ownership.
           </p>
           <Button asChild className="mt-4">
-            <Link to={`/auth?next=${encodeURIComponent(currentPath)}`}>Sign in / Create account</Link>
+            <Link to={`/auth?next=${encodeURIComponent(currentPath)}`}>{translateInstant("boardClaim.signInButton")}</Link>
           </Button>
         </Card>
       </div>
@@ -108,8 +110,7 @@ export function BoardClaimPage() {
       <Card className="block p-6">
         <h1 className="text-xl font-semibold">Claim Instance ownership</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          This will promote your user to instance admin and migrate organization ownership access from local trusted mode.
-        </p>
+          {translateInstant("This will promote your user to instance admin and migrate organization ownership access from local trusted mode.")}</p>
 
         {claimMutation.isError && ( // query-error-ok: mutation result
           <p className="mt-3 text-sm text-destructive">{describeError(claimMutation.error).body}</p>
@@ -120,7 +121,7 @@ export function BoardClaimPage() {
           onClick={() => claimMutation.mutate()}
           disabled={claimMutation.isPending}
         >
-          {claimMutation.isPending ? "Claiming…" : "Claim ownership"}
+          {claimMutation.isPending ? translateInstant("boardClaim.claiming") : translateInstant("boardClaim.claimButton")}
         </Button>
       </Card>
     </div>

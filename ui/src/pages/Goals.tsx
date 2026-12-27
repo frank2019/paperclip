@@ -1,4 +1,6 @@
+import { getLocaleRevision } from "@/i18n";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { useCompany } from "../context/CompanyContext";
 import { useDialogActions } from "../context/DialogContext";
@@ -13,13 +15,14 @@ import { Button } from "@/components/ui/button";
 import { Target, Plus } from "lucide-react";
 
 export function Goals() {
+  const { t } = useTranslation();
   const { selectedCompanyId } = useCompany();
   const { openNewGoal } = useDialogActions();
   const { setBreadcrumbs } = useBreadcrumbs();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Goals" }]);
-  }, [setBreadcrumbs]);
+    setBreadcrumbs([{ label: t("Goals") }]);
+  }, [setBreadcrumbs, t, getLocaleRevision()]);
 
   const goalsQuery = useQuery({
     ...companyGoalsQuery(selectedCompanyId!),
@@ -35,7 +38,7 @@ export function Goals() {
   );
 
   if (!selectedCompanyId) {
-    return <EmptyState placement="upper" icon={Target} message="Select an organization to view goals." />;
+    return <EmptyState placement="upper" icon={Target} message={t("Select an organization to view goals.")} />;
   }
 
   // Keep a loaded list on screen through a failed refetch; only a real
@@ -60,8 +63,8 @@ export function Goals() {
       {goals && goals.length === 0 && (
         <EmptyState placement="upper"
           icon={Target}
-          message="No goals yet."
-          action="Add Goal"
+          message={t("No goals yet.")}
+          action={t("Add Goal")}
           onAction={() => openNewGoal()}
         />
       )}
@@ -71,7 +74,7 @@ export function Goals() {
           <div className="flex items-center justify-start">
             <Button size="sm" variant="outline" onClick={() => openNewGoal()}>
               <Plus className="h-3.5 w-3.5 mr-1.5" />
-              New Goal
+              {t("New Goal")}
             </Button>
           </div>
           <GoalTree goals={goals} goalLink={(goal) => `/goals/${goal.id}`} />
