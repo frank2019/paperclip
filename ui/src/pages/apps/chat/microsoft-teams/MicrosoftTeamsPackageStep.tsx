@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
@@ -228,7 +229,7 @@ export function MicrosoftTeamsPackageCard({
                     ) : (
                       <Copy className="size-4" />
                     )}
-                    {manifestCopied ? "Copied" : "Copy manifest"}
+                    {manifestCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : "Copy manifest"}
                   </Button>
                 </DialogFooter>
               </DialogContent>
@@ -357,7 +358,7 @@ export function MicrosoftTeamsPackageCard({
                     htmlFor="teams-app-short-description"
                     className="text-xs font-medium"
                   >
-                    Short description
+                    {translateInstant("Short description", { defaultValue: "Short description" })}
                   </label>
                   <span className="text-xs text-muted-foreground">
                     {draft.shortDescription.trim().length}/80
@@ -517,7 +518,7 @@ export function MicrosoftTeamsPackageStep({
           .)
         </li>
         <li>
-          Add <strong>{agentName}</strong> to your personal chat, or to an intended
+          {translateInstant("Add", { defaultValue: "Add" })} <strong>{agentName}</strong> to your personal chat, or to an intended
           team or group chat. One team install covers its standard channels,
           not private channels. Private and shared channels require a separate
           app installation and are not supported in this release.
@@ -556,7 +557,7 @@ export function MicrosoftTeamsPackageStep({
 
       <SetupWizardFooter onSaveExit={onSaveExit}>
         <Button onClick={onContinue}>
-          Continue
+          {translateInstant("Continue", { defaultValue: "Continue" })}
         </Button>
       </SetupWizardFooter>
     </div>

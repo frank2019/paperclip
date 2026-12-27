@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { Copy } from "lucide-react";
 import type { ToolMcpGatewayWithTokens, ToolProfileWithDetails } from "@paperclipai/shared";
@@ -55,9 +56,9 @@ export function OverviewPanel({
   async function copy(value: string, label: string) {
     try {
       await copyTextToClipboard(value);
-      pushToast({ title: "Copied", body: label, tone: "success" });
+      pushToast({ title: translateInstant("Copied", { defaultValue: "Copied" }), body: label, tone: "success" });
     } catch {
-      pushToast({ title: "Copy failed", body: "Clipboard access is unavailable.", tone: "error" });
+      pushToast({ title: translateInstant("Copy failed", { defaultValue: "Copy failed" }), body: translateInstant("agentAction.clipboardUnavailable", { defaultValue: "Clipboard access is unavailable." }), tone: "error" });
     }
   }
 
@@ -65,45 +66,45 @@ export function OverviewPanel({
     <div className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-lg border border-border p-4">
-          <div className="text-xs font-medium text-muted-foreground">{on ? "On" : "Off"}</div>
+          <div className="text-xs font-medium text-muted-foreground">{on ? translateInstant("On", { defaultValue: "On" }) : translateInstant("Off", { defaultValue: "Off" })}</div>
           <div className="mt-2">
-            <ToggleSwitch checked={on} disabled={toggleDisabled} onCheckedChange={onToggle} aria-label="Toggle gateway" />
+            <ToggleSwitch checked={on} disabled={toggleDisabled} onCheckedChange={onToggle} aria-label={translateInstant("apps.gateways.overview.toggleAriaLabel", { defaultValue: "Toggle gateway" })} />
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">Toggle the whole gateway off here.</p>
+          <p className="mt-2 text-xs text-muted-foreground">{translateInstant("apps.gateways.overview.toggleHelp", { defaultValue: "Toggle the whole gateway off here." })}</p>
         </div>
-        <StatCard label="Apps">
-          {apps.length} {apps.length === 1 ? "app" : "apps"}
+        <StatCard label={translateInstant("apps.common.apps", { defaultValue: "Apps" })}>
+          {apps.length} {apps.length === 1 ? translateInstant("apps.gateways.activity.fallbackApp", { defaultValue: "app" }) : "apps"}
           {profile ? ` · ${allowedToolsLabel(profile)}` : ""}
         </StatCard>
-        <StatCard label="Tokens">
+        <StatCard label={translateInstant("Tokens", { defaultValue: "Tokens" })}>
           {active} active{expiring > 0 ? ` · ${expiring} expiring` : ""}
         </StatCard>
-        <StatCard label="Health">
-          {needsAttention.length === 0 ? "All green" : `${needsAttention.length} needs attention`}
+        <StatCard label={translateInstant("apps.gateways.overview.healthStat", { defaultValue: "Health" })}>
+          {needsAttention.length === 0 ? translateInstant("apps.gateways.overview.healthGood", { defaultValue: "All green" }) : `${needsAttention.length} needs attention`}
         </StatCard>
       </div>
 
       <section className="rounded-lg border border-border p-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-foreground">Who can use it</h3>
+            <h3 className="text-sm font-semibold text-foreground">{translateInstant("apps.detail.permissions.access.title", { defaultValue: "Who can use it" })}</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Anyone holding an active token below, restricted by the rules in the bound profile.
+              {translateInstant("apps.gateways.overview.whoCanUseItBody", { defaultValue: "Anyone holding an active token below, restricted by the rules in the bound profile." })}
             </p>
           </div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           <Chip>Scope · {formatScope(gateway, projectNames, agentNames)}</Chip>
-          <Chip>Profile · {profile?.name ?? "Unavailable"}</Chip>
-          <Chip>{active} active {active === 1 ? "token" : "tokens"}</Chip>
+          <Chip>Profile · {profile?.name ?? translateInstant("apps.gateways.overview.unavailable", { defaultValue: "Unavailable" })}</Chip>
+          <Chip>{active} active {active === 1 ? "token" : translateInstant("issuesList.tokens", { defaultValue: "tokens" })}</Chip>
         </div>
       </section>
 
       <section className="rounded-lg border border-border p-4">
-        <h3 className="text-sm font-semibold text-foreground">Apps in this gateway</h3>
+        <h3 className="text-sm font-semibold text-foreground">{translateInstant("apps.gateways.overview.appsInGatewayTitle", { defaultValue: "Apps in this gateway" })}</h3>
         {apps.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">
-            This gateway’s profile doesn’t include any apps yet.
+            {translateInstant("apps.gateways.overview.appsEmpty", { defaultValue: "This gateway’s profile doesn’t include any apps yet." })}
           </p>
         ) : (
           <ul className="mt-3 divide-y divide-border">
@@ -116,10 +117,10 @@ export function OverviewPanel({
 
       <section className="rounded-lg border border-border bg-muted/30 p-4">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-foreground">How clients connect</h3>
+          <h3 className="text-sm font-semibold text-foreground">{translateInstant("apps.gateways.overview.clientConnectTitle", { defaultValue: "How clients connect" })}</h3>
           <Button variant="outline" size="sm" onClick={() => void copy(snippet, "Client config")}>
             <Copy className="mr-1 h-3.5 w-3.5" />
-            Copy
+            {translateInstant("Copy", { defaultValue: "Copy" })}
           </Button>
         </div>
         <pre className="mt-3 overflow-auto whitespace-pre-wrap break-words rounded bg-background p-3 font-mono text-xs text-muted-foreground">
@@ -158,7 +159,7 @@ function AppRow({ app }: { app: GatewayAppRow }) {
           {gatewayAppDisplayName(app)}
         </Link>
         <div className="text-xs text-muted-foreground">
-          {app.toolCount} {app.toolCount === 1 ? "tool" : "tools"}
+          {app.toolCount} {app.toolCount === 1 ? translateInstant("apps.gateways.activity.fallbackTool", { defaultValue: "tool" }) : "tools"}
           {app.needsAttention && app.attentionReason ? ` · ${app.attentionReason}` : ""}
         </div>
       </div>
@@ -170,7 +171,7 @@ function AppRow({ app }: { app: GatewayAppRow }) {
             : uiStyle("border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300", "border-success/30 bg-success-surface text-success"),
         )}
       >
-        {app.needsAttention ? "Needs attention" : "Healthy"}
+        {app.needsAttention ? translateInstant("Needs attention", { defaultValue: "Needs attention" }) : translateInstant("Healthy", { defaultValue: "Healthy" })}
       </span>
     </li>
   );

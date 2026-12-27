@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { ApiError } from "@/api/client";
 import { Button } from "@/components/ui/button";
 
@@ -35,7 +36,7 @@ export function AccessRetryBanner({ message, error, pending, onRetry }: {
         </Button>
       ) : null}
       <Button variant="outline" disabled={pending} onClick={onRetry}>
-        Retry access
+        {translateInstant("Retry access", { defaultValue: "Retry access" })}
       </Button>
     </div>
   );

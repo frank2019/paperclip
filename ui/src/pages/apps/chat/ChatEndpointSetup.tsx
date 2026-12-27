@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { SpekoProviderSetup } from "@/components/voice/SpekoProviderSetup";
 import { NativeVoiceConversation } from "@/components/voice/NativeVoiceConversation";
 import { buildSlackAppManifest, defaultSlackAppConfiguration } from "@paperclipai/shared";
@@ -152,11 +153,11 @@ function ChatSdkEndpointSetup() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Plugins", href: "/apps" },
-      { label: "Connect chat" },
+      { label: translateInstant("Plugins", { defaultValue: "Plugins" }), href: "/apps" },
+      { label: translateInstant("Connect chat", { defaultValue: "Connect chat" }) },
     ]);
     return () => setBreadcrumbs([]);
-  }, [setBreadcrumbs]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const agentsQuery = useQuery({
     queryKey: ["chat-endpoint-setup-agents", selectedCompanyId],
@@ -268,7 +269,7 @@ function ChatSdkEndpointSetup() {
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't start setup",
+        title: translateInstant("Couldn't start setup", { defaultValue: "Couldn't start setup" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -301,7 +302,7 @@ function ChatSdkEndpointSetup() {
       return chatEndpointsApi.update(endpoint.id, { slackSetupMethod: "automatic" });
     },
     onSuccess: next => { setManagedAutoStart(false); syncEndpointSnapshot(next); setViewedStep(1); },
-    onError: () => pushToast({ title: "Couldn't switch Slack setup", body: "Try again.", tone: "error" }),
+    onError: () => pushToast({ title: "Couldn't switch Slack setup", body: translateInstant("agentBudgets.tryAgain", { defaultValue: "Try again." }), tone: "error" }),
   });
   const setupAction = useMutation({
     mutationFn: async ({
@@ -398,7 +399,7 @@ function ChatSdkEndpointSetup() {
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't generate webhook secret",
+        title: translateInstant("Couldn't generate webhook secret", { defaultValue: "Couldn't generate webhook secret" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -479,13 +480,13 @@ function ChatSdkEndpointSetup() {
   if (!provider)
     return (
       <p className="text-sm text-destructive">
-        This chat provider is not supported.
+        {translateInstant("This chat provider is not supported.", { defaultValue: "This chat provider is not supported." })}
       </p>
     );
   if (!selectedCompanyId)
     return (
       <p className="text-sm text-muted-foreground">
-        Select an organization to connect chat.
+        {translateInstant("Select an organization to connect chat.", { defaultValue: "Select an organization to connect chat." })}
       </p>
     );
 
@@ -503,7 +504,7 @@ function ChatSdkEndpointSetup() {
           <>
             <div>
               <h1 className="text-xl font-bold">
-                Which agent do you want to chat with?
+                {translateInstant("Which agent do you want to chat with?", { defaultValue: "Which agent do you want to chat with?" })}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 This agent is permanent for the connection. Connect another
@@ -511,13 +512,13 @@ function ChatSdkEndpointSetup() {
               </p>
             </div>
             {endpoint ? (
-              <Input aria-label="Assigned agent" value={endpoint.assignedAgentName ?? selectedAgent?.name ?? agentId} readOnly />
+              <Input aria-label={translateInstant("Assigned agent", { defaultValue: "Assigned agent" })} value={endpoint.assignedAgentName ?? selectedAgent?.name ?? agentId} readOnly />
             ) : <AgentSelect
               agents={activeAgents}
               value={agentId}
               onChange={setAgentId}
-              placeholder="Choose an active agent"
-              emptyMessage="No active agents are available."
+              placeholder={translateInstant("Choose an active agent", { defaultValue: "Choose an active agent" })}
+              emptyMessage={translateInstant("No active agents are available.", { defaultValue: "No active agents are available." })}
             />}
             {isSlack && (selectedAgent || endpoint) && <SlackSetupAdvanced>
               <SlackAppDetails value={slackDetails} readOnly={!slackDetailsEditable || agentStepBusy}
@@ -531,7 +532,7 @@ function ChatSdkEndpointSetup() {
               >Use your own app</Button>}
             </SlackSetupAdvanced>}
             {isSlack && !endpoint && !slackChoices.data && ((slackChoicesView.kind === "error")
-              ? <div role="alert" className="text-sm text-destructive">Couldn&apos;t load Slack setup. <Button variant="link" disabled={slackChoices.isFetching} onClick={() => void slackChoices.refetch()}>Retry</Button></div>
+              ? <div role="alert" className="text-sm text-destructive">Couldn&apos;t load Slack setup. <Button variant="link" disabled={slackChoices.isFetching} onClick={() => void slackChoices.refetch()}>{translateInstant("Retry", { defaultValue: "Retry" })}</Button></div>
               : <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Loading Slack…</p>)}
             {provider === "github" && <GitHubAgentTrustWarning agent={selectedAgent} />}
             <SetupWizardFooter disabled={agentStepBusy || isSlack && !endpoint && Boolean(agentId) && !slackChoices.data} onSaveExit={() => void continueFromAgent(true)}>
@@ -554,7 +555,7 @@ function ChatSdkEndpointSetup() {
                 role="alert"
                 className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
               >
-                <p className="font-medium">Connection failed</p>
+                <p className="font-medium">{translateInstant("companySettings.customImage.terminalStatus.error", { defaultValue: "Connection failed" })}</p>
                 <p className="mt-1">{setupError}</p>
               </div>
             ) : null}
@@ -625,13 +626,13 @@ function ChatSdkEndpointSetup() {
             <div className="flex flex-col items-center gap-3">
               <h1 className="flex items-center gap-2 text-2xl font-bold">
                 <CheckCircle2 aria-hidden="true" className="size-6 text-(--status-task-done)" />
-                Success
+                {translateInstant("Success", { defaultValue: "Success" })}
               </h1>
               <p className="flex flex-wrap items-center justify-center gap-2 text-base text-muted-foreground">
                 <span>You can now talk to {selectedAgent?.name ?? endpoint.assignedAgentName} in Slack</span>
                 <img src="/brands/apps/slack.svg" alt="" aria-hidden="true" className="size-6" />
               </p>
-              <Button asChild variant="link"><a href={slackConversationUrl(endpoint, identitySettled ? userId : null)} target="_blank" rel="noopener noreferrer">Open Slack <ExternalLink className="size-4" /></a></Button>
+              <Button asChild variant="link"><a href={slackConversationUrl(endpoint, identitySettled ? userId : null)} target="_blank" rel="noopener noreferrer">{translateInstant("Open Slack", { defaultValue: "Open Slack" })} <ExternalLink className="size-4" /></a></Button>
             </div>
             <Button disabled={testConnection.isPending} onClick={finishSetup}>
               {testConnection.isPending && <Loader2 className="size-4 animate-spin" />}Done
@@ -730,7 +731,7 @@ function ProviderConnectStep({
     !slackBotToken && !credentials.signingSecret?.trim();
   const reportCopyFailure = () =>
     pushToast({
-      title: "Couldn't copy to clipboard",
+      title: translateInstant("Couldn't copy to clipboard", { defaultValue: "Couldn't copy to clipboard" }),
       body: "Select and copy the value manually.",
       tone: "error",
     });
@@ -887,7 +888,7 @@ function ProviderConnectStep({
             openProviderSetup("https://discord.com/developers/applications")
           }
         >
-          Open Discord Developer Portal <ExternalLink />
+          {translateInstant("Open Discord Developer Portal", { defaultValue: "Open Discord Developer Portal" })} <ExternalLink />
         </Button>
         {field("applicationId", "Application ID", "text")}
         {field("guildId", "Server ID", "text")}
@@ -895,7 +896,7 @@ function ProviderConnectStep({
         {installUrl && (
           <Button asChild variant="outline">
             <a href={installUrl} target="_blank" rel="noreferrer">
-              Install bot in this server <ExternalLink />
+              {translateInstant("Install bot in this server", { defaultValue: "Install bot in this server" })} <ExternalLink />
             </a>
           </Button>
         )}
@@ -936,11 +937,11 @@ function ProviderConnectStep({
         </div>
         <ol className="list-decimal space-y-2 pl-5 text-sm">
           <li>
-            Open BotFather and send <code>/newbot</code>.
+            {translateInstant("Open BotFather and send", { defaultValue: "Open BotFather and send" })} <code>/newbot</code>.
           </li>
-          <li>Enter the bot display name.</li>
+          <li>{translateInstant("Enter the bot display name.", { defaultValue: "Enter the bot display name." })}</li>
           <li>
-            Choose an available username ending in <code>bot</code>.
+            {translateInstant("Choose an available username ending in", { defaultValue: "Choose an available username ending in" })} <code>bot</code>.
           </li>
         </ol>
         <p className="rounded-md border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
@@ -954,7 +955,7 @@ function ProviderConnectStep({
           variant="outline"
           onClick={() => openProviderSetup("https://t.me/BotFather")}
         >
-          Open BotFather <ExternalLink />
+          {translateInstant("Open BotFather", { defaultValue: "Open BotFather" })} <ExternalLink />
         </Button>
         {field("botToken", "Bot token")}
         {(!endpoint.setup?.webhookUrl || automaticSlack && !endpoint.setup?.slackOAuthCallbackUri?.startsWith("https://")) && (
@@ -1001,27 +1002,27 @@ function ProviderConnectStep({
               Paperclip homepage URL below, and leave user authorization off.
             </li>
             <li>
-              Keep <strong>Webhooks · Active</strong> on. Enter the Paperclip
+              {translateInstant("apps.connect.keep", { defaultValue: "Keep" })} <strong>{translateInstant("Webhooks · Active", { defaultValue: "Webhooks · Active" })}</strong> on. Enter the Paperclip
               webhook URL and the Paperclip-generated webhook secret below, and
-              keep <strong>Enable SSL verification</strong> selected.
+              keep <strong>{translateInstant("Enable SSL verification", { defaultValue: "Enable SSL verification" })}</strong> {translateInstant("selected.", { defaultValue: "selected." })}
             </li>
             <li>
-              Under Repository permissions, set <strong>Issues</strong> and{" "}
-              <strong>Pull requests</strong> to{" "}
+              Under Repository permissions, set <strong>{translateInstant("Issues", { defaultValue: "Issues" })}</strong> and{" "}
+              <strong>{translateInstant("Pull requests", { defaultValue: "Pull requests" })}</strong> to{" "}
               <strong>Read &amp; write</strong>. Leave every other permission at
               its default; Metadata remains read-only.
             </li>
             <li>
-              Subscribe to <strong>Issue comment</strong> (
+              Subscribe to <strong>{translateInstant("Issue comment", { defaultValue: "Issue comment" })}</strong> (
               <code>issue_comment</code>),{" "}
-              <strong>Pull request review comment</strong> (
+              <strong>{translateInstant("Pull request review comment", { defaultValue: "Pull request review comment" })}</strong> (
               <code>pull_request_review_comment</code>). GitHub sends{" "}
               <code>installation</code> and{" "}
               <code>installation_repositories</code> to every GitHub App
               automatically; they are not selectable here.
             </li>
             <li>
-              Choose <strong>Only on this account</strong>, create the App, copy
+              {translateInstant("issueChat.feedback.choosePrefix", { defaultValue: "Choose" })} <strong>{translateInstant("Only on this account", { defaultValue: "Only on this account" })}</strong>, create the App, copy
               its App ID, generate one private key, then install it on the
               selected repositories.
             </li>
@@ -1050,7 +1051,7 @@ function ProviderConnectStep({
         </Button>
         {field("appId", "GitHub App ID", "text")}
         <div className="grid gap-2 text-sm font-medium">
-          <label htmlFor="github-private-key">Private key (PEM)</label>
+          <label htmlFor="github-private-key">{translateInstant("Private key (PEM)", { defaultValue: "Private key (PEM)" })}</label>
           <div className="relative">
             {privateKeyVisible ? (
               <Textarea
@@ -1090,7 +1091,7 @@ function ProviderConnectStep({
             type="file"
             accept=".pem,.key,application/x-pem-file,application/pkcs8,text/plain"
             className="hidden"
-            aria-label="Choose GitHub App private key file"
+            aria-label={translateInstant("Choose GitHub App private key file", { defaultValue: "Choose GitHub App private key file" })}
             onChange={loadPrivateKeyFile}
           />
           <div>
@@ -1099,7 +1100,7 @@ function ProviderConnectStep({
               variant="outline"
               onClick={() => privateKeyFileInputRef.current?.click()}
             >
-              Choose .pem file
+              {translateInstant("Choose .pem file", { defaultValue: "Choose .pem file" })}
             </Button>
           </div>
           {privateKeyFileError ? (
@@ -1113,7 +1114,7 @@ function ProviderConnectStep({
               aria-live="polite"
               className="text-sm text-muted-foreground"
             >
-              Reading private key file…
+              {translateInstant("Reading private key file…", { defaultValue: "Reading private key file…" })}
             </p>
           ) : privateKeyFileLoaded ? (
             <p
@@ -1121,16 +1122,16 @@ function ProviderConnectStep({
               aria-live="polite"
               className="text-sm text-muted-foreground"
             >
-              Private key loaded. It stays in this form until you connect.
+              {translateInstant("Private key loaded. It stays in this form until you connect.", { defaultValue: "Private key loaded. It stays in this form until you connect." })}
             </p>
           ) : null}
         </div>
         <div className="grid gap-2">
-          <p className="text-sm font-medium">Webhook secret</p>
+          <p className="text-sm font-medium">{translateInstant("routineDetail.webhookSecret", { defaultValue: "Webhook secret" })}</p>
           {generatedWebhookSecret ? (
             <>
               <Input
-                aria-label="Generated webhook secret"
+                aria-label={translateInstant("Generated webhook secret", { defaultValue: "Generated webhook secret" })}
                 className="font-mono text-xs"
                 readOnly
                 value={generatedWebhookSecret}
@@ -1161,7 +1162,7 @@ function ProviderConnectStep({
                 </Button>
               </div>
               <p className="text-sm text-muted-foreground">
-                Copy this value now. Paperclip will not show it again.
+                {translateInstant("Copy this value now. Paperclip will not show it again.", { defaultValue: "Copy this value now. Paperclip will not show it again." })}
               </p>
             </>
           ) : (
@@ -1229,18 +1230,18 @@ function ProviderConnectStep({
       </div>
     );
   const slackRequestUrlInstructions = <ol className="list-decimal space-y-2 pl-5 text-sm">
-      <li><a className="underline underline-offset-4" href={endpoint.setup?.slackRegistration?.appId ? `https://api.slack.com/apps/${encodeURIComponent(endpoint.setup.slackRegistration.appId)}/event-subscriptions` : "https://api.slack.com/apps"} target="_blank" rel="noopener noreferrer">Open Slack app Settings <ExternalLink className="inline size-3" /></a> and choose <strong>{slackApp.appName}</strong>.</li>
-      <li>Choose <strong>Event Subscriptions</strong>.</li>
-      <li>Beside the prefilled <strong>Request URL</strong>, click <strong>Retry</strong> if it isn&apos;t verified. Save changes if Slack asks.</li>
+      <li><a className="underline underline-offset-4" href={endpoint.setup?.slackRegistration?.appId ? `https://api.slack.com/apps/${encodeURIComponent(endpoint.setup.slackRegistration.appId)}/event-subscriptions` : "https://api.slack.com/apps"} target="_blank" rel="noopener noreferrer">{translateInstant("Open Slack app Settings", { defaultValue: "Open Slack app Settings" })} <ExternalLink className="inline size-3" /></a> {translateInstant("and choose", { defaultValue: "and choose" })} <strong>{slackApp.appName}</strong>.</li>
+      <li>{translateInstant("issueChat.feedback.choosePrefix", { defaultValue: "Choose" })} <strong>{translateInstant("Event Subscriptions", { defaultValue: "Event Subscriptions" })}</strong>.</li>
+      <li>{translateInstant("Beside the prefilled", { defaultValue: "Beside the prefilled" })} <strong>{translateInstant("Request URL", { defaultValue: "Request URL" })}</strong>{translateInstant(", click", { defaultValue: ", click" })} <strong>{translateInstant("Retry", { defaultValue: "Retry" })}</strong> if it isn&apos;t verified. Save changes if Slack asks.</li>
     </ol>;
   if (slackStage === "finish")
     return (
       <div className="space-y-5">
         <div>
           <h1 className="text-xl font-bold">{automaticSlack ? "Send a message to your agent" : "Verify Slack connection"}</h1>
-          {!automaticSlack && <p className="mt-1 text-sm text-muted-foreground">Slack needs to confirm that it can reach your Paperclip instance.</p>}
+          {!automaticSlack && <p className="mt-1 text-sm text-muted-foreground">{translateInstant("Slack needs to confirm that it can reach your Paperclip instance.", { defaultValue: "Slack needs to confirm that it can reach your Paperclip instance." })}</p>}
         </div>
-        {automaticSlack ? <Button asChild variant="outline"><a href={slackConversationUrl(endpoint, identitySettled ? userId : null)} target="_blank" rel="noopener noreferrer">Open Slack <ExternalLink className="size-4" /></a></Button> : slackRequestUrlInstructions}
+        {automaticSlack ? <Button asChild variant="outline"><a href={slackConversationUrl(endpoint, identitySettled ? userId : null)} target="_blank" rel="noopener noreferrer">{translateInstant("Open Slack", { defaultValue: "Open Slack" })} <ExternalLink className="size-4" /></a></Button> : slackRequestUrlInstructions}
         {endpoint.setup?.webhookVerifiedAt ? (
           <p role="status" className="flex items-center gap-2 text-sm">
             <CheckCircle2 className="size-4 text-(--status-task-done)" />
@@ -1255,7 +1256,7 @@ function ProviderConnectStep({
         )}
         <SlackSetupAdvanced label={automaticSlack ? "Didn’t work?" : "Troubleshooting"}>
           {automaticSlack && slackRequestUrlInstructions}
-          <p className="text-muted-foreground">If the Request URL is missing or different, paste this URL into Event Subscriptions. If verification fails, check that your public HTTPS server is reachable and your Signing Secret is correct.</p>
+          <p className="text-muted-foreground">{translateInstant("If the Request URL is missing or different, paste this URL into Event Subscriptions. If verification fails, check that your public HTTPS server is reachable and your Signing Secret is correct.", { defaultValue: "If the Request URL is missing or different, paste this URL into Event Subscriptions. If verification fails, check that your public HTTPS server is reachable and your Signing Secret is correct." })}</p>
           {endpointValue("Paperclip webhook URL", endpoint.setup?.webhookUrl)}
         </SlackSetupAdvanced>
         <div className="flex items-center justify-between gap-3">
@@ -1276,7 +1277,7 @@ function ProviderConnectStep({
         <div role="alert" className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/10 p-4">
           <AlertTriangle className="size-5 shrink-0 text-destructive" />
           <div className="space-y-1">
-            <p className="text-sm font-semibold">Public HTTPS URL required</p>
+            <p className="text-sm font-semibold">{translateInstant("Public HTTPS URL required", { defaultValue: "Public HTTPS URL required" })}</p>
             <p className="text-sm">
               Slack needs a public HTTPS URL to send messages to Paperclip.
               Configure one for this instance before creating or connecting your Slack app.
@@ -1287,16 +1288,16 @@ function ProviderConnectStep({
               rel="noopener noreferrer"
               className="text-sm underline underline-offset-4"
             >
-              Learn how to set up HTTPS
+              {translateInstant("Learn how to set up HTTPS", { defaultValue: "Learn how to set up HTTPS" })}
             </a>
           </div>
         </div>
       )}
       <div>
-        <h1 className="text-xl font-bold">{endpoint.setup?.slackSetupMethod === "managed" ? "Connect to Slack" : slackStage === "app" ? automaticSlack ? "App configuration access token" : "Create a Slack app" : automaticSlack ? "Install Slack app" : "Add Slack credentials"}</h1>
+        <h1 className="text-xl font-bold">{endpoint.setup?.slackSetupMethod === "managed" ? "Connect to Slack" : slackStage === "app" ? automaticSlack ? translateInstant("App configuration access token", { defaultValue: "App configuration access token" }) : "Create a Slack app" : automaticSlack ? "Install Slack app" : "Add Slack credentials"}</h1>
         {repairing && !automaticSlack && (
           <p className="mt-1 text-sm text-muted-foreground">
-            Reconnect verifies or replaces credentials for this same Slack app. It does not reinstall the app or change its workspace or channel membership. Leave credentials blank to reuse the saved values.
+            {translateInstant("Reconnect verifies or replaces credentials for this same Slack app. It does not reinstall the app or change its workspace or channel membership. Leave credentials blank to reuse the saved values.", { defaultValue: "Reconnect verifies or replaces credentials for this same Slack app. It does not reinstall the app or change its workspace or channel membership. Leave credentials blank to reuse the saved values." })}
           </p>
         )}
       </div>
@@ -1306,18 +1307,18 @@ function ProviderConnectStep({
             <Dialog>
               <DialogTrigger asChild>
                 <Button variant="link" className="h-auto p-0 text-xs text-muted-foreground underline underline-offset-4">
-                  View Slack App Manifest
+                  {translateInstant("View Slack App Manifest", { defaultValue: "View Slack App Manifest" })}
                 </Button>
               </DialogTrigger>
               <DialogContent className={cn("sm:max-w-2xl", ANALYTICS_MASK_CLASS)}>
                 <DialogHeader>
-                  <DialogTitle>Slack app manifest</DialogTitle>
+                  <DialogTitle>{translateInstant("Slack app manifest", { defaultValue: "Slack app manifest" })}</DialogTitle>
                   <DialogDescription>
-                    Generated from your app name, bot name, and slash command. Edit those fields to update the manifest.
+                    {translateInstant("Generated from your app name, bot name, and slash command. Edit those fields to update the manifest.", { defaultValue: "Generated from your app name, bot name, and slash command. Edit those fields to update the manifest." })}
                   </DialogDescription>
                 </DialogHeader>
                 <Textarea
-                  aria-label="Slack app manifest"
+                  aria-label={translateInstant("Slack app manifest", { defaultValue: "Slack app manifest" })}
                   className="h-80 font-mono text-xs"
                   readOnly
                   value={slackManifest}
@@ -1346,7 +1347,7 @@ function ProviderConnectStep({
           </Button>
           <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
             <Button variant="outline" disabled={openingSlackApp || !endpoint.setup?.webhookUrl || !slackValidation.success} onClick={onSlackAppCreated}>
-              I already created the app
+              {translateInstant("I already created the app", { defaultValue: "I already created the app" })}
             </Button>
             {!repairing && (
               <Button
@@ -1362,7 +1363,7 @@ function ProviderConnectStep({
                   }, 1000);
                 }}
               >
-                Create Slack app <ExternalLink />
+                {translateInstant("Create Slack app", { defaultValue: "Create Slack app" })} <ExternalLink />
               </Button>
             )}
           </div>
@@ -1384,21 +1385,21 @@ function ProviderConnectStep({
       />}
       {!automaticSlack && <div hidden={slackStage !== "credentials"} className="space-y-5">
         <p className="text-sm">
-          Now you need to find two secrets. They are in two different screens on Slack.
+          {translateInstant("Now you need to find two secrets. They are in two different screens on Slack.", { defaultValue: "Now you need to find two secrets. They are in two different screens on Slack." })}
         </p>
         {slackCredentialsSaved && !repairing && (
-          <p className="text-sm text-muted-foreground">Your credentials are saved. Leave the fields blank to keep them, or enter replacements.</p>
+          <p className="text-sm text-muted-foreground">{translateInstant("Your credentials are saved. Leave the fields blank to keep them, or enter replacements.", { defaultValue: "Your credentials are saved. Leave the fields blank to keep them, or enter replacements." })}</p>
         )}
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold"><label htmlFor="slack-bot-token">Bot User OAuth Token</label></h2>
+          <h2 className="text-sm font-semibold"><label htmlFor="slack-bot-token">{translateInstant("Bot User OAuth Token", { defaultValue: "Bot User OAuth Token" })}</label></h2>
           <ul id="slack-bot-token-help" className="list-disc space-y-1 pl-5 text-sm">
             <li>
               <a href="https://api.slack.com/apps" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                Open Slack app Settings <ExternalLink className="inline size-3" />
-              </a> and choose <strong>{slackApp.appName}</strong>.
+                {translateInstant("Open Slack app Settings", { defaultValue: "Open Slack app Settings" })} <ExternalLink className="inline size-3" />
+              </a> {translateInstant("and choose", { defaultValue: "and choose" })} <strong>{slackApp.appName}</strong>.
             </li>
-            <li>Choose <strong>OAuth &amp; Permissions</strong></li>
-            <li>Copy and paste your <strong>Bot OAuth Token</strong></li>
+            <li>{translateInstant("issueChat.feedback.choosePrefix", { defaultValue: "Choose" })} <strong>OAuth &amp; Permissions</strong></li>
+            <li>{translateInstant("Copy and paste your", { defaultValue: "Copy and paste your" })} <strong>{translateInstant("Bot OAuth Token", { defaultValue: "Bot OAuth Token" })}</strong></li>
           </ul>
           <Input
             id="slack-bot-token"
@@ -1411,20 +1412,20 @@ function ProviderConnectStep({
           />
           {slackBotTokenInvalid && (
             <p id="slack-bot-token-warning" role="alert" className="text-sm text-destructive">
-              Your Bot User OAuth Token must start with <code>xoxb-</code>. Copy it from <strong>OAuth &amp; Permissions</strong>.
+              {translateInstant("Your Bot User OAuth Token must start with", { defaultValue: "Your Bot User OAuth Token must start with" })} <code>xoxb-</code>{translateInstant(". Copy it from", { defaultValue: ". Copy it from" })} <strong>OAuth &amp; Permissions</strong>.
             </p>
           )}
         </section>
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold"><label htmlFor="slack-signing-secret">Signing Secret</label></h2>
+          <h2 className="text-sm font-semibold"><label htmlFor="slack-signing-secret">{translateInstant("Signing Secret", { defaultValue: "Signing Secret" })}</label></h2>
           <ul id="slack-signing-secret-help" className="list-disc space-y-1 pl-5 text-sm">
             <li>
               <a href="https://api.slack.com/apps" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                Open Slack app Settings <ExternalLink className="inline size-3" />
-              </a> and choose <strong>{slackApp.appName}</strong>.
+                {translateInstant("Open Slack app Settings", { defaultValue: "Open Slack app Settings" })} <ExternalLink className="inline size-3" />
+              </a> {translateInstant("and choose", { defaultValue: "and choose" })} <strong>{slackApp.appName}</strong>.
             </li>
-            <li>Choose <strong>Basic Information</strong></li>
-            <li>Copy and paste your <strong>Signing Secret</strong></li>
+            <li>{translateInstant("issueChat.feedback.choosePrefix", { defaultValue: "Choose" })} <strong>{translateInstant("Basic Information", { defaultValue: "Basic Information" })}</strong></li>
+            <li>{translateInstant("Copy and paste your", { defaultValue: "Copy and paste your" })} <strong>{translateInstant("Signing Secret", { defaultValue: "Signing Secret" })}</strong></li>
           </ul>
           <Input
             id="slack-signing-secret"
@@ -1437,7 +1438,7 @@ function ProviderConnectStep({
           />
           {slackSigningSecretHasTokenPrefix && (
             <p id="slack-signing-secret-warning" role="alert" className="text-sm text-destructive">
-              Use the <strong>Signing Secret</strong>, NOT an app or bot token. The Signing Secret has no token prefix.
+              {translateInstant("Use the", { defaultValue: "Use the" })} <strong>{translateInstant("Signing Secret", { defaultValue: "Signing Secret" })}</strong>{translateInstant(", NOT an app or bot token. The Signing Secret has no token prefix.", { defaultValue: ", NOT an app or bot token. The Signing Secret has no token prefix." })}
             </p>
           )}
         </section>
@@ -1457,7 +1458,7 @@ function ProviderConnectStep({
               : onAction(repairing || slackCredentialsSaved ? "reconnect" : "configure", credentials)}
           >
             {pending && <Loader2 className="h-4 w-4 animate-spin" />}
-            {continueWithSavedSlackCredentials ? "Continue" : repairing || slackCredentialsSaved ? "Reconnect Slack app" : "Connect Slack app"}
+            {continueWithSavedSlackCredentials ? translateInstant("Continue", { defaultValue: "Continue" }) : repairing || slackCredentialsSaved ? "Reconnect Slack app" : "Connect Slack app"}
           </Button>
         </div>
       </div>}
@@ -1520,11 +1521,11 @@ function TryStep({
           ? "start a new channel post and mention the agent again"
           : "send a new root mention to the agent";
   const identityGuidance = provider === "slack" ? null : provider === "imessage-photon" && principalsLoaded && (identities.length === 0 || unlinkedIdentities.length > 0)
-    ? { tone: "info" as const, title: "Link your Messages identity", body: "Send one message to discover your phone number or Apple account address, then link that exact identity in Access. Send a fresh request after linking; earlier messages do not start work." }
+    ? { tone: "info" as const, title: translateInstant("Link your Messages identity", { defaultValue: "Link your Messages identity" }), body: "Send one message to discover your phone number or Apple account address, then link that exact identity in Access. Send a fresh request after linking; earlier messages do not start work." }
     : principalsFailed
     ? {
         tone: "warning" as const,
-        title: "Identity readiness could not be checked",
+        title: translateInstant("Identity readiness could not be checked", { defaultValue: "Identity readiness could not be checked" }),
         body: `Review Access before expecting an agent reply. After linking the account you are testing, ${freshConversationInstruction}.`,
       }
     : !principalsLoaded || guestIsolationState === "loading"
@@ -1533,7 +1534,7 @@ function TryStep({
         ? guestIsolationState === "disabled"
           ? {
               tone: "warning" as const,
-              title: "Link the account you’re testing",
+              title: translateInstant("Link the account you’re testing", { defaultValue: "Link the account you’re testing" }),
               body:
                 provider === "telegram"
                   ? "Tap Start in Telegram to discover your account; the welcome does not start an agent run. Link the account privately in Access, then return and send the test message."
@@ -1541,7 +1542,7 @@ function TryStep({
             }
           : {
               tone: "info" as const,
-              title: "Your first message identifies your account",
+              title: translateInstant("Your first message identifies your account", { defaultValue: "Your first message identifies your account" }),
               body:
                 provider === "telegram"
                   ? "Tap Start in Telegram to discover your account. Until linked, it is a restricted guest and still needs a sandbox-backed isolated run; test that path intentionally, or link it in Access and then send the test message."
@@ -1551,12 +1552,12 @@ function TryStep({
           ? guestIsolationState === "disabled"
             ? {
                 tone: "warning" as const,
-                title: "Link the account you’re testing",
+                title: translateInstant("Link the account you’re testing", { defaultValue: "Link the account you’re testing" }),
                 body: `An observed external account is unlinked, and isolated guest work is off, so it cannot safely start ${agentName}. Link the account in Access, then ${freshConversationInstruction}; Paperclip does not replay the refused request.`,
               }
             : {
                 tone: "info" as const,
-                title: "Unlinked identity detected",
+                title: translateInstant("Unlinked identity detected", { defaultValue: "Unlinked identity detected" }),
                 body: `An unlinked account is a restricted guest and still needs a sandbox-backed isolated run. Test guest access intentionally, or link the account in Access and then ${freshConversationInstruction}.`,
               }
           : null;
@@ -1611,13 +1612,13 @@ function TryStep({
           Try {agentName} in {providerNames[provider]}
         </h1>
         {provider !== "slack" && <p className="mt-1 text-sm text-muted-foreground">
-          Complete this real conversation to finish setup.
+          {translateInstant("Complete this real conversation to finish setup.", { defaultValue: "Complete this real conversation to finish setup." })}
         </p>}
       </div>
       {provider !== "slack" && (!principalsLoaded || guestIsolationState === "loading") &&
       !principalsFailed ? (
         <p role="status" className="text-sm text-muted-foreground">
-          Checking identity and guest readiness…
+          {translateInstant("Checking identity and guest readiness…", { defaultValue: "Checking identity and guest readiness…" })}
         </p>
       ) : null}
       {identityGuidance ? (
@@ -1637,7 +1638,7 @@ function TryStep({
             variant="outline"
             onClick={onOpenAccess}
           >
-            Review identity access
+            {translateInstant("Review identity access", { defaultValue: "Review identity access" })}
           </Button>
         </div>
       ) : null}
@@ -1645,17 +1646,17 @@ function TryStep({
       {provider === "slack" ? (
         <>
           <ol className="list-decimal space-y-4 pl-5 text-sm">
-            <li>{slackAccount?.status === "linked" ? <Button asChild variant="outline"><a href={providerUrl ?? "https://app.slack.com"} target="_blank" rel="noopener noreferrer">{slackAccount.dmChannelId ? "Open your Slack DM" : "Open Slack"}<ExternalLink /></a></Button> : <>Open a channel and invite {botMention} if needed.</>}</li>
+            <li>{slackAccount?.status === "linked" ? <Button asChild variant="outline"><a href={providerUrl ?? "https://app.slack.com"} target="_blank" rel="noopener noreferrer">{slackAccount.dmChannelId ? "Open your Slack DM" : translateInstant("Open Slack", { defaultValue: "Open Slack" })}<ExternalLink /></a></Button> : <>Open a channel and invite {botMention} if needed.</>}</li>
             <li>
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-3">
                 <code>{slackTestMessage}</code>
                 <Button size="sm" variant="ghost" onClick={() => {
                   void copyTextToClipboard(slackTestMessage).then(() => { setCommandCopied(true); setCommandCopyError(false); }, () => setCommandCopyError(true));
-                }}><Copy className="size-4" />{commandCopied ? "Copied" : "Copy message"}</Button>
+                }}><Copy className="size-4" />{commandCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("Copy message", { defaultValue: "Copy message" })}</Button>
               </div>
-              {slackAccount?.status !== "linked" && <p className="mt-2 text-muted-foreground">Select the bot from Slack’s @mention suggestions.</p>}
+              {slackAccount?.status !== "linked" && <p className="mt-2 text-muted-foreground">{translateInstant("Select the bot from Slack’s @mention suggestions.", { defaultValue: "Select the bot from Slack’s @mention suggestions." })}</p>}
             </li>
-            <li>Continue the conversation in the thread.</li>
+            <li>{translateInstant("Continue the conversation in the thread.", { defaultValue: "Continue the conversation in the thread." })}</li>
           </ol>
           {commandCopyError && <p role="alert" className="text-sm text-destructive">Couldn&apos;t copy. Select and copy the command above.</p>}
           <SetupWizardFooter onSaveExit={onSaveExit} disabled={pending}>

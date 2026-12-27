@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { ExternalLink, RefreshCw } from "lucide-react";
 import type { ChatEndpoint } from "@/api/chatEndpoints";
 import { AgentAvatarDownload } from "@/components/AgentAvatarDownload";
@@ -24,12 +26,13 @@ export function gitHubAppSettingsUrl(endpoint: ChatEndpoint) {
 }
 
 export function GitHubBotMention({ endpoint }: { endpoint: ChatEndpoint }) {
+  useTranslation();
   const mention = gitHubBotMention(endpoint);
   return mention ? (
     <CopyText
       text={mention}
       ariaLabel="Copy GitHub mention"
-      title="Copy GitHub mention"
+      title={translateInstant("Copy GitHub mention")}
       className="break-all font-mono text-xs"
     >
       {mention}
@@ -45,13 +48,12 @@ export function GitHubAppBranding({
   endpoint: ChatEndpoint;
   avatarUrl?: string;
 }) {
+  useTranslation();
   return (
-    <GitHubSettingsDisclosure title="GitHub App name and logo">
+    <GitHubSettingsDisclosure title={translateInstant("GitHub App name and logo")}>
       <div className="mt-4 space-y-4">
         <p className="text-sm text-muted-foreground">
-          Change the name or upload a logo in the App’s Display information
-          settings on GitHub.
-        </p>
+          {translateInstant("Change the name or upload a logo in the App’s Display information settings on GitHub.")}</p>
         <div className="flex flex-wrap items-center gap-3">
           {avatarUrl && (
             <>
@@ -71,22 +73,20 @@ export function GitHubAppBranding({
               href={gitHubAppSettingsUrl(endpoint)}
               target="_blank"
               rel="noreferrer"
-              aria-label="Edit App name and logo on GitHub"
+              aria-label={translateInstant("Edit App name and logo on GitHub")}
             >
-              Edit on GitHub <ExternalLink className="size-4" />
+              {translateInstant("Edit on GitHub")}{" "}<ExternalLink className="size-4" />
             </a>
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
-          Renaming also changes its @mention.{" "}
+          {translateInstant("Renaming also changes its @mention.")}{" "}
           <Link
             className="underline underline-offset-4"
             to={`/apps/chat/connect?provider=github&resume=${endpoint.id}&reconnect=1`}
           >
-            Reconnect afterward
-          </Link>{" "}
-          to update it here.
-        </p>
+            {translateInstant("Reconnect afterward")}</Link>{" "}
+          {translateInstant("to update it here.")}</p>
       </div>
     </GitHubSettingsDisclosure>
   );
@@ -100,6 +100,7 @@ export function GitHubAppIdentityActions({
   endpoint: ChatEndpoint;
   avatarUrl?: string;
 }) {
+  useTranslation();
   return (
     <div className="flex flex-wrap items-center gap-1">
       {avatarUrl && (
@@ -114,17 +115,17 @@ export function GitHubAppIdentityActions({
           href={gitHubAppSettingsUrl(endpoint)}
           target="_blank"
           rel="noreferrer"
-          aria-label="Edit App name and logo on GitHub"
-          title="Change the App name or upload its logo on GitHub"
+          aria-label={translateInstant("Edit App name and logo on GitHub")}
+          title={translateInstant("Change the App name or upload its logo on GitHub")}
         >
-          Edit App <ExternalLink className="size-3.5" />
+          {translateInstant("Edit App")}{" "}<ExternalLink className="size-3.5" />
         </a>
       </Button>
       <Button variant="ghost" size="icon" asChild>
         <Link
           to={`/apps/chat/connect?provider=github&resume=${endpoint.id}&reconnect=1`}
-          aria-label="Refresh GitHub App identity"
-          title="Reconnect after renaming the App to refresh its @mention"
+          aria-label={translateInstant("Refresh GitHub App identity")}
+          title={translateInstant("Reconnect after renaming the App to refresh its @mention")}
         >
           <RefreshCw className="size-3.5" />
         </Link>

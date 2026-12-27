@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Check, Copy, ExternalLink, MessageSquarePlus } from "lucide-react";
@@ -131,7 +132,7 @@ export function PhotonPendingSenders({
             >
               {createIntent.isPending && createIntent.variables?.principalId === sender.principalId
                 ? "Creating link…"
-                : "Create confirmation link"}
+                : translateInstant("Create confirmation link", { defaultValue: "Create confirmation link" })}
             </Button>
           </div>
         ))}
@@ -160,11 +161,11 @@ export function PhotonPendingSenders({
                 void copyTextToClipboard(confirmation.url).then(
                   () => {
                     setCopied(true);
-                    pushToast({ title: "Confirmation link copied", tone: "success" });
+                    pushToast({ title: translateInstant("Confirmation link copied", { defaultValue: "Confirmation link copied" }), tone: "success" });
                   },
                   () =>
                     pushToast({
-                      title: "Couldn't copy the link",
+                      title: translateInstant("Couldn't copy the link", { defaultValue: "Couldn't copy the link" }),
                       body: "Select and copy it manually.",
                       tone: "error",
                     }),
@@ -172,7 +173,7 @@ export function PhotonPendingSenders({
               }}
             >
               {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-              {copied ? "Copied" : "Copy link"}
+              {copied ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("Copy link", { defaultValue: "Copy link" })}
             </Button>
             <Button asChild size="sm">
               <a href={confirmation.url} target="_blank" rel="noreferrer">

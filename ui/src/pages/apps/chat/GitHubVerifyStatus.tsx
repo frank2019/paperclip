@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { AlertCircle, ExternalLink, Loader2 } from "lucide-react";
 import {
   safeGitHubAppInstallUrl,
@@ -166,7 +167,7 @@ export function deriveGitHubVerifyView(
     }
     links.push({
       href: `/apps/chat/${bot.id}/settings`,
-      label: "Connection settings",
+      label: translateInstant("Connection settings", { defaultValue: "Connection settings" }),
       external: false,
       primary: false,
     });
@@ -273,7 +274,7 @@ export function GitHubVerifyStatus({ view }: { view: GitHubVerifyView }) {
         className="text-sm underline underline-offset-4"
         to={view.settingsHref}
       >
-        Connection settings
+        {translateInstant("Connection settings", { defaultValue: "Connection settings" })}
       </Link>
     </>
   );

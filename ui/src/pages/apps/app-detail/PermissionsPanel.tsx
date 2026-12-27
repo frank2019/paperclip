@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import {translateInstant, useUiLocale} from "@/i18n";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Ban, Check, FlaskConical, Loader2, RefreshCw, Search, ShieldQuestion } from "lucide-react";
@@ -129,6 +131,7 @@ function AgentAccessSection({
   disabled: boolean;
   onSave: (next: AccessDraft) => void;
 }) {
+  useTranslation();
   const liveAgents = useMemo(() => agents.filter((agent) => agent.status !== "terminated"), [agents]);
   const canManage = capabilities?.canConfigure ?? false;
   const editableAgentIds = capabilities?.editableAgentIds;
@@ -143,8 +146,8 @@ function AgentAccessSection({
   return (
     <section className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3 px-4">
-        <h2 className="text-sm text-muted-foreground">Which agents can use this connection?</h2>
-        {disabled ? <span className="text-xs text-muted-foreground">Saving…</span> : null}
+        <h2 className="text-sm text-muted-foreground">{translateInstant("Which agents can use this connection?")}</h2>
+        {disabled ? <span className="text-xs text-muted-foreground">{translateInstant("apps.detail.common.savingEllipsis")}</span> : null}
       </div>
 
       {canManage ? (
@@ -164,7 +167,7 @@ function AgentAccessSection({
             options={[
               {
                 value: "specific",
-                title: "Just agents I pick",
+                title: translateInstant("Just agents I pick"),
                 description: install.onAll
                   ? "Unavailable while this connection is installed for every agent."
                   : "Available only to selected agents.",
@@ -172,7 +175,7 @@ function AgentAccessSection({
               },
               {
                 value: "all",
-                title: "Any agent",
+                title: translateInstant("Any agent", { defaultValue: "Any agent" }),
                 description: "Available to standard agents. Low-trust agents need a dedicated connection.",
               },
             ]}
@@ -186,7 +189,7 @@ function AgentAccessSection({
               triggerLabel={access.agentIds.size === 0
                 ? "Choose agents"
                 : `${access.agentIds.size} ${access.agentIds.size === 1 ? "agent" : "agents"} selected`}
-              emptyMessage="You cannot edit any agents yet."
+              emptyMessage={translateInstant("You cannot edit any agents yet.")}
               isAgentDisabled={(agent) => requiredAgentIds.has(agent.id)}
               getDescription={(agent) => requiredAgentIds.has(agent.id) ? "Required by this connection's install setting" : agent.title}
               onChange={(agentIds) => onSave({
@@ -199,7 +202,7 @@ function AgentAccessSection({
       ) : access.mode === "all" ? (
         <p className={NOTE}>Any standard agent can use this connection. Low-trust agents need a dedicated connection.</p>
       ) : selectedAgents.length === 0 ? (
-        <p className={NOTE}>No agents can use this connection.</p>
+        <p className={NOTE}>{translateInstant("No agents can use this connection.")}</p>
       ) : (
         <div className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl bg-muted/50">
           {selectedAgents.map((agent) => (
@@ -249,6 +252,7 @@ export function ActionsSection({
   onReviewQuarantined: (enabledIds: string[]) => void;
   onRefreshActions: () => void;
 }) {
+  useTranslation();
   const [query, setQuery] = useState("");
   const [kindFilter, setKindFilter] = useState<ActionKindFilter>("all");
   const [showPermissionChangeWarning, setShowPermissionChangeWarning] = useState(false);
@@ -267,10 +271,10 @@ export function ActionsSection({
     <TooltipProvider>
     <section className="flex flex-col gap-3">
       <div className="flex min-h-8 flex-wrap items-center justify-between gap-2 px-4">
-        <h2 className="text-sm text-muted-foreground">Actions</h2>
+        <h2 className="text-sm text-muted-foreground">{translateInstant("Actions")}</h2>
         {canConfigure ? (
           <div className="flex items-center gap-2">
-            {disabled ? <span className="text-xs text-muted-foreground">Saving…</span> : null}
+            {disabled ? <span className="text-xs text-muted-foreground">{translateInstant("apps.detail.common.savingEllipsis")}</span> : null}
             <Button
               variant="ghost"
               size="sm"
@@ -279,7 +283,7 @@ export function ActionsSection({
               disabled={refreshPending || disabled}
             >
               {refreshPending ? <Loader2 className="animate-spin" aria-hidden /> : <RefreshCw aria-hidden />}
-              Refresh actions
+              {translateInstant("apps.detail.permissions.actions.refresh")}
             </Button>
           </div>
         ) : null}
@@ -304,8 +308,8 @@ export function ActionsSection({
           <div className="relative min-w-(--sz-12rem) flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              aria-label="Find an action"
-              placeholder="Find an action…"
+              aria-label={translateInstant("apps.detail.test.search.aria")}
+              placeholder={translateInstant("apps.detail.test.search.placeholder")}
               className="pl-9"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -320,14 +324,14 @@ export function ActionsSection({
 
       {visibleCount === 0 ? (
         <div className={NOTE}>
-          No actions match “{query}”. Clear the search to see them all.
+          {translateInstant("No actions match “")}{query}{translateInstant("”. Clear the search to see them all.")}
         </div>
       ) : (
         <div className="flex flex-col gap-2">
           <ActionGroup
             key={`read:${needle}:${kindFilter}`}
             kind="read"
-            label="Read"
+            label={translateInstant("tools.shared.capability.read", { defaultValue: "Read" })}
             title={`Read (${visibleRead.length})`}
             actions={visibleRead}
             connectionId={connectionId}
@@ -419,6 +423,7 @@ function ActionGroup({
   canConfigure: boolean;
   onSetPermission: (ids: string[], next: ActionPermission) => void;
 }) {
+  useTranslation();
   const [visibleLimit, setVisibleLimit] = useState(ACTION_PAGE_SIZE);
   const visibleActions = actions.slice(0, visibleLimit);
   const focusedAction = focusId ? actions.find(action => action.id === focusId) : undefined;
@@ -455,9 +460,9 @@ function ActionGroup({
               }}
               className="h-8 rounded-lg bg-transparent px-2 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {groupValue === "" ? <option value="">Mixed</option> : null}
+              {groupValue === "" ? <option value="">{translateInstant("Mixed")}</option> : null}
               {PERMISSION_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>{`Set all: ${option.label}`}</option>
+                <option key={option.value} value={option.value}>{translateInstant("apps.detail.permissions.setAllOption", { option: option.label, defaultValue: `Set all: ${option.label}` })}</option>
               ))}
             </select>
           </label>
@@ -482,7 +487,9 @@ function ActionGroup({
       {visibleLimit < actions.length ? (
         <div className="border-t border-border px-2 py-2">
           <Button type="button" variant="ghost" size="sm" className="text-muted-foreground" onClick={() => setVisibleLimit(limit => limit + ACTION_PAGE_SIZE)}>
-            Show more {kind} actions
+            {kind === "read"
+              ? translateInstant("apps.detail.permissions.actions.showMoreRead")
+              : translateInstant("apps.detail.permissions.actions.showMoreWrite")}
           </Button>
         </div>
       ) : null}
@@ -496,9 +503,9 @@ const PERMISSION_OPTIONS: Array<{
   description: string;
   icon: typeof Ban;
 }> = [
-  { value: "off", label: "Off", description: "Agents cannot run this action.", icon: Ban },
-  { value: "ask", label: "Ask first", description: "A human must approve each call.", icon: ShieldQuestion },
-  { value: "allowed", label: "Allowed", description: "Runs without approval.", icon: Check },
+  { value: "off", get label() { return translateInstant("Off"); }, get description() { return translateInstant("apps.detail.permissions.offDescription", { defaultValue: "Agents cannot run this action." }); }, icon: Ban },
+  { value: "ask", get label() { return translateInstant("apps.detail.permissions.askFirst", { defaultValue: "Ask first" }); }, get description() { return translateInstant("apps.detail.permissions.askDescription", { defaultValue: "A human must approve each call." }); }, icon: ShieldQuestion },
+  { value: "allowed", get label() { return translateInstant("apps.plugins.permissions.allowed", { defaultValue: "Allowed" }); }, get description() { return translateInstant("apps.detail.permissions.allowedDescription", { defaultValue: "Runs without approval." }); }, icon: Check },
 ];
 
 const ActionRow = memo(function ActionRow({
@@ -522,6 +529,8 @@ const ActionRow = memo(function ActionRow({
   canConfigure: boolean;
   onSetPermission: (ids: string[], next: ActionPermission) => void;
 }) {
+  useUiLocale();
+  useTranslation();
   const rowRef = useRef<HTMLDivElement | null>(null);
   const [testOpen, setTestOpen] = useState(false);
   const title = actionLabel(action);
@@ -551,9 +560,9 @@ const ActionRow = memo(function ActionRow({
                 glance to spot and one click to move. */}
             <span
               className="rounded-md bg-foreground/5 px-1.5 py-px text-xs text-muted-foreground"
-              title={`Paperclip classified this action as ${action.riskLevel}`}
+              title={translateInstant("apps.detail.permissions.classifiedAsTitle", { level: action.riskLevel, defaultValue: `Paperclip classified this action as ${action.riskLevel}` })}
             >
-              {action.riskLevel}
+              {translateInstant(`apps.riskLevel.${action.riskLevel}`, { defaultValue: action.riskLevel })}
             </span>
             {value === "allowed" && extraApproval ? (
               <Tooltip>
@@ -580,7 +589,7 @@ const ActionRow = memo(function ActionRow({
           {canConfigure ? (
               <div
                 role="radiogroup"
-                aria-label={`${title} permission`}
+                aria-label={translateInstant("apps.detail.permissions.actionPermissionAria", { title, defaultValue: `${title} permission` })}
                 className="inline-flex rounded-lg bg-foreground/5 p-0.5"
               >
               {PERMISSION_OPTIONS.map((option) => {
@@ -620,7 +629,7 @@ const ActionRow = memo(function ActionRow({
           )}
           <Button type="button" size="sm" variant="ghost" className="text-muted-foreground" onClick={() => setTestOpen(true)}>
             <FlaskConical aria-hidden />
-            Test
+            {translateInstant("Test")}
           </Button>
         </div>
       </div>

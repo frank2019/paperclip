@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -78,11 +79,11 @@ export function TelegramSetup() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Plugins", href: "/apps" },
+      { label: translateInstant("Plugins", { defaultValue: "Plugins" }), href: "/apps" },
       { label: "Connect Telegram" },
     ]);
     return () => setBreadcrumbs([]);
-  }, [setBreadcrumbs]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const agentsQuery = useQuery({
     queryKey: ["chat-endpoint-setup-agents", selectedCompanyId],
@@ -199,7 +200,7 @@ export function TelegramSetup() {
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't start setup",
+        title: translateInstant("Couldn't start setup", { defaultValue: "Couldn't start setup" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -357,7 +358,7 @@ export function TelegramSetup() {
           in Telegram setup.
         </div>
         <Button variant="outline" onClick={() => navigate("/apps")}>
-          Back to Plugins
+          {translateInstant("apps.plugins.backToPlugins", { defaultValue: "Back to Plugins" })}
         </Button>
       </div>
     );
@@ -396,7 +397,7 @@ export function TelegramSetup() {
           </div>
           {endpoint ? (
             <Input
-              aria-label="Assigned agent"
+              aria-label={translateInstant("Assigned agent", { defaultValue: "Assigned agent" })}
               value={endpoint.assignedAgentName ?? selectedAgent?.name ?? agentId}
               readOnly
             />
@@ -405,8 +406,8 @@ export function TelegramSetup() {
               agents={activeAgents}
               value={agentId}
               onChange={setAgentId}
-              placeholder="Choose an active agent"
-              emptyMessage="No active agents are available."
+              placeholder={translateInstant("Choose an active agent", { defaultValue: "Choose an active agent" })}
+              emptyMessage={translateInstant("No active agents are available.", { defaultValue: "No active agents are available." })}
             />
           )}
           <SetupWizardFooter
@@ -486,7 +487,7 @@ export function TelegramSetup() {
               role="alert"
               className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
             >
-              <p className="font-medium">Connection failed</p>
+              <p className="font-medium">{translateInstant("companySettings.customImage.terminalStatus.error", { defaultValue: "Connection failed" })}</p>
               <p className="mt-1">{setupError}</p>
             </div>
           )}
@@ -509,7 +510,7 @@ export function TelegramSetup() {
               <code className="font-mono">bot</code>.
             </li>
             <li>
-              Copy the <strong>HTTP API token</strong> BotFather replies with
+              {translateInstant("Copy the", { defaultValue: "Copy the" })} <strong>HTTP API token</strong> BotFather replies with
               and paste it below.
             </li>
           </ol>
@@ -593,7 +594,7 @@ export function TelegramSetup() {
                 <Loader2 className="size-4 animate-spin" />
               )}
               {canContinueWithSavedCredentials
-                ? "Continue"
+                ? translateInstant("Continue", { defaultValue: "Continue" })
                 : repairing || credentialsSaved
                   ? "Reconnect bot"
                   : "Connect bot"}
@@ -629,7 +630,7 @@ export function TelegramSetup() {
             <Button variant="outline" onClick={handleCompleteAvatarStep}>
               Skip for now
             </Button>
-            <Button onClick={handleCompleteAvatarStep}>Continue</Button>
+            <Button onClick={handleCompleteAvatarStep}>{translateInstant("Continue", { defaultValue: "Continue" })}</Button>
           </SetupWizardFooter>
         </div>
       )}
@@ -692,7 +693,7 @@ export function TelegramSetup() {
                   }}
                 >
                   <Copy className="size-4" />
-                  {starterCopied ? "Copied" : "Copy message"}
+                  {starterCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("Copy message", { defaultValue: "Copy message" })}
                 </Button>
               </div>
               {starterCopyError && (

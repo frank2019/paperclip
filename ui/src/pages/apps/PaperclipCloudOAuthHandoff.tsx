@@ -1,3 +1,5 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useState } from "react";
 import { Link2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -22,6 +24,7 @@ export function ManagedOAuthHandoffState({
   onRetry: () => void;
   onCancel: () => void;
 }) {
+  useTranslation();
   const failed = phase === "error";
   return (
     <main className="flex min-h-screen items-center justify-center bg-background p-6">
@@ -35,7 +38,7 @@ export function ManagedOAuthHandoffState({
         </span>
         <div className="min-w-0">
           <h1 className="text-xl font-bold tracking-tight">
-            {failed ? "Sign-in couldn’t continue" : "Preparing secure sign-in"}
+            {failed ? "Sign-in couldn’t continue" : translateInstant("connectionUi.setup.oauth.preparingSecureSignIn", { defaultValue: "Preparing secure sign-in" })}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {failed
@@ -46,8 +49,8 @@ export function ManagedOAuthHandoffState({
           </p>
           {failed ? (
             <div className="mt-6 flex items-center gap-2">
-              <Button type="button" onClick={onRetry}>Try again</Button>
-              <Button type="button" variant="ghost" onClick={onCancel}>Return to Paperclip</Button>
+              <Button type="button" onClick={onRetry}>{translateInstant("Try again")}</Button>
+              <Button type="button" variant="ghost" onClick={onCancel}>{translateInstant("Return to Paperclip")}</Button>
             </div>
           ) : null}
         </div>
@@ -83,7 +86,7 @@ export function PaperclipCloudOAuthHandoffPage() {
       setPhase("error");
       setError(describeError(caught).body);
     }
-  }, []);
+  }, [getLocaleRevision()]);
 
   useEffect(() => {
     void resume();

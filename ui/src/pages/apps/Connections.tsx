@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { connectionRemovalToast, GOOGLE_CONTENT_DELETION_NOTICE } from "@/features/connections/googleAccessRemoval";
 import { isGoogleWorkspaceConnectionConfig, isRetiredComposioConnection, RETIRED_COMPOSIO_MESSAGE } from "@paperclipai/shared";
@@ -62,7 +63,7 @@ const BROWSE_HREF = "/apps";
 type StatusFilter = "all" | "attention";
 
 type AppStatus = {
-  label: "Healthy" | "Needs attention" | "Setup incomplete" | "Paused" | "Not connected" | "Retired";
+  label: string;
   tone: "connected" | "attention" | "paused" | "not_connected";
 };
 
@@ -86,27 +87,27 @@ type AppRow = {
  * pill's `attention` tone and the row highlight are now the *same* predicate.
  */
 function statusFor(application: ToolApplication, connections: ToolConnection[]): AppStatus {
-  if (connections.some(isRetiredComposioConnection)) return { label: "Retired", tone: "attention" };
+  if (connections.some(isRetiredComposioConnection)) return { label: translateInstant("apps.connectionState.retired", { defaultValue: "Retired" }), tone: "attention" };
   if (connections.length === 0) {
-    return { label: "Not connected", tone: "not_connected" };
+    return { label: translateInstant("Not connected", { defaultValue: "Not connected" }), tone: "not_connected" };
   }
   if (connections.every((connection) => connection.status === "draft" && (connection.firstSignInPending === true || connection.authKind !== "oauth"))) {
-    return { label: "Setup incomplete", tone: "attention" };
+    return { label: translateInstant("aggregatorConnect.status.setupIncomplete", { defaultValue: "Setup incomplete" }), tone: "attention" };
   }
   if (connections.every((connection) => connection.status === "draft")) {
-    return { label: "Needs attention", tone: "attention" };
+    return { label: translateInstant("Needs attention", { defaultValue: "Needs attention" }), tone: "attention" };
   }
   if (
     application.status === "disabled" ||
     application.status === "archived" ||
     connections.every((connection) => connection.enabled === false || connection.status === "disabled")
   ) {
-    return { label: "Paused", tone: "paused" };
+    return { label: translateInstant("Paused", { defaultValue: "Paused" }), tone: "paused" };
   }
   if (connections.some((connection) => isAttentionHealthStatus(connection.healthStatus))) {
-    return { label: "Needs attention", tone: "attention" };
+    return { label: translateInstant("Needs attention", { defaultValue: "Needs attention" }), tone: "attention" };
   }
-  return { label: "Healthy", tone: "connected" };
+  return { label: translateInstant("Healthy", { defaultValue: "Healthy" }), tone: "connected" };
 }
 
 /** The single health-derived predicate that drives highlight, pill, banner, filter (F6). */
@@ -138,11 +139,11 @@ export function Connections() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Plugins", href: "/apps" },
-      { label: "Connections" },
+      { label: translateInstant("Plugins", { defaultValue: "Plugins" }), href: "/apps" },
+      { label: translateInstant("Connections", { defaultValue: "Connections" }) },
     ]);
     return () => setBreadcrumbs([]);
-  }, [setBreadcrumbs]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const galleryQuery = useQuery({
     queryKey: queryKeys.apps.gallery(selectedCompanyId ?? "__none__"),
@@ -188,12 +189,12 @@ export function Connections() {
       const body = target.remainingConnectionCount > 0
         ? `${target.appName} still has ${target.remainingConnectionCount} active ${target.remainingConnectionCount === 1 ? "connection" : "connections"} available to agents.`
         : `${target.appName} is no longer available to agents and its credentials are deleted. Connecting it again needs a new sign-in or key.`;
-      pushToast(connectionRemovalToast({ title: "Connection deleted", body, providerAccess: removed?.removal?.providerAccess, signInRemoval: removed?.removal?.signInRemoval }));
+      pushToast(connectionRemovalToast({ title: translateInstant("apps.connections.toast.deletedTitle", { defaultValue: "Connection deleted" }), body, providerAccess: removed?.removal?.providerAccess, signInRemoval: removed?.removal?.signInRemoval }));
       setConnectionToDelete(null);
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't delete the connection",
+        title: translateInstant("apps.connections.toast.deleteFailedTitle", { defaultValue: "Couldn't delete the connection" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -204,7 +205,7 @@ export function Connections() {
     const map = new Map<string, AppGalleryDisplayEntry>();
     for (const entry of gallery) map.set(appDefinitionName(entry).toLowerCase(), entry);
     return map;
-  }, [gallery]);
+  }, [gallery, getLocaleRevision()]);
   const logoByKey = useMemo(() => {
     const map = new Map<string, AppGalleryDisplayEntry>();
     for (const entry of gallery) map.set(appDefinitionSlug(entry), entry);
@@ -236,7 +237,7 @@ export function Connections() {
   }, [connections]);
   const userProfileById = useMemo(
     () => buildCompanyUserProfileMap(userDirectoryQuery.data?.users),
-    [userDirectoryQuery.data],
+    [userDirectoryQuery.data, getLocaleRevision()],
   );
 
   const rows = useMemo<AppRow[]>(() => {
@@ -292,13 +293,13 @@ export function Connections() {
         };
       });
     });
-  }, [actionCountByConnection, applications, connectionsByApplication, logoByKey, logoByName, userProfileById]);
+  }, [actionCountByConnection, applications, connectionsByApplication, logoByKey, logoByName, userProfileById, getLocaleRevision()]);
 
   const rowsNeedingAttention = rows.filter(rowNeedsAttention);
   const visibleRows = filter === "attention" ? rowsNeedingAttention : rows;
 
   if (!selectedCompanyId) {
-    return <div className="p-6 text-sm text-muted-foreground">Select an organization to manage apps.</div>;
+    return <div className="p-6 text-sm text-muted-foreground">{translateInstant("Select an organization to manage apps.", { defaultValue: "Select an organization to manage apps." })}</div>;
   }
 
   const loading = applicationsQuery.isLoading || connectionsQuery.isLoading || galleryQuery.isLoading
@@ -317,12 +318,12 @@ export function Connections() {
         <div className="space-y-5">
           <header className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Connections</h1>
+              <h1 className="text-2xl font-bold tracking-tight">{translateInstant("Connections", { defaultValue: "Connections" })}</h1>
               <p className="mt-1 text-sm text-muted-foreground">
-                The tools you’ve connected, and whether they’re working.
+                {translateInstant("apps.connections.description", { defaultValue: "The tools you’ve connected, and whether they’re working." })}
               </p>
             </div>
-            <Button onClick={() => navigate(BROWSE_HREF)}>Connect an app</Button>
+            <Button onClick={() => navigate(BROWSE_HREF)}>{translateInstant("apps.connect.title", { defaultValue: "Connect an app" })}</Button>
           </header>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -351,10 +352,10 @@ export function Connections() {
                   {reviewCount} {reviewCount === 1 ? "action is" : "actions are"} waiting for your OK
                 </div>
                 <div className={uiStyle("truncate text-xs text-amber-700 dark:text-amber-300", "truncate text-xs text-warning")}>
-                  Your agents paused to check with you before making a change.
+                  {translateInstant("apps.connections.reviewDescription", { defaultValue: "Your agents paused to check with you before making a change." })}
                 </div>
               </div>
-              <span className={uiStyle("shrink-0 text-xs font-semibold text-amber-800 dark:text-amber-200", "shrink-0 text-xs font-semibold text-warning")}>Review →</span>
+              <span className={uiStyle("shrink-0 text-xs font-semibold text-amber-800 dark:text-amber-200", "shrink-0 text-xs font-semibold text-warning")}>{translateInstant("apps.connections.reviewArrow", { defaultValue: "Review →" })}</span>
             </button>
           )}
 
@@ -373,7 +374,7 @@ export function Connections() {
                   {floatSummary(rowsNeedingAttention)}
                 </div>
               </div>
-              <span className={uiStyle("shrink-0 text-xs font-semibold text-red-800 dark:text-red-200", "shrink-0 text-xs font-semibold text-destructive")}>Fix →</span>
+              <span className={uiStyle("shrink-0 text-xs font-semibold text-red-800 dark:text-red-200", "shrink-0 text-xs font-semibold text-destructive")}>{translateInstant("apps.connections.fixArrow", { defaultValue: "Fix →" })}</span>
             </button>
           )}
 
@@ -381,12 +382,12 @@ export function Connections() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/40 text-left text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-2.5">Connection</th>
-                  <th className="px-4 py-2.5">Type</th>
-                  <th className="px-4 py-2.5">Connected by</th>
-                  <th className="px-4 py-2.5">Status</th>
-                  <th className="px-4 py-2.5">Actions</th>
-                  <th className="px-4 py-2.5">Last used</th>
+                  <th className="px-4 py-2.5">{translateInstant("Connection", { defaultValue: "Connection" })}</th>
+                  <th className="px-4 py-2.5">{translateInstant("Type", { defaultValue: "Type" })}</th>
+                  <th className="px-4 py-2.5">{translateInstant("Connected by", { defaultValue: "Connected by" })}</th>
+                  <th className="px-4 py-2.5">{translateInstant("Status", { defaultValue: "Status" })}</th>
+                  <th className="px-4 py-2.5">{translateInstant("Actions", { defaultValue: "Actions" })}</th>
+                  <th className="px-4 py-2.5">{translateInstant("apps.common.lastUsed", { defaultValue: "Last used" })}</th>
                   <th className="px-4 py-2.5" />
                 </tr>
               </thead>
@@ -514,7 +515,7 @@ export function Connections() {
 
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-xs text-muted-foreground">
-              Apps you connect become available to every agent unless you change “Who can use it”.
+              {translateInstant("apps.connections.accessNotice", { defaultValue: "Apps you connect become available to every agent unless you change “Who can use it”." })}
             </p>
           </div>
         </div>
@@ -534,12 +535,12 @@ export function Connections() {
             <AlertDialogDescription>
               {connectionToDelete && connectionToDelete.remainingConnectionCount > 0
                 ? `This connection's saved credentials are deleted and agents lose access through it immediately. Agents can still use ${connectionToDelete.appName} through ${connectionToDelete.remainingConnectionCount} other active ${connectionToDelete.remainingConnectionCount === 1 ? "connection" : "connections"}.`
-                : "The saved credentials are deleted and agents lose access immediately. Connecting it again later needs a new sign-in or key."}
+                : translateInstant("apps.connections.deleteLastNotice", { defaultValue: "The saved credentials are deleted and agents lose access immediately. Connecting it again later needs a new sign-in or key." })}
               {connectionToDelete?.googleWorkspace ? ` ${GOOGLE_CONTENT_DELETION_NOTICE}` : null}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleteConnection.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={deleteConnection.isPending}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               disabled={!connectionToDelete || deleteConnection.isPending}
@@ -549,7 +550,7 @@ export function Connections() {
               }}
             >
               {deleteConnection.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-              {deleteConnection.isPending ? "Deleting..." : "Delete connection"}
+              {deleteConnection.isPending ? translateInstant("Deleting...", { defaultValue: "Deleting..." }) : translateInstant("apps.connections.deleteAction", { defaultValue: "Delete connection" })}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -609,9 +610,9 @@ function EmptyConnections({ onBrowse }: { onBrowse: () => void }) {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight">Connections</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{translateInstant("Connections", { defaultValue: "Connections" })}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          The tools you’ve connected, and whether they’re working.
+          {translateInstant("apps.connections.description", { defaultValue: "The tools you’ve connected, and whether they’re working." })}
         </p>
       </header>
 
@@ -619,13 +620,13 @@ function EmptyConnections({ onBrowse }: { onBrowse: () => void }) {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-muted">
           <AppWindow className="h-6 w-6 text-muted-foreground" />
         </div>
-        <p className="mt-4 text-sm font-medium text-foreground">No connections yet.</p>
+        <p className="mt-4 text-sm font-medium text-foreground">{translateInstant("apps.connections.emptyTitle", { defaultValue: "No connections yet." })}</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Add one from <span className="font-medium text-foreground">Apps</span> to give your agents
+          {translateInstant("Add one from", { defaultValue: "Add one from" })} <span className="font-medium text-foreground">{translateInstant("apps.common.apps", { defaultValue: "Apps" })}</span> to give your agents
           the tools they need.
         </p>
         <Button className="mt-6" onClick={onBrowse}>
-          Browse apps
+          {translateInstant("apps.connections.browseApps", { defaultValue: "Browse apps" })}
         </Button>
       </div>
     </div>

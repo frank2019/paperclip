@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
@@ -40,9 +41,9 @@ export function SetupPanel({
   return (
     <div className="space-y-10">
       {identities}
-      <SetupLinkSection title="Agents" summary={agentsSummary} onClick={onOpenPermissions} />
+      <SetupLinkSection title={translateInstant("Agents", { defaultValue: "Agents" })} summary={agentsSummary} onClick={onOpenPermissions} />
       <SetupLinkSection
-        title="Actions"
+        title={translateInstant("Actions", { defaultValue: "Actions" })}
         summary={permissionsLoading ? "Loading permissions…" : permissionsSummary ?? "Manage permissions"}
         onClick={onOpenPermissions}
       />
@@ -124,9 +125,9 @@ function PostHogConfigurationSection({ connection }: { connection: ToolConnectio
   ];
   return (
     <section>
-      <h2 className="text-sm font-bold text-foreground">PostHog access scope</h2>
+      <h2 className="text-sm font-bold text-foreground">{translateInstant("PostHog access scope", { defaultValue: "PostHog access scope" })}</h2>
       <p className="mt-0.5 text-sm text-muted-foreground">
-        PostHog uses its normal account defaults unless you narrow the optional controls below.
+        {translateInstant("PostHog uses its normal account defaults unless you narrow the optional controls below.", { defaultValue: "PostHog uses its normal account defaults unless you narrow the optional controls below." })}
       </p>
       <dl className="mt-4 divide-y divide-border">
         {rows.map(([label, value]) => (
@@ -167,15 +168,15 @@ function GoogleSheetsAllowlistSection({
   return (
     <section>
       <div>
-        <h2 className="text-sm font-bold text-foreground">Sheets agents can use</h2>
+        <h2 className="text-sm font-bold text-foreground">{translateInstant("apps.detail.setup.googleSheets.title", { defaultValue: "Sheets agents can use" })}</h2>
         <p className="mt-0.5 text-sm text-muted-foreground">
-          Agents can only use the sheets listed here.
+          {translateInstant("apps.detail.setup.googleSheets.description", { defaultValue: "Agents can only use the sheets listed here." })}
         </p>
       </div>
 
       <div className="mt-4 space-y-2">
         {ids.length === 0 ? (
-          <div className="text-sm text-muted-foreground">No sheets are connected yet.</div>
+          <div className="text-sm text-muted-foreground">{translateInstant("apps.detail.setup.googleSheets.empty", { defaultValue: "No sheets are connected yet." })}</div>
         ) : (
           ids.map((id) => {
             const sheetUrl = googleSheetsUrlForId(id);
@@ -187,7 +188,7 @@ function GoogleSheetsAllowlistSection({
                   rel="noreferrer"
                   className="min-w-0 flex-1 text-sm font-medium text-foreground underline-offset-2 hover:underline"
                 >
-                  <span className="block truncate">Open sheet</span>
+                  <span className="block truncate">{translateInstant("apps.detail.setup.googleSheets.openSheet", { defaultValue: "Open sheet" })}</span>
                   <span className="block truncate font-mono text-xs font-normal text-muted-foreground">
                     {sheetUrl}
                   </span>
@@ -200,10 +201,10 @@ function GoogleSheetsAllowlistSection({
                   size="sm"
                   variant="outline"
                   disabled={disabled || ids.length <= 1}
-                  title={ids.length <= 1 ? "Add another sheet before removing this one." : undefined}
+                  title={ids.length <= 1 ? translateInstant("apps.detail.setup.googleSheets.removeDisabledTitle", { defaultValue: "Add another sheet before removing this one." }) : undefined}
                   onClick={() => saveIds(ids.filter((current) => current !== id))}
                 >
-                  Remove
+                  {translateInstant("Remove", { defaultValue: "Remove" })}
                 </Button>
               </div>
             );
@@ -239,7 +240,7 @@ function GoogleSheetsAllowlistSection({
             setDraft("");
           }}
         >
-          Add sheet
+          {translateInstant("apps.detail.setup.googleSheets.addSheet", { defaultValue: "Add sheet" })}
         </Button>
       </div>
       {error && <div className="mt-2 text-xs text-destructive">{error}</div>}
@@ -265,10 +266,10 @@ export function QuarantinedActionsReview({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className={uiStyle("text-sm font-semibold text-amber-800 dark:text-amber-200", "text-sm font-semibold text-warning")}>
-            Review {count} new {count === 1 ? "action" : "actions"}
+            Review {count} new {count === 1 ? translateInstant("runTranscript.toolDecision.action", { defaultValue: "action" }) : translateInstant("apps.detail.actionsPlural", { defaultValue: "actions" })}
           </div>
           <p className={uiStyle("mt-1 text-xs text-amber-700 dark:text-amber-300", "mt-1 text-xs text-warning")}>
-            Turn on the actions agents may use. Anything left off stays blocked when you save.
+            {translateInstant("Turn on the actions agents may use. Anything left off stays blocked when you save.", { defaultValue: "Turn on the actions agents may use. Anything left off stays blocked when you save." })}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -278,7 +279,7 @@ export function QuarantinedActionsReview({
             disabled={disabled}
             onClick={() => setEnabledIds(new Set(entries.map((entry) => entry.id)))}
           >
-            Turn all on
+            {translateInstant("apps.connect.actions.turnAllOn", { defaultValue: "Turn all on" })}
           </button>
           <button
             type="button"
@@ -286,7 +287,7 @@ export function QuarantinedActionsReview({
             disabled={disabled}
             onClick={() => setEnabledIds(new Set())}
           >
-            Turn all off
+            {translateInstant("apps.connect.actions.turnAllOff", { defaultValue: "Turn all off" })}
           </button>
         </div>
       </div>
@@ -329,7 +330,7 @@ export function QuarantinedActionsReview({
           {selectedIds.length} of {count} will be on
         </span>
         <Button size="sm" disabled={disabled} onClick={() => onSubmit(selectedIds)}>
-          {disabled ? "Saving…" : "Save choices"}
+          {disabled ? translateInstant("Saving…", { defaultValue: "Saving…" }) : translateInstant("apps.detail.common.saveChoices", { defaultValue: "Save choices" })}
         </Button>
       </div>
     </section>

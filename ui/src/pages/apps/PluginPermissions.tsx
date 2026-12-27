@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useId, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight } from "lucide-react";
@@ -165,7 +166,7 @@ function ConnectionPermissions({ companyId, connection }: { companyId: string; c
     const byName = (left: ToolCatalogEntry, right: ToolCatalogEntry) => actionLabel(left).localeCompare(actionLabel(right));
     const active = (catalogQuery.data?.catalog ?? []).filter((entry) => entry.status === "active");
     return { active, reads: active.filter((entry) => entry.isReadOnly).sort(byName), writes: active.filter((entry) => !entry.isReadOnly).sort(byName) };
-  }, [catalogQuery.data]);
+  }, [catalogQuery.data, getLocaleRevision()]);
   const profile = useMemo(() => (profilesQuery.data?.profiles ?? []).find((entry) => entry.profileKey === `app:${connectionId}`), [profilesQuery.data, connectionId]);
   const savedEnabled = useMemo(() => enabledCatalogIds(profile), [profile]);
   const savedAskFirst = useMemo(() => askFirstCatalogIds(policiesQuery.data?.policies ?? [], connectionId), [policiesQuery.data, connectionId]);
@@ -198,8 +199,8 @@ function ConnectionPermissions({ companyId, connection }: { companyId: string; c
     );
   }
   const loaded = queries.every((query) => query.data !== undefined);
-  if (!loaded) return <p className={NOTE}>Loading actions…</p>;
-  if (reads.length + writes.length === 0) return <p className={NOTE}>This account hasn’t listed any actions yet.</p>;
+  if (!loaded) return <p className={NOTE}>{translateInstant("apps.plugins.permissions.loadingActions", { defaultValue: "Loading actions…" })}</p>;
+  if (reads.length + writes.length === 0) return <p className={NOTE}>{translateInstant("apps.plugins.permissions.noActions", { defaultValue: "This account hasn’t listed any actions yet." })}</p>;
 
   // After a failed refresh the values on screen may be out of date, and a save replaces what is stored,
   // so changes wait until every read succeeds again.
@@ -211,13 +212,13 @@ function ConnectionPermissions({ companyId, connection }: { companyId: string; c
   };
   return (
     <>
-      {reads.length > 0 ? <ActionBlock title="Reads" entries={reads} enabledIds={enabledIds} askFirstIds={askFirstIds} extraApprovalById={extraApprovalById} disabled={!canConfigure || pending} onChange={change} /> : null}
-      {writes.length > 0 ? <ActionBlock title="Writes" entries={writes} enabledIds={enabledIds} askFirstIds={askFirstIds} extraApprovalById={extraApprovalById} disabled={!canConfigure || pending} onChange={change} /> : null}
+      {reads.length > 0 ? <ActionBlock title={translateInstant("apps.plugins.permissions.reads", { defaultValue: "Reads" })} entries={reads} enabledIds={enabledIds} askFirstIds={askFirstIds} extraApprovalById={extraApprovalById} disabled={!canConfigure || pending} onChange={change} /> : null}
+      {writes.length > 0 ? <ActionBlock title={translateInstant("apps.plugins.permissions.writes", { defaultValue: "Writes" })} entries={writes} enabledIds={enabledIds} askFirstIds={askFirstIds} extraApprovalById={extraApprovalById} disabled={!canConfigure || pending} onChange={change} /> : null}
       {stale.length > 0 ? (
         <p role="status" className="flex flex-wrap items-center gap-x-2 px-4 text-sm text-muted-foreground">
-          Couldn’t refresh these permissions, so changes are paused.
+          {translateInstant("apps.plugins.permissions.refreshPaused", { defaultValue: "Couldn’t refresh these permissions, so changes are paused." })}
           <Button type="button" variant="link" size="sm" className="h-auto p-0" disabled={stale.some((query) => query.isFetching)} onClick={() => stale.forEach((query) => void query.refetch())}>
-            Try again
+            {translateInstant("Try again", { defaultValue: "Try again" })}
           </Button>
         </p>
       ) : null}
@@ -255,7 +256,7 @@ export function PluginPermissions({
     <section aria-labelledby="plugin-permissions-title" className="flex flex-col gap-2">
       <div className="flex min-h-8 items-center justify-between gap-4 px-4">
         <h2 id="plugin-permissions-title" className="text-sm text-muted-foreground">
-          Tool permissions
+          {translateInstant("Tool permissions", { defaultValue: "Tool permissions" })}
         </h2>
         {tools.length > 1 ? (
           <DropdownMenu>
@@ -281,7 +282,7 @@ export function PluginPermissions({
       <p className="px-4 text-xs text-muted-foreground">
         Ask first sends the action to Review before it runs.{" "}
         <button type="button" className="underline underline-offset-2 hover:text-foreground" onClick={() => onNavigate(`/apps/${selected.id}/permissions`)}>
-          Agent access and more settings
+          {translateInstant("apps.plugins.permissions.agentAccessMoreSettings", { defaultValue: "Agent access and more settings" })}
         </button>
       </p>
     </section>

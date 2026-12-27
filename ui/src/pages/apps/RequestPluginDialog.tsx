@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -64,7 +65,7 @@ export function RequestPluginDialog({ searchedName }: { searchedName: string }) 
                   : null}
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter><DialogClose asChild><Button>Done</Button></DialogClose></DialogFooter>
+          <DialogFooter><DialogClose asChild><Button>{translateInstant("Done", { defaultValue: "Done" })}</Button></DialogClose></DialogFooter>
         </> : <>
         <DialogHeader>
           <DialogTitle>Request a plugin or tool</DialogTitle>
@@ -109,9 +110,9 @@ export function RequestPluginDialog({ searchedName }: { searchedName: string }) 
             Couldn’t submit your request. {describeError(submission.error).body}
           </p>}
           <DialogFooter className="flex-row items-center justify-between sm:justify-between">
-            <DialogClose asChild><Button type="button" variant="ghost" disabled={submission.isPending}>Cancel</Button></DialogClose>
+            <DialogClose asChild><Button type="button" variant="ghost" disabled={submission.isPending}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button></DialogClose>
             <Button type="submit" disabled={!selectedCompanyId || submission.isPending}>
-              {submission.isPending ? "Submitting…" : "Submit request"}
+              {submission.isPending ? translateInstant("issueThreadInteraction.submitting", { defaultValue: "Submitting…" }) : translateInstant("inviteLanding.submitRequest", { defaultValue: "Submit request" })}
             </Button>
           </DialogFooter>
         </form>

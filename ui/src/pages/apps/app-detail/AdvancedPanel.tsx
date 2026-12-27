@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
@@ -137,7 +138,7 @@ function KeySection({
         <div className="flex items-start gap-3">
           <Lock className="mt-0.5 h-4 w-4 text-muted-foreground" />
           <div>
-            <h2 className="text-sm font-medium text-foreground">Reconnect</h2>
+            <h2 className="text-sm font-medium text-foreground">{translateInstant("Reconnect", { defaultValue: "Reconnect" })}</h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
               {canReplace ? "Replace the stored credential." : unavailableMessage}
             </p>
@@ -145,7 +146,7 @@ function KeySection({
         </div>
         {canReplace && !open && (
           <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
-            Reconnect
+            {translateInstant("Reconnect", { defaultValue: "Reconnect" })}
           </Button>
         )}
       </div>
@@ -208,7 +209,7 @@ export function ReconnectCard({
         const message = oauthStartFailureMessage(error, describeError(error).body);
         setStartError(message);
         pushToast({
-          title: "Couldn’t start sign-in",
+          title: translateInstant("Couldn’t start sign-in", { defaultValue: "Couldn’t start sign-in" }),
           body: message,
           tone: "error",
         });
@@ -219,7 +220,7 @@ export function ReconnectCard({
       const message = oauthStartFailureMessage(error, describeError(error).body);
       setStartError(message);
       pushToast({
-        title: "Couldn’t start sign-in",
+        title: translateInstant("Couldn’t start sign-in", { defaultValue: "Couldn’t start sign-in" }),
         body: message,
         tone: "error",
       });
@@ -229,14 +230,14 @@ export function ReconnectCard({
     mutationFn: () => toolsApi.checkConnectionHealth(connection.id),
     onSuccess: () => {
       pushToast({
-        title: "Vercel credential verified",
+        title: translateInstant("Vercel credential verified", { defaultValue: "Vercel credential verified" }),
         body: `${humanizeConnectionDisplayName(connection)} is back online.`,
         tone: "success",
       });
       onReconnected();
     },
     onError: (error) => pushToast({
-      title: "Credential still needs attention",
+      title: translateInstant("Credential still needs attention", { defaultValue: "Credential still needs attention" }),
       body: describeError(error).body,
       tone: "error",
     }),
@@ -251,35 +252,35 @@ export function ReconnectCard({
       {workspaceGate.dialog}
       <div className="min-w-0">
         <h2 className={uiStyle("text-sm font-semibold text-amber-900 dark:text-amber-100", "text-sm font-semibold text-warning")}>
-          {methodUnavailable ? "Connection no longer supported" : oauth ? "Reconnect required" : "This app needs reconnecting"}
+          {methodUnavailable ? translateInstant("apps.detail.advanced.connectionUnsupported.title", { defaultValue: "Connection no longer supported" }) : oauth ? translateInstant("apps.detail.advanced.reconnectCard.oauthTitle", { defaultValue: "Reconnect required" }) : translateInstant("apps.detail.advanced.reconnectCard.title", { defaultValue: "This app needs reconnecting" })}
         </h2>
         <p className={uiStyle("mt-0.5 text-sm text-amber-800 dark:text-amber-200", "mt-0.5 text-sm text-warning")}>
           {startError
             ?? (methodUnavailable
-              ? "Add a supported connection from Connectors, then remove this connection."
+              ? translateInstant("apps.detail.advanced.connectionUnsupported.description", { defaultValue: "Add a supported connection from Connectors, then remove this connection." })
               : connection.healthMessage?.trim() || (oauth
-                ? "Authorization expired or was revoked. Sign in again to restore access."
-                : "The key stopped working. Paste a new one to get it back online."))}
+                ? translateInstant("apps.detail.advanced.reconnectCard.oauthDescription", { defaultValue: "Authorization expired or was revoked. Sign in again to restore access." })
+                : translateInstant("apps.detail.advanced.reconnectCard.description", { defaultValue: "The key stopped working. Paste a new one to get it back online." })))}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {!canReconnect ? (
           <p className={uiStyle("text-sm text-amber-800 dark:text-amber-200", "text-sm text-warning")}>
-            {reconnectUnavailableMessage ?? "You don't have permission to reconnect this identity."}
+            {reconnectUnavailableMessage ?? translateInstant("apps.detail.advanced.noReconnectPermission", { defaultValue: "You don't have permission to reconnect this identity." })}
           </p>
         ) : methodUnavailable ? (
           <Button size="sm" variant="outline" asChild>
             <Link to={`/apps/connect?source=${encodeURIComponent(galleryEntry!.slug)}`}>
-              Add supported connection
+              {translateInstant("Add supported connection", { defaultValue: "Add supported connection" })}
             </Link>
           </Button>
         ) : onReconnect ? (
-          <Button size="sm" variant="outline" onClick={onReconnect}>Reconnect</Button>
+          <Button size="sm" variant="outline" onClick={onReconnect}>{translateInstant("Reconnect", { defaultValue: "Reconnect" })}</Button>
         ) : managedByVercel && !oauth ? (
           <div className="flex items-center gap-2">
             <Button type="button" size="sm" variant="outline" asChild>
               <a href="https://vercel.com/connect" target="_blank" rel="noreferrer">
-                Manage in Vercel <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+                {translateInstant("Manage in Vercel", { defaultValue: "Manage in Vercel" })} <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
               </a>
             </Button>
             <Button
@@ -300,7 +301,7 @@ export function ReconnectCard({
             onClick={() => workspaceGate.run(connection, (services) => { authorization.reserve(); reconnectOAuth.mutate(services); })}
           >
             {reconnectOAuth.isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-            {reconnectOAuth.isPending ? "Opening sign-in…" : "Reconnect"}
+            {reconnectOAuth.isPending ? translateInstant("apps.detail.oauth.openingSignIn", { defaultValue: "Opening sign-in…" }) : translateInstant("Reconnect", { defaultValue: "Reconnect" })}
           </Button>
         ) : (
           <ReconnectForm connection={connection} galleryEntry={galleryEntry} onReconnected={onReconnected} />
@@ -342,7 +343,7 @@ function ReconnectForm({
     .filter((ref) => ref.placement === "header" || ref.placement === "url")
     .map((ref) => ({
       configPath: connectionCredentialConfigPath(ref),
-      label: ref.placement === "url" ? "MCP server URL" : ref.prefix === "Bearer " ? "App key" : ref.key ?? ref.name,
+      label: ref.placement === "url" ? translateInstant("MCP server URL", { defaultValue: "MCP server URL" }) : ref.prefix === "Bearer " ? translateInstant("apps.connect.appKey", { defaultValue: "App key" }) : ref.key ?? ref.name,
       helpUrl: "",
       required: true,
     }));
@@ -362,22 +363,22 @@ function ReconnectForm({
         result.connection.healthStatus === "ok" || result.connection.healthStatus === "healthy" || result.connection.healthStatus === "unknown";
       if (healthy) {
         pushToast({
-          title: "Reconnected",
+          title: translateInstant("apps.detail.advanced.reconnect.success.title", { defaultValue: "Reconnected" }),
           body: `${humanizeConnectionDisplayName(connection)} is back online.`,
           tone: "success",
         });
         onReconnected();
       } else {
         pushToast({
-          title: "Still not working",
-          body: result.connection.healthMessage?.trim() || "That key didn't check out. Try another.",
+          title: translateInstant("apps.detail.advanced.reconnect.stillFailing.title", { defaultValue: "Still not working" }),
+          body: result.connection.healthMessage?.trim() || translateInstant("apps.detail.advanced.reconnect.stillFailing.body", { defaultValue: "That key didn't check out. Try another." }),
           tone: "error",
         });
       }
     },
     onError: (error) =>
       pushToast({
-        title: "That key didn't work",
+        title: translateInstant("apps.detail.advanced.reconnect.error.title", { defaultValue: "That key didn't work" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -390,7 +391,7 @@ function ReconnectForm({
   if (connection.credentialSource === "vercel_connect") {
     return (
       <p className="text-sm text-muted-foreground">
-        Credentials for this connection are managed in Vercel Connect.
+        {translateInstant("Credentials for this connection are managed in Vercel Connect.", { defaultValue: "Credentials for this connection are managed in Vercel Connect." })}
       </p>
     );
   }
@@ -417,7 +418,7 @@ function ReconnectForm({
                 rel="noreferrer"
                 className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-foreground underline underline-offset-2"
               >
-                Where do I find this? <ArrowUpRight className="h-3 w-3" />
+                {translateInstant("apps.connect.findCredential", { defaultValue: "Where do I find this?" })} <ArrowUpRight className="h-3 w-3" />
               </a>
             )}
           </div>
@@ -425,22 +426,22 @@ function ReconnectForm({
       ) : (
         <Input
           type="password"
-          aria-label="App key"
+          aria-label={translateInstant("apps.connect.appKey", { defaultValue: "App key" })}
           autoComplete="off"
           value={single}
           onChange={(e) => setSingle(e.target.value)}
-          placeholder="Paste your new key"
+          placeholder={translateInstant("apps.detail.advanced.reconnect.placeholder", { defaultValue: "Paste your new key" })}
           className="h-10 font-mono"
         />
       )}
       <div className="flex items-center gap-2">
         <Button size="sm" disabled={!filled || reconnect.isPending} onClick={() => reconnect.mutate()}>
           {reconnect.isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-          {reconnect.isPending ? "Checking..." : "Check & reconnect"}
+          {reconnect.isPending ? translateInstant("Checking...", { defaultValue: "Checking..." }) : "Check & reconnect"}
         </Button>
         {onCancel && (
           <Button size="sm" variant="ghost" onClick={onCancel} disabled={reconnect.isPending}>
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </Button>
         )}
       </div>
@@ -459,7 +460,7 @@ export function TechnicalDetails({
       <section>
         <CollapsibleTrigger asChild>
           <button type="button" className="flex w-full items-center gap-3 py-1 text-left">
-            <span className="min-w-0 flex-1 text-sm font-medium text-foreground">Connection details</span>
+            <span className="min-w-0 flex-1 text-sm font-medium text-foreground">{translateInstant("Connection details", { defaultValue: "Connection details" })}</span>
             <ChevronRight
               className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-90")}
             />
@@ -467,9 +468,9 @@ export function TechnicalDetails({
         </CollapsibleTrigger>
         <CollapsibleContent>
           <dl className="mt-4 grid gap-2 pb-2 text-xs sm:grid-cols-(--gtc-59)">
-            <dt className="text-muted-foreground">Address</dt>
+            <dt className="text-muted-foreground">{translateInstant("apps.detail.advanced.technical.address", { defaultValue: "Address" })}</dt>
             <dd className="break-all font-mono text-foreground">{connectionAddress(connection)}</dd>
-            <dt className="text-muted-foreground">Type</dt>
+            <dt className="text-muted-foreground">{translateInstant("Type", { defaultValue: "Type" })}</dt>
             <dd className="text-foreground">{connectionTransportLabel(connection.transport)}</dd>
           </dl>
         </CollapsibleContent>
@@ -539,7 +540,7 @@ export function DangerZone({
             type="button"
             className="flex w-full items-center gap-3 py-1 text-left"
           >
-            <span className="min-w-0 flex-1 text-sm font-medium text-destructive">Danger zone</span>
+            <span className="min-w-0 flex-1 text-sm font-medium text-destructive">{translateInstant("apps.detail.advanced.danger.title", { defaultValue: "Danger zone" })}</span>
             <ChevronRight
               className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-90")}
             />
@@ -550,9 +551,9 @@ export function DangerZone({
           <div className="mt-3 divide-y divide-border border-t border-border">
             {connection && onToggleConnection ? (
               <div className="flex items-center justify-between gap-4 py-4">
-                <h2 className="text-sm font-medium text-foreground">Pause connection</h2>
+                <h2 className="text-sm font-medium text-foreground">{translateInstant("Pause connection", { defaultValue: "Pause connection" })}</h2>
                 <ToggleSwitch
-                  aria-label="Pause connection"
+                  aria-label={translateInstant("Pause connection", { defaultValue: "Pause connection" })}
                   checked={paused}
                   disabled={toggleDisabled}
                   onCheckedChange={onToggleConnection}
@@ -576,7 +577,7 @@ export function DangerZone({
             {connection?.authKind === "oauth" && !methodUnavailable && (onReconnectIdentity || !canReplaceCredential) ? (
               <div className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <div>
-                  <p className="text-sm font-medium text-foreground">Reconnect</p>
+                  <p className="text-sm font-medium text-foreground">{translateInstant("Reconnect", { defaultValue: "Reconnect" })}</p>
                   <p className="text-xs text-muted-foreground">
                     {canReplaceCredential
                       ? `Sign in to ${identityProviderName} again.`
@@ -602,9 +603,9 @@ export function DangerZone({
               && onRevokeIdentity ? (
                 <div className="flex flex-wrap items-center justify-between gap-3 py-4">
                   <div>
-                    <p className="text-sm font-medium text-foreground">Revoke identity</p>
+                    <p className="text-sm font-medium text-foreground">{translateInstant("Revoke identity", { defaultValue: "Revoke identity" })}</p>
                     <p className="text-xs text-muted-foreground">
-                      Disconnect the identity currently used by this app.
+                      {translateInstant("Disconnect the identity currently used by this app.", { defaultValue: "Disconnect the identity currently used by this app." })}
                     </p>
                   </div>
                   <Button
@@ -612,14 +613,14 @@ export function DangerZone({
                     size="sm"
                     onClick={() => setRevokeTarget(identityGrant)}
                   >
-                    Revoke
+                    {translateInstant("Revoke", { defaultValue: "Revoke" })}
                   </Button>
                 </div>
             ) : null}
 
             <div className="flex flex-wrap items-center justify-between gap-3 py-4">
               <div>
-                <p className="text-sm font-medium text-foreground">Remove this app</p>
+                <p className="text-sm font-medium text-foreground">{translateInstant("apps.detail.advanced.danger.removeTitle", { defaultValue: "Remove this app" })}</p>
                 <p className="text-xs text-muted-foreground">
                   {`Deletes credentials for ${appName} and removes agent access. Reconnecting requires a new sign-in or key.`}
                 </p>
@@ -628,7 +629,7 @@ export function DangerZone({
               {confirming ? (
                 <div className="flex items-center gap-2">
                   <Button variant="ghost" size="sm" onClick={() => setConfirming(false)} disabled={removing}>
-                    Cancel
+                    {translateInstant("Cancel", { defaultValue: "Cancel" })}
                   </Button>
                   <Button variant="destructive" size="sm" onClick={onRemove} disabled={removing}>
                     {removing && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
@@ -637,7 +638,7 @@ export function DangerZone({
                 </div>
               ) : (
                 <Button variant="destructive" size="sm" onClick={() => setConfirming(true)}>
-                  Remove app
+                  {translateInstant("apps.detail.advanced.danger.removeButton", { defaultValue: "Remove app" })}
                 </Button>
               )}
             </div>

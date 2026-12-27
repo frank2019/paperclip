@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { AlertTriangle, CircleHelp, ExternalLink, Loader2 } from "lucide-react";
 import type { ChatEndpoint } from "@/api/chatEndpoints";
@@ -23,9 +24,9 @@ export function GitHubConnectionRecoveryNotice({ endpoint }: { endpoint: ChatEnd
           <h2 className="text-base font-semibold">{endpoint.status === "revoked" ? "GitHub bot is disconnected" : "GitHub connection needs repair"}</h2>
           <p className="text-sm">Reconnect this bot to restore GitHub reviews and @mentions. Start with the App already saved in Paperclip.</p>
         </div>
-        <Button asChild><Link to={`/apps/chat/connect?provider=github&resume=${endpoint.id}&reconnect=1`}>Reconnect GitHub</Link></Button>
+        <Button asChild><Link to={`/apps/chat/connect?provider=github&resume=${endpoint.id}&reconnect=1`}>{translateInstant("Reconnect GitHub", { defaultValue: "Reconnect GitHub" })}</Link></Button>
         {(endpoint.lastError || endpoint.healthMessage) && <details className="text-sm">
-          <summary className="cursor-pointer text-muted-foreground">Connection details</summary>
+          <summary className="cursor-pointer text-muted-foreground">{translateInstant("Connection details", { defaultValue: "Connection details" })}</summary>
           <p className="mt-2 break-words">{endpoint.lastError ?? endpoint.healthMessage}</p>
         </details>}
       </div>
@@ -118,7 +119,7 @@ export function GitHubAppRecovery({ endpoint, reconnect, credentialFields, requi
   }
   return <div className="space-y-6">
     {reconnect && <div className="space-y-3">
-      <p className="text-sm">Restore <strong>{appName}</strong> using its saved credentials. Paperclip will check the App and its installation, then repair event delivery.</p>
+      <p className="text-sm">{translateInstant("Restore", { defaultValue: "Restore" })} <strong>{appName}</strong> using its saved credentials. Paperclip will check the App and its installation, then repair event delivery.</p>
       <p className="text-sm text-muted-foreground">Your agent, repository choices, review settings, and task history stay attached to this connection. You don’t need to create another GitHub App.</p>
     </div>}
     {rotateWebhookSecret && <section aria-label="Rotate webhook secret" className="space-y-3">
@@ -133,7 +134,7 @@ export function GitHubAppRecovery({ endpoint, reconnect, credentialFields, requi
         finally { setPending(false); }
       }}>Check saved secret status</Button>}
       {rotationSecret && !rotationUncertain && <div className="space-y-2">
-        <Label htmlFor="github-rotation-secret">New webhook secret</Label>
+        <Label htmlFor="github-rotation-secret">{translateInstant("New webhook secret", { defaultValue: "New webhook secret" })}</Label>
         <Input id="github-rotation-secret" type="password" autoComplete="off" disabled={pending} readOnly value={rotationSecret} />
         {!pending && <CopyText text={rotationSecret} ariaLabel="Copy webhook secret" className="text-sm underline">Copy webhook secret</CopyText>}
       </div>}
@@ -149,7 +150,7 @@ export function GitHubAppRecovery({ endpoint, reconnect, credentialFields, requi
     {replace && <div className="space-y-6">
       <div className="space-y-2 text-sm">
         <h2 className="text-base font-semibold">{reconnect ? "Replace credentials for the same App" : "Connect your existing GitHub App"}</h2>
-        <p><a href={gitHubAppSettingsUrl(endpoint)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline">Open GitHub App settings<ExternalLink className="size-3.5" /></a> and choose <strong>{appName}</strong>.</p>
+        <p><a href={gitHubAppSettingsUrl(endpoint)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline">Open GitHub App settings<ExternalLink className="size-3.5" /></a> {translateInstant("and choose", { defaultValue: "and choose" })} <strong>{appName}</strong>.</p>
         <p className="text-muted-foreground">If it’s owned by an organization, open that organization’s Settings → Developer settings → GitHub Apps → Edit. You’ll need permission to manage the App.</p>
         {credentialFields && <p className="text-muted-foreground">Enter the requested credentials below. Other saved credentials stay in place.</p>}
       </div>
@@ -160,7 +161,7 @@ export function GitHubAppRecovery({ endpoint, reconnect, credentialFields, requi
         {appIdInvalid && <p role="alert" className="text-sm text-destructive">Use the numeric App ID, not the Client ID.</p>}
       </div>}
       {needsPrivateKey && <div className="space-y-2">
-        <CredentialLabel id="github-private-key" label="Private key" help="Upload the .pem file downloaded from this GitHub App, or paste its entire contents, including the BEGIN and END lines." />
+        <CredentialLabel id="github-private-key" label={translateInstant("companySettings.privateKey", { defaultValue: "Private key" })} help="Upload the .pem file downloaded from this GitHub App, or paste its entire contents, including the BEGIN and END lines." />
         <ol id="github-private-key-help" className="list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
           <li>In the same App’s settings, open <strong>Credentials → Key pairs → New key</strong>. On the older settings page, use <strong>Private keys → Generate a private key</strong>.</li>
           <li>Upload the downloaded <strong>.pem</strong> file below, or paste its entire contents.</li>
@@ -185,19 +186,19 @@ export function GitHubAppRecovery({ endpoint, reconnect, credentialFields, requi
         <a className="inline-flex items-center gap-1 text-sm underline" href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps" target="_blank" rel="noreferrer">GitHub’s private key instructions<ExternalLink className="size-3.5" /></a>
       </div>}
       {needsWebhookSecret && <div className="space-y-2">
-        <CredentialLabel id="github-webhook-secret" label="Webhook secret" help="The secret configured for this App’s webhook. It must match GitHub exactly." />
+        <CredentialLabel id="github-webhook-secret" label={translateInstant("routineDetail.webhookSecret", { defaultValue: "Webhook secret" })} help="The secret configured for this App’s webhook. It must match GitHub exactly." />
         <p className="text-sm text-muted-foreground">Use the secret saved when you configured this App’s webhook. If you no longer have it, change the webhook secret in GitHub App settings and enter the same value here.</p>
         <Input id="github-webhook-secret" type="password" autoComplete="off" disabled={pending} value={credentials.webhookSecret} onChange={event => setCredentials({ ...credentials, webhookSecret: event.target.value })} />
       </div>}
       {credentialFields?.includes("clientSecret") && <div className="space-y-2">
-        <CredentialLabel id="github-client-secret" label="Client secret" help="The client secret for this GitHub App’s user authentication. Leave the saved private key in place." />
+        <CredentialLabel id="github-client-secret" label={translateInstant("connectionUi.setup.oauth.clientSecret", { defaultValue: "Client secret" })} help="The client secret for this GitHub App’s user authentication. Leave the saved private key in place." />
         <Input id="github-client-secret" type="password" autoComplete="off" disabled={pending} value={credentials.clientSecret ?? ""} onChange={event => setCredentials({ ...credentials, clientSecret: event.target.value })} />
       </div>}
     </div>}
     <SetupWizardFooter onSaveExit={onExit} disabled={pending}>
       <Button aria-label={actionLabel} disabled={pending || incomplete || rotationUncertain || (rotateWebhookSecret && !rotationSecret && !rotationAlreadyCommitted)} onClick={() => void connect()}>
         {pending && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-        <span className="sm:hidden" aria-hidden="true">{pending ? "Checking…" : reconnect ? "Reconnect" : "Connect"}</span>
+        <span className="sm:hidden" aria-hidden="true">{pending ? translateInstant("Checking…", { defaultValue: "Checking…" }) : reconnect ? translateInstant("Reconnect", { defaultValue: "Reconnect" }) : translateInstant("Connect", { defaultValue: "Connect" })}</span>
         <span className="hidden sm:inline" aria-hidden="true">{actionLabel}</span>
       </Button>
     </SetupWizardFooter>

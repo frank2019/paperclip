@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { Check, ChevronDown, Copy, ExternalLink } from "lucide-react";
 import type { ChatEndpoint } from "@/api/chatEndpoints";
@@ -71,7 +72,7 @@ export function MicrosoftTeamsSettingsSection({
             ) : (
               <Copy className="size-4" />
             )}
-            {mentionCopied ? "Copied" : "Copy mention"}
+            {mentionCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("Copy mention", { defaultValue: "Copy mention" })}
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -148,7 +149,7 @@ export function MicrosoftTeamsInviteDialog({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button>Invite people</Button>
+        <Button>{translateInstant("Invite people", { defaultValue: "Invite people" })}</Button>
       </DialogTrigger>
       <DialogContent className={ANALYTICS_MASK_CLASS}>
         <DialogHeader>
@@ -185,7 +186,7 @@ export function MicrosoftTeamsInviteDialog({
             </li>
           </ol>
           <p className="text-muted-foreground">
-            The confirmation link is personal and expires after 15 minutes.
+            {translateInstant("The confirmation link is personal and expires after 15 minutes.", { defaultValue: "The confirmation link is personal and expires after 15 minutes." })}
           </p>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Button
@@ -206,7 +207,7 @@ export function MicrosoftTeamsInviteDialog({
               ) : (
                 <Copy className="size-4" />
               )}
-              {commandCopied ? "Copied" : "Copy command"}
+              {commandCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : "Copy command"}
             </Button>
             <Button
               onClick={() => {
@@ -214,7 +215,7 @@ export function MicrosoftTeamsInviteDialog({
                   () => setInviteCopied(true),
                   () =>
                     pushToast({
-                      title: "Couldn't copy invitation",
+                      title: translateInstant("Couldn't copy invitation", { defaultValue: "Couldn't copy invitation" }),
                       tone: "error",
                     }),
                 );
@@ -225,7 +226,7 @@ export function MicrosoftTeamsInviteDialog({
               ) : (
                 <Copy className="size-4" />
               )}
-              {inviteCopied ? "Invitation copied" : "Copy invitation"}
+              {inviteCopied ? "Invitation copied" : translateInstant("Copy invitation", { defaultValue: "Copy invitation" })}
             </Button>
           </div>
         </div>

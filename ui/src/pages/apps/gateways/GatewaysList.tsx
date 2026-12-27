@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { ToolbarSearch } from "@/components/ToolbarSearch";
 import { uiRefresh } from "@/lib/ui-refresh";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
@@ -40,14 +41,15 @@ export function GatewaysList() {
   const { setBreadcrumbs } = useBreadcrumbs();
   const [search, setSearch] = useState("");
   const [creating, setCreating] = useState(false);
+  const locale = getLocaleRevision();
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Plugins", href: "/apps" },
-      { label: "Gateways" },
+      { label: translateInstant("Plugins", { defaultValue: "Plugins" }), href: "/apps" },
+      { label: translateInstant("apps.gateways.breadcrumb.gateways", { defaultValue: "Gateways" }) },
     ]);
     return () => setBreadcrumbs([]);
-  }, [setBreadcrumbs]);
+  }, [locale, setBreadcrumbs]);
 
   const gatewaysQuery = useQuery({
     queryKey: gatewaysQueryKey(selectedCompanyId ?? "__none__"),
@@ -99,25 +101,31 @@ export function GatewaysList() {
       }),
     onSuccess: async (gateway) => {
       pushToast({
-        title: gateway.status === "active" ? "Gateway on" : "Gateway off",
+        title: gateway.status === "active" ? translateInstant("apps.gateways.detail.toast.gatewayOnTitle", { defaultValue: "Gateway on" }) : translateInstant("apps.gateways.detail.toast.gatewayOffTitle", { defaultValue: "Gateway off" }),
         body:
           gateway.status === "active"
-            ? `${gateway.name} is exposing its tools again.`
-            : `${gateway.name} is off — every client goes silent.`,
+            ? translateInstant("apps.gateways.list.toast.gatewayOnBody", {
+                name: gateway.name,
+                defaultValue: "{{name}} is exposing its tools again.",
+              })
+            : translateInstant("apps.gateways.list.toast.gatewayOffBody", {
+                name: gateway.name,
+                defaultValue: "{{name}} is off — every client goes silent.",
+              }),
         tone: "success",
       });
       await queryClient.invalidateQueries({ queryKey: gatewaysQueryKey(selectedCompanyId!) });
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't update the gateway",
+        title: translateInstant("apps.gateways.detail.toast.updateFailedTitle", { defaultValue: "Couldn't update the gateway" }),
         body: describeError(error).body,
         tone: "error",
       }),
   });
 
   if (!selectedCompanyId) {
-    return <div className="p-6 text-sm text-muted-foreground">Select an organization to manage gateways.</div>;
+    return <div className="p-6 text-sm text-muted-foreground">{translateInstant("Select an organization to manage gateways.", { defaultValue: "Select an organization to manage gateways." })}</div>;
   }
 
   const gateways = gatewaysQuery.data?.gateways ?? [];
@@ -136,10 +144,12 @@ export function GatewaysList() {
   return (
     <div className="max-w-5xl space-y-5">
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight">Apps</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{translateInstant("apps.common.apps", { defaultValue: "Apps" })}</h1>
         <p className="text-sm text-muted-foreground">
-          A gateway is one safe MCP endpoint that exposes only the apps you assign. Hand it to a client
-          like Cursor or Claude Desktop.
+          {translateInstant("apps.gateways.list.description", {
+            defaultValue:
+              "A gateway is one safe MCP endpoint that exposes only the apps you assign. Hand it to a client like Cursor or Claude Desktop.",
+          })}
         </p>
       </header>
 
@@ -151,7 +161,7 @@ export function GatewaysList() {
       ) : gatewaysView.kind === "error" ? (
         <QueryErrorState
           error={gatewaysQuery.error}
-          action="load gateways"
+          action="actions.loadGateways"
           onRetry={gatewaysView.retry}
           retrying={gatewaysView.isFetching}
         />
@@ -159,24 +169,24 @@ export function GatewaysList() {
         <EmptyGateways onCreate={() => setCreating(true)} />
       ) : (
         <div className="space-y-4 pt-1">
-          <div data-canonical-toolbar="gateways" role="toolbar" aria-label="Gateway controls" className="flex flex-wrap items-center justify-between gap-3">
+          <div data-canonical-toolbar="gateways" role="toolbar" aria-label={translateInstant("apps.gateways.list.controlsAria", { defaultValue: "Gateway controls" })} className="flex flex-wrap items-center justify-between gap-3">
             {uiRefresh ? (
-              <ToolbarSearch query={search} onQueryChange={setSearch} label="Search gateways" placeholder="Search by name, app, or owner" />
+              <ToolbarSearch query={search} onQueryChange={setSearch} label={translateInstant("apps.gateways.list.searchAriaLabel", { defaultValue: "Search gateways" })} placeholder={translateInstant("apps.gateways.list.searchPlaceholder", { defaultValue: "Search by name, app, or owner" })} />
             ) : (
               <div className="relative w-full max-w-sm">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search by name, app, or owner"
+                  placeholder={translateInstant("apps.gateways.list.searchPlaceholder", { defaultValue: "Search by name, app, or owner" })}
                   className="pl-9"
-                  aria-label="Search gateways"
+                  aria-label={translateInstant("apps.gateways.list.searchAriaLabel", { defaultValue: "Search gateways" })}
                 />
               </div>
             )}
             <Button data-toolbar-primary className="ml-auto" onClick={() => setCreating(true)}>
               <Plus className="mr-1.5 h-4 w-4" />
-              New gateway
+              {translateInstant("apps.gateways.list.empty.cta", { defaultValue: "New gateway" })}
             </Button>
           </div>
 
@@ -192,9 +202,17 @@ export function GatewaysList() {
                 gateway,
                 profile,
                 scope: formatScope(gateway, projectNames, agentNames),
-                appsLabel: `${apps.length} ${apps.length === 1 ? "app" : "apps"}${
-                  profile ? ` · ${allowedToolsLabel(profile)}` : ""
-                }`,
+                appsLabel: `${
+                  apps.length === 1
+                    ? translateInstant("apps.gateways.list.appsSummaryOne", {
+                        count: apps.length,
+                        defaultValue: "{{count}} app",
+                      })
+                    : translateInstant("apps.gateways.list.appsSummaryLabel", {
+                        count: apps.length,
+                        defaultValue: "{{count}} apps",
+                      })
+                }${profile ? ` · ${allowedToolsLabel(profile)}` : ""}`,
                 active: activeTokenCount(gateway),
                 expiring: expiringTokenCount(gateway),
                 lastUsed: latestTokenActivity(gateway),
@@ -207,12 +225,25 @@ export function GatewaysList() {
                 disabled={toggleMutation.isPending}
                 onClick={(event) => event.stopPropagation()}
                 onCheckedChange={() => toggleMutation.mutate({ gateway })}
-                aria-label={`Turn ${gateway.name} ${isGatewayOn(gateway) ? "off" : "on"}`}
+                aria-label={
+                  isGatewayOn(gateway)
+                    ? translateInstant("apps.gateways.list.toggleAriaOff", {
+                        name: gateway.name,
+                        defaultValue: "Turn {{name}} off",
+                      })
+                    : translateInstant("apps.gateways.list.toggleAriaOn", {
+                        name: gateway.name,
+                        defaultValue: "Turn {{name}} on",
+                      })
+                }
               />
             );
             const empty = (
               <div className="px-4 py-8 text-center text-sm text-muted-foreground">
-                No gateways match “{search.trim()}”.
+                {translateInstant("apps.gateways.list.emptySearch", {
+                  query: search.trim(),
+                  defaultValue: "No gateways match “{{query}}”.",
+                })}
               </div>
             );
             return (
@@ -222,12 +253,12 @@ export function GatewaysList() {
                   <table className="w-full min-w-(--sz-40rem) text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/40 text-left text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
-                        <th className="whitespace-nowrap px-4 py-2.5">Gateway</th>
-                        <th className="whitespace-nowrap px-4 py-2.5">Scope</th>
-                        <th className="whitespace-nowrap px-4 py-2.5">Apps</th>
-                        <th className="whitespace-nowrap px-4 py-2.5">Tokens</th>
-                        <th className="whitespace-nowrap px-4 py-2.5">Last used</th>
-                        <th className="whitespace-nowrap px-4 py-2.5 text-right">On</th>
+                        <th className="whitespace-nowrap px-4 py-2.5">{translateInstant("apps.gateways.list.table.gateway", { defaultValue: "Gateway" })}</th>
+                        <th className="whitespace-nowrap px-4 py-2.5">{translateInstant("Scope", { defaultValue: "Scope" })}</th>
+                        <th className="whitespace-nowrap px-4 py-2.5">{translateInstant("apps.common.apps", { defaultValue: "Apps" })}</th>
+                        <th className="whitespace-nowrap px-4 py-2.5">{translateInstant("Tokens", { defaultValue: "Tokens" })}</th>
+                        <th className="whitespace-nowrap px-4 py-2.5">{translateInstant("apps.common.lastUsed", { defaultValue: "Last used" })}</th>
+                        <th className="whitespace-nowrap px-4 py-2.5 text-right">{translateInstant("On", { defaultValue: "On" })}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -244,7 +275,16 @@ export function GatewaysList() {
                           <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">{scope}</td>
                           <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">{appsLabel}</td>
                           <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
-                            {active} active{expiring > 0 ? ` · ${expiring} expiring` : ""}
+                            {expiring > 0
+                              ? translateInstant("apps.gateways.list.tokensSummaryWithExpiring", {
+                                  active,
+                                  expiring,
+                                  defaultValue: "{{active}} active · {{expiring}} expiring",
+                                })
+                              : translateInstant("apps.gateways.list.tokensSummary", {
+                                  active,
+                                  defaultValue: "{{active}} active",
+                                })}
                           </td>
                           <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
                             {lastUsed ? <RelativeTime value={lastUsed} /> : "—"}
@@ -279,14 +319,25 @@ export function GatewaysList() {
                         <div className="shrink-0">{toggle(gateway)}</div>
                       </div>
                       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-                        <MobileField label="Scope" value={scope} />
-                        <MobileField label="Apps" value={appsLabel} />
+                        <MobileField label={translateInstant("Scope", { defaultValue: "Scope" })} value={scope} />
+                        <MobileField label={translateInstant("apps.common.apps", { defaultValue: "Apps" })} value={appsLabel} />
                         <MobileField
-                          label="Tokens"
-                          value={`${active} active${expiring > 0 ? ` · ${expiring} expiring` : ""}`}
+                          label={translateInstant("Tokens", { defaultValue: "Tokens" })}
+                          value={
+                            expiring > 0
+                              ? translateInstant("apps.gateways.list.tokensSummaryWithExpiring", {
+                                  active,
+                                  expiring,
+                                  defaultValue: "{{active}} active · {{expiring}} expiring",
+                                })
+                              : translateInstant("apps.gateways.list.tokensSummary", {
+                                  active,
+                                  defaultValue: "{{active}} active",
+                                })
+                          }
                         />
                         <MobileField
-                          label="Last used"
+                          label={translateInstant("apps.common.lastUsed", { defaultValue: "Last used" })}
                           value={lastUsed ? <RelativeTime value={lastUsed} /> : "—"}
                         />
                       </dl>
@@ -301,10 +352,12 @@ export function GatewaysList() {
           })()}
 
           <div className="rounded-lg border border-border bg-muted/30 px-4 py-3">
-            <div className="text-sm font-semibold text-foreground">Why a gateway?</div>
+            <div className="text-sm font-semibold text-foreground">{translateInstant("apps.gateways.list.whyTitle", { defaultValue: "Why a gateway?" })}</div>
             <p className="mt-1 text-sm text-muted-foreground">
-              You pick which apps go through it, who can use it, and how. Revoke the token, the whole
-              gateway goes silent — no app-by-app cleanup.
+              {translateInstant("apps.gateways.list.whyBody", {
+                defaultValue:
+                  "You pick which apps go through it, who can use it, and how. Revoke the token, the whole gateway goes silent — no app-by-app cleanup.",
+              })}
             </p>
           </div>
         </div>
@@ -333,14 +386,16 @@ function MobileField({ label, value }: { label: string; value: ReactNode }) {
 function EmptyGateways({ onCreate }: { onCreate: () => void }) {
   return (
     <div className="rounded-2xl border border-dashed border-border p-12 text-center">
-      <h2 className="text-lg font-semibold text-foreground">No gateways yet</h2>
+      <h2 className="text-lg font-semibold text-foreground">{translateInstant("apps.gateways.list.empty.title", { defaultValue: "No gateways yet" })}</h2>
       <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
-        Group your connected apps into one safe endpoint you can hand to a client, then revoke it in one
-        move.
+        {translateInstant("apps.gateways.list.empty.body", {
+          defaultValue:
+            "Group your connected apps into one safe endpoint you can hand to a client, then revoke it in one move.",
+        })}
       </p>
       <Button className="mt-5" onClick={onCreate}>
         <Plus className="mr-1.5 h-4 w-4" />
-        New gateway
+        {translateInstant("apps.gateways.list.empty.cta", { defaultValue: "New gateway" })}
       </Button>
     </div>
   );

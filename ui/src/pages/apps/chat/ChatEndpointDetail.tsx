@@ -1,3 +1,6 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
+import { Identity } from "@/components/Identity";
 import { SpekoPhoneLine } from "@/components/voice/SpekoPhoneLine";
 import { SpekoIncomingCalls } from "@/components/voice/SpekoIncomingCalls";
 import { PhotonPendingSenders } from "./PhotonPendingSenders";
@@ -305,14 +308,14 @@ export function ChatEndpointDetail() {
     const tabLabel = activeTab[0].toUpperCase() + activeTab.slice(1);
     const label = `${endpointName} ${tabLabel}`;
     setBreadcrumbs([
-      { label: "Plugins", href: "/apps" },
+      { label: translateInstant("Plugins", { defaultValue: "Plugins" }), href: "/apps" },
       { label: pluginName, href: appPluginHref(appGalleryPluginKey(slug)) },
       ...(reviewId
-        ? [{ label, href: `/apps/chat/${endpoint.id}/reviews` }, { label: "Review" }]
+        ? [{ label, href: `/apps/chat/${endpoint.id}/reviews` }, { label: translateInstant("Review", { defaultValue: "Review" }) }]
         : [{ label }]),
     ]);
     return () => setBreadcrumbs([]);
-  }, [activeTab, endpoint, endpointName, reviewId, setBreadcrumbs]);
+  }, [activeTab, endpoint, endpointName, reviewId, setBreadcrumbs, getLocaleRevision()]);
 
   if (!activeTab)
     return <Navigate replace to={`/apps/chat/${endpointId}/settings`} />;
@@ -320,8 +323,7 @@ export function ChatEndpointDetail() {
     return (
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <Loader2 className="h-4 w-4 animate-spin" />
-        Loading connection…
-      </div>
+        {translateInstant("Loading connection…")}</div>
     );
   if (endpointView.kind === "error" || !endpoint)
     return (
@@ -356,7 +358,7 @@ export function ChatEndpointDetail() {
             {endpointName}{endpoint.provider === "speko" ? " in Speko" : endpoint.provider === "imessage-photon" ? " in iMessage" : ""}
           </h1>
           <p className={cn("mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground", ANALYTICS_MASK_CLASS)}>
-            {endpoint.provider === "github" ? <><AppLogo name="GitHub" brandKey="github" compact className="size-4! rounded-sm bg-transparent" /><Link to={`/agents/${endpoint.assignedAgentId}`} className="hover:underline">{endpoint.assignedAgentName}</Link>{endpoint.providerAccountLabel && <span>· {endpoint.providerAccountLabel}</span>}</> : endpoint.providerAccountLabel ?? (endpoint.provider === "agentmail" ? endpoint.botExternalId ?? "Email connection" : "Chat connection")}
+            {endpoint.provider === "github" ? <><AppLogo name="GitHub" brandKey="github" compact className="size-4! rounded-sm bg-transparent" /><Link to={`/agents/${endpoint.assignedAgentId}`} className="hover:underline">{endpoint.assignedAgentName}</Link>{endpoint.providerAccountLabel && <span>· {endpoint.providerAccountLabel}</span>}</> : endpoint.providerAccountLabel ?? (endpoint.provider === "agentmail" ? endpoint.botExternalId ?? "Email connection" : translateInstant("Chat connection"))}
           </p>
           {endpoint.provider === "github" && <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             <GitHubBotMention endpoint={endpoint} />
@@ -365,10 +367,10 @@ export function ChatEndpointDetail() {
           {endpoint.provider === "imessage-photon" && endpoint.botExternalId && endpoint.photonAllocation !== "shared" && (
             <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
               <span>{endpoint.botExternalId}</span>
-              <Button variant="ghost" size="sm" aria-label="Copy dedicated number" onClick={async () => {
+              <Button variant="ghost" size="sm" aria-label={translateInstant("Copy dedicated number")} onClick={async () => {
                 try { await copyTextToClipboard(endpoint.botExternalId!); setCopyStatus("Number copied"); }
                 catch { setCopyStatus("Could not copy the number. Select and copy it manually."); }
-              }}><Copy className="size-4" />Copy number</Button>
+              }}><Copy className="size-4" />{translateInstant("Copy number")}</Button>
               <span role="status" className="text-muted-foreground">{copyStatus}</span>
             </div>
           )}
@@ -382,7 +384,7 @@ export function ChatEndpointDetail() {
         <div className="flex flex-wrap items-center gap-2">
           {endpoint.provider === "speko" && <a href="https://platform.speko.ai/agents" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-primary underline">Open Speko<ExternalLink className="size-3.5" aria-hidden="true" /></a>}
           {endpoint.provider === "imessage-photon" && <a href="https://app.photon.codes/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-primary underline">Open Photon<ExternalLink className="size-3.5" aria-hidden="true" /></a>}
-          {endpoint.provider === "slack" && !setupIncomplete && <Button asChild variant="outline"><a href={slackConversationUrl(endpoint, identitySettled ? userId : null)} target="_blank" rel="noopener noreferrer">Open Slack <ExternalLink className="size-4" /></a></Button>}
+          {endpoint.provider === "slack" && !setupIncomplete && <Button asChild variant="outline"><a href={slackConversationUrl(endpoint, identitySettled ? userId : null)} target="_blank" rel="noopener noreferrer">{translateInstant("Open Slack", { defaultValue: "Open Slack" })} <ExternalLink className="size-4" /></a></Button>}
           {endpoint.provider === "telegram" && !setupIncomplete && endpoint.botUsername && (
             <Button asChild variant="outline">
               <a href={telegramBotLink(endpoint.botUsername)} target="_blank" rel="noopener noreferrer">
@@ -411,8 +413,7 @@ export function ChatEndpointDetail() {
                 )
               }
             >
-              Continue setup
-            </Button>
+              {translateInstant("Continue setup")}</Button>
           ) : null}
           {endpoint.status !== "active" && <StatusBadge status={endpoint.status} className={endpoint.provider === "speko" ? "text-foreground" : undefined} />}
         </div>
@@ -498,6 +499,7 @@ function EndpointExecutionDefaults({ endpoint }: { endpoint: ChatEndpoint }) {
 }
 
 function EmailAccess({ endpoint }: { endpoint: ChatEndpoint }) {
+  useTranslation();
   const connection = useQuery({
     queryKey: queryKeys.tools.connection(endpoint.connectionId ?? ""),
     queryFn: () => toolsApi.getConnection(endpoint.connectionId!),
@@ -509,7 +511,7 @@ function EmailAccess({ endpoint }: { endpoint: ChatEndpoint }) {
   });
   const agentsView = useQueryView(agents);
   const connectionView = useQueryView(connection);
-  if (!endpoint.connectionId) return <p role="alert" className="text-sm text-destructive">Connection access could not be loaded.</p>;
+  if (!endpoint.connectionId) return <p role="alert" className="text-sm text-destructive">{translateInstant("Connection access could not be loaded.", { defaultValue: "Connection access could not be loaded." })}</p>;
   if (agentsView.kind === "error" || connectionView.kind === "error") return (
     <QueryErrorState
       error={agentsView.kind === "error" ? agents.error : connection.error}
@@ -519,13 +521,13 @@ function EmailAccess({ endpoint }: { endpoint: ChatEndpoint }) {
     />
   );
   if (agents.isPending || connection.isPending || agentsView.kind === "reconnecting" || connectionView.kind === "reconnecting") {
-    return <p role="status" className="text-sm text-muted-foreground">Loading access…</p>;
+    return <p role="status" className="text-sm text-muted-foreground">{translateInstant("Loading access…", { defaultValue: "Loading access…" })}</p>;
   }
   const sourceId = connection.data?.config?.credentialConnectionId;
   const credentialId = typeof sourceId === "string" ? sourceId : endpoint.connectionId;
   return <section className="max-w-3xl space-y-4">
-    <h2 className="text-lg font-semibold">Access</h2>
-    {credentialId !== endpoint.connectionId && <p className="text-sm text-muted-foreground">These settings apply to the saved AgentMail account and all inboxes using it.</p>}
+    <h2 className="text-lg font-semibold">{translateInstant("Access", { defaultValue: "Access" })}</h2>
+    {credentialId !== endpoint.connectionId && <p className="text-sm text-muted-foreground">{translateInstant("These settings apply to the saved AgentMail account and all inboxes using it.", { defaultValue: "These settings apply to the saved AgentMail account and all inboxes using it." })}</p>}
     <EmailConnectionAccess key={credentialId} companyId={endpoint.companyId} connectionId={credentialId} agents={agents.data ?? []} />
   </section>;
 }
@@ -539,6 +541,7 @@ function Settings({
   endpoint: Awaited<ReturnType<typeof chatEndpointsApi.get>>;
   avatarUrl?: string;
 }) {
+  useTranslation();
   const queryClient = useQueryClient();
   const { pushToast } = useToast();
   const resourcesQuery = useQuery({
@@ -562,7 +565,7 @@ function Settings({
       ),
     onError: (error) =>
       pushToast({
-        title: "Couldn't update destination",
+        title: translateInstant("Couldn't update destination", { defaultValue: "Couldn't update destination" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -576,7 +579,7 @@ function Settings({
       ),
     onError: (error) =>
       pushToast({
-        title: "Couldn't update settings",
+        title: translateInstant("Couldn't update settings", { defaultValue: "Couldn't update settings" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -614,8 +617,8 @@ function Settings({
             {endpoint.provider === "telegram"
               ? "Loading chats and groups…"
               : endpoint.provider === "microsoft-teams"
-                ? "Loading channels…"
-                : "Loading destinations…"}
+                ? translateInstant("Loading channels…", { defaultValue: "Loading channels…" })
+                : translateInstant("Loading destinations…", { defaultValue: "Loading destinations…" })}
           </p>
         ) : destinationResources.length === 0 && endpoint.provider !== "slack" ? (
           <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
@@ -627,7 +630,7 @@ function Settings({
                   ? endpoint.photonAllocation === "shared"
                     ? "Direct messages are enabled automatically. Groups require a dedicated Photon line."
                     : `Add ${endpoint.botExternalId ?? "this number"} to an Apple Messages group and send a message to discover it here.`
-                  : "No destinations yet."}
+                  : translateInstant("No destinations yet.", { defaultValue: "No destinations yet." })}
           </p>
         ) : (
           <div className={endpoint.provider === "slack" ? "space-y-1" : "divide-y divide-border border-y border-border"}>
@@ -643,7 +646,7 @@ function Settings({
                       ? resource.detail
                       : "Unavailable at the provider"}
                   </p>}
-                  {resource.participants?.length ? <p className="mt-1 break-words text-xs text-muted-foreground">Participants: {resource.participants.join(", ")}</p> : null}
+                  {resource.participants?.length ? <p className="mt-1 break-words text-xs text-muted-foreground">{translateInstant("Participants:")}{" "}{resource.participants.join(", ")}</p> : null}
                 </div>
                 <ToggleSwitch
                   aria-label={`Enable ${resource.label}`}
@@ -674,8 +677,7 @@ function Settings({
             ))}
             {endpoint.provider === "slack" && (
               <p className="py-3 text-sm text-muted-foreground">
-                Invite {endpoint.assignedAgentName} to a channel to add it
-              </p>
+                {translateInstant("entityType.invite")}{" "}{endpoint.assignedAgentName} {translateInstant("to a channel to add it")}</p>
             )}
           </div>
         )}
@@ -683,7 +685,7 @@ function Settings({
       {endpoint.provider !== "github" && (
         <div className="space-y-3">
           <SettingToggle
-            label="Allow direct messages"
+            label={translateInstant("Allow direct messages")}
             detail={
               endpoint.provider === "discord"
                 ? "People must also enable Direct Messages in their shared Discord server’s Privacy Settings."
@@ -697,8 +699,8 @@ function Settings({
           />
           {endpoint.provider === "slack" && (
             <SettingToggle
-              label="Require at-mention in channels"
-              detail="In channels, require an @mention to start a conversation with this bot. Replies in existing threads and direct messages do not require an @mention. Direct messages must be allowed above."
+              label={translateInstant("apps.chatEndpoint.requireAtMentionInChannels", { defaultValue: "Require at-mention in channels" })}
+              detail={translateInstant("apps.chatEndpoint.requireAtMentionInChannelsDetail", { defaultValue: "In channels, require an @mention to start a conversation with this bot. Replies in existing threads and direct messages do not require an @mention. Direct messages must be allowed above." })}
               checked={endpoint.requireAtMention ?? false}
               pending={updateEndpoint.isPending}
               onChange={(requireAtMention) =>
@@ -708,7 +710,7 @@ function Settings({
           )}
           {endpoint.provider === "microsoft-teams" && (
             <SettingToggle
-              label="Allow group chats"
+              label={translateInstant("Allow group chats")}
               detail="The bot may participate in group chats where it is installed."
               checked={endpoint.allowGroupChats ?? false}
               pending={updateEndpoint.isPending}
@@ -748,7 +750,7 @@ function Settings({
           avatarUrl={avatarUrl}
         />
       )}
-      {endpoint.provider === "slack" && <SlackSetupAdvanced label="Slack tools"><SlackToolsSettings companyId={endpoint.companyId} endpointId={endpointId} /></SlackSetupAdvanced>}
+      {endpoint.provider === "slack" && <SlackSetupAdvanced label={translateInstant("Slack tools", { defaultValue: "Slack tools" })}><SlackToolsSettings companyId={endpoint.companyId} endpointId={endpointId} /></SlackSetupAdvanced>}
       {endpoint.provider === "microsoft-teams" && <MicrosoftTeamsToolsSettings companyId={endpoint.companyId} endpointId={endpointId} />}
     </section>
   );
@@ -792,6 +794,7 @@ function Access({
   allowUnlinked: boolean;
   endpoint: ChatEndpoint;
 }) {
+  useTranslation();
   const queryClient = useQueryClient();
   const { pushToast } = useToast();
   const [confirmationUrl, setConfirmationUrl] = useState<string | null>(null);
@@ -813,7 +816,7 @@ function Access({
         queryKeys.chatEndpoints.detail(endpointId),
         next,
       ),
-    onError: (error) => pushToast({ title: "Couldn’t update access", body: describeError(error).body, tone: "error" }),
+    onError: (error) => pushToast({ title: translateInstant("Couldn’t update access", { defaultValue: "Couldn’t update access" }), body: describeError(error).body, tone: "error" }),
   });
   const createIntent = useMutation({
     mutationFn: (principalId: string) =>
@@ -826,7 +829,7 @@ function Access({
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't create identity link",
+        title: translateInstant("Couldn't create identity link", { defaultValue: "Couldn't create identity link" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -835,13 +838,13 @@ function Access({
     mutationFn: (principalId: string) =>
       chatEndpointsApi.revokeLink(endpointId, principalId),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.chatEndpoints.principals(endpointId) }),
-    onError: (error) => pushToast({ title: "Couldn't disconnect account", body: describeError(error).body, tone: "error" }),
+    onError: (error) => pushToast({ title: translateInstant("Couldn't disconnect account", { defaultValue: "Couldn't disconnect account" }), body: describeError(error).body, tone: "error" }),
   });
   const links = linksQuery.data ?? [];
   return (
     <section className="max-w-3xl space-y-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">People</h2>
+        <h2 className="text-lg font-semibold">{translateInstant("People", { defaultValue: "People" })}</h2>
         {endpoint.provider === "telegram" && (
           <TelegramInviteDialog
             assignedAgentName={endpoint.assignedAgentName}
@@ -855,7 +858,7 @@ function Access({
         )}
         {endpoint.provider === "imessage-photon" && (
           <Dialog>
-            <DialogTrigger asChild><Button>Invite people</Button></DialogTrigger>
+            <DialogTrigger asChild><Button>{translateInstant("Invite people", { defaultValue: "Invite people" })}</Button></DialogTrigger>
             <DialogContent className={ANALYTICS_MASK_CLASS}>
               <DialogHeader>
                 <DialogTitle>Invite people to text {endpoint.assignedAgentName}</DialogTitle>
@@ -889,12 +892,12 @@ function Access({
                         : `Text ${endpoint.assignedAgentName} on iMessage at ${endpoint.botExternalId ?? "our Photon number"}. Send a fresh message, then open the personal Paperclip confirmation link I share to confirm your account.`;
                       void copyTextToClipboard(instructions).then(
                         () => setInviteCopied(true),
-                        () => pushToast({ title: "Couldn't copy invitation", tone: "error" }),
+                        () => pushToast({ title: translateInstant("Couldn't copy invitation", { defaultValue: "Couldn't copy invitation" }), tone: "error" }),
                       );
                     }}
                   >
                     {inviteCopied ? <Check className="size-4" /> : <Copy className="size-4" />}
-                    {inviteCopied ? "Invitation copied" : "Copy invitation"}
+                    {inviteCopied ? "Invitation copied" : translateInstant("Copy invitation", { defaultValue: "Copy invitation" })}
                   </Button>
                 </div>
               </div>
@@ -902,37 +905,37 @@ function Access({
           </Dialog>
         )}
         {endpoint.provider === "slack" && <Dialog>
-          <DialogTrigger asChild><Button>Invite people</Button></DialogTrigger>
+          <DialogTrigger asChild><Button>{translateInstant("Invite people")}</Button></DialogTrigger>
           <DialogContent className={ANALYTICS_MASK_CLASS}>
             <DialogHeader>
-              <DialogTitle>Invite people to talk to {endpoint.assignedAgentName}</DialogTitle>
-              <DialogDescription>Share these instructions with someone in your Slack workspace.</DialogDescription>
+              <DialogTitle>{translateInstant("Invite people to talk to")}{" "}{endpoint.assignedAgentName}</DialogTitle>
+              <DialogDescription>{translateInstant("Share these instructions with someone in your Slack workspace.")}</DialogDescription>
             </DialogHeader>
             <div className="space-y-4 text-sm">
               <ol className="list-decimal space-y-3 pl-5">
-                <li>Send <code className="font-mono">{joinCommand}</code> in Slack.</li>
-                <li>Open the bot’s private link and sign in to Paperclip to confirm your Slack account.</li>
-                <li>If you’re new to this organization, request access and wait for an admin to approve.</li>
+                <li>{translateInstant("Send")}{" "}<code className="font-mono">{joinCommand}</code>{" "}{translateInstant("in Slack.")}</li>
+                <li>{translateInstant("Open the bot’s private link and sign in to Paperclip to confirm your Slack account.")}</li>
+                <li>{translateInstant("If you’re new to this organization, request access and wait for an admin to approve.")}</li>
               </ol>
-              <p className="text-muted-foreground">The confirmation link is personal and expires after 15 minutes.</p>
+              <p className="text-muted-foreground">{translateInstant("The confirmation link is personal and expires after 15 minutes.")}</p>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Button variant="ghost" onClick={() => {
-                  void copyTextToClipboard(joinCommand).then(() => setJoinCommandCopied(true), () => pushToast({ title: "Couldn't copy the command", tone: "error" }));
-                }}>{joinCommandCopied ? <Check className="size-4" /> : <Copy className="size-4" />}{joinCommandCopied ? "Copied" : "Copy command"}</Button>
+                  void copyTextToClipboard(joinCommand).then(() => setJoinCommandCopied(true), () => pushToast({ title: translateInstant("Couldn't copy the command"), tone: "error" }));
+                }}>{joinCommandCopied ? <Check className="size-4" /> : <Copy className="size-4" />}{joinCommandCopied ? translateInstant("Copied") : "Copy command"}</Button>
                 <Button onClick={() => {
                   const workspace = endpoint.providerAccountId ? `https://app.slack.com/client/${encodeURIComponent(endpoint.providerAccountId)}` : "https://app.slack.com/";
-                  void copyTextToClipboard(`Talk to ${endpoint.assignedAgentName} in Slack: ${workspace}\nSend ${joinCommand}, then open the bot’s private link and sign in to Paperclip to confirm your account. If you’re new to the organization, request access for an admin to approve.`).then(() => setInviteCopied(true), () => pushToast({ title: "Couldn't copy invitation", tone: "error" }));
-                }}>{inviteCopied ? <Check className="size-4" /> : <Copy className="size-4" />}{inviteCopied ? "Invitation copied" : "Copy invitation"}</Button>
+                  void copyTextToClipboard(`Talk to ${endpoint.assignedAgentName} in Slack: ${workspace}\nSend ${joinCommand}, then open the bot’s private link and sign in to Paperclip to confirm your account. If you’re new to the organization, request access for an admin to approve.`).then(() => setInviteCopied(true), () => pushToast({ title: translateInstant("Couldn't copy invitation"), tone: "error" }));
+                }}>{inviteCopied ? <Check className="size-4" /> : <Copy className="size-4" />}{inviteCopied ? "Invitation copied" : translateInstant("Copy invitation")}</Button>
               </div>
             </div>
           </DialogContent>
         </Dialog>}
       </div>
-      <p className="text-sm text-muted-foreground">People with linked accounts use their own Paperclip permissions. <Link className="underline underline-offset-4" to="/company/settings/members">Manage members</Link></p>
+      <p className="text-sm text-muted-foreground">{translateInstant("People with linked accounts use their own Paperclip permissions.")}{" "}<Link className="underline underline-offset-4" to="/company/settings/members">{translateInstant("Manage members")}</Link></p>
       {confirmationUrl && (
         <div className="space-y-2 border-y border-border py-3">
-          <p className={cn("text-sm font-medium", ANALYTICS_MASK_CLASS)}>Confirm {confirmationFor ?? "this account"}</p>
-          <p className="text-xs text-muted-foreground">Share only with this person. They must sign in and confirm their own account.</p>
+          <p className={cn("text-sm font-medium", ANALYTICS_MASK_CLASS)}>{translateInstant("Confirm")}{" "}{confirmationFor ?? translateInstant("inviteLanding.thisAccount")}</p>
+          <p className="text-xs text-muted-foreground">{translateInstant("Share only with this person. They must sign in and confirm their own account.")}</p>
           <p className={cn("break-all text-xs text-muted-foreground", ANALYTICS_NO_CAPTURE_CLASS)}>
             {confirmationUrl}
           </p>
@@ -943,12 +946,12 @@ function Access({
               void copyTextToClipboard(confirmationUrl).then(
                 () =>
                   pushToast({
-                    title: "Confirmation link copied",
+                    title: translateInstant("Confirmation link copied"),
                     tone: "success",
                   }),
                 () =>
                   pushToast({
-                    title: "Couldn't copy the link",
+                    title: translateInstant("Couldn't copy the link"),
                     body: "Select and copy it manually.",
                     tone: "error",
                   }),
@@ -956,17 +959,15 @@ function Access({
             }}
           >
             <Copy />
-            Copy link
-          </Button>
+            {translateInstant("Copy link")}</Button>
         </div>
       )}
       <div className="space-y-2">
-        {linksQuery.isPending || linksView.kind === "reconnecting" ? <p role="status" className="text-sm text-muted-foreground">Loading people…</p> : linksView.kind === "error" ? <QueryErrorState size="inline" error={linksQuery.error} action="load people" onRetry={linksView.retry} retrying={linksView.isFetching} /> : links.length === 0 ? (
+        {linksQuery.isPending || linksView.kind === "reconnecting" ? <p role="status" className="text-sm text-muted-foreground">{translateInstant("Loading people…", { defaultValue: "Loading people…" })}</p> : linksView.kind === "error" ? <QueryErrorState size="inline" error={linksQuery.error} action="load people" onRetry={linksView.retry} retrying={linksView.isFetching} /> : links.length === 0 ? (
           <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
-            No linked accounts yet. Invite someone to connect.
-          </p>
+            {translateInstant("No linked accounts yet. Invite someone to connect.")}</p>
         ) : (
-          <div role="list" aria-label="People" className="divide-y divide-border border-y border-border">
+          <div role="list" aria-label={translateInstant("People")} className="divide-y divide-border border-y border-border">
             {links.map((link) => (
               <div
                 key={link.id}
@@ -981,7 +982,7 @@ function Access({
                   <div className={cn("min-w-0", ANALYTICS_MASK_CLASS)}>
                     <p className="truncate text-sm" title={link.paperclipUserLabel ?? link.externalLabel}>{link.paperclipUserLabel ?? link.externalLabel}</p>
                     {(link.status !== "linked" || link.externalLabel !== link.paperclipUserLabel) && <p className="text-xs text-muted-foreground">
-                      {link.status === "revoked" ? "Disconnected" : link.status === "linked"
+                      {link.status === "revoked" ? translateInstant("Disconnected", { defaultValue: "Disconnected" }) : link.status === "linked"
                         ? link.externalLabel
                         : "Waiting for account confirmation"}
                     </p>}
@@ -995,8 +996,7 @@ function Access({
                     onClick={() => revoke.mutate(link.principalId)}
                   >
                     <Unlink />
-                    Disconnect
-                  </Button>
+                    {translateInstant("companySettings.customImage.disconnectTerminal")}</Button>
                 ) : (
                   <Button
                     size="sm"
@@ -1004,20 +1004,19 @@ function Access({
                     disabled={createIntent.isPending}
                     onClick={() => { setConfirmationUrl(null); setConfirmationFor(link.externalLabel); createIntent.mutate(link.principalId); }}
                   >
-                    Create confirmation link
-                  </Button>
+                    {translateInstant("Create confirmation link")}</Button>
                 )}
               </div>
             ))}
           </div>
         )}
       </div>
-      <SlackSetupAdvanced label="Guest access">
-        <SettingToggle label="Allow unlinked people"
+      <SlackSetupAdvanced label={translateInstant("Guest access")}>
+        <SettingToggle label={translateInstant("Allow unlinked people")}
           detail="People without linked accounts can start isolated tasks. They cannot approve actions, spend, or manage access. Requests are refused when isolation is unavailable."
           checked={allowUnlinked} pending={updatePolicy.isPending} onChange={value => updatePolicy.mutate(value)} />
       </SlackSetupAdvanced>
-      {endpoint.provider === "slack" && <SlackSetupAdvanced label="Personal Slack search"><SlackSearchAccess companyId={endpoint.companyId} endpointId={endpointId} /></SlackSetupAdvanced>}
+      {endpoint.provider === "slack" && <SlackSetupAdvanced label={translateInstant("Personal Slack search")}><SlackSearchAccess companyId={endpoint.companyId} endpointId={endpointId} /></SlackSetupAdvanced>}
     </section>
   );
 }
@@ -1029,6 +1028,7 @@ function Conversations({
   endpointId: string;
   provider: ChatProvider;
 }) {
+  useTranslation();
   const query = useQuery({
     queryKey: queryKeys.chatEndpoints.conversations(endpointId),
     queryFn: () => chatEndpointsApi.listConversations(endpointId),
@@ -1037,7 +1037,7 @@ function Conversations({
   const view = useQueryView(query);
   return (
     <section className="space-y-4">
-      {query.isPending || view.kind === "reconnecting" ? <p role="status" className="text-sm text-muted-foreground">Loading conversations…</p> : view.kind === "error" ? (
+      {query.isPending || view.kind === "reconnecting" ? <p role="status" className="text-sm text-muted-foreground">{translateInstant("Loading conversations…", { defaultValue: "Loading conversations…" })}</p> : view.kind === "error" ? (
         <QueryErrorState error={query.error} action="load the conversations" onRetry={view.retry} retrying={view.isFetching} />
       ) : <ChatConversationList rows={query.data ?? []} provider={provider} />}
     </section>
@@ -1051,6 +1051,7 @@ function Activity({
   endpointId: string;
   endpoint: Awaited<ReturnType<typeof chatEndpointsApi.get>>;
 }) {
+  useTranslation();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { pushToast } = useToast();
@@ -1086,7 +1087,7 @@ function Activity({
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't replay activity",
+        title: translateInstant("Couldn't replay activity", { defaultValue: "Couldn't replay activity" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -1145,7 +1146,7 @@ function Activity({
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't resolve activity",
+        title: translateInstant("Couldn't resolve activity", { defaultValue: "Couldn't resolve activity" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -1177,7 +1178,7 @@ function Activity({
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't update connection",
+        title: translateInstant("Couldn't update connection", { defaultValue: "Couldn't update connection" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -1202,8 +1203,8 @@ function Activity({
       ] as const)
     : [];
   return (
-    <section className="space-y-5" aria-label="Connection activity">
-      <h2 className="text-lg font-semibold">Connection activity</h2>
+    <section className="space-y-5">
+      <h2 className="text-lg font-semibold">{translateInstant("Connection activity")}</h2>
       {((status !== "active" && health.message) || health.error) && (
         <div
           className={`flex items-start gap-2 rounded-lg border p-3 text-sm ${status === "attention" || status === "revoked" ? "border-destructive/40 bg-destructive/5 text-destructive" : "border-border bg-muted/30 text-foreground"}`}
@@ -1215,7 +1216,7 @@ function Activity({
             {health.message && <p>{health.message}</p>}
             {health.previousHealth && (
               <p className="mt-1 text-xs opacity-80">
-                <span className="font-medium">Last reported health:</span>{" "}
+                <span className="font-medium">{translateInstant("Last reported health:")}</span>{" "}
                 {health.previousHealth}
               </p>
             )}
@@ -1230,9 +1231,9 @@ function Activity({
       )}
       <details className="group rounded-lg border border-border">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-medium chat-connection-health-summary">
-          <span>Connection health and controls</span>
+          <span>{translateInstant("Connection health and controls")}</span>
           <span className="flex items-center gap-2">
-            {endpoint.setup?.callbacksNeedUpdate && <span className="text-xs text-(--status-task-blocked)">Callback URLs need attention</span>}
+            {endpoint.setup?.callbacksNeedUpdate && <span className="text-xs text-(--status-task-blocked)">{translateInstant("Callback URLs need attention")}</span>}
             <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
           </span>
         </summary>
@@ -1241,7 +1242,7 @@ function Activity({
         <div
           className="space-y-3 text-sm"
         >
-          <p className="font-medium">Slack callback health</p>
+          <p className="font-medium">{translateInstant("Slack callback health")}</p>
           <p className="text-xs text-muted-foreground">
             {endpoint.setup?.callbacksNeedUpdate
               ? "Slack callback URLs need an update. Save the current App Manifest, then exercise Events, Interactivity, and the registered command again."
@@ -1253,14 +1254,14 @@ function Activity({
                 <p className="text-xs font-medium">{label}</p>
                 <p className="text-xs text-muted-foreground">
                   {surface.status === "current"
-                    ? "Current"
+                    ? translateInstant("Current")
                     : surface.status === "stale"
                       ? "Stale URL"
                       : "Not observed"}
                 </p>
                 {surface.observedAt && (
                   <p className="text-xs text-muted-foreground">
-                    Last observed{" "}
+                    {translateInstant("Last observed")}{" "}
                     <time
                       dateTime={surface.observedAt}
                       title={surface.observedAt}
@@ -1291,8 +1292,7 @@ function Activity({
                 ) : (
                   <Pause />
                 )}
-                Pause
-              </Button>
+                {translateInstant("Pause")}</Button>
             )}
             {status === "paused" && (
               <Button
@@ -1305,8 +1305,7 @@ function Activity({
                 ) : (
                   <Play />
                 )}
-                Resume
-              </Button>
+                {translateInstant("Resume")}</Button>
             )}
             {[
               "active",
@@ -1329,8 +1328,8 @@ function Activity({
               >
                 <RefreshCw />
                 {status === "draft" || status === "verifying"
-                  ? "Finish setup"
-                  : "Reconnect"}
+                  ? translateInstant("apps.connect.install.finish")
+                  : translateInstant("companySettings.customImage.reconnectTerminal")}
               </Button>
             )}
             <Button
@@ -1340,8 +1339,7 @@ function Activity({
               onClick={() => setRemoveOpen(true)}
             >
               <Trash2 />
-              Remove connection
-            </Button>
+              {translateInstant("Remove connection")}</Button>
           </div>
           {status !== "draft" && status !== "verifying" && (
             <p className="text-xs text-muted-foreground">
@@ -1353,22 +1351,18 @@ function Activity({
         </div>
       </details>
       <div className="space-y-2">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="text-sm font-semibold">Recent activity</h3>
-          {endpoint.provider === "speko" && !cursor && <Button size="sm" variant="ghost" onClick={() => { void query.refetch(); calls.onRetry(); }} disabled={query.isFetching || calls.loading}>Refresh</Button>}
-        </div>
+        <h3 className="text-sm font-semibold">
+          {translateInstant("Recent activity")}</h3>
         {endpoint.provider === "agentmail" && rows.some((item) => item.kind === "publication" && item.status === "delivery_unknown") && (
           <p className="text-sm text-muted-foreground">
-            Review unconfirmed email delivery in the{" "}
-            <Link to={`/apps/chat/${endpointId}/conversations`} className="underline underline-offset-4">conversation’s task</Link>.
-          </p>
+            {translateInstant("Review unconfirmed email delivery in the")}{" "}
+            <Link to={`/apps/chat/${endpointId}/conversations`} className="underline underline-offset-4">{translateInstant("conversation’s task")}</Link>{translateInstant(".")}</p>
         )}
         <div className="divide-y divide-border border-y border-border">
           {(query.isLoading || view.kind === "reconnecting" || calls.loading) && (
             <div className="flex items-center gap-2 py-5 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Loading activity…
-            </div>
+              {translateInstant("Loading activity…")}</div>
           )}
           {view.kind === "error" && (
             <div className="py-4">
@@ -1435,8 +1429,7 @@ function Activity({
                     ) : (
                       <RefreshCw />
                     )}
-                    Replay
-                  </Button>
+                    {translateInstant("Replay")}</Button>
                 )}
                 {endpoint.provider !== "agentmail" && isResolutionEligible(item) && (
                   <Button
@@ -1444,24 +1437,22 @@ function Activity({
                     variant="outline"
                     onClick={() => setResolutionItem(item)}
                   >
-                    Resolve
-                  </Button>
+                    {translateInstant("documentAnnotations.resolve")}</Button>
                 )}
               </div>
             );
           })}
           {activityLoaded && !calls.loading && !calls.error && !calls.incomingError && activityEntries.length === 0 && (
             <p className="py-5 text-sm text-muted-foreground">
-              No connection activity yet.
-            </p>
+              {translateInstant("No connection activity yet.")}</p>
           )}
         </div>
       </div>
-      <nav aria-label="Activity pagination" className="flex items-center justify-between gap-3">
-        <span className="text-xs text-muted-foreground">Page {cursors.length}</span>
+      <nav aria-label={translateInstant("Activity pagination")} className="flex items-center justify-between gap-3">
+        <span className="text-xs text-muted-foreground">{translateInstant("Page")}{" "}{cursors.length}</span>
         <div className="flex items-center gap-2">
-          <Button size="sm" variant="outline" disabled={cursors.length === 1 || query.isFetching} onClick={() => setCursors((pages) => pages.slice(0, -1))}>Previous</Button>
-          <Button size="sm" variant="outline" disabled={!query.data?.nextCursor || query.isFetching || view.kind === "error"} onClick={() => { if (query.data?.nextCursor) setCursors((pages) => [...pages, query.data.nextCursor!]); }}>Next</Button>
+          <Button size="sm" variant="outline" disabled={cursors.length === 1 || query.isFetching} onClick={() => setCursors((pages) => pages.slice(0, -1))}>{translateInstant("Previous", { defaultValue: "Previous" })}</Button>
+          <Button size="sm" variant="outline" disabled={!query.data?.nextCursor || query.isFetching || view.kind === "error"} onClick={() => { if (query.data?.nextCursor) setCursors((pages) => [...pages, query.data.nextCursor!]); }}>{translateInstant("Next", { defaultValue: "Next" })}</Button>
         </div>
       </nav>
       <AlertDialog
@@ -1489,8 +1480,7 @@ function Activity({
           </AlertDialogHeader>
           <AlertDialogFooter className="sm:flex-wrap">
             <AlertDialogCancel disabled={resolveActivity.isPending}>
-              Keep unresolved
-            </AlertDialogCancel>
+              {translateInstant("Keep unresolved")}</AlertDialogCancel>
             {resolutionItem &&
               activityResolutionActions(resolutionItem).includes("cancel") && (
                 <Button
@@ -1549,8 +1539,7 @@ function Activity({
                     }
                   }}
                 >
-                  Mark delivered
-                </AlertDialogAction>
+                  {translateInstant("Mark delivered")}</AlertDialogAction>
               )}
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -1558,11 +1547,9 @@ function Activity({
       <AlertDialog open={removeOpen} onOpenChange={setRemoveOpen}>
         <AlertDialogContent className={ANALYTICS_MASK_CLASS}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove this connection?</AlertDialogTitle>
+            <AlertDialogTitle>{translateInstant("Remove this connection?")}</AlertDialogTitle>
             <AlertDialogDescription>
-              {endpoint.assignedAgentName} will stop receiving new work from
-              {` ${providerNames[endpoint.provider]}`}. Existing Paperclip tasks
-              remain available.{" "}
+              {endpoint.assignedAgentName} {translateInstant("will stop receiving new work from")}{` ${providerNames[endpoint.provider]}`}{translateInstant(". Existing Paperclip tasks remain available.")}{" "}
               {providerLifecycleGuidance[endpoint.provider].remove}
               {endpoint.provider === "slack" && (
                 <> <a
@@ -1570,12 +1557,12 @@ function Activity({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline underline-offset-4"
-                >Open Slack app settings</a> to manage or delete the Slack app.</>
+                >{translateInstant("Open Slack app settings")}</a>{" "}{translateInstant("to manage or delete the Slack app.")}</>
               )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translateInstant("Cancel")}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               disabled={lifecycle.isPending}
@@ -1584,8 +1571,7 @@ function Activity({
               {lifecycle.isPending && (
                 <Loader2 className="h-4 w-4 animate-spin" />
               )}
-              Remove connection
-            </AlertDialogAction>
+              {translateInstant("Remove connection")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

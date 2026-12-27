@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useId, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, Folder, Lock } from "lucide-react";
@@ -72,7 +73,7 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
     const options: InlineEntityOption[] = [
       {
         id: NO_PROJECT_OPTION_ID,
-        label: "No project",
+        label: translateInstant("No project", { defaultValue: "No project" }),
         searchText: "no project none clear",
       },
     ];
@@ -91,7 +92,7 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
       });
     }
     return options;
-  }, [projectList, unavailableProjectId]);
+  }, [projectList, unavailableProjectId, getLocaleRevision()]);
   const workspaceValue = selectionKey(current.workspace);
   const choices = useMemo(() => {
     const map = new Map<string, TaskWorkspaceSelection>();
@@ -151,10 +152,10 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
       <button type="button" className="underline" onClick={() => {
         void projects.refetch();
         if (allowWorkspace) void workspaces.refetch();
-      }}>Try again</button>
+      }}>{translateInstant("Try again", { defaultValue: "Try again" })}</button>
     </p>}
     <div className="space-y-2">
-      <label htmlFor={`${id}-project`} className="block text-sm font-medium">Project</label>
+      <label htmlFor={`${id}-project`} className="block text-sm font-medium">{translateInstant("Project", { defaultValue: "Project" })}</label>
       <InlineEntitySelector
         id={`${id}-project`}
         value={projectValue}
@@ -165,8 +166,8 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
         noneLabel={noneLabel}
         noneAtTop
         openOnFocus={false}
-        searchPlaceholder="Search projects..."
-        emptyMessage="No projects found."
+        searchPlaceholder={translateInstant("Search projects...", { defaultValue: "Search projects..." })}
+        emptyMessage={translateInstant("No projects found.", { defaultValue: "No projects found." })}
         disabled={pending || projects.isPending}
         className="h-9 w-full justify-start gap-2 bg-background px-3 font-normal hover:bg-accent/50"
         contentClassName="w-(--radix-popover-trigger-width) min-w-(--sz-calc-6)"
@@ -203,7 +204,7 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
               />
               <span className={project ? "truncate" : "truncate text-muted-foreground"}>{option.label}</span>
               {project?.visibility === "private" ? (
-                <Lock className="size-3.5 shrink-0 text-muted-foreground" aria-label="Private project" />
+                <Lock className="size-3.5 shrink-0 text-muted-foreground" aria-label={translateInstant("Private project", { defaultValue: "Private project" })} />
               ) : null}
               <ChevronDown className="ml-auto size-4 shrink-0 text-muted-foreground" aria-hidden />
             </>
@@ -230,7 +231,7 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
                 {option.label}
               </span>
               {project?.visibility === "private" ? (
-                <Lock className="size-3.5 shrink-0 text-muted-foreground" aria-label="Private project" />
+                <Lock className="size-3.5 shrink-0 text-muted-foreground" aria-label={translateInstant("Private project", { defaultValue: "Private project" })} />
               ) : null}
             </>
           );
@@ -248,7 +249,7 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
     </div>
     {allowWorkspace && (
       <div className="space-y-2">
-        <label htmlFor={`${id}-workspace`} className="text-sm font-medium">Workspace</label>
+        <label htmlFor={`${id}-workspace`} className="text-sm font-medium">{translateInstant("Workspace", { defaultValue: "Workspace" })}</label>
         <NativeSelect id={`${id}-workspace`} value={workspaceValue} disabled={pending || projects.isPending || workspaces.isPending} onChange={(event) => {
           const key = event.target.value;
           const { workspace: _previous, ...rest } = current;
@@ -274,8 +275,8 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
     )}
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     <div className="flex items-center justify-between gap-3">
-      <div>{dirty ? <Button type="button" variant="ghost" disabled={pending} onClick={() => { setDraft(null); setError(null); }}>Cancel</Button> : saved ? <span role="status" className="text-sm text-muted-foreground">Saved for new tasks.</span> : null}</div>
-      <Button type="submit" disabled={!dirty || pending}>{pending ? "Saving…" : "Save defaults"}</Button>
+      <div>{dirty ? <Button type="button" variant="ghost" disabled={pending} onClick={() => { setDraft(null); setError(null); }}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button> : saved ? <span role="status" className="text-sm text-muted-foreground">Saved for new tasks.</span> : null}</div>
+      <Button type="submit" disabled={!dirty || pending}>{pending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : "Save defaults"}</Button>
     </div>
   </form>;
 }

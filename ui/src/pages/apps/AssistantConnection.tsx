@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useState } from "react";
 import { assistantClientNames, mcpAuthorizationHandoffInstructions, mcpInvitation, mcpSetupSteps, type AssistantClient, type McpConnection } from "@paperclipai/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -56,12 +57,12 @@ export function AssistantConnectionCard({ onNavigate }: { onNavigate: (href: str
     <div className="flex flex-wrap items-center gap-3 px-4 py-4">
       <Paperclip className="size-9 shrink-0 p-1 text-foreground" aria-hidden="true" />
       <div className="min-w-0 flex-1">
-        <h2 className="text-sm font-semibold text-foreground">Assistant Connection (MCP)</h2>
-        <p className="mt-0.5 text-xs text-muted-foreground">Use your Paperclip organization from Codex, Claude, OpenCode, or another assistant.</p>
+        <h2 className="text-sm font-semibold text-foreground">{translateInstant("Assistant Connection (MCP)", { defaultValue: "Assistant Connection (MCP)" })}</h2>
+        <p className="mt-0.5 text-xs text-muted-foreground">{translateInstant("Use your Paperclip organization from Codex, Claude, OpenCode, or another assistant.", { defaultValue: "Use your Paperclip organization from Codex, Claude, OpenCode, or another assistant." })}</p>
       </div>
       <Button type="button" size="sm" variant="outline" onClick={() => onNavigate(ASSISTANT_CONNECTION_PATH)} aria-label={`${action} Assistant Connection (MCP)`}>{action}</Button>
     </div>
-    {(connections.isPending || connections.view.kind === "reconnecting") && <p className="border-t border-border px-4 py-3 text-xs text-muted-foreground">Checking your connection status…</p>}
+    {(connections.isPending || connections.view.kind === "reconnecting") && <p className="border-t border-border px-4 py-3 text-xs text-muted-foreground">{translateInstant("Checking your connection status…", { defaultValue: "Checking your connection status…" })}</p>}
     {connections.view.kind === "error" && <div className="border-t border-border px-4 py-3">
       <QueryErrorState error={connections.error} action="load your connection status" onRetry={connections.view.retry} retrying={connections.view.isFetching} />
     </div>}
@@ -78,11 +79,11 @@ export function AssistantConnectionTile({ onNavigate }: { onNavigate: (href: str
   return <PluginTile
     slug="assistant-connection"
     name="Assistant Connection (MCP)"
-    description={failed ? "Couldn’t load your connection status. Open it to try again." : "Use your Paperclip organization from Codex, Claude, OpenCode, or another assistant."}
+    description={failed ? translateInstant("apps.assistantConnection.loadErrorTile", { defaultValue: "Couldn’t load your connection status. Open it to try again." }) : translateInstant("Use your Paperclip organization from Codex, Claude, OpenCode, or another assistant.", { defaultValue: "Use your Paperclip organization from Codex, Claude, OpenCode, or another assistant." })}
     brandKey="paperclip"
     icon={<Paperclip className="size-8 shrink-0 p-1 text-foreground" aria-hidden="true" />}
     state={failed ? "attention" : connections.loaded && connections.rows.length > 0 ? "connected" : "available"}
-    statusLabel={failed ? "Needs attention" : "Connected"}
+    statusLabel={failed ? translateInstant("Needs attention", { defaultValue: "Needs attention" }) : translateInstant("Connected", { defaultValue: "Connected" })}
     action={null}
     onOpen={() => onNavigate(ASSISTANT_CONNECTION_PATH)}
   />;
@@ -101,7 +102,7 @@ function CopyValue({ value, label }: { value: string; label: string }) {
         catch { setError(true); }
       }}>{copied ? <Check className="size-4" /> : <Copy className="size-4" />}</Button>
     </div>
-    <p role="status" className="text-xs text-muted-foreground">{error ? "Couldn’t copy. Select and copy the text above." : copied ? "Copied" : null}</p>
+    <p role="status" className="text-xs text-muted-foreground">{error ? translateInstant("Couldn’t copy. Select and copy the text above.", { defaultValue: "Couldn’t copy. Select and copy the text above." }) : copied ? translateInstant("Copied", { defaultValue: "Copied" }) : null}</p>
   </div>;
 }
 
@@ -124,54 +125,54 @@ export function AssistantConnection({ initialAssistant = "codex" }: { initialAss
     return client.invalidateQueries({ queryKey: connectionsKey });
   } });
   useEffect(() => {
-    setBreadcrumbs([{ label: "Plugins", href: "/apps" }, { label: "Assistant Connection (MCP)" }]);
+    setBreadcrumbs([{ label: translateInstant("Plugins", { defaultValue: "Plugins" }), href: "/apps" }, { label: translateInstant("Assistant Connection (MCP)", { defaultValue: "Assistant Connection (MCP)" }) }]);
     return () => setBreadcrumbs([]);
-  }, [setBreadcrumbs]);
-  if (!selectedCompanyId || !selectedCompany) return <p className="text-sm text-muted-foreground">Select an organization to connect an assistant.</p>;
+  }, [setBreadcrumbs, getLocaleRevision()]);
+  if (!selectedCompanyId || !selectedCompany) return <p className="text-sm text-muted-foreground">{translateInstant("Select an organization to connect an assistant.", { defaultValue: "Select an organization to connect an assistant." })}</p>;
   const serverUrl = setup.data?.serverUrl ?? "";
   const invitation = serverUrl ? mcpInvitation(serverUrl, { id: selectedCompanyId, name: selectedCompany.name }) : "";
   return <div className="max-w-3xl space-y-6 pb-8">
     <header className="space-y-4">
-      <div className="flex items-center gap-3"><Paperclip className="size-7 shrink-0" /><h1 className="text-xl font-semibold">Assistant Connection (MCP)</h1></div>
+      <div className="flex items-center gap-3"><Paperclip className="size-7 shrink-0" /><h1 className="text-xl font-semibold">{translateInstant("Assistant Connection (MCP)", { defaultValue: "Assistant Connection (MCP)" })}</h1></div>
       <div className="flex items-center gap-3">
         <CompanyPatternIcon companyName={selectedCompany.name} logoUrl={selectedCompany.logoUrl} className="size-12 shrink-0 rounded-lg" />
-        <div className="space-y-1"><p className="font-medium">{selectedCompany.name}</p><p className="text-sm text-muted-foreground">Connect your assistant to Paperclip. Review work, create tasks, and follow up using your account’s access to this organization.</p></div>
+        <div className="space-y-1"><p className="font-medium">{selectedCompany.name}</p><p className="text-sm text-muted-foreground">{translateInstant("Connect your assistant to Paperclip. Review work, create tasks, and follow up using your account’s access to this organization.", { defaultValue: "Connect your assistant to Paperclip. Review work, create tasks, and follow up using your account’s access to this organization." })}</p></div>
       </div>
     </header>
-    {(setup.isPending || setupView.kind === "reconnecting") && <p className="text-sm text-muted-foreground">Loading assistant setup…</p>}
+    {(setup.isPending || setupView.kind === "reconnecting") && <p className="text-sm text-muted-foreground">{translateInstant("Loading assistant setup…", { defaultValue: "Loading assistant setup…" })}</p>}
     {setupView.kind === "error" && (setupView.errorKind === "auth" || setupView.errorKind === "not_found"
-      ? <div role="alert" className="space-y-3"><p className="text-sm text-destructive">{setupUnavailableCopy(setupView.errorKind)}</p><Button variant="outline" disabled={setupView.isFetching} onClick={setupView.retry}>Try again</Button></div>
+      ? <div role="alert" className="space-y-3"><p className="text-sm text-destructive">{setupUnavailableCopy(setupView.errorKind)}</p><Button variant="outline" disabled={setupView.isFetching} onClick={setupView.retry}>{translateInstant("Try again", { defaultValue: "Try again" })}</Button></div>
       : <QueryErrorState error={setup.error} action="load assistant setup" onRetry={setupView.retry} retrying={setupView.isFetching} />)}
     {setup.data && <>
-      <section className="space-y-4" aria-label="Invite your assistant">
-        <p className="text-sm text-muted-foreground">Paste this invitation into your assistant. It will help set up the connection and ask you to approve access in Paperclip.</p>
+      <section className="space-y-4" aria-label={translateInstant("Invite your assistant", { defaultValue: "Invite your assistant" })}>
+        <p className="text-sm text-muted-foreground">{translateInstant("Paste this invitation into your assistant. It will help set up the connection and ask you to approve access in Paperclip.", { defaultValue: "Paste this invitation into your assistant. It will help set up the connection and ask you to approve access in Paperclip." })}</p>
         <div className="flex justify-end">
-          <AgentSetupPrompt prompt={invitation} label="Copy invitation" title="Invite your assistant" description="Paste this invitation into your assistant. It will help set up the connection and ask you to approve access in Paperclip." side="bottom" align="end" />
+          <AgentSetupPrompt prompt={invitation} label={translateInstant("Copy invitation", { defaultValue: "Copy invitation" })} title={translateInstant("Invite your assistant", { defaultValue: "Invite your assistant" })} description={translateInstant("Paste this invitation into your assistant. It will help set up the connection and ask you to approve access in Paperclip.", { defaultValue: "Paste this invitation into your assistant. It will help set up the connection and ask you to approve access in Paperclip." })} side="bottom" align="end" />
         </div>
       </section>
       <details className="space-y-4 text-sm">
-        <summary className="cursor-pointer text-muted-foreground">Set up manually</summary>
-        <Tabs value={assistant} onValueChange={value => setAssistant(value as Assistant)} className="min-w-0"><div className="overflow-x-auto overflow-y-hidden scrollbar-none border-b border-border"><TabsList variant="line" className="min-w-full justify-start" aria-label="Assistant setup instructions">{Object.entries(assistants).map(([value, name]) => <TabsTrigger key={value} value={value} className="flex-none"><AssistantIcon assistant={value as Assistant} />{name}</TabsTrigger>)}</TabsList></div></Tabs>
+        <summary className="cursor-pointer text-muted-foreground">{translateInstant("Set up manually", { defaultValue: "Set up manually" })}</summary>
+        <Tabs value={assistant} onValueChange={value => setAssistant(value as Assistant)} className="min-w-0"><div className="overflow-x-auto overflow-y-hidden scrollbar-none border-b border-border"><TabsList variant="line" className="min-w-full justify-start" aria-label={translateInstant("Assistant setup instructions", { defaultValue: "Assistant setup instructions" })}>{Object.entries(assistants).map(([value, name]) => <TabsTrigger key={value} value={value} className="flex-none"><AssistantIcon assistant={value as Assistant} />{name}</TabsTrigger>)}</TabsList></div></Tabs>
         <section className="space-y-4" aria-label={`Set up ${assistants[assistant]}`}>
           {mcpSetupSteps(serverUrl, assistant).map((step, index) => <div key={`${assistant}-${index}`} className="space-y-2"><p className="text-sm text-muted-foreground">{step.text}</p>{step.code && <CopyValue value={step.code} label={`${assistants[assistant]} setup step ${index + 1}`} />}</div>)}
           {assistant !== "browser" && <p className="text-sm text-muted-foreground">{mcpAuthorizationHandoffInstructions}</p>}
-          <p className="text-sm">Choose <strong>{selectedCompany.name}</strong>, review access, then click <strong>Connect organization</strong>.</p>
-          <p className="text-xs text-muted-foreground">Creating tasks and adding comments may start agent work using the organization’s configured execution budget.</p>
+          <p className="text-sm">{translateInstant("issueChat.feedback.choosePrefix", { defaultValue: "Choose" })} <strong>{selectedCompany.name}</strong>{translateInstant(", review access, then click", { defaultValue: ", review access, then click" })} <strong>{translateInstant("Connect organization", { defaultValue: "Connect organization" })}</strong>.</p>
+          <p className="text-xs text-muted-foreground">{translateInstant("Creating tasks and adding comments may start agent work using the organization’s configured execution budget.", { defaultValue: "Creating tasks and adding comments may start agent work using the organization’s configured execution budget." })}</p>
         </section>
-        <CopyValue value={serverUrl} label="MCP server URL" />
+        <CopyValue value={serverUrl} label={translateInstant("MCP server URL", { defaultValue: "MCP server URL" })} />
       </details>
     </>}
     <section className="space-y-3" aria-labelledby="connected-assistants">
-      <h2 id="connected-assistants" className="text-sm font-semibold">Your connected assistants</h2>
-      {(connections.isPending || connections.view.kind === "reconnecting") && <p className="text-sm text-muted-foreground">Loading connections…</p>}
-      {revoke.error && <p role="alert" className="text-sm text-destructive">Couldn’t revoke this connection. Try again. <button type="button" className="underline" onClick={() => void connections.refetch()}>Refresh</button></p>}
+      <h2 id="connected-assistants" className="text-sm font-semibold">{translateInstant("Your connected assistants", { defaultValue: "Your connected assistants" })}</h2>
+      {(connections.isPending || connections.view.kind === "reconnecting") && <p className="text-sm text-muted-foreground">{translateInstant("Loading connections…", { defaultValue: "Loading connections…" })}</p>}
+      {revoke.error && <p role="alert" className="text-sm text-destructive">{translateInstant("apps.assistantConnection.revokeError", { defaultValue: "Couldn’t revoke this connection. Try again." })} <button type="button" className="underline" onClick={() => void connections.refetch()}>{translateInstant("Refresh", { defaultValue: "Refresh" })}</button></p>}
       {connections.view.kind === "error" && <QueryErrorState error={connections.error} action="load your connections" onRetry={connections.view.retry} retrying={connections.view.isFetching} />}
       {connections.loaded && connections.rows.length === 0 && <p className="text-sm text-muted-foreground">No assistants connected to {selectedCompany.name} yet.</p>}
       <div className="divide-y divide-border">{connections.rows.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
         <div className="min-w-0 flex-1 space-y-1"><Identity name={assistantConnectionDisplayName(row)} avatarUrl={row.user?.image} initials={deriveInitials(row.user?.name ?? "You")} className="font-medium" /><p className="text-xs text-muted-foreground">{`Connected as you · ${row.scopes.includes("paperclip:write") ? "Read and write" : "Read only"}${row.scopes.includes("paperclip:configure") ? " · Configure agents, projects and skills" : ""}`}</p></div>
-        <Button variant="outline" size="sm" disabled={revoke.isPending} onClick={() => revoke.mutate(row.id)} aria-label={`Revoke ${assistantConnectionDisplayName(row)}`}>Revoke</Button>
+        <Button variant="outline" size="sm" disabled={revoke.isPending} onClick={() => revoke.mutate(row.id)} aria-label={`Revoke ${assistantConnectionDisplayName(row)}`}>{translateInstant("Revoke", { defaultValue: "Revoke" })}</Button>
       </div>)}</div>
     </section>
-    <footer className="flex items-center justify-between gap-3 border-t border-border pt-4"><Button variant="ghost" asChild><Link to="/apps">Back to Connections</Link></Button><a className="inline-flex items-center gap-1 text-xs text-muted-foreground underline" href={assistant === "opencode" ? "https://opencode.ai/docs/mcp-servers/" : assistant === "claude" ? "https://code.claude.com/docs/en/mcp" : "https://developers.openai.com/codex/mcp"} target="_blank" rel="noreferrer">Setup documentation <ExternalLink className="size-3" /></a></footer>
+    <footer className="flex items-center justify-between gap-3 border-t border-border pt-4"><Button variant="ghost" asChild><Link to="/apps">{translateInstant("Back to Connections", { defaultValue: "Back to Connections" })}</Link></Button><a className="inline-flex items-center gap-1 text-xs text-muted-foreground underline" href={assistant === "opencode" ? "https://opencode.ai/docs/mcp-servers/" : assistant === "claude" ? "https://code.claude.com/docs/en/mcp" : "https://developers.openai.com/codex/mcp"} target="_blank" rel="noreferrer">{translateInstant("Setup documentation", { defaultValue: "Setup documentation" })} <ExternalLink className="size-3" /></a></footer>
   </div>;
 }

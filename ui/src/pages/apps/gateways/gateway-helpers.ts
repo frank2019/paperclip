@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type {
   ToolApplication,
   ToolConnection,
@@ -80,23 +81,41 @@ export function formatScope(
 ): string {
   if (gateway.contextScopeType !== "none" && gateway.contextScopeId) {
     if (gateway.contextScopeType === "project") {
-      return `Project · ${projectNames.get(gateway.contextScopeId) ?? shortId(gateway.contextScopeId)}`;
+      const name = projectNames.get(gateway.contextScopeId) ?? shortId(gateway.contextScopeId);
+      return `${translateInstant("apps.gateways.scope.project", { defaultValue: "Project" })} · ${name}`;
     }
     if (gateway.contextScopeType === "agent") {
-      return `Agent · ${agentNames.get(gateway.contextScopeId) ?? shortId(gateway.contextScopeId)}`;
+      const name = agentNames.get(gateway.contextScopeId) ?? shortId(gateway.contextScopeId);
+      return `${translateInstant("apps.gateways.scope.agent", { defaultValue: "Agent" })} · ${name}`;
     }
-    return `${gateway.contextScopeType} · ${shortId(gateway.contextScopeId)}`;
+    return translateInstant("apps.gateways.scope.other", {
+      type: gateway.contextScopeType,
+      name: shortId(gateway.contextScopeId),
+      defaultValue: "{{type}} · {{name}}",
+    });
   }
-  if (gateway.projectId) return `Project · ${projectNames.get(gateway.projectId) ?? shortId(gateway.projectId)}`;
-  if (gateway.agentId) return `Agent · ${agentNames.get(gateway.agentId) ?? shortId(gateway.agentId)}`;
-  return "Organization";
+  if (gateway.projectId) {
+    const name = projectNames.get(gateway.projectId) ?? shortId(gateway.projectId);
+    return `${translateInstant("apps.gateways.scope.project", { defaultValue: "Project" })} · ${name}`;
+  }
+  if (gateway.agentId) {
+    const name = agentNames.get(gateway.agentId) ?? shortId(gateway.agentId);
+    return `${translateInstant("apps.gateways.scope.agent", { defaultValue: "Agent" })} · ${name}`;
+  }
+  return translateInstant("apps.gateways.scope.organization", { defaultValue: "Organization" });
 }
 
 export function formatOwner(gateway: ToolMcpGatewayWithTokens, agentNames: Map<string, string>): string {
   if (gateway.createdByAgentId) {
-    return agentNames.get(gateway.createdByAgentId) ?? `Agent ${shortId(gateway.createdByAgentId)}`;
+    return (
+      agentNames.get(gateway.createdByAgentId) ??
+      translateInstant("apps.gateways.owner.agent", {
+        id: shortId(gateway.createdByAgentId),
+        defaultValue: "Agent {{id}}",
+      })
+    );
   }
-  return "User";
+  return translateInstant("apps.gateways.owner.user", { defaultValue: "User" });
 }
 
 /** Whether the gateway is exposing tools to clients right now. */
@@ -106,14 +125,28 @@ export function isGatewayOn(gateway: ToolMcpGatewayWithTokens): boolean {
 
 /** Human summary of how many tools a profile allows. */
 export function allowedToolsLabel(profile: ToolProfileWithDetails | undefined): string {
-  if (!profile) return "Profile unavailable";
+  if (!profile) {
+    return translateInstant("apps.gateways.tools.profileUnavailable", {
+      defaultValue: "Profile unavailable",
+    });
+  }
   const { accessMode, allowedToolCount, totalToolCount, excludedToolCount } = profile.summary;
   const count =
     accessMode === "all_except"
       ? Math.max(totalToolCount - excludedToolCount, 0)
       : allowedToolCount;
-  if (count === 0) return "No tools allowed";
-  return `${count} ${count === 1 ? "tool" : "tools"}`;
+  if (count === 0) {
+    return translateInstant("apps.gateways.tools.noneAllowed", {
+      defaultValue: "No tools allowed",
+    });
+  }
+  return translateInstant(
+    count === 1 ? "apps.gateways.tools.countOne" : "apps.gateways.tools.countMany",
+    {
+      count,
+      defaultValue: count === 1 ? "{{count}} tool" : "{{count}} tools",
+    },
+  );
 }
 
 export type GatewayAppRow = {

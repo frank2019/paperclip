@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { MessageSquare } from "lucide-react";
 import type { ChatConversation, ChatProvider } from "@/api/chatEndpoints";
 import { EmptyState } from "@/components/EmptyState";
@@ -36,11 +38,12 @@ export function ChatConversationList({
   rows: ChatConversation[];
   provider: ChatProvider;
 }) {
+  useTranslation();
   if (!rows.length)
     return (
       <EmptyState
         icon={MessageSquare}
-        message="No conversations yet"
+        message={translateInstant("No conversations yet")}
         description={
           provider === "speko"
             ? "Open an assigned task and choose Talk to agent."
@@ -54,7 +57,7 @@ export function ChatConversationList({
     );
   return (
     <ul
-      aria-label="Conversations"
+      aria-label={translateInstant("Conversations")}
       className="divide-y divide-border border-y border-border"
     >
       {rows.map((row) => (
@@ -77,7 +80,7 @@ export function ChatConversationList({
                   className="break-words font-medium hover:underline"
                   to={`/issues/${row.issueId}`}
                 >
-                  {row.issueTitle ?? row.issueIdentifier ?? "Paperclip task"}
+                  {row.issueTitle ?? row.issueIdentifier ?? translateInstant("Paperclip task")}
                 </Link>
               ) : (
                 <span className="font-medium">
@@ -103,7 +106,7 @@ export function ChatConversationList({
                   {formatDateTime(row.updatedAt)}
                 </time>
               )}
-              {row.state === "completed" && <span>Completed</span>}
+              {row.state === "completed" && <span>{translateInstant("Completed")}</span>}
             </div>
           </div>
           {row.state !== "active" && row.state !== "completed" && (

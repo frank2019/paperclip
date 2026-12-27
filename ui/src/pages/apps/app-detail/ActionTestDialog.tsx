@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -140,14 +141,14 @@ export function ActionTestDialog({
         <DialogHeader>
           <DialogTitle>Test {title}</DialogTitle>
           <DialogDescription>
-            Run a real action with the same permissions and credentials an agent would use.
+            {translateInstant("Run a real action with the same permissions and credentials an agent would use.", { defaultValue: "Run a real action with the same permissions and credentials an agent would use." })}
           </DialogDescription>
         </DialogHeader>
 
         {testAgentsQuery.isLoading || testAgentsView.kind === "reconnecting" ? (
           <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground" role="status">
             <Loader2 className="h-4 w-4 animate-spin" />
-            Loading agents…
+            {translateInstant("secrets.loadingAgents", { defaultValue: "Loading agents…" })}
           </div>
         ) : testAgentsView.kind === "error" ? (
           <QueryErrorState
@@ -158,7 +159,7 @@ export function ActionTestDialog({
             retrying={testAgentsView.isFetching}
           />
         ) : agents.length === 0 ? (
-          <p className="py-6 text-sm text-muted-foreground">No agents are available to test as.</p>
+          <p className="py-6 text-sm text-muted-foreground">{translateInstant("No agents are available to test as.", { defaultValue: "No agents are available to test as." })}</p>
         ) : accessView.kind === "error" ? (
           <QueryErrorState
             className="my-6"
@@ -170,12 +171,12 @@ export function ActionTestDialog({
         ) : !selectedAgent ? (
           <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground" role="status">
             <Loader2 className="h-4 w-4 animate-spin" />
-            Loading agent permissions…
+            {translateInstant("Loading agent permissions…", { defaultValue: "Loading agent permissions…" })}
           </div>
         ) : (
           <div className="space-y-5">
             <div className="rounded-md border border-border bg-muted/30 p-4">
-              <p className="text-xs font-medium text-muted-foreground">Act as</p>
+              <p className="text-xs font-medium text-muted-foreground">{translateInstant("Act as", { defaultValue: "Act as" })}</p>
               <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
                 <AgentPicker
                   agents={agents}
@@ -263,7 +264,7 @@ function AgentPicker({
         <button
           type="button"
           className="inline-flex items-center gap-1.5 font-semibold text-foreground underline-offset-2 outline-none hover:text-primary hover:underline focus-visible:text-primary"
-          aria-label="Choose which agent to test as"
+          aria-label={translateInstant("apps.detail.test.agentPicker.aria", { defaultValue: "Choose which agent to test as" })}
         >
           {selectedAgent.name}
           <ChevronsUpDown className="h-3.5 w-3.5 text-muted-foreground" />
@@ -274,8 +275,8 @@ function AgentPicker({
           <div className="relative">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
-              aria-label="Search agents"
-              placeholder="Search agents…"
+              aria-label={translateInstant("agents.toolbar.searchLabel", { defaultValue: "Search agents" })}
+              placeholder={translateInstant("Search agents…", { defaultValue: "Search agents…" })}
               className="h-8 pl-8 text-sm"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -285,7 +286,7 @@ function AgentPicker({
         </div>
         <div className="max-h-60 overflow-y-auto p-1">
           {filtered.length === 0 ? (
-            <p className="px-3 py-4 text-center text-xs text-muted-foreground">No agents match.</p>
+            <p className="px-3 py-4 text-center text-xs text-muted-foreground">{translateInstant("apps.detail.test.agentPicker.noMatches", { defaultValue: "No agents match." })}</p>
           ) : (
             filtered.map((agent) => {
               const detail = agent.title?.trim() || agent.role;
@@ -319,23 +320,23 @@ function AgentPicker({
           )}
         </div>
         <div className="border-t border-border px-3 py-2 text-(length:--text-micro) text-muted-foreground">
-          <p>Only agents you can assign tasks to are listed.</p>
+          <p>{translateInstant("apps.detail.test.agentPicker.footer.availableAgents", { defaultValue: "Only agents you can assign tasks to are listed." })}</p>
           <p>Pick one to preview what they'd see in {appName}.</p>
         </div>
         <div className="border-t border-border p-3">
-          <p className="text-xs font-semibold text-foreground">What the badges mean</p>
+          <p className="text-xs font-semibold text-foreground">{translateInstant("apps.detail.test.agentPicker.badges.title", { defaultValue: "What the badges mean" })}</p>
           <ul className="mt-1.5 space-y-1 text-xs text-muted-foreground">
-            <li><span className="font-medium text-foreground">Allowed</span> — runs immediately when you press Run.</li>
-            <li><span className="font-medium text-foreground">Ask first</span> — Run is parked in Review for your OK.</li>
+            <li><span className="font-medium text-foreground">{translateInstant("Allowed", { defaultValue: "Allowed" })}</span> {translateInstant("— runs immediately when you press Run.", { defaultValue: "— runs immediately when you press Run." })}</li>
+            <li><span className="font-medium text-foreground">{translateInstant("Ask first", { defaultValue: "Ask first" })}</span> {translateInstant("— Run is parked in Review for your OK.", { defaultValue: "— Run is parked in Review for your OK." })}</li>
             <li>
-              <span className="font-medium text-foreground">Off</span> — won't run. Change it in{" "}
+              <span className="font-medium text-foreground">{translateInstant("Off", { defaultValue: "Off" })}</span> — won't run. Change it in{" "}
               <Link className="text-primary hover:underline" to={appTabHref(connectionId, "permissions")}>
-                Permissions
+                {translateInstant("Permissions", { defaultValue: "Permissions" })}
               </Link>.
             </li>
           </ul>
           <p className="mt-2 text-(length:--text-micro) text-muted-foreground">
-            Badges reflect this agent's current settings, not yours. Swap agents to see how an action would behave for each.
+            {translateInstant("apps.detail.test.agentPicker.badges.note", { defaultValue: "Badges reflect this agent's current settings, not yours. Swap agents to see how an action would behave for each." })}
           </p>
         </div>
       </PopoverContent>
@@ -544,7 +545,7 @@ function ActionTester({
           advancedLabel="More options"
         />
       ) : (
-        <p className="text-xs text-muted-foreground">This action takes no inputs.</p>
+        <p className="text-xs text-muted-foreground">{translateInstant("apps.detail.test.form.noInputs", { defaultValue: "This action takes no inputs." })}</p>
       )}
 
       <p className="text-xs text-muted-foreground">{GUT_CHECK[decision](appName, agent.name)}</p>
@@ -553,20 +554,20 @@ function ActionTester({
         <Button onClick={onRun} disabled={running || !!outcome?.result.upstreamPending?.resumeTool || outcome?.result.decision === "ask_first"} size="sm">
           {running ? (
             <>
-              <Loader2 className="h-3.5 w-3.5 animate-spin" /> Running…
+              <Loader2 className="h-3.5 w-3.5 animate-spin" /> {translateInstant("Running…", { defaultValue: "Running…" })}
             </>
           ) : (
             <>
-              <Play className="h-3.5 w-3.5" /> {outcome ? "Run again" : "Run"}
+              <Play className="h-3.5 w-3.5" /> {outcome ? translateInstant("apps.detail.test.run.runAgain", { defaultValue: "Run again" }) : translateInstant("Run", { defaultValue: "Run" })}
             </>
           )}
         </Button>
         <Button onClick={onReset} disabled={running} size="sm" variant="ghost">
-          Reset
+          {translateInstant("Reset", { defaultValue: "Reset" })}
         </Button>
       </div>
 
-      {(outcome?.result.decision === "ask_first" || outcome?.result.upstreamPending?.resumeTool) && <p className="text-xs text-muted-foreground">Finish the existing request below. Use Reset only when you intend to start a new call.</p>}
+      {(outcome?.result.decision === "ask_first" || outcome?.result.upstreamPending?.resumeTool) && <p className="text-xs text-muted-foreground">{translateInstant("Finish the existing request below. Use Reset only when you intend to start a new call.", { defaultValue: "Finish the existing request below. Use Reset only when you intend to start a new call." })}</p>}
 
       {running && (
         <RunningCard entry={entry} appName={appName} agentName={agent.name} elapsedMs={elapsedMs} onCancel={onCancelRunning} />
@@ -607,7 +608,7 @@ function RunningCard({
     <div className="rounded-md border border-border bg-muted/30 p-4">
       <div className="flex items-center gap-2">
         <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
-        <span className="text-sm font-medium text-foreground">Running…</span>
+        <span className="text-sm font-medium text-foreground">{translateInstant("Running…", { defaultValue: "Running…" })}</span>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">
         {verb} {appName} as {agentName}.
@@ -615,7 +616,7 @@ function RunningCard({
       <div className="mt-3 flex items-center justify-between">
         <span className="text-xs text-muted-foreground">Started {seconds(elapsedMs)} ago · Press cancel to stop</span>
         <Button onClick={onCancel} size="sm" variant="outline">
-          Cancel
+          {translateInstant("Cancel", { defaultValue: "Cancel" })}
         </Button>
       </div>
     </div>
@@ -670,29 +671,29 @@ function ProviderPendingResult({ pending, appName, connectionId, agent }: { pend
       (resumed.action === "cancel" && /request was cancelled by the user/i.test(resumeError.message))); // query-error-ok: classifies the tool result, nothing is rendered here
   const resumeMessage = stoppedByUser ? resumeError.message : null; // query-error-ok: the tool call's own result error, not a query or mutation error
   if (stoppedByUser) return <div role="status" className="space-y-2 rounded-md border border-border bg-muted/40 p-4 text-sm">
-    <p className="font-medium">{resumed.action === "decline" ? "Request declined" : "Request cancelled"}</p>
+    <p className="font-medium">{resumed.action === "decline" ? translateInstant("issueThreadInteraction.requestDeclined", { defaultValue: "Request declined" }) : translateInstant("Request cancelled", { defaultValue: "Request cancelled" })}</p>
     <p>{resumeMessage}</p>
-    <p className="text-muted-foreground">The original call was not repeated.</p>
-    {pending.executionId && <p>Execution: <code className="break-all">{pending.executionId}</code></p>}
+    <p className="text-muted-foreground">{translateInstant("The original call was not repeated.", { defaultValue: "The original call was not repeated." })}</p>
+    {pending.executionId && <p>{translateInstant("Execution:", { defaultValue: "Execution:" })} <code className="break-all">{pending.executionId}</code></p>}
   </div>;
   if (resumed) return <ResultPanel outcome={resumed.outcome} entry={resumed.entry} appName={appName} connectionId={connectionId} agent={agent} />;
   return (
     <div role="status" className="space-y-3 rounded-md border border-border bg-muted/40 p-4 text-sm">
-      <p className="font-medium">{pending.kind === "approval" ? "Approval needed" : "Authorization needed"} in {appName}</p>
-      <p className="text-muted-foreground">Paperclip allowed this call. The provider needs your input before it can continue.</p>
+      <p className="font-medium">{pending.kind === "approval" ? translateInstant("Approval needed", { defaultValue: "Approval needed" }) : translateInstant("Authorization needed", { defaultValue: "Authorization needed" })} in {appName}</p>
+      <p className="text-muted-foreground">{translateInstant("Paperclip allowed this call. The provider needs your input before it can continue.", { defaultValue: "Paperclip allowed this call. The provider needs your input before it can continue." })}</p>
       {pending.links.map((link) => {
         const checked = checkOAuthEndpointUrl(link.url);
         return checked.ok ? <Button key={checked.url} variant="outline" asChild><a href={checked.url} target="_blank" rel="noopener noreferrer">Continue at {checked.host}</a></Button> : null;
       })}
       {pending.message && <p className="whitespace-pre-wrap break-words">{pending.message}</p>}
-      {pending.links.length === 0 && !pending.resumeTool && <p>Open the provider dashboard to complete this request.</p>}
-      {pending.executionId && <p>Execution: <code className="break-all">{pending.executionId}</code></p>}
-      {pending.elicitationId && <p>Request: <code className="break-all">{pending.elicitationId}</code></p>}
+      {pending.links.length === 0 && !pending.resumeTool && <p>{translateInstant("Open the provider dashboard to complete this request.", { defaultValue: "Open the provider dashboard to complete this request." })}</p>}
+      {pending.executionId && <p>{translateInstant("Execution:", { defaultValue: "Execution:" })} <code className="break-all">{pending.executionId}</code></p>}
+      {pending.elicitationId && <p>{translateInstant("Request:", { defaultValue: "Request:" })} <code className="break-all">{pending.elicitationId}</code></p>}
       {pending.expiresAt && <p>Approval expires {new Date(pending.expiresAt).toLocaleTimeString()}.</p>}
       {pending.resumeTool && agent ? <ProviderResumeControls pending={pending} connectionId={connectionId} agent={agent} onResult={setResumed} /> :
       <p className="text-muted-foreground">{pending.resumeTool
         ? `After approval, test the ${pending.resumeTool} action with this execution ID. Do not start the original action again.`
-        : "After authorizing, check the provider's result before using Run again. Paperclip will not repeat the call automatically."}</p>}
+        : translateInstant("After authorizing, check the provider's result before using Run again. Paperclip will not repeat the call automatically.", { defaultValue: "After authorizing, check the provider's result before using Run again. Paperclip will not repeat the call automatically." })}</p>}
     </div>
   );
 }
@@ -724,15 +725,15 @@ function ProviderResumeControls({ pending, connectionId, agent, onResult }: {
   };
   return <div className="space-y-3">
     <p className="text-muted-foreground">Review the provider's request, then resume this execution as {agent.name}. The original action will not be started again.</p>
-    <div className="flex items-center gap-2"><span>Resume permission</span><DecisionBadge decision={permission} /></div>
+    <div className="flex items-center gap-2"><span>{translateInstant("Resume permission", { defaultValue: "Resume permission" })}</span><DecisionBadge decision={permission} /></div>
     {Object.keys(schema.properties ?? {}).length > 0 && <JsonSchemaForm schema={schema} values={content} onChange={setContent} errors={errors} disabled={resume.isPending} />}
     <div className="flex flex-wrap gap-2">
-      <Button disabled={!entry || expired || permission === "off" || resume.isPending} onClick={() => submit("accept")}>{resume.isPending ? "Resuming…" : "Approve and resume"}</Button>
-      <Button variant="outline" disabled={!entry || expired || permission === "off" || resume.isPending} onClick={() => submit("decline")}>Decline</Button>
-      <Button variant="ghost" disabled={!entry || expired || permission === "off" || resume.isPending} onClick={() => submit("cancel")}>Cancel request</Button>
+      <Button disabled={!entry || expired || permission === "off" || resume.isPending} onClick={() => submit("accept")}>{resume.isPending ? translateInstant("Resuming…", { defaultValue: "Resuming…" }) : "Approve and resume"}</Button>
+      <Button variant="outline" disabled={!entry || expired || permission === "off" || resume.isPending} onClick={() => submit("decline")}>{translateInstant("Decline", { defaultValue: "Decline" })}</Button>
+      <Button variant="ghost" disabled={!entry || expired || permission === "off" || resume.isPending} onClick={() => submit("cancel")}>{translateInstant("Cancel request", { defaultValue: "Cancel request" })}</Button>
     </div>
-    {expired && <p>This provider approval expired. Check the provider before starting a new action.</p>}
-    {permission === "off" && <p>Allow the resume action in Permissions before continuing.</p>}
+    {expired && <p>{translateInstant("This provider approval expired. Check the provider before starting a new action.", { defaultValue: "This provider approval expired. Check the provider before starting a new action." })}</p>}
+    {permission === "off" && <p>{translateInstant("Allow the resume action in Permissions before continuing.", { defaultValue: "Allow the resume action in Permissions before continuing." })}</p>}
     {catalogView.kind === "error" && <QueryErrorState size="inline" error={catalog.error} action="load the resume action" onRetry={catalogView.retry} retrying={catalogView.isFetching} />}
     {resume.error && <p role="alert">{describeError(resume.error).body}</p>}
   </div>;
@@ -817,10 +818,10 @@ function resultPreview(value: unknown): { items: Array<{ label: string | null; v
     if (content.type === "text" && typeof content.text === "string") {
       const parsed = parseText(content.text);
       if (structured === null || structured === undefined || safeStringify(parsed) !== safeStringify(structuredValue)) {
-        items.push({ label: (blocks?.length ?? 0) > 1 || (structured !== null && structured !== undefined) ? "Text" : null, value: parsed });
+        items.push({ label: (blocks?.length ?? 0) > 1 || (structured !== null && structured !== undefined) ? translateInstant("artifacts.filter.text", { defaultValue: "Text" }) : null, value: parsed });
       }
     } else if (content.type === "image" || content.type === "audio") {
-      items.push({ label: content.type === "image" ? "Image" : "Audio", value: typeof content.mimeType === "string" ? content.mimeType : "Media attachment" });
+      items.push({ label: content.type === "image" ? translateInstant("Image", { defaultValue: "Image" }) : "Audio", value: typeof content.mimeType === "string" ? content.mimeType : "Media attachment" });
     } else if (content.type === "resource_link") {
       items.push({ label: "Resource", value: content.title ?? content.name ?? content.uri ?? "Resource link" });
     } else if (content.type === "resource" && content.resource && typeof content.resource === "object") {
@@ -879,7 +880,7 @@ function AllowedResult({
 
       {preview.items.some((item) => !isEmptyResult(item.value)) && (
         <div className="mt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Preview</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{translateInstant("Preview", { defaultValue: "Preview" })}</p>
           <div className="mt-1.5">
             <div className="space-y-2">
               {preview.items.map((item, index) => (
@@ -898,7 +899,7 @@ function AllowedResult({
       <p className="mt-3 text-xs text-muted-foreground">
         This call is in the{" "}
         <Link className="text-primary hover:underline" to="/activity?mode=agents&action=tool_">
-          Audit log
+          {translateInstant("Audit log", { defaultValue: "Audit log" })}
         </Link>
         .
       </p>
@@ -992,7 +993,7 @@ function PreviewRowCard({ row, index }: { row: Record<string, unknown>; index: n
         <p className="min-w-0 break-words text-sm font-medium text-foreground">
           {titleKey ? cellText(row[titleKey]) : `Result ${index + 1}`}
         </p>
-        {url && <a className="shrink-0 text-primary hover:underline" href={url} target="_blank" rel="noopener noreferrer">Open link</a>}
+        {url && <a className="shrink-0 text-primary hover:underline" href={url} target="_blank" rel="noopener noreferrer">{translateInstant("Open link", { defaultValue: "Open link" })}</a>}
       </div>
       {summaryKey && <p className="mt-1 line-clamp-2 break-words text-muted-foreground">{cellText(row[summaryKey]).replace(/\*\*(.*?)\*\*/g, "$1")}</p>}
       {details.length > 0 && (
@@ -1038,7 +1039,7 @@ function RawResponseDisclosure({ value, initiallyOpen = false }: { value: unknow
         onClick={() => setShowRaw((prev) => !prev)}
         className="text-xs font-semibold uppercase tracking-wide text-primary hover:underline"
       >
-        {showRaw ? "Hide raw response" : "Show raw response"}
+        {showRaw ? translateInstant("apps.detail.test.result.hideRaw", { defaultValue: "Hide raw response" }) : translateInstant("apps.detail.test.result.showRaw", { defaultValue: "Show raw response" })}
       </button>
       {showRaw && (
         <pre className={cn("mt-2 max-h-64 overflow-auto rounded-md border border-border bg-background p-3 text-xs text-foreground", ANALYTICS_MASK_CLASS)}>
@@ -1069,7 +1070,7 @@ function ErrorResult({
     <div className={cn(`rounded-md border ${uiStyle("border-amber-500/40 bg-amber-500/5", "border-warning/30 bg-warning-surface")} p-4`, ANALYTICS_MASK_CLASS)}>
       <div className="flex items-center gap-2">
         <AlertTriangle className={uiStyle("h-4 w-4 text-amber-600 dark:text-amber-400", "h-4 w-4 text-warning")} />
-        <span className="text-sm font-medium text-foreground">It didn't work.</span>
+        <span className="text-sm font-medium text-foreground">{translateInstant("apps.detail.test.error.title", { defaultValue: "It didn't work." })}</span>
       </div>
       <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
         <Clock className="h-3 w-3" />
@@ -1081,7 +1082,7 @@ function ErrorResult({
         {error.reasonCode && <p className="mt-0.5 text-xs text-muted-foreground">code: {error.reasonCode}</p>}
       </div>
       <div className="mt-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">What to try</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{translateInstant("apps.detail.test.error.whatToTry", { defaultValue: "What to try" })}</p>
         <ul className="mt-1 list-disc space-y-0.5 pl-4 text-sm text-foreground">
           {hints.map((hint) => (
             <li key={hint}>{hint}</li>
@@ -1090,12 +1091,12 @@ function ErrorResult({
       </div>
       {outcome.result.result !== undefined && <RawResponseDisclosure value={outcome.result.result} initiallyOpen />}
       <p className="mt-3 text-xs text-muted-foreground">
-        {needsReconnect ? "After reconnecting, run this action again." : "Adjust the input above and try again."}
+        {needsReconnect ? "After reconnecting, run this action again." : translateInstant("apps.detail.test.error.adjustInput", { defaultValue: "Adjust the input above and try again." })}
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
         Also visible in the{" "}
         <Link className="text-primary hover:underline" to="/activity?mode=agents&action=tool_">
-          Audit log
+          {translateInstant("Audit log", { defaultValue: "Audit log" })}
         </Link>
         .
       </p>
@@ -1210,23 +1211,23 @@ function AskFirstResult({
     <div className={`rounded-md border ${uiStyle("border-amber-500/40 bg-amber-500/5", "border-warning/30 bg-warning-surface")} p-4`}>
       <div className="flex items-center gap-2">
         <ShieldQuestion className={uiStyle("h-4 w-4 text-amber-600 dark:text-amber-400", "h-4 w-4 text-warning")} />
-        <span className="text-sm font-medium text-foreground">Sent for your OK.</span>
+        <span className="text-sm font-medium text-foreground">{translateInstant("apps.detail.test.askFirst.title", { defaultValue: "Sent for your OK." })}</span>
       </div>
       <p className="mt-0.5 text-xs text-muted-foreground">{outcome.agentName} needs your approval before this runs.</p>
 
       <dl className="mt-3 space-y-1.5 text-sm">
         <div className="flex gap-3">
-          <dt className="w-16 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Action</dt>
+          <dt className="w-16 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{translateInstant("Action", { defaultValue: "Action" })}</dt>
           <dd className="text-foreground">{actionLabel(entry)}</dd>
         </div>
         {where && (
           <div className="flex gap-3">
-            <dt className="w-16 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Where</dt>
+            <dt className="w-16 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{translateInstant("apps.detail.test.askFirst.field.where", { defaultValue: "Where" })}</dt>
             <dd className="break-words text-foreground">{where}</dd>
           </div>
         )}
         <div className="flex gap-3">
-          <dt className="w-16 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Status</dt>
+          <dt className="w-16 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{translateInstant("Status", { defaultValue: "Status" })}</dt>
           <dd className={cn("flex items-center gap-1.5 text-foreground", settled && "text-muted-foreground")}>
             {phase === "running" && <Loader2 className="h-3 w-3 animate-spin" />}
             {statusLabel}
@@ -1238,7 +1239,7 @@ function AskFirstResult({
         <p className="mt-3 text-sm text-foreground">
           Approve it in the{" "}
           <Link className="font-medium text-primary hover:underline" to={appTabHref(connectionId, "review")}>
-            Review tab
+            {translateInstant("Review tab", { defaultValue: "Review tab" })}
           </Link>{" "}
           to finish the test. You can also cancel the request.
         </p>
@@ -1246,11 +1247,11 @@ function AskFirstResult({
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button asChild size="sm" variant="outline">
-          <Link to={appTabHref(connectionId, "review")}>Open Review tab</Link>
+          <Link to={appTabHref(connectionId, "review")}>{translateInstant("apps.detail.test.askFirst.openReview", { defaultValue: "Open Review tab" })}</Link>
         </Button>
         {phase === "waiting" && actionRequestId && selectedCompanyId && (
           <Button size="sm" variant="ghost" onClick={() => cancel.mutate()} disabled={cancel.isPending}>
-            {cancel.isPending ? "Cancelling…" : "Cancel this request"}
+            {cancel.isPending ? translateInstant("Cancelling…", { defaultValue: "Cancelling…" }) : translateInstant("apps.detail.test.askFirst.cancelRequest", { defaultValue: "Cancel this request" })}
           </Button>
         )}
       </div>
@@ -1302,29 +1303,29 @@ function OffExplanation({
           <Ban className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
           <div className="text-sm text-muted-foreground">
             <p className="font-medium text-foreground">{title} is off for {agent.name}.</p>
-            <p className="mt-0.5">It won't run here, and it won't run from a task either.</p>
+            <p className="mt-0.5">{translateInstant("apps.detail.test.off.description", { defaultValue: "It won't run here, and it won't run from a task either." })}</p>
             <p className="mt-2">
               Want to test it? Turn it on for {agent.name} in{" "}
               <Link className="font-medium text-primary hover:underline" to={appTabHref(connectionId, "permissions")}>
-                Permissions
+                {translateInstant("Permissions", { defaultValue: "Permissions" })}
               </Link>{" "}
               — set it to Allowed or Ask first.
             </p>
           </div>
         </div>
         <Button asChild size="sm">
-          <Link to={permHref}>Open Permissions →</Link>
+          <Link to={permHref}>{translateInstant("apps.detail.test.off.openPermissions", { defaultValue: "Open Permissions →" })}</Link>
         </Button>
         <p className="text-xs text-muted-foreground">No call will be made — this action is off for {agent.name}.</p>
       </div>
 
       <aside>
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Why this is off</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{translateInstant("apps.detail.test.off.sidebar.title", { defaultValue: "Why this is off" })}</p>
         <p className="mt-1.5 text-xs text-muted-foreground">{whyBody}</p>
         {auditHint && <p className="mt-1.5 text-(length:--text-micro) text-muted-foreground">{auditHint}</p>}
         {others.length > 0 && (
           <div className="mt-3">
-            <p className="text-(length:--text-micro) font-medium text-muted-foreground">Try as a different agent:</p>
+            <p className="text-(length:--text-micro) font-medium text-muted-foreground">{translateInstant("apps.detail.test.off.sidebar.tryDifferentAgent", { defaultValue: "Try as a different agent:" })}</p>
             <div className="mt-1 flex flex-wrap gap-1.5">
               {others.slice(0, 4).map((other) => (
                 <button

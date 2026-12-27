@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -58,7 +59,7 @@ export function TelegramSettingsSection({
             }}
           >
             {linkCopied ? <Check className="size-4" /> : <Copy className="size-4" />}
-            {linkCopied ? "Copied" : "Copy link"}
+            {linkCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("Copy link", { defaultValue: "Copy link" })}
           </Button>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
@@ -84,7 +85,7 @@ export function TelegramSettingsSection({
             ) : (
               <Copy className="size-4" />
             )}
-            {commandCopied ? "Copied" : "Copy command"}
+            {commandCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : "Copy command"}
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -119,7 +120,7 @@ export function TelegramInviteDialog({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button>Invite people</Button>
+        <Button>{translateInstant("Invite people", { defaultValue: "Invite people" })}</Button>
       </DialogTrigger>
       <DialogContent className={ANALYTICS_MASK_CLASS}>
         <DialogHeader>
@@ -140,7 +141,7 @@ export function TelegramInviteDialog({
               >
                 {connectDeepLink}
               </a>{" "}
-              and tap <strong>Start</strong> (or send{" "}
+              and tap <strong>{translateInstant("workspaceRuntime.action.start", { defaultValue: "Start" })}</strong> (or send{" "}
               <code className="font-mono">/connect</code> in a direct message
               with <code className="font-mono">@{cleanUsername}</code>).
             </li>
@@ -154,7 +155,7 @@ export function TelegramInviteDialog({
             </li>
           </ol>
           <p className="text-muted-foreground">
-            The confirmation link is personal and expires after 15 minutes.
+            {translateInstant("The confirmation link is personal and expires after 15 minutes.", { defaultValue: "The confirmation link is personal and expires after 15 minutes." })}
           </p>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Button
@@ -172,7 +173,7 @@ export function TelegramInviteDialog({
               ) : (
                 <Copy className="size-4" />
               )}
-              {linkCopied ? "Copied" : "Copy link"}
+              {linkCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("Copy link", { defaultValue: "Copy link" })}
             </Button>
             <Button
               onClick={() => {
@@ -180,7 +181,7 @@ export function TelegramInviteDialog({
                   () => setInviteCopied(true),
                   () =>
                     pushToast({
-                      title: "Couldn't copy invitation",
+                      title: translateInstant("Couldn't copy invitation", { defaultValue: "Couldn't copy invitation" }),
                       tone: "error",
                     }),
                 );
@@ -191,7 +192,7 @@ export function TelegramInviteDialog({
               ) : (
                 <Copy className="size-4" />
               )}
-              {inviteCopied ? "Invitation copied" : "Copy invitation"}
+              {inviteCopied ? "Invitation copied" : translateInstant("Copy invitation", { defaultValue: "Copy invitation" })}
             </Button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, Copy, ExternalLink, Loader2 } from "lucide-react";
@@ -169,7 +170,7 @@ export function MicrosoftTeamsIdentityStep({
           }}
         >
           <Copy className="size-4" />
-          {copied ? "Copied" : "Copy command"}
+          {copied ? translateInstant("Copied", { defaultValue: "Copied" }) : "Copy command"}
         </Button>
       </div>
       {copyError && (
@@ -236,7 +237,7 @@ export function MicrosoftTeamsIdentityStep({
                 {mine ? (
                   <p role="status" className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="size-4 text-(--status-task-done)" />
-                    Linked to you
+                    {translateInstant("Linked to you", { defaultValue: "Linked to you" })}
                   </p>
                 ) : identity.status === "linked" ? (
                   <p className="text-sm text-muted-foreground">
@@ -282,7 +283,7 @@ export function MicrosoftTeamsIdentityStep({
 
       <SetupWizardFooter onSaveExit={onSaveExit} disabled={link.isPending}>
         <Button disabled={!linkedToMe} onClick={onConnected}>
-          Continue to message test
+          {translateInstant("Continue to message test", { defaultValue: "Continue to message test" })}
         </Button>
       </SetupWizardFooter>
     </div>

@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
@@ -66,11 +67,11 @@ export function MicrosoftTeamsSetup() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Plugins", href: "/apps" },
+      { label: translateInstant("Plugins", { defaultValue: "Plugins" }), href: "/apps" },
       { label: "Connect Microsoft Teams" },
     ]);
     return () => setBreadcrumbs([]);
-  }, [setBreadcrumbs]);
+  }, [setBreadcrumbs, getLocaleRevision()]);
 
   const agentsQuery = useQuery({
     ...companyAgentsQuery(selectedCompanyId ?? ""),
@@ -193,7 +194,7 @@ export function MicrosoftTeamsSetup() {
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't start setup",
+        title: translateInstant("Couldn't start setup", { defaultValue: "Couldn't start setup" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -335,7 +336,7 @@ export function MicrosoftTeamsSetup() {
           </div>
           {endpoint ? (
             <Input
-              aria-label="Assigned agent"
+              aria-label={translateInstant("Assigned agent", { defaultValue: "Assigned agent" })}
               value={
                 endpoint.assignedAgentName ?? selectedAgent?.name ?? agentId
               }
@@ -346,8 +347,8 @@ export function MicrosoftTeamsSetup() {
               agents={activeAgents}
               value={agentId}
               onChange={setAgentId}
-              placeholder="Choose an active agent"
-              emptyMessage="No active agents are available."
+              placeholder={translateInstant("Choose an active agent", { defaultValue: "Choose an active agent" })}
+              emptyMessage={translateInstant("No active agents are available.", { defaultValue: "No active agents are available." })}
             />
           )}
           <SetupWizardFooter

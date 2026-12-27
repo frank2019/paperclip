@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -25,6 +27,7 @@ export function PhotonConnectStep({
     values?: Record<string, string>,
   ): void;
 }) {
+  useTranslation();
   const [projectId, setProjectId] = useState(endpoint.providerAccountId ?? "");
   const [projectSecret, setProjectSecret] = useState("");
   const [lineId, setLineId] = useState("");
@@ -46,11 +49,9 @@ export function PhotonConnectStep({
   return (
     <div className="space-y-5">
       <div className="space-y-2">
-        <h1 className="text-xl font-bold">Connect iMessage Photon</h1>
+        <h1 className="text-xl font-bold">{translateInstant("Connect iMessage Photon")}</h1>
         <p className="text-sm text-muted-foreground">
-          Connect {agentName} to Photon Cloud. Pro supports direct messages through
-          a shared line. Dedicated numbers also support individually enabled groups.
-        </p>
+          {translateInstant("Connect")}{" "}{agentName} {translateInstant("to Photon Cloud. Pro supports direct messages through a shared line. Dedicated numbers also support individually enabled groups.")}</p>
         <p className="text-sm">
           <a
             className="underline"
@@ -58,8 +59,7 @@ export function PhotonConnectStep({
             target="_blank"
             rel="noreferrer"
           >
-            Photon dashboard
-          </a>
+            {translateInstant("Photon dashboard")}</a>
           {" · "}
           <a
             className="underline"
@@ -67,20 +67,16 @@ export function PhotonConnectStep({
             target="_blank"
             rel="noreferrer"
           >
-            Photon line setup
-          </a>
+            {translateInstant("Photon line setup")}</a>
         </p>
       </div>
       {repairing && (
         <p className="text-sm text-muted-foreground">
-          Reconnect keeps this project and{" "}
-          {endpoint.photonAllocation === "shared" ? "shared DM allocation" : endpoint.botExternalId ?? "dedicated number"}. Leave the secret blank
-          to reuse the saved connection.
-        </p>
+          {translateInstant("Reconnect keeps this project and")}{" "}
+          {endpoint.photonAllocation === "shared" ? "shared DM allocation" : endpoint.botExternalId ?? "dedicated number"}{translateInstant(". Leave the secret blank to reuse the saved connection.")}</p>
       )}
       <label className="grid gap-2 text-sm font-medium">
-        Project ID
-        <Input
+        {translateInstant("Project ID")}<Input
           value={projectId}
           autoComplete="off"
           disabled={pending || inspection.isPending || !!endpoint.botExternalId}
@@ -91,8 +87,7 @@ export function PhotonConnectStep({
         />
       </label>
       <label className="grid gap-2 text-sm font-medium">
-        Project secret
-        <Input
+        {translateInstant("Project secret")}<Input
           type="password"
           value={projectSecret}
           autoComplete="new-password"
@@ -120,7 +115,7 @@ export function PhotonConnectStep({
       {inspection.data && (
         <fieldset className="space-y-3">
           <legend className="text-sm font-medium">
-            {inspection.data.allocation === "shared" ? "Shared DMs" : "Dedicated numbers"} in {inspection.data.projectName}
+            {inspection.data.allocation === "shared" ? "Shared DMs" : "Dedicated numbers"} {translateInstant("in")}{" "}{inspection.data.projectName}
           </legend>
           {!inspection.data.eligible && (
             <p role="alert" className="text-sm text-destructive">
@@ -131,10 +126,7 @@ export function PhotonConnectStep({
           )}
           {inspection.data.allocation === "shared" && inspection.data.eligible && (
             <p className="text-sm text-muted-foreground">
-              Direct messages only. Enroll each test sender in your Photon project's Users page,
-              then use the number Photon assigns to that sender. Paperclip identity linking is
-              still required. Groups cannot be enabled on this channel.
-            </p>
+              {translateInstant("Direct messages only. Enroll each test sender in your Photon project's Users page, then use the number Photon assigns to that sender. Paperclip identity linking is still required. Groups cannot be enabled on this channel.")}</p>
           )}
           {inspection.data.lines.map((line) => (
             <label
@@ -181,7 +173,7 @@ export function PhotonConnectStep({
           }
         >
           {pending
-            ? "Connecting…"
+            ? translateInstant("Connecting…", { defaultValue: "Connecting…" })
             : repairing
               ? "Reconnect Photon"
               : inspection.data?.allocation === "shared" ? "Connect shared DMs" : "Connect selected number"}

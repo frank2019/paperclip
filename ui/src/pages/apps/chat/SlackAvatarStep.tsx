@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useId, useState } from "react";
 import {
   Download,
@@ -19,6 +21,7 @@ export function SlackAvatarContent({
   avatarUrl,
   compact = false,
 }: SlackAvatarProps & { compact?: boolean }) {
+  useTranslation();
   const id = useId();
   const filename = `${appName.replace(/[^a-zA-Z0-9_-]+/g, "-") || "agent"}-avatar.png`;
   const [downloading, setDownloading] = useState(false);
@@ -70,8 +73,7 @@ export function SlackAvatarContent({
                 : "1. Download your agent’s avatar"}
             </h2>
             <p className="text-xs text-muted-foreground">
-              PNG · 512 × 512 · Ready for Slack
-            </p>
+              {translateInstant("PNG · 512 × 512 · Ready for Slack")}</p>
           </div>
           <Button variant="outline" asChild>
             <a
@@ -88,13 +90,11 @@ export function SlackAvatarContent({
               ) : (
                 <Download className="size-4" />
               )}
-              Download avatar
-            </a>
+              {translateInstant("Download avatar")}</a>
           </Button>
           {downloadError && (
             <p role="alert" className="text-sm text-destructive">
-              Couldn’t download the avatar. Try downloading it again.
-            </p>
+              {translateInstant("Couldn’t download the avatar. Try downloading it again.")}</p>
           )}
         </div>
       </section>
@@ -107,17 +107,14 @@ export function SlackAvatarContent({
               : "hidden"
           }
         >
-          How to upload in Slack
-        </summary>
+          {translateInstant("How to upload in Slack")}</summary>
         <section aria-labelledby={`${id}-upload`} className="space-y-4">
           <div className="space-y-1">
             <h2 id={`${id}-upload`} className="text-sm font-semibold">
               {compact ? "Upload it in Slack" : "2. Upload it in Slack"}
             </h2>
             <p className="text-sm text-muted-foreground">
-              You’ll upload the downloaded image directly in Slack’s app
-              settings.
-            </p>
+              {translateInstant("You’ll upload the downloaded image directly in Slack’s app settings.")}</p>
           </div>
           <ol className="list-decimal space-y-3 pl-5 text-sm">
             <li>
@@ -127,24 +124,18 @@ export function SlackAvatarContent({
                 rel="noopener noreferrer"
                 className="underline underline-offset-4"
               >
-                Open Slack app Settings{" "}
+                {translateInstant("Open Slack app Settings")}{" "}
                 <ExternalLink className="inline size-3" />
               </a>{" "}
-              and choose <strong>{appName}</strong>.
-            </li>
+              {translateInstant("and choose")}{" "}<strong>{appName}</strong>{translateInstant(".")}</li>
             <li>
-              Choose <strong>Basic Information</strong>, then scroll to{" "}
-              <strong>Display Information</strong>.
-            </li>
+              {translateInstant("issueFeedback.allowSharingPrefix")}{" "}<strong>{translateInstant("Basic Information")}</strong>{translateInstant(", then scroll to")}{" "}
+              <strong>{translateInstant("Display Information")}</strong>{translateInstant(".")}</li>
             <li>
-              Under <strong>App icon &amp; Preview</strong>, click the app icon
-              and upload{" "}
-              <span className="break-all font-mono text-xs">{filename}</span>.
-            </li>
+              {translateInstant("Under")}{" "}<strong>{translateInstant("App icon &amp; Preview")}</strong>{translateInstant(", click the app icon and upload")}{" "}
+              <span className="break-all font-mono text-xs">{filename}</span>{translateInstant(".")}</li>
             <li>
-              Confirm the crop, then click <strong>Save Changes</strong> in
-              Slack.
-            </li>
+              {translateInstant("Confirm the crop, then click")}{" "}<strong>{translateInstant("Save Changes")}</strong> {translateInstant("in Slack.")}</li>
           </ol>
         </section>
       </details>
@@ -154,13 +145,13 @@ export function SlackAvatarContent({
 
 
 export function SlackAvatarSettings(props: SlackAvatarProps) {
+  useTranslation();
   return (
-    <section className="space-y-4" aria-label="Slack avatar">
+    <section className="space-y-4" aria-label={translateInstant("Slack avatar")}>
       <div className="space-y-1">
-        <h2 className="text-lg font-semibold">Agent avatar</h2>
+        <h2 className="text-lg font-semibold">{translateInstant("Agent avatar")}</h2>
         <p className="text-sm text-muted-foreground">
-          Use {props.agentName}’s avatar so your team recognizes the agent
-        </p>
+          {translateInstant("routineVariables.helpSummaryPrefix")}{" "}{props.agentName}{translateInstant("’s avatar so your team recognizes the agent")}</p>
       </div>
       <SlackAvatarContent {...props} compact />
     </section>

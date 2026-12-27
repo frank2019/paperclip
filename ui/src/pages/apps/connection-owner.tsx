@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import type { McpConnection, ToolConnection } from "@paperclipai/shared";
 import { humanizeConnectionDisplayName } from "@paperclipai/shared";
 import { Identity } from "@/components/Identity";
@@ -11,7 +13,7 @@ export function connectionOwnerProfile(
 ): ConnectionOwnerProfile | null {
   if (!connection.createdByUserId) return null;
   return profiles.get(connection.createdByUserId) ?? {
-    label: connection.createdByUserId === "local-board" ? "Local user" : "User",
+    label: connection.createdByUserId === "local-board" ? translateInstant("Local user", { defaultValue: "Local user" }) : translateInstant("User", { defaultValue: "User" }),
     image: null,
   };
 }
@@ -60,7 +62,8 @@ export function assistantConnectionDisplayName(connection: McpConnection): strin
 }
 
 export function ConnectionOwnerIdentity({ owner }: { owner: ConnectionOwnerProfile | null }) {
-  if (!owner) return <span className="text-xs text-muted-foreground">Unknown</span>;
+  useTranslation();
+  if (!owner) return <span className="text-xs text-muted-foreground">{translateInstant("Unknown")}</span>;
   return (
     <Identity
       name={owner.label}

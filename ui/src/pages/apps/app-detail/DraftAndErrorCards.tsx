@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 import type { ToolConnection } from "@paperclipai/shared";
@@ -109,7 +110,7 @@ export function FinishSetupCard({
           <div className="flex flex-wrap items-center gap-2">
             {fallbackAction}
             <Button type="button" size="sm" variant="ghost" onClick={onCancelWaiting}>
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
           </div>
         </div>
@@ -131,14 +132,14 @@ export function FinishSetupCard({
                 onClick={onSignIn}
               >
                 {signInPending ? <Loader2 className="mr-1.5 size-3.5 animate-spin" aria-hidden /> : null}
-                {signInPending ? "Opening sign-in…" : `Sign in to ${appName}`}
+                {signInPending ? translateInstant("apps.detail.oauth.openingSignIn", { defaultValue: "Opening sign-in…" }) : `Sign in to ${appName}`}
               </Button>
             ) : (
               <p className="text-sm text-muted-foreground">{signInUnavailableMessage}</p>
             )
           ) : continueHref ? (
             <Button size="sm" asChild>
-              <Link to={continueHref}>Continue setup</Link>
+              <Link to={continueHref}>{translateInstant("Continue setup", { defaultValue: "Continue setup" })}</Link>
             </Button>
           ) : null}
 
@@ -159,7 +160,7 @@ export function FinishSetupCard({
                 disabled={removing}
                 onClick={() => setConfirmRemove(false)}
               >
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </Button>
               <Button
                 type="button"
@@ -180,7 +181,7 @@ export function FinishSetupCard({
               className="text-muted-foreground hover:text-destructive"
               onClick={() => setConfirmRemove(true)}
             >
-              Remove
+              {translateInstant("Remove", { defaultValue: "Remove" })}
             </Button>
           )
         ) : null}
@@ -224,7 +225,7 @@ export function CatalogErrorActions({
         {authFailure && canReconnect && onReconnect ? (
           <Button type="button" size="sm" disabled={reconnectPending} onClick={onReconnect}>
             {reconnectPending ? <Loader2 className="mr-1.5 size-3.5 animate-spin" aria-hidden /> : null}
-            {reconnectPending ? "Opening sign-in…" : "Reconnect"}
+            {reconnectPending ? translateInstant("apps.detail.oauth.openingSignIn", { defaultValue: "Opening sign-in…" }) : translateInstant("Reconnect", { defaultValue: "Reconnect" })}
           </Button>
         ) : (
           <Button type="button" size="sm" variant="outline" disabled={retrying} onClick={onRetry}>

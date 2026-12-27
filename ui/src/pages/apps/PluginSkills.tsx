@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Loader2, Package } from "lucide-react";
@@ -116,11 +117,11 @@ export function PluginSkills({
             {skill.status === "approved" ? (
               <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
                 <Check className="size-3.5" aria-hidden />
-                Approved
+                {translateInstant("Approved", { defaultValue: "Approved" })}
               </span>
             ) : (
               <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={() => onNavigate("/skills")}>
-                {skill.status === "pending_review" ? "Review" : "Open in Skills"}
+                {skill.status === "pending_review" ? translateInstant("Review", { defaultValue: "Review" }) : translateInstant("apps.plugins.skills.openInSkills", { defaultValue: "Open in Skills" })}
               </Button>
             )}
           </SkillRow>
@@ -133,7 +134,7 @@ export function PluginSkills({
               {!installedKnown ? null : installed ? (
                 <Button type="button" variant="ghost" size="sm" className="shrink-0" onClick={() => onNavigate("/skills")}>
                   <Check aria-hidden />
-                  Added · choose agents
+                  {translateInstant("apps.plugins.skills.addedChooseAgents", { defaultValue: "Added · choose agents" })}
                 </Button>
               ) : (
                 <Button type="button" variant="outline" size="sm" className="shrink-0" disabled={pending} aria-label={`Add ${skill.name}`} onClick={() => install.mutate(skill.id)}>
@@ -150,7 +151,7 @@ export function PluginSkills({
           {describeError(install.error).body}
         </p>
       ) : null}
-      <p className="px-4 text-xs text-muted-foreground">Skills stay editable in Skills, where you choose which agents use them.</p>
+      <p className="px-4 text-xs text-muted-foreground">{translateInstant("apps.plugins.skills.editableNote", { defaultValue: "Skills stay editable in Skills, where you choose which agents use them." })}</p>
     </section>
   );
 }

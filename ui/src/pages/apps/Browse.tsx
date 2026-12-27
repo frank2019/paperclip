@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { connectionRemovalToast, GOOGLE_CONTENT_DELETION_NOTICE } from "@/features/connections/googleAccessRemoval";
 import { AGGREGATOR_NAMES, aggregatorManagementUrl, isAppAggregator, type AggregatorAppSnapshot, type AggregatorAppsResponse } from "@paperclipai/shared/aggregator-apps";
@@ -347,35 +348,35 @@ function additionalConnectionHref(
 
 function connectionState(connection: ToolConnection): ConnectionState {
   if (isRetiredComposioConnection(connection)) {
-    return { kind: "attention", label: "Retired", message: RETIRED_COMPOSIO_MESSAGE };
+    return { kind: "attention", label: translateInstant("apps.connectionState.retired", { defaultValue: "Retired" }), message: RETIRED_COMPOSIO_MESSAGE };
   }
   if (connection.status === "draft") {
     return {
       kind: "draft",
-      label: "Setup incomplete",
-      message: "Finish setup before agents can use this account.",
+      label: translateInstant("aggregatorConnect.status.setupIncomplete", { defaultValue: "Setup incomplete" }),
+      message: translateInstant("apps.connectionState.finishSetupMessage", { defaultValue: "Finish setup before agents can use this account." }),
     };
   }
   if (connection.enabled === false || connection.status === "disabled") {
     return {
       kind: "paused",
-      label: "Paused",
-      message: "Agents can’t use this account right now.",
+      label: translateInstant("Paused", { defaultValue: "Paused" }),
+      message: translateInstant("apps.connectionState.pausedMessage", { defaultValue: "Agents can’t use this account right now." }),
     };
   }
   if ((connection.connectionPurpose === "ai" && (connection.healthStatus !== "ok" || aiSubscriptionNeedsIsolatedLogin(connection.config))) || isToolConnectionAttentionHealth(connection.healthStatus)) {
     return {
       kind: "attention",
-      label: "Needs attention",
+      label: translateInstant("Needs attention", { defaultValue: "Needs attention" }),
       message:
         connection.healthMessage ??
         connection.lastError ??
         (connection.authKind === "oauth"
-          ? "Sign in again to restore access."
-          : "Replace the credential to restore access."),
+          ? translateInstant("Sign in again to restore access.", { defaultValue: "Sign in again to restore access." })
+          : translateInstant("apps.connectionState.replaceCredentialMessage", { defaultValue: "Replace the credential to restore access." })),
     };
   }
-  return { kind: "connected", label: "Connected", message: null };
+  return { kind: "connected", label: translateInstant("Connected", { defaultValue: "Connected" }), message: null };
 }
 
 type UpstreamAppSnapshot = NonNullable<ConnectorRowModel["upstreamApps"]>[number];
@@ -389,11 +390,11 @@ function upstreamAccountState(connection: ToolConnection, snapshot: UpstreamAppS
   const gatewayState = connectionState(connection);
   return gatewayState.kind !== "connected" ? gatewayState
     : snapshot.freshness === "stale" || snapshot.errorAt || Date.now() - new Date(snapshot.checkedAt).getTime() > 5 * 60_000
-      ? { kind: "attention", label: "Not verified", message: "Last known account · Refresh to verify" }
-    : account.status === "UNVERIFIED" ? { kind: "attention", label: "Not verified", message: "Account found upstream · Authorization not verified" }
-    : account.status === "ACTIVE" ? { kind: "connected", label: "Connected", message: null }
-    : account.status === "INITIATED" ? { kind: "draft", label: "Waiting for sign-in", message: "Finish connecting this account." }
-    : { kind: "attention", label: "Needs sign-in", message: "Sign in again to restore access." };
+      ? { kind: "attention", label: translateInstant("Not verified", { defaultValue: "Not verified" }), message: translateInstant("Last known account · Refresh to verify", { defaultValue: "Last known account · Refresh to verify" }) }
+    : account.status === "UNVERIFIED" ? { kind: "attention", label: translateInstant("Not verified", { defaultValue: "Not verified" }), message: translateInstant("Account found upstream · Authorization not verified", { defaultValue: "Account found upstream · Authorization not verified" }) }
+    : account.status === "ACTIVE" ? { kind: "connected", label: translateInstant("Connected", { defaultValue: "Connected" }), message: null }
+    : account.status === "INITIATED" ? { kind: "draft", label: translateInstant("Waiting for sign-in", { defaultValue: "Waiting for sign-in" }), message: translateInstant("Finish connecting this account.", { defaultValue: "Finish connecting this account." }) }
+    : { kind: "attention", label: translateInstant("Needs sign-in", { defaultValue: "Needs sign-in" }), message: translateInstant("Sign in again to restore access.", { defaultValue: "Sign in again to restore access." }) };
 }
 
 export function pendingFirstSignInOnlyApplicationIds(
@@ -459,17 +460,17 @@ function connectorAction(
   href: string | null;
   title?: string;
 } {
-  if (row.entry?.aiConnectionRouter) return { label: "Add connection pool", href: row.entry.availability?.available === false ? null : connectHrefFor(row.entry), title: row.entry.availability?.reason };
-  if (row.aggregatorApp && isInstalled(row)) return { label: "Manage", href: null };
+  if (row.entry?.aiConnectionRouter) return { label: translateInstant("Add connection pool", { defaultValue: "Add connection pool" }), href: row.entry.availability?.available === false ? null : connectHrefFor(row.entry), title: row.entry.availability?.reason };
+  if (row.aggregatorApp && isInstalled(row)) return { label: translateInstant("Manage", { defaultValue: "Manage" }), href: null };
   const applicationId = row.applications[0]?.id ?? null;
   const chatHref = (row.slug === "agentmail" || chatConnectorsEnabled)
     ? chatConnectHref(row.slug, agentId)
     : null;
   if (row.connections.length > 0 || row.chatEndpoints.length > 0) {
-    if (chatHref) return { label: "Add connection", href: chatHref };
+    if (chatHref) return { label: translateInstant("Add connection", { defaultValue: "Add connection" }), href: chatHref };
     if (row.entry && applicationId) {
       return {
-        label: "Add account",
+        label: translateInstant("Add account", { defaultValue: "Add account" }),
         href: row.entry.availability?.available === false ? null : additionalConnectionHref(row.entry, applicationId),
         ...(row.entry.availability?.available === false && row.entry.availability.reason
           ? { title: row.entry.availability.reason }
@@ -477,31 +478,31 @@ function connectorAction(
       };
     }
     return {
-      label: "Add account",
+      label: translateInstant("Add account", { defaultValue: "Add account" }),
       href: applicationId ? `/apps/app/${applicationId}/permissions` : null,
     };
   }
 
   if (row.entry?.availability?.available === false) {
     return {
-      label: "Unavailable",
+      label: translateInstant("apps.gateways.overview.unavailable", { defaultValue: "Unavailable" }),
       href: null,
       title:
         row.entry.availability.reason ??
-        "This connector is unavailable on this instance.",
+        translateInstant("apps.connector.unavailableOnInstance", { defaultValue: "This connector is unavailable on this instance." }),
     };
   }
-  if (chatHref) return { label: "Connect", href: chatHref };
+  if (chatHref) return { label: translateInstant("Connect", { defaultValue: "Connect" }), href: chatHref };
   // AI accounts share the Connect action across subscription and key methods.
   // Tool connectors retain their capability-specific setup verbs.
   if (row.entry) {
     return {
-      label: row.entry.methods?.every(method => method.purpose === "ai") ? "Connect" : connectionSetupVerbForApp(row.entry),
+      label: row.entry.methods?.every(method => method.purpose === "ai") ? translateInstant("Connect", { defaultValue: "Connect" }) : translateInstant(connectionSetupVerbForApp(row.entry), { defaultValue: connectionSetupVerbForApp(row.entry) }),
       href: connectHrefFor(row.entry),
     };
   }
   return {
-    label: "Connect",
+    label: translateInstant("Connect", { defaultValue: "Connect" }),
     href: applicationId ? `/apps/app/${applicationId}/permissions` : null,
   };
 }
@@ -628,7 +629,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
     if (galleryEntry) return appDefinitionName(galleryEntry);
     const definition = getConnectableAppDefinition(openRowSlug);
     return definition ? appDefinitionName(definition) : undefined;
-  }, [galleryQuery.data, openRowSlug]);
+  }, [galleryQuery.data, openRowSlug, getLocaleRevision()]);
   const aggregatorGateways = useMemo(() => (connectionsQuery.data?.connections ?? []).filter(connection =>
     isAppAggregator(appConnectionSourceSlug(connection)) && connection.transport === "mcp_remote" &&
     connection.status !== "archived" && !isRetiredComposioConnection(connection)), [connectionsQuery.data]);
@@ -730,7 +731,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
             ? `${target.providerName} still has ${target.remainingConnectionCount} active ${target.remainingConnectionCount === 1 ? "connection" : "connections"} available to agents.`
             : `${target.providerName} is no longer available to agents through this connection. Its saved credentials were deleted.`;
       pushToast(connectionRemovalToast({
-        title: (deleteStoredContent || target.googleWorkspace) && !target.pool && target.kind !== "chat" ? "Connection removed. Deleting its saved data." : "Connection removed",
+        title: (deleteStoredContent || target.googleWorkspace) && !target.pool && target.kind !== "chat" ? translateInstant("apps.browse.connectionRemovedDeletingData", { defaultValue: "Connection removed. Deleting its saved data." }) : translateInstant("Connection removed", { defaultValue: "Connection removed" }),
         body,
         providerAccess: removed?.removal?.providerAccess,
       }));
@@ -738,7 +739,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't remove the connection",
+        title: translateInstant("Couldn't remove the connection", { defaultValue: "Couldn't remove the connection" }),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -754,7 +755,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
       // it at submission time: concurrent edits must invalidate this consent.
       setConnectionToRemove({ ...target, accountName: pool.name, poolRevision: pool.revision });
     } catch (error) {
-      pushToast({ title: "Couldn't open the connection pool", body: describeError(error).body, tone: "error" });
+      pushToast({ title: translateInstant("Couldn't open the connection pool", { defaultValue: "Couldn't open the connection pool" }), body: describeError(error).body, tone: "error" });
     }
   }
 
@@ -772,7 +773,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
   }), [galleryQuery.data, connectorEnabled, chatConnectorsEnabled, microsoftTeamsBotEnabled]);
   const userProfileById = useMemo(
     () => buildCompanyUserProfileMap(userDirectoryQuery.data?.users),
-    [userDirectoryQuery.data],
+    [userDirectoryQuery.data, getLocaleRevision()],
   );
   const connectionById = useMemo(() => new Map((connectionsQuery.data?.connections ?? []).map(connection => [connection.id, connection])), [connectionsQuery.data]);
 
@@ -812,7 +813,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
     );
     const rowsBySlug = new Map<string, ConnectorRowModel>();
     if (tailscaleConnections.canManage) rowsBySlug.set("tailscale", { key: "network:tailscale", slug: "tailscale", name: "Tailscale",
-      description: "Connect your tailnet to use its machines in SSH environments.", brandKey: "tailscale", entry: null,
+      description: translateInstant("apps.browse.tailscaleDescription", { defaultValue: "Connect your tailnet to use its machines in SSH environments." }), brandKey: "tailscale", entry: null,
       applications: [], connections: [], chatEndpoints: [], networkConnections: tailscaleConnections.data ?? [] });
     for (const entry of gallery) {
       const slug = appDefinitionSlug(entry);
@@ -909,7 +910,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
         name: application.name,
         description:
           application.description ??
-          "A custom connector configured for this organization.",
+          translateInstant("A custom connector configured for this organization.", { defaultValue: "A custom connector configured for this organization." }),
         brandKey: applicationSlug ?? application.name,
         entry: null,
         applications: [application],
@@ -1047,7 +1048,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
     managedCatalog,
     managedCatalogIdentities,
     upstreamAppsBySlug,
-  ]);
+  , getLocaleRevision()]);
 
   // A saved gallery link can outlive its row when a feature or setup method becomes unavailable.
   const openRow = pluginKey
@@ -1055,11 +1056,11 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
     : null;
   const openRowName = openRow?.name ?? null;
   useEffect(() => {
-    setBreadcrumbs(pluginKey ? [{ label: "Plugins", href: "/apps" }, { label: openRowName ?? "Plugin" }]
-      : categoryId ? [{ label: "Plugins", href: "/apps" }, { label: PLUGIN_CATEGORIES[categoryId].label }]
-      : [{ label: "Plugins" }]);
+    setBreadcrumbs(pluginKey ? [{ label: translateInstant("Plugins", { defaultValue: "Plugins" }), href: "/apps" }, { label: openRowName ?? translateInstant("Plugin", { defaultValue: "Plugin" }) }]
+      : categoryId ? [{ label: translateInstant("Plugins", { defaultValue: "Plugins" }), href: "/apps" }, { label: PLUGIN_CATEGORIES[categoryId].label }]
+      : [{ label: translateInstant("Plugins", { defaultValue: "Plugins" }) }]);
     return () => setBreadcrumbs([]);
-  }, [setBreadcrumbs, pluginKey, openRowName, categoryId]);
+  }, [setBreadcrumbs, pluginKey, openRowName, categoryId, getLocaleRevision()]);
   useEffect(() => { setQuery(""); setPage(1); }, [categoryId]);
 
   const trimmed = query.trim().toLocaleLowerCase();
@@ -1178,7 +1179,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
     const waitingForAggregatorGateways = Boolean(row.aggregatorApp) && !connectionsReady;
     return {
       label: action.label,
-      title: waitingForAggregatorGateways ? "Loading saved connections…" : action.title,
+      title: waitingForAggregatorGateways ? translateInstant("apps.loadingSavedConnections", { defaultValue: "Loading saved connections…" }) : action.title,
       disabled: waitingForAggregatorGateways || (!action.href && !row.aggregatorApp),
       oneClickHref: !isInstalled(row) && !row.aggregatorApp && action.href?.startsWith("/apps/connect?source=") && isOneClickOAuthApp(row.entry) ? action.href : null,
       onSelect: () => {
@@ -1207,7 +1208,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
         logoUrl={row.logoUrl}
         darkLogoUrl={row.darkLogoUrl}
         state={state}
-        statusLabel={state === "attention" ? "Needs attention" : "Connected"}
+        statusLabel={state === "attention" ? translateInstant("Needs attention", { defaultValue: "Needs attention" }) : translateInstant("Connected", { defaultValue: "Connected" })}
         onOpen={() => navigate(row.networkConnections ? "/apps/tailscale" : appPluginHref(row.key))}
         action={tileAction(connectActionFor(row))}
       />
@@ -1232,7 +1233,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
   usePageContentReady(!selectedCompanyId || (!galleryLoading && (!loading || galleryView.kind === "error")), null, { enabled: Boolean(selectedCompanyId) });
 
   if (!selectedCompanyId) {
-    return <div className="p-6 text-sm text-muted-foreground">Select an organization to manage connectors.</div>;
+    return <div className="p-6 text-sm text-muted-foreground">{translateInstant("Select an organization to manage connectors.", { defaultValue: "Select an organization to manage connectors." })}</div>;
   }
 
   return (
@@ -1241,7 +1242,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
         <div className="flex flex-col gap-2">
           <Button type="button" variant="ghost" size="sm" className="-ml-3 h-8 self-start text-muted-foreground" onClick={() => navigate("/apps")}>
             <ArrowLeft aria-hidden />
-            Plugins
+            {translateInstant("Plugins", { defaultValue: "Plugins" })}
           </Button>
           <p className="text-2xl leading-8 font-semibold tracking-tight text-foreground">
             {PLUGIN_CATEGORIES[categoryId].label}
@@ -1267,14 +1268,14 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
         />
       ) : null}
 
-      {refreshAggregator.error ? <p role="alert" className="text-sm text-destructive">Couldn’t refresh the gateway. Last known accounts are shown.</p> : null}
+      {refreshAggregator.error ? <p role="alert" className="text-sm text-destructive">{translateInstant("Couldn’t refresh the gateway. Last known accounts are shown.", { defaultValue: "Couldn’t refresh the gateway. Last known accounts are shown." })}</p> : null}
       {aiDefaultsView.kind === "error" && <QueryErrorState size="inline" error={aiDefaultsView.error} action="load AI account defaults"
         onRetry={aiDefaultsView.retry} retrying={aiDefaultsView.isFetching} />}
       {aiDefaults.error && aiDefaults.failedProvider && <AiDefaultError provider={AI_PROVIDERS[aiDefaults.failedProvider].name}
         pending={aiDefaults.pending(aiDefaults.failedProvider)} onRetry={aiDefaults.retry} />}
 
       {loading ? (
-        <div className="space-y-3" aria-label="Loading connectors">
+        <div className="space-y-3" aria-label={translateInstant("Loading connectors", { defaultValue: "Loading connectors" })}>
           {Array.from({ length: 6 }).map((_, index) => (
             <Skeleton key={index} className="h-24 w-full rounded-xl" />
           ))}
@@ -1283,7 +1284,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
         <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-border bg-card px-4 py-6 text-sm text-muted-foreground">
           <p className="flex items-center gap-2"><Link2 className="h-4 w-4" />No connectors match “{query.trim()}”.</p>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={() => changeQuery("")}>Clear search</Button>
+            <Button variant="outline" size="sm" onClick={() => changeQuery("")}>{translateInstant("Clear search", { defaultValue: "Clear search" })}</Button>
             <RequestPluginDialog searchedName={query} />
           </div>
         </div>
@@ -1293,7 +1294,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
             <div className="flex flex-col gap-4">
               <Button type="button" variant="ghost" size="sm" className="-ml-3 h-8 self-start text-muted-foreground" onClick={() => navigate("/apps")}>
                 <ArrowLeft aria-hidden />
-                Plugins
+                {translateInstant("Plugins", { defaultValue: "Plugins" })}
               </Button>
               <PluginPageHeader
                 name={openRow.name}
@@ -1308,13 +1309,13 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
               />
             </div>
             {openRow.networkConnections ? (
-              <div role="list" aria-label="Connector list"><TailscaleConnectorCard onNavigate={navigate} /></div>
+              <div role="list" aria-label={translateInstant("Connector list", { defaultValue: "Connector list" })}><TailscaleConnectorCard onNavigate={navigate} /></div>
             ) : isInstalled(openRow) ? (
               <section aria-labelledby="plugin-accounts-title" className="flex flex-col gap-2">
                 <h2 id="plugin-accounts-title" className="flex items-baseline gap-2 px-4 text-sm text-muted-foreground">
-                  Accounts <span className="tabular-nums">{openRow.connections.length + openRow.chatEndpoints.length || null}</span>
+                  {translateInstant("Accounts", { defaultValue: "Accounts" })} <span className="tabular-nums">{openRow.connections.length + openRow.chatEndpoints.length || null}</span>
                 </h2>
-                <div role="list" aria-label="Connector list">{renderConnectorCard(openRow, "page")}</div>
+                <div role="list" aria-label={translateInstant("Connector list", { defaultValue: "Connector list" })}>{renderConnectorCard(openRow, "page")}</div>
               </section>
             ) : null}
             {openRow.networkConnections ? null : <PluginConnector name={openRow.name} host={pluginHost(openRow.entry?.methods)} signIn={pluginSignIn(openRow.entry?.methods)} />}
@@ -1334,13 +1335,13 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
           </div>
         ) : pluginKey ? (
           <div className="flex flex-col items-start gap-3 rounded-2xl bg-muted/50 px-4 py-6 text-sm text-muted-foreground">
-            <p>This plugin isn’t in the catalog anymore.</p>
-            <Button variant="outline" size="sm" onClick={() => navigate("/apps")}>Back to Plugins</Button>
+            <p>{translateInstant("apps.plugins.notInCatalog", { defaultValue: "This plugin isn’t in the catalog anymore." })}</p>
+            <Button variant="outline" size="sm" onClick={() => navigate("/apps")}>{translateInstant("apps.plugins.backToPlugins", { defaultValue: "Back to Plugins" })}</Button>
           </div>
         ) : marketplace ? (
-          <div className={cn("flex flex-col gap-10", ANALYTICS_MASK_CLASS)} role="list" aria-label="Connector list">
-            {featuredRows.length > 0 ? <PluginShelf id="plugins-most-used" title="Most used">{featuredRows.map(renderTile)}</PluginShelf> : null}
-            {noteworthyRows.length > 0 ? <PluginShelf id="plugins-noteworthy" title="New and noteworthy">{noteworthyRows.map(renderTile)}</PluginShelf> : null}
+          <div className={cn("flex flex-col gap-10", ANALYTICS_MASK_CLASS)} role="list" aria-label={translateInstant("Connector list", { defaultValue: "Connector list" })}>
+            {featuredRows.length > 0 ? <PluginShelf id="plugins-most-used" title={translateInstant("apps.plugins.mostUsed", { defaultValue: "Most used" })}>{featuredRows.map(renderTile)}</PluginShelf> : null}
+            {noteworthyRows.length > 0 ? <PluginShelf id="plugins-noteworthy" title={translateInstant("apps.plugins.newAndNoteworthy", { defaultValue: "New and noteworthy" })}>{noteworthyRows.map(renderTile)}</PluginShelf> : null}
             {categoryGroups.map((group) => (
               group.rows.length > 0 ? <PluginShelf key={group.id} id={pluginCategorySectionId(group.id)} title={PLUGIN_CATEGORIES[group.id].label} count={group.total}
                 onSeeAll={group.total > group.rows.length ? () => openCategory(group.id) : undefined}>{group.rows.map(renderTile)}</PluginShelf> : null
@@ -1348,7 +1349,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
             <PluginCategories categories={categoryGroups.map((group) => group.id)} onOpen={openCategory} />
           </div>
         ) : (
-          <div className={cn("flex flex-col gap-3", ANALYTICS_MASK_CLASS)} role="list" aria-label="Connector list">
+          <div className={cn("flex flex-col gap-3", ANALYTICS_MASK_CLASS)} role="list" aria-label={translateInstant("Connector list", { defaultValue: "Connector list" })}>
             <div className={PLUGIN_GRID}>
               {showAssistantConnection && !categoryId ? <AssistantConnectionTile onNavigate={navigate} /> : null}
               {paginatedRows.map(renderTile)}
@@ -1359,12 +1360,12 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
 
       {accountLoadErrors.length ? <p role="alert" className="text-sm text-destructive">Couldn’t load {Array.from(new Set(accountLoadErrors)).join(" or ")} accounts. Use Refresh in the connection’s menu to try again.</p> : null}
 
-      {!loading && !pluginKey && !marketplace && catalogRows.length > 0 ? <nav aria-label="Connector catalog pages" className="flex flex-wrap items-center justify-between gap-3 text-sm">
+      {!loading && !pluginKey && !marketplace && catalogRows.length > 0 ? <nav aria-label={translateInstant("Connector catalog pages", { defaultValue: "Connector catalog pages" })} className="flex flex-wrap items-center justify-between gap-3 text-sm">
         <p className="text-muted-foreground" role="status">{pageStart + 1}–{Math.min(pageStart + CATALOG_PAGE_SIZE, catalogRows.length)} of {catalogRows.length.toLocaleString()} connectors</p>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" disabled={currentPage === 1} onClick={() => { setPage(currentPage - 1); catalogTop.current?.scrollIntoView?.({ block: "start" }); }}>Previous</Button>
+          <Button variant="outline" size="sm" disabled={currentPage === 1} onClick={() => { setPage(currentPage - 1); catalogTop.current?.scrollIntoView?.({ block: "start" }); }}>{translateInstant("Previous", { defaultValue: "Previous" })}</Button>
           <span className="text-xs text-muted-foreground">Page {currentPage} of {pageCount}</span>
-          <Button variant="outline" size="sm" disabled={currentPage === pageCount} onClick={() => { setPage(currentPage + 1); catalogTop.current?.scrollIntoView?.({ block: "start" }); }}>Next</Button>
+          <Button variant="outline" size="sm" disabled={currentPage === pageCount} onClick={() => { setPage(currentPage + 1); catalogTop.current?.scrollIntoView?.({ block: "start" }); }}>{translateInstant("Next", { defaultValue: "Next" })}</Button>
         </div>
       </nav> : null}
 
@@ -1389,7 +1390,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
               Remove {connectionToRemove?.accountName ?? "this"} connection?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {connectionToRemove?.pool ? "The connections in this pool are kept." : connectionToRemove && Object.values(AGGREGATOR_NAMES).includes(connectionToRemove.providerName as "Composio")
+              {connectionToRemove?.pool ? translateInstant("The connections in this pool are kept.", { defaultValue: "The connections in this pool are kept." }) : connectionToRemove && Object.values(AGGREGATOR_NAMES).includes(connectionToRemove.providerName as "Composio")
                 ? `This removes the saved ${connectionToRemove.providerName} connection from Paperclip and agents lose access through it. Your apps and accounts remain connected in ${connectionToRemove.providerName}.`
                 : connectionToRemove?.kind === "chat"
                 ? `This connection will stop receiving new work from ${connectionToRemove.providerName}. Existing Paperclip tasks and conversation history remain available. This does not delete the app, bot, or account in ${connectionToRemove.providerName}.`
@@ -1410,9 +1411,9 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
                 onCheckedChange={(checked) => setDeleteStoredContent(checked === true)}
               />
               <span>
-                Also delete data read through this connection
+                {translateInstant("apps.browse.alsoDeleteData", { defaultValue: "Also delete data read through this connection" })}
                 <span className="block text-xs text-muted-foreground">
-                  Permanently removes saved tool results and the transcripts of runs that used it. This cannot be undone.
+                  {translateInstant("apps.browse.alsoDeleteDataHint", { defaultValue: "Permanently removes saved tool results and the transcripts of runs that used it. This cannot be undone." })}
                 </span>
               </span>
             </label>
@@ -1422,7 +1423,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
           </p> : null}
           <AlertDialogFooter className="sm:justify-between">
             <AlertDialogCancel disabled={removeConnection.isPending}>
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
@@ -1438,7 +1439,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
               ) : (
                 <Trash2 />
               )}
-              {removeConnection.isPending ? "Removing…" : "Remove connection"}
+              {removeConnection.isPending ? translateInstant("Removing…", { defaultValue: "Removing…" }) : translateInstant("Remove connection", { defaultValue: "Remove connection" })}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -1645,7 +1646,7 @@ export function ConnectorCard({
                 <DropdownMenu><DropdownMenuTrigger asChild><Button type="button" variant="ghost" size="icon-sm" aria-label={`Manage ${name} connection`}><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
                   <DropdownMenuContent className={ANALYTICS_MASK_CLASS} align="end">
                     {managementUrl ? <DropdownMenuItem asChild><a href={managementUrl} target="_blank" rel="noopener noreferrer">Open in {providerName}<ExternalLink className="size-4" /></a></DropdownMenuItem>
-                      : <DropdownMenuItem disabled title="Set the management URL on this gateway to open its console">Open in {providerName}<ExternalLink className="size-4" /></DropdownMenuItem>}
+                      : <DropdownMenuItem disabled title={translateInstant("Set the management URL on this gateway to open its console", { defaultValue: "Set the management URL on this gateway to open its console" })}>Open in {providerName}<ExternalLink className="size-4" /></DropdownMenuItem>}
                   </DropdownMenuContent>
                 </DropdownMenu>
               </ConnectionAccountRowLayout>;
@@ -1670,7 +1671,7 @@ export function ConnectorCard({
                             onNavigate(`/apps/chat/${endpoint.id}/settings`)
                           }
                         >
-                          {endpoint.assignedAgentName} · {endpoint.provider === "agentmail" ? "Email" : endpoint.provider === "github" ? "Code review bot" : "Chat"}
+                          {endpoint.assignedAgentName} · {endpoint.provider === "agentmail" ? translateInstant("Email", { defaultValue: "Email" }) : endpoint.provider === "github" ? "Code review bot" : translateInstant("Chat", { defaultValue: "Chat" })}
                         </button>
                         {chatEndpointAttention(endpoint) ? (
                           <span className="shrink-0 text-(--status-task-icon-todo)" title={chatEndpointAttention(endpoint) ?? undefined} data-testid="account-attention">
@@ -1691,7 +1692,7 @@ export function ConnectorCard({
                       { createdByUserId: (endpoint.connectionId ? connectionById?.get(endpoint.connectionId)?.createdByUserId : null) ?? endpoint.sponsorUserId ?? null }, userProfileById,
                     )} />
                     {["paused", "attention", "revoked"].includes(endpoint.status) && <span className="text-xs text-muted-foreground">
-                      {endpoint.status === "attention" ? "Needs attention" : endpoint.status === "revoked" ? "Access revoked" : "Paused"}
+                      {endpoint.status === "attention" ? translateInstant("Needs attention", { defaultValue: "Needs attention" }) : endpoint.status === "revoked" ? translateInstant("Access revoked", { defaultValue: "Access revoked" }) : translateInstant("Paused", { defaultValue: "Paused" })}
                     </span>}
                     {chatEndpointNeedsSetup(endpoint) ? (
                       <Button
@@ -1699,7 +1700,7 @@ export function ConnectorCard({
                         variant="outline"
                         onClick={() => onNavigate(`/apps/chat/connect?provider=${endpoint.provider}&purpose=chat&resume=${endpoint.id}`)}
                       >
-                        Finish setup
+                        {translateInstant("Finish setup", { defaultValue: "Finish setup" })}
                       </Button>
                     ) : null}
                     <DropdownMenu>
@@ -1715,7 +1716,7 @@ export function ConnectorCard({
                       </DropdownMenuTrigger>
                       <DropdownMenuContent className={ANALYTICS_MASK_CLASS} align="end">
                         <DropdownMenuItem onSelect={() => onNavigate(`/apps/chat/${endpoint.id}/settings`)}>
-                          Manage
+                          {translateInstant("Manage", { defaultValue: "Manage" })}
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
@@ -1730,7 +1731,7 @@ export function ConnectorCard({
                           })}
                         >
                           <Trash2 />
-                          Remove connection
+                          {translateInstant("Remove connection", { defaultValue: "Remove connection" })}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -1794,7 +1795,7 @@ function ConnectionAccountRow({
   return (
     <ConnectionAccountRowLayout state={state} accountName={accountName} owner={owner}
       afterName={account?.isDefault ? <AiDefaultCrown account={account} /> : undefined}
-      details={<>{details}{account?.isDefault && account.status !== "connected" && <p className="text-xs text-destructive">Default unavailable</p>}{discovery?.discovery.message || discovery?.sync.status === "error" ? <p className="text-xs text-muted-foreground" role="status">{discovery.discovery.message ?? discovery.sync.error}</p> : null}</>}
+      details={<>{details}{account?.isDefault && account.status !== "connected" && <p className="text-xs text-destructive">{translateInstant("aiConnectionAccountControls.defaultUnavailable", { defaultValue: "Default unavailable" })}</p>}{discovery?.discovery.message || discovery?.sync.status === "error" ? <p className="text-xs text-muted-foreground" role="status">{discovery.discovery.message ?? discovery.sync.error}</p> : null}</>}
       openLabel={`Open ${accountName} permissions`} onOpen={() => onNavigate(`/apps/${connection.id}/permissions`)}>
         {setupEnabled && (state.kind === "attention" || state.kind === "draft") ? (
           <Button
@@ -1805,13 +1806,13 @@ function ConnectionAccountRow({
           >
             {state.kind === "attention"
               ? connection.requiresReauthorization === false
-                ? "Retry access"
-                : "Reconnect"
-              : "Finish setup"}
+                ? translateInstant("Retry access", { defaultValue: "Retry access" })
+                : translateInstant("Reconnect", { defaultValue: "Reconnect" })
+              : translateInstant("Finish setup", { defaultValue: "Finish setup" })}
           </Button>
         ) : state.kind === "draft" ? null : (
           <Button type="button" size="sm" variant="ghost" className="text-muted-foreground" aria-label={`${accountName} settings`} onClick={() => onNavigate(`/apps/${connection.id}/permissions`)}>
-            Settings
+            {translateInstant("Settings", { defaultValue: "Settings" })}
             <ChevronRight aria-hidden />
           </Button>
         )}
@@ -1832,18 +1833,18 @@ function ConnectionAccountRow({
             <DropdownMenuItem
               onSelect={() => onNavigate(`/apps/${connection.id}/permissions`)}
             >
-              Permissions
+              {translateInstant("Permissions", { defaultValue: "Permissions" })}
             </DropdownMenuItem>
             {onRefreshComposio ? <DropdownMenuItem disabled={refreshingComposio} onSelect={onRefreshComposio}>
               {refreshingComposio ? <Loader2 className="animate-spin" /> : null}
               Refresh {isAppAggregator(row.slug) ? AGGREGATOR_NAMES[row.slug] : "Composio"}
             </DropdownMenuItem> : null}
-            {row.slug === "arcade" && onConfigureArcade ? <DropdownMenuItem onSelect={onConfigureArcade}>{discovery?.discovery.availability === "setup_required" ? "Set up account sync" : "Account sync settings"}</DropdownMenuItem> : null}
-            {row.slug === "executor" && onConfigureExecutor ? <DropdownMenuItem onSelect={onConfigureExecutor}>Console URL</DropdownMenuItem> : null}
+            {row.slug === "arcade" && onConfigureArcade ? <DropdownMenuItem onSelect={onConfigureArcade}>{discovery?.discovery.availability === "setup_required" ? translateInstant("apps.arcade.setupAccountSync", { defaultValue: "Set up account sync" }) : translateInstant("apps.arcade.accountSyncSettings", { defaultValue: "Account sync settings" })}</DropdownMenuItem> : null}
+            {row.slug === "executor" && onConfigureExecutor ? <DropdownMenuItem onSelect={onConfigureExecutor}>{translateInstant("Console URL", { defaultValue: "Console URL" })}</DropdownMenuItem> : null}
             <DropdownMenuSeparator />
             <DropdownMenuItem variant="destructive" onSelect={onRemove}>
               <Trash2 />
-              Remove connection
+              {translateInstant("Remove connection", { defaultValue: "Remove connection" })}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

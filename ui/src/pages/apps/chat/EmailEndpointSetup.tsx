@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { isUuidLike } from "@paperclipai/shared";
 import { ApiError } from "@/api/client";
 import { describeError } from "@/api/errors";
@@ -90,7 +91,7 @@ function readEmailSetupDraft(key: string): Partial<EmailSetupDraft> {
 export function EmailEndpointSetup() {
   const { selectedCompanyId } = useCompany();
   const [params] = useSearchParams();
-  if (!selectedCompanyId) return <p role="status" className="p-6 text-sm text-muted-foreground">Loading email setup…</p>;
+  if (!selectedCompanyId) return <p role="status" className="p-6 text-sm text-muted-foreground">{translateInstant("Loading email setup…", { defaultValue: "Loading email setup…" })}</p>;
   return <EmailEndpointSetupForm key={`${selectedCompanyId}:${params.get("resume") ?? params.get("setupId") ?? params.get("connectionId") ?? "new"}:${params.get("agentId") ?? "choose"}`} companyId={selectedCompanyId} />;
 }
 
@@ -341,18 +342,18 @@ function EmailEndpointSetupForm({ companyId }: { companyId: string }) {
   };
   return <div className="mx-auto max-w-xl space-y-6 p-6">
     <header className="space-y-2">
-      <h1 className="text-xl font-bold">{step === 2 ? "Your agent’s email is ready" : "Give an agent an email address"}</h1>
+      <h1 className="text-xl font-bold">{step === 2 ? translateInstant("Your agent’s email is ready", { defaultValue: "Your agent’s email is ready" }) : translateInstant("Give an agent an email address", { defaultValue: "Give an agent an email address" })}</h1>
     </header>
     {step < 2 && inboxesView.kind === "error" && <QueryErrorState error={inboxes.error} action="load email setup progress"
       onRetry={inboxesView.retry} retrying={inboxesView.isFetching} />}
-    {step < 2 && resumeId === requestId && inboxesLoaded && !pendingEndpoint && <p role="alert" className="text-sm text-destructive">This email setup could not be found. Return to Connectors and start a new connection.</p>}
+    {step < 2 && resumeId === requestId && inboxesLoaded && !pendingEndpoint && <p role="alert" className="text-sm text-destructive">{translateInstant("This email setup could not be found. Return to Connectors and start a new connection.", { defaultValue: "This email setup could not be found. Return to Connectors and start a new connection." })}</p>}
     {step < 2 && <ChatSetupNavigation labels={["Agent", "Email address"]} step={step}
       availableStep={step} disabled={busy} onSelect={index => { setup.reset(); setStep(index as 0 | 1); }} />}
     {step === 0 && <form className="space-y-6" onSubmit={event => { event.preventDefault(); if (canContinue) connect.mutate(); }}>
       <div className="space-y-2">
-        <Label htmlFor="email-agent">Agent</Label>
+        <Label htmlFor="email-agent">{translateInstant("Agent", { defaultValue: "Agent" })}</Label>
         <AgentSelect id="email-agent" value={agentId} disabled={busy || agents.isPending || !inboxesLoaded || !!pendingEndpoint}
-          placeholder="Choose an agent" emptyMessage="No agents found." triggerClassName="h-10"
+          placeholder={translateInstant("Choose an agent", { defaultValue: "Choose an agent" })} emptyMessage={translateInstant("No agents found.", { defaultValue: "No agents found." })} triggerClassName="h-10"
           agents={(agents.data ?? []).filter(a => !["terminated", "pending_approval"].includes(a.status))}
           onChange={id => { setAgentId(id); setUsername((agents.data?.find(a => a.id === id)?.name ?? "").toLowerCase().replace(/[^a-z0-9._-]+/g, "-").slice(0, 64)); }} />
       </div>
@@ -361,16 +362,16 @@ function EmailEndpointSetupForm({ companyId }: { companyId: string }) {
       {restrictedInbox && <div className="space-y-2 text-sm">
         <p className="text-muted-foreground">That key only connects {restrictedInbox}. Choose a saved account key or enter one to create a new address.</p>
         <Button type="button" variant="link" size="sm" className="h-auto p-0" disabled={busy || !(selectedCredentialId || apiKey.trim())}
-          onClick={() => { setAllowInboxKey(true); setRestrictedInbox(""); connect.reset(); }}>Use the existing inbox instead</Button>
+          onClick={() => { setAllowInboxKey(true); setRestrictedInbox(""); connect.reset(); }}>{translateInstant("Use the existing inbox instead", { defaultValue: "Use the existing inbox instead" })}</Button>
       </div>}
       {lowTrust && !scoped && <div role="alert" className="space-y-2 text-sm">
-        <p>This agent needs a work boundary before it can receive email.</p>
-        <Button type="button" variant="outline" size="sm" onClick={openTrust}>Configure work boundary</Button>
+        <p>{translateInstant("This agent needs a work boundary before it can receive email.", { defaultValue: "This agent needs a work boundary before it can receive email." })}</p>
+        <Button type="button" variant="outline" size="sm" onClick={openTrust}>{translateInstant("Configure work boundary", { defaultValue: "Configure work boundary" })}</Button>
       </div>}
       {setupError}
       <div className="flex items-center justify-between gap-3 border-t border-border pt-5">
-        <Button type="button" variant="ghost" disabled={busy} onClick={cancel}>Cancel</Button>
-        <Button disabled={!canContinue}>{connect.isPending ? "Connecting…" : "Continue"}<ArrowRight className="size-4" /></Button>
+        <Button type="button" variant="ghost" disabled={busy} onClick={cancel}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
+        <Button disabled={!canContinue}>{connect.isPending ? translateInstant("Connecting…", { defaultValue: "Connecting…" }) : translateInstant("Continue", { defaultValue: "Continue" })}<ArrowRight className="size-4" /></Button>
       </div>
     </form>}
     {step === 1 && <form className="space-y-6" onSubmit={event => { event.preventDefault(); if (canCreate) setup.mutate(); }}>
@@ -379,13 +380,13 @@ function EmailEndpointSetupForm({ companyId }: { companyId: string }) {
         {pendingAddress ? <>
           <p className="text-sm font-medium">{pendingAddress}</p>
           <p className="text-sm text-muted-foreground">This address was created in AgentMail. Finish connecting it to {chosen?.name}{scopedKey ? "." : ", or choose a different address. The original inbox will stay in AgentMail."}</p>
-          {!scopedKey && <Button type="button" variant="link" size="sm" className="h-auto p-0" disabled={busy} onClick={chooseAnotherAddress}>Choose a different address</Button>}
+          {!scopedKey && <Button type="button" variant="link" size="sm" className="h-auto p-0" disabled={busy} onClick={chooseAnotherAddress}>{translateInstant("Choose a different address", { defaultValue: "Choose a different address" })}</Button>}
         </> : addressMode === "new" ? <>
           <div className="flex items-center gap-2">
             <Input id="email-name" className="min-w-0" value={username} maxLength={64} autoComplete="off" spellCheck={false} disabled={busy}
               aria-invalid={!!addressError} aria-describedby={addressError ? "email-address-error" : "email-address-status"}
               onChange={event => { setUsername(event.target.value.toLowerCase()); setup.reset(); }} />
-            <select id="email-domain" aria-label="Email domain" className={cn(selectClass, "max-w-1/2 shrink-0", ANALYTICS_MASK_CLASS)} value={domain}
+            <select id="email-domain" aria-label={translateInstant("Email domain", { defaultValue: "Email domain" })} className={cn(selectClass, "max-w-1/2 shrink-0", ANALYTICS_MASK_CLASS)} value={domain}
               disabled={busy || !inspected.data} onChange={event => { setDomainSelected(true); setDomain(event.target.value); setup.reset(); }}>
               {[...new Set([...customDomains, "agentmail.to", domain])]
                 .map(value => <option key={value} value={value}>@{value}</option>)}
@@ -394,60 +395,60 @@ function EmailEndpointSetupForm({ companyId }: { companyId: string }) {
         </> : <select id="email-existing" className={cn(selectClass, ANALYTICS_MASK_CLASS)} value={pendingAddress ?? inboxId} disabled={busy || scopedKey || !!pendingAddress}
           aria-invalid={!!addressError} aria-describedby={addressError ? "email-address-error" : undefined}
           onChange={event => { setInboxId(event.target.value); setup.reset(); }}>
-          <option value="">Choose an inbox</option>
+          <option value="">{translateInstant("Choose an inbox", { defaultValue: "Choose an inbox" })}</option>
           {inspected.data?.inboxes.map(i => {
             const assigned = inboxes.data?.some(e => e.id !== requestId && e.address === i.inbox_id && e.status !== "archived");
             return <option key={i.inbox_id} value={i.inbox_id} disabled={assigned}>{i.inbox_id}{assigned ? " — already assigned" : ""}</option>;
           })}
         </select>}
         {scopedKey && !pendingAddress && <Button type="button" variant="link" size="sm" className="h-auto p-0" disabled={busy}
-          onClick={() => { setAllowInboxKey(false); setStep(0); }}>Choose a key for a new address</Button>}
+          onClick={() => { setAllowInboxKey(false); setStep(0); }}>{translateInstant("Choose a key for a new address", { defaultValue: "Choose a key for a new address" })}</Button>}
         {addressError && <p id="email-address-error" role="alert" className="text-sm text-destructive">{addressError}</p>}
         {checkingNewAddress && !addressError && <p id="email-address-status" role="status" className="text-sm text-muted-foreground">
-          {addressCheck.checking ? "Checking address…" : addressCheck.error ? `Could not check this address. ${addressCheck.error}`
-            : addressCheck.result?.status === "unknown" ? "AgentMail confirms availability when you create the address." : null}
+          {addressCheck.checking ? translateInstant("Checking address…", { defaultValue: "Checking address…" }) : addressCheck.error ? `Could not check this address. ${addressCheck.error}`
+            : addressCheck.result?.status === "unknown" ? translateInstant("AgentMail confirms availability when you create the address.", { defaultValue: "AgentMail confirms availability when you create the address." }) : null}
         </p>}
-        {suggestions.length > 0 && <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" aria-label="Suggested email addresses">
-          <span className="text-muted-foreground">Try:</span>
+        {suggestions.length > 0 && <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" aria-label={translateInstant("Suggested email addresses", { defaultValue: "Suggested email addresses" })}>
+          <span className="text-muted-foreground">{translateInstant("Try:", { defaultValue: "Try:" })}</span>
           {suggestions.map(name => <Button key={name} type="button" variant="link" size="sm" className="h-auto p-0" disabled={busy}
             onClick={() => { setUsername(name); setup.reset(); }}>{name}@{domain}</Button>)}
         </div>}
         {!scopedKey && !pendingAddress && <Button type="button" variant="link" size="sm" className="h-auto p-0" disabled={busy}
           onClick={() => { setAddressMode(addressMode === "new" ? "existing" : "new"); setup.reset(); }}>
-          {addressMode === "new" ? "Use an existing inbox" : "Create a new address"}
+          {addressMode === "new" ? translateInstant("Use an existing inbox", { defaultValue: "Use an existing inbox" }) : translateInstant("Create a new address", { defaultValue: "Create a new address" })}
         </Button>}
       </div>
       <Card className="py-4">
         <CardHeader className="px-4">
-          <h2 className="text-sm font-medium">How it Works</h2>
+          <h2 className="text-sm font-medium">{translateInstant("How it Works", { defaultValue: "How it Works" })}</h2>
           <CardDescription>Incoming email creates tasks for {chosen?.name}. Replies stay in the same task.</CardDescription>
         </CardHeader>
       </Card>
       <details className="space-y-4">
-        <summary className="cursor-pointer text-sm text-muted-foreground">Advanced options</summary>
+        <summary className="cursor-pointer text-sm text-muted-foreground">{translateInstant("jsonSchemaForm.advancedOptions", { defaultValue: "Advanced options" })}</summary>
         <div className="space-y-4">
           {addressMode === "new" && <div className="space-y-2">
-            <a className="text-sm underline" href="https://docs.agentmail.to/custom-domains" target="_blank" rel="noreferrer">Set up a custom domain ↗</a>
+            <a className="text-sm underline" href="https://docs.agentmail.to/custom-domains" target="_blank" rel="noreferrer">{translateInstant("Set up a custom domain ↗", { defaultValue: "Set up a custom domain ↗" })}</a>
           </div>}
           <div className="space-y-2">
-            <Label htmlFor="email-mode">Receiving</Label>
+            <Label htmlFor="email-mode">{translateInstant("Receiving", { defaultValue: "Receiving" })}</Label>
             <select id="email-mode" value={mode} disabled={busy} className={selectClass} onChange={event => setMode(event.target.value as typeof mode)}>
-              <option value="websocket">Live connection</option><option value="webhook">Webhook</option>
+              <option value="websocket">{translateInstant("Live connection", { defaultValue: "Live connection" })}</option><option value="webhook">Webhook</option>
             </select>
           </div>
           <EmailSafetyNotice />
           <div className="space-y-2 text-sm">
-            <p>{lowTrust && scoped ? "Low-trust review configured" : "Manage which tasks and tools this agent can access."}</p>
-            <Button type="button" variant="outline" size="sm" onClick={openTrust}>Review trust settings</Button>
+            <p>{lowTrust && scoped ? translateInstant("Low-trust review configured", { defaultValue: "Low-trust review configured" }) : translateInstant("Manage which tasks and tools this agent can access.", { defaultValue: "Manage which tasks and tools this agent can access." })}</p>
+            <Button type="button" variant="outline" size="sm" onClick={openTrust}>{translateInstant("Review trust settings", { defaultValue: "Review trust settings" })}</Button>
           </div>
         </div>
       </details>
       {setupError}
-      {inspected.isPending && <p role="status" className="text-sm text-muted-foreground">Loading email options…</p>}
+      {inspected.isPending && <p role="status" className="text-sm text-muted-foreground">{translateInstant("Loading email options…", { defaultValue: "Loading email options…" })}</p>}
       <div className="flex items-center justify-between gap-3 border-t border-border pt-5">
-        <Button type="button" variant="ghost" disabled={busy} onClick={() => { setup.reset(); setStep(0); }}><ArrowLeft className="size-4" />Back</Button>
+        <Button type="button" variant="ghost" disabled={busy} onClick={() => { setup.reset(); setStep(0); }}><ArrowLeft className="size-4" />{translateInstant("Back", { defaultValue: "Back" })}</Button>
         <Button disabled={!canCreate}>
-          {setup.isPending ? "Connecting…" : pendingAddress ? "Finish connecting" : addressMode === "new" ? "Create email address" : "Connect email address"}<ArrowRight className="size-4" />
+          {setup.isPending ? translateInstant("Connecting…", { defaultValue: "Connecting…" }) : pendingAddress ? translateInstant("Finish connecting", { defaultValue: "Finish connecting" }) : addressMode === "new" ? translateInstant("Create email address", { defaultValue: "Create email address" }) : translateInstant("Connect email address", { defaultValue: "Connect email address" })}<ArrowRight className="size-4" />
         </Button>
       </div>
     </form>}
@@ -455,7 +456,7 @@ function EmailEndpointSetupForm({ companyId }: { companyId: string }) {
       <div className="space-y-2"><p className="flex items-center gap-2 font-medium"><Check className="size-4" />{setup.data?.address}</p>
         <p className="text-sm text-muted-foreground">{chosen?.name} can now receive email at this address.</p></div>
       <div className="flex items-center justify-between gap-3 border-t border-border pt-5">
-        <Button variant="ghost" onClick={leave}>Email settings</Button><Button onClick={() => navigate("/apps")}>Done</Button>
+        <Button variant="ghost" onClick={leave}>{translateInstant("Email settings", { defaultValue: "Email settings" })}</Button><Button onClick={() => navigate("/apps")}>{translateInstant("Done", { defaultValue: "Done" })}</Button>
       </div>
     </div>}
       <Dialog open={trustOpen} onOpenChange={setTrustOpen}>
@@ -502,7 +503,7 @@ function EmailEndpointSetupForm({ companyId }: { companyId: string }) {
           ) : null}
           <DialogFooter>
             <Button variant="ghost" onClick={() => setTrustOpen(false)}>
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button
               disabled={
@@ -513,7 +514,7 @@ function EmailEndpointSetupForm({ companyId }: { companyId: string }) {
               }
               onClick={() => trust.mutate()}
             >
-              Save trust settings
+              {translateInstant("Save trust settings", { defaultValue: "Save trust settings" })}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -551,10 +552,10 @@ export function EmailConnectionInboxes({
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border p-6">
         <div className="space-y-1">
           <h2 className="text-lg font-semibold">
-            Give an agent an email address
+            {translateInstant("Give an agent an email address", { defaultValue: "Give an agent an email address" })}
           </h2>
           <p className="text-sm text-muted-foreground">
-            Each email conversation becomes a task.
+            {translateInstant("Each email conversation becomes a task.", { defaultValue: "Each email conversation becomes a task." })}
           </p>
         </div>
         {canConfigure && (
@@ -562,7 +563,7 @@ export function EmailConnectionInboxes({
             <Link
               to={`/apps/chat/connect?provider=agentmail&connectionId=${connectionId}`}
             >
-              Give an agent an email address
+              {translateInstant("Give an agent an email address", { defaultValue: "Give an agent an email address" })}
             </Link>
           </Button>
         )}
@@ -580,7 +581,7 @@ export function EmailConnectionInboxes({
           </Link>
           <span className="text-xs text-muted-foreground">
             {i.lastError ??
-              (i.status === "active" ? "Receiving email" : i.status)}
+              (i.status === "active" ? translateInstant("Receiving email", { defaultValue: "Receiving email" }) : i.status)}
           </span>
         </div>
       ))}
@@ -642,11 +643,11 @@ export function EmailEndpointSettings({
     },
   });
   if (removed)
-    return <p>Inbox disconnected. Email history remains in its tasks.</p>;
+    return <p>{translateInstant("Inbox disconnected. Email history remains in its tasks.", { defaultValue: "Inbox disconnected. Email history remains in its tasks." })}</p>;
   if (!inbox) {
     if (view.kind === "error")
       return <QueryErrorState error={query.error} action="load the email inbox" onRetry={view.retry} retrying={view.isFetching} />;
-    return <p role="status">Loading email inbox…</p>;
+    return <p role="status">{translateInstant("Loading email inbox…", { defaultValue: "Loading email inbox…" })}</p>;
   }
   return (
     <div className="max-w-2xl space-y-8 pb-8">
@@ -655,18 +656,18 @@ export function EmailEndpointSettings({
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <h1 aria-label={inbox.address ?? undefined} className="min-w-0 break-all text-xl font-bold">
             {inbox.address ? (
-              <CopyText text={inbox.address} ariaLabel="Copy email address" title="Copy email address"
+              <CopyText text={inbox.address} ariaLabel="Copy email address" title={translateInstant("Copy email address", { defaultValue: "Copy email address" })}
                 containerClassName="max-w-full" className="flex min-w-0 items-center gap-2 rounded-md text-left">
                 <span className="min-w-0 break-all">{inbox.address}</span>
                 <Copy aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
               </CopyText>
-            ) : "Email inbox"}
+            ) : translateInstant("Email inbox", { defaultValue: "Email inbox" })}
           </h1>
           {inbox.address && (
             <a href={`https://console.agentmail.to/dashboard/inboxes/${encodeURIComponent(inbox.address)}`}
               target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
-              View inbox <ExternalLink aria-hidden="true" className="size-3" />
+              {translateInstant("liveUpdates.action.viewInbox", { defaultValue: "View inbox" })} <ExternalLink aria-hidden="true" className="size-3" />
             </a>
           )}
         </div>
@@ -678,7 +679,7 @@ export function EmailEndpointSettings({
       </header>
 
       <Card className="gap-2 p-4">
-        <h2 className="text-sm font-semibold">How it Works</h2>
+        <h2 className="text-sm font-semibold">{translateInstant("How it Works", { defaultValue: "How it Works" })}</h2>
         <p className="text-sm text-muted-foreground">
           Incoming email creates tasks for {assignedAgentName}. Replies stay in the same task.
           Task comments stay internal; use Email reply to send an email.
@@ -688,30 +689,30 @@ export function EmailEndpointSettings({
       <section aria-labelledby="email-receiving-heading" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <h2 id="email-receiving-heading" className="text-sm font-semibold">Receiving email</h2>
+            <h2 id="email-receiving-heading" className="text-sm font-semibold">{translateInstant("Receiving email", { defaultValue: "Receiving email" })}</h2>
             {(inbox.status !== "active" || inbox.lastError) && (
               <StatusBadge status={inbox.status === "active" ? "attention" : inbox.status}
-                label={inbox.status === "active" ? "Needs attention" : inbox.status === "revoked" ? "Access revoked" : undefined} />
+                label={inbox.status === "active" ? translateInstant("Needs attention", { defaultValue: "Needs attention" }) : inbox.status === "revoked" ? translateInstant("Access revoked", { defaultValue: "Access revoked" }) : undefined} />
             )}
           </div>
           {["active", "paused"].includes(inbox.status) && (
             <Button variant="outline" size="sm" disabled={control.isPending}
               onClick={() => control.mutate(inbox.status === "active" ? "pause" : "resume")}>
-              {inbox.status === "active" ? "Pause" : "Resume"}
+              {inbox.status === "active" ? translateInstant("Pause", { defaultValue: "Pause" }) : translateInstant("Resume", { defaultValue: "Resume" })}
             </Button>
           )}
         </div>
         {inbox.status === "paused" && (
-          <p className="text-sm text-muted-foreground">Receiving is paused. Resume to receive new email.</p>
+          <p className="text-sm text-muted-foreground">{translateInstant("Receiving is paused. Resume to receive new email.", { defaultValue: "Receiving is paused. Resume to receive new email." })}</p>
         )}
         <dl className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1">
-            <dt className="text-xs text-muted-foreground">Receiving mode</dt>
-            <dd className="text-sm">{inbox.receiveMode === "websocket" ? "Live connection" : "Webhook"}</dd>
+            <dt className="text-xs text-muted-foreground">{translateInstant("Receiving mode", { defaultValue: "Receiving mode" })}</dt>
+            <dd className="text-sm">{inbox.receiveMode === "websocket" ? translateInstant("Live connection", { defaultValue: "Live connection" }) : "Webhook"}</dd>
           </div>
           <div className="space-y-1">
-            <dt className="text-xs text-muted-foreground">Last mail check</dt>
-            <dd className="font-mono text-xs">{inbox.lastSyncAt ? formatDateTime(inbox.lastSyncAt) : "Not checked yet"}</dd>
+            <dt className="text-xs text-muted-foreground">{translateInstant("Last mail check", { defaultValue: "Last mail check" })}</dt>
+            <dd className="font-mono text-xs">{inbox.lastSyncAt ? formatDateTime(inbox.lastSyncAt) : translateInstant("Not checked yet", { defaultValue: "Not checked yet" })}</dd>
           </div>
         </dl>
         {inbox.lastError && <p role="alert" className="text-sm text-destructive">{inbox.lastError}</p>}
@@ -721,26 +722,26 @@ export function EmailEndpointSettings({
       </section>
 
       <details open={reconnectOpen} onToggle={(event) => setReconnectOpen(event.currentTarget.open)} className="border-t border-border pt-5">
-        <summary className="cursor-pointer text-sm font-medium">Reconnect inbox</summary>
+        <summary className="cursor-pointer text-sm font-medium">{translateInstant("Reconnect inbox", { defaultValue: "Reconnect inbox" })}</summary>
         <div className="space-y-4 pt-4">
           <p className="text-sm text-muted-foreground">
-            Replace the API key or change how this inbox receives email. The email address and task history stay the same.
+            {translateInstant("Replace the API key or change how this inbox receives email. The email address and task history stay the same.", { defaultValue: "Replace the API key or change how this inbox receives email. The email address and task history stay the same." })}
           </p>
-          <AgentMailApiKeyField label="New API key" value={replacementKey} onChange={setReplacementKey} disabled={reconnect.isPending} />
+          <AgentMailApiKeyField label={translateInstant("New API key", { defaultValue: "New API key" })} value={replacementKey} onChange={setReplacementKey} disabled={reconnect.isPending} />
           <div className="space-y-2">
-            <Label htmlFor="email-reconnect-mode">Receiving mode</Label>
+            <Label htmlFor="email-reconnect-mode">{translateInstant("Receiving mode", { defaultValue: "Receiving mode" })}</Label>
             <select id="email-reconnect-mode" className={selectClass}
               disabled={reconnect.isPending} value={receiveMode || inbox.receiveMode}
               onChange={(e) => setReceiveMode(e.target.value as "websocket" | "webhook")}>
-              <option value="websocket">Live connection</option>
+              <option value="websocket">{translateInstant("Live connection", { defaultValue: "Live connection" })}</option>
               <option value="webhook">Webhook</option>
             </select>
           </div>
           {reconnect.error && <p role="alert" className="text-sm text-destructive">{describeError(reconnect.error).body}</p>}
-          {reconnect.isSuccess && <p role="status" className="text-sm">Inbox reconnected.</p>}
+          {reconnect.isSuccess && <p role="status" className="text-sm">{translateInstant("Inbox reconnected.", { defaultValue: "Inbox reconnected." })}</p>}
           <div className="flex justify-end">
             <Button variant="outline" disabled={!replacementKey || reconnect.isPending} onClick={() => reconnect.mutate()}>
-              {reconnect.isPending ? "Reconnecting…" : "Reconnect inbox"}
+              {reconnect.isPending ? translateInstant("Reconnecting…", { defaultValue: "Reconnecting…" }) : translateInstant("Reconnect inbox", { defaultValue: "Reconnect inbox" })}
             </Button>
           </div>
         </div>
@@ -749,12 +750,12 @@ export function EmailEndpointSettings({
       <section aria-labelledby="email-disconnect-heading" className="space-y-3 border-t border-border pt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
-            <h2 id="email-disconnect-heading" className="text-sm font-semibold">Disconnect inbox</h2>
-            <p className="text-sm text-muted-foreground">Stop receiving email in Paperclip. The inbox stays in AgentMail.</p>
+            <h2 id="email-disconnect-heading" className="text-sm font-semibold">{translateInstant("Disconnect inbox", { defaultValue: "Disconnect inbox" })}</h2>
+            <p className="text-sm text-muted-foreground">{translateInstant("Stop receiving email in Paperclip. The inbox stays in AgentMail.", { defaultValue: "Stop receiving email in Paperclip. The inbox stays in AgentMail." })}</p>
           </div>
           <Button variant="outline" size="sm" disabled={control.isPending}
             onClick={() => control.mutate("remove")}>
-            Disconnect inbox
+            {translateInstant("Disconnect inbox", { defaultValue: "Disconnect inbox" })}
           </Button>
         </div>
         {control.error && control.variables === "remove" && (

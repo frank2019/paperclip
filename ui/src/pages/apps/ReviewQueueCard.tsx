@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { translateInstant } from "@/i18n";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowUpRight, Check, Loader2, MoreHorizontal, ShieldQuestion, X } from "lucide-react";
@@ -52,6 +54,9 @@ export function ReviewQueueCard({
   plain?: boolean;
   layout?: "queue" | "decisions";
 }) {
+  useTranslation();
+  const resolvedHeading = heading ?? translateInstant("apps.review.headingWaitingOk", { defaultValue: "Waiting for your OK" });
+  void resolvedHeading;
   const { selectedCompanyId } = useCompany();
 
   const query = usePendingToolActionRequestsQuery(selectedCompanyId);
@@ -78,14 +83,13 @@ export function ReviewQueueCard({
     if (emptyState === "hidden") return null;
     return (
       <div className={plain ? "py-5 text-sm text-muted-foreground" : "rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground"}>
-        Nothing is waiting for your OK right now.
-      </div>
+        {translateInstant("apps.review.empty")}</div>
     );
   }
 
   if (decisions) {
     return (
-      <ul aria-label="Requests to review" className="flex flex-col gap-3">
+      <ul aria-label={translateInstant("apps.review.requestsAria", { defaultValue: "Requests to review" })} className="flex flex-col gap-3">
         {items.map((item) => (
           <li key={item.request.id}>
             <ReviewRow companyId={selectedCompanyId} item={item} plain={false} decision agent={item.requestedByAgentId ? agents.get(item.requestedByAgentId) ?? null : null} />
@@ -126,6 +130,7 @@ function ReviewRow({
   decision?: boolean;
   agent?: Agent | null;
 }) {
+  useTranslation();
   const queryClient = useQueryClient();
   const { pushToast } = useToast();
   const [resolving, setResolving] = useState<null | "allow" | "always" | "decline">(null);
@@ -148,7 +153,7 @@ function ReviewRow({
     mutationFn: () => toolsApi.approveActionRequest(companyId, item.request.id),
     onMutate: () => setResolving("allow"),
     onSuccess: () => {
-      pushToast({ title: "Allowed once", body: `${actionLabel(item)} can run this time.`, tone: "success" });
+      pushToast({ title: translateInstant("apps.review.allowedOnce"), body: translateInstant("apps.review.canRunThisTime", { action: actionLabel(item), defaultValue: `${actionLabel(item)} can run this time.` }), tone: "success" });
       invalidate();
     },
     onError: (error) => {
@@ -165,8 +170,8 @@ function ReviewRow({
     onMutate: () => setResolving("always"),
     onSuccess: () => {
       pushToast({
-        title: "Always allowed",
-        body: `${actionLabel(item)} won’t ask again.`,
+        title: translateInstant("apps.review.alwaysAllowed"),
+        body: translateInstant("apps.review.wontAskAgain", { action: actionLabel(item), defaultValue: `${actionLabel(item)} won’t ask again.` }),
         tone: "success",
       });
       invalidate();
@@ -183,7 +188,7 @@ function ReviewRow({
     mutationFn: () => toolsApi.declineActionRequest(companyId, item.request.id),
     onMutate: () => setResolving("decline"),
     onSuccess: () => {
-      pushToast({ title: "Declined", body: `${actionLabel(item)} won’t run.`, tone: "info" });
+      pushToast({ title: translateInstant("Declined"), body: translateInstant("apps.review.wontRun", { action: actionLabel(item), defaultValue: `${actionLabel(item)} won’t run.` }), tone: "info" });
       invalidate();
     },
     onError: (error) => {
@@ -196,7 +201,7 @@ function ReviewRow({
   if (decision && interactionQuery.isLoading) {
     return (
       <article className="coordinator-decision-card" aria-busy="true">
-        <p className="text-sm text-muted-foreground">Loading request…</p>
+        <p className="text-sm text-muted-foreground">{translateInstant("apps.review.loadingRequest", { defaultValue: "Loading request…" })}</p>
       </article>
     );
   }
@@ -226,15 +231,18 @@ function ReviewRow({
     const action = actionLabel(item);
     const app = item.applicationName ? humanizeConnectionDisplayName(item.applicationName) : null;
     const risk = item.riskLevel ? RISK_LABELS[item.riskLevel] : null;
+    const decisionTitle = app
+      ? translateInstant("apps.review.actionInApp", { action, app, defaultValue: `${action} in ${app}` })
+      : action;
     return (
       <article className={cn("coordinator-decision-card space-y-3", ANALYTICS_MASK_CLASS)} aria-label={app ? `${action} in ${app}` : action}>
         <div className="flex items-center justify-between gap-4">
-          <span className="min-w-0 truncate text-xs leading-4.5 text-muted-foreground">Approve tool access</span>
+          <span className="min-w-0 truncate text-xs leading-4.5 text-muted-foreground">{translateInstant("apps.review.approveToolAccess", { defaultValue: "Approve tool access" })}</span>
           <div className="flex shrink-0 items-center gap-3" data-attention-context>
             {agent ? (
               <span className="inline-flex min-w-0 items-center gap-2 text-xs leading-4.5 text-muted-foreground">
                 <AgentAvatar agent={agent} size={20} />
-                <span className="truncate">from {agent.name}</span>
+                <span className="truncate">{translateInstant("apps.review.fromAgent", { name: agent.name, defaultValue: `from ${agent.name}` })}</span>
               </span>
             ) : null}
             <time className="shrink-0 text-xs leading-4.5 text-muted-foreground" dateTime={new Date(item.request.createdAt).toISOString()}>
@@ -243,14 +251,14 @@ function ReviewRow({
             {canAlwaysAllow ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon-sm" className="-mr-1.5 size-7 text-muted-foreground" aria-label={`More for ${action}`} disabled={busy}>
+                  <Button type="button" variant="ghost" size="icon-sm" className="-mr-1.5 size-7 text-muted-foreground" aria-label={translateInstant("apps.review.moreForAction", { action, defaultValue: `More for ${action}` })} disabled={busy}>
                     <MoreHorizontal aria-hidden />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className={`w-72 ${ANALYTICS_MASK_CLASS}`}>
                   <DropdownMenuItem className="flex flex-col items-start gap-0.5 py-2" onSelect={() => alwaysAllow.mutate()}>
-                    <span className="text-sm text-foreground">Always allow</span>
-                    <span className="text-xs text-muted-foreground">This agent can run this action on this connection without asking again.</span>
+                    <span className="text-sm text-foreground">{translateInstant("apps.review.alwaysAllow")}</span>
+                    <span className="text-xs text-muted-foreground">{translateInstant("apps.review.alwaysAllowDescription", { defaultValue: "This agent can run this action on this connection without asking again." })}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -260,7 +268,10 @@ function ReviewRow({
         <div className="space-y-1.5">
           <h2>{app ? `${action} in ${app}` : action}</h2>
           <p className="text-sm text-muted-foreground">
-            {app ? `${action} is set to Ask first in ${app}, so it waits for your OK.` : "This action is set to Ask first, so it waits for your OK."} Allow once runs it now.
+            {app
+              ? translateInstant("apps.review.askFirstInAppNote", { action, app, defaultValue: `${action} is set to Ask first in ${app}, so it waits for your OK.` })
+              : translateInstant("apps.review.askFirstGenericNote", { defaultValue: "This action is set to Ask first, so it waits for your OK." })}{" "}
+            {translateInstant("apps.review.allowOnceNote", { defaultValue: "Allow once runs it now." })}
           </p>
         </div>
         <NeedsYouPanel>
@@ -272,23 +283,27 @@ function ReviewRow({
             />
           ) : null}
           {preview ? <div className="text-sm"><MarkdownBody>{preview}</MarkdownBody></div> : null}
-          {agent ? <NeedsYouPanelNote>Requested by {agent.name}.</NeedsYouPanelNote> : null}
+          {agent ? <NeedsYouPanelNote>{translateInstant("apps.review.requestedBy", { name: agent.name, defaultValue: `Requested by ${agent.name}.` })}</NeedsYouPanelNote> : null}
         </NeedsYouPanel>
         <DecisionCardFooter
           leading={item.request.issueId ? (
             <Link to={`/issues/${item.request.issueId}`} className="flex max-w-full min-w-0 items-center gap-1.5 text-(length:--text-compact) leading-5 text-muted-foreground hover:text-foreground">
-              <span className="min-w-0 truncate">{agent ? `Open task · Chat with ${agent.name}` : "Open task"}</span>
+              <span className="min-w-0 truncate">
+                {agent
+                  ? translateInstant("apps.review.openTaskChatWith", { name: agent.name, defaultValue: `Open task · Chat with ${agent.name}` })
+                  : translateInstant("apps.review.openTask", { defaultValue: "Open task" })}
+              </span>
               <ArrowUpRight className="size-4 shrink-0" aria-hidden />
             </Link>
           ) : undefined}
         >
           <Button type="button" variant="ghost" onClick={() => decline.mutate()} disabled={busy}>
             {resolving === "decline" ? <Loader2 className="animate-spin" aria-hidden /> : null}
-            Decline
+            {translateInstant("apps.review.decline")}
           </Button>
           <Button type="button" onClick={() => allowOnce.mutate()} disabled={busy}>
             {resolving === "allow" || resolving === "always" ? <Loader2 className="animate-spin" aria-hidden /> : null}
-            Allow once
+            {translateInstant("apps.review.allowOnce")}
           </Button>
         </DecisionCardFooter>
       </article>
@@ -301,10 +316,10 @@ function ReviewRow({
         <span className="font-bold text-foreground">{actionLabel(item)}</span>
         {item.applicationName && (
           <span className="text-muted-foreground">
-            in {humanizeConnectionDisplayName(item.applicationName)}
+            {translateInstant("in")}{" "}{humanizeConnectionDisplayName(item.applicationName)}
           </span>
         )}
-        <span className="text-xs text-muted-foreground">· asked {timeAgo(item.request.createdAt)}</span>
+        <span className="text-xs text-muted-foreground">{translateInstant("· asked")}{" "}{timeAgo(item.request.createdAt)}</span>
       </div>
 
       {preview ? (
@@ -313,37 +328,33 @@ function ReviewRow({
         </div>
       ) : (
         <p className="mt-1 text-sm text-muted-foreground">
-          An agent wants to run this action. Your connection policy requires approval first.
-        </p>
+          {translateInstant("An agent wants to run this action. Your connection policy requires approval first.")}</p>
       )}
 
-      {item.requestedByAgentId && item.connectionId && !item.request.approvalId ? <p className="mt-2 text-xs text-muted-foreground">Always allow lets this agent use this action with different arguments on this connection, within the current project when present.</p> : null}
+      {item.requestedByAgentId && item.connectionId && !item.request.approvalId ? <p className="mt-2 text-xs text-muted-foreground">{translateInstant("Always allow lets this agent use this action with different arguments on this connection, within the current project when present.")}</p> : null}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button size="sm" onClick={() => allowOnce.mutate()} disabled={busy}>
           {resolving === "allow" ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Check className="mr-1.5 h-3.5 w-3.5" />}
-          Allow once
-        </Button>
+          {translateInstant("apps.review.allowOnce")}</Button>
         {item.requestedByAgentId && item.connectionId && !item.request.approvalId ? <Button size="sm" variant="outline" onClick={() => alwaysAllow.mutate()} disabled={busy}>
           {resolving === "always" ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
-          Always allow
-        </Button> : null}
+          {translateInstant("apps.review.alwaysAllow")}</Button> : null}
         <Button size="sm" variant="ghost" onClick={() => decline.mutate()} disabled={busy}>
           {resolving === "decline" ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <X className="mr-1.5 h-3.5 w-3.5" />}
-          Decline
-        </Button>
+          {translateInstant("apps.review.decline")}</Button>
       </div>
     </div>
   );
 }
 
 const RISK_LABELS: Record<NonNullable<ToolActionRequestListItem["riskLevel"]>, { label: string; danger: boolean }> = {
-  low: { label: "Low risk", danger: false },
-  medium: { label: "Medium risk", danger: false },
-  high: { label: "High risk", danger: true },
-  critical: { label: "Critical risk", danger: true },
-  read: { label: "Reads data", danger: false },
-  write: { label: "Changes data", danger: false },
-  destructive: { label: "Destructive", danger: true },
+  low: { get label() { return translateInstant("apps.review.risk.low", { defaultValue: "Low risk" }); }, danger: false },
+  medium: { get label() { return translateInstant("apps.review.risk.medium", { defaultValue: "Medium risk" }); }, danger: false },
+  high: { get label() { return translateInstant("apps.review.risk.high", { defaultValue: "High risk" }); }, danger: true },
+  critical: { get label() { return translateInstant("apps.review.risk.critical", { defaultValue: "Critical risk" }); }, danger: true },
+  read: { get label() { return translateInstant("apps.review.risk.read", { defaultValue: "Reads data" }); }, danger: false },
+  write: { get label() { return translateInstant("apps.review.risk.write", { defaultValue: "Changes data" }); }, danger: false },
+  destructive: { get label() { return translateInstant("apps.review.risk.destructive", { defaultValue: "Destructive" }); }, danger: true },
 };
 
 export function indexAgentsById<T extends { id: string }>(agents: readonly T[]): Map<string, T> {
@@ -353,7 +364,7 @@ export function indexAgentsById<T extends { id: string }>(agents: readonly T[]):
 }
 
 function actionLabel(item: ToolActionRequestListItem): string {
-  if (!item.toolTitle && !item.toolName) return "This action";
+  if (!item.toolTitle && !item.toolName) return translateInstant("apps.review.thisAction", { defaultValue: "This action" });
   return humanizeConnectionDisplayName(item.toolName ?? "", { title: googleWorkspaceToolTitle(item.toolName ?? "", item.toolTitle) });
 }
 
@@ -362,7 +373,7 @@ function failToast(
   error: unknown,
 ) {
   pushToast({
-    title: "Couldn’t save that",
+    title: translateInstant("apps.review.couldNotSave", { defaultValue: "Couldn’t save that" }),
     body: describeError(error).body,
     tone: "error",
   });

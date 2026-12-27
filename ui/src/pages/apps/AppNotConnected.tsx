@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { ToolConnection } from "@paperclipai/shared";
@@ -26,6 +28,7 @@ import { appApplicationTabHref, appTabHref, appTabLabel, isAppTabKey, type AppTa
 import { appGalleryPluginKey, appPluginHref } from "./app-plugin-routes";
 
 export function AppNotConnected() {
+  const { i18n } = useTranslation();
   const { applicationId = "", tab } = useParams<{ applicationId: string; tab?: string }>();
   const navigate = useNavigate();
   const { selectedCompanyId } = useCompany();
@@ -85,7 +88,7 @@ export function AppNotConnected() {
     return (appSourceSlug
       ? gallery.find((entry) => appDefinitionSlug(entry) === appSourceSlug)
       : undefined) ?? gallery.find((entry) => appDefinitionName(entry).toLowerCase() === name);
-  }, [appSourceSlug, application?.name, galleryQuery.data]);
+  }, [appSourceSlug, application?.name, galleryQuery.data, getLocaleRevision()]);
   const pluginName = logoEntry ? appDefinitionName(logoEntry) : application?.name;
   const pluginKey = logoEntry
     ? appGalleryPluginKey(appDefinitionSlug(logoEntry))
@@ -94,13 +97,13 @@ export function AppNotConnected() {
     if (!activeTab || !pluginName) return;
     const tabLabel = appTabLabel(activeTab);
     setBreadcrumbs([
-      { label: "Plugins", href: "/apps" },
+      { label: translateInstant("Plugins", { defaultValue: "Plugins" }), href: "/apps" },
       ...(pluginKey
         ? [{ label: pluginName, href: appPluginHref(pluginKey) }, { label: tabLabel }]
         : [{ label: `${pluginName} ${tabLabel}` }]),
     ]);
     return () => setBreadcrumbs([]);
-  }, [setBreadcrumbs, pluginName, pluginKey, activeTab]);
+  }, [setBreadcrumbs, pluginName, pluginKey, activeTab, getLocaleRevision()]);
 
   if (tab === "activity") {
     return <Navigate to="/activity?action=tool_" replace />;
@@ -109,7 +112,7 @@ export function AppNotConnected() {
     return <Navigate to={appApplicationTabHref(applicationId, "permissions")} replace />;
   }
   if (!selectedCompanyId) {
-    return <div className="p-6 text-sm text-muted-foreground">Select an organization to manage apps.</div>;
+    return <div className="p-6 text-sm text-muted-foreground">{translateInstant("Select an organization to manage apps.")}</div>;
   }
   if (!applicationId || !activeTab) {
     return <Navigate to={applicationId ? appApplicationTabHref(applicationId, "permissions") : "/apps"} replace />;
@@ -140,8 +143,8 @@ export function AppNotConnected() {
   if (!application) {
     return (
       <div className="max-w-3xl space-y-3 p-6 text-sm text-muted-foreground">
-        <p>This app doesn’t exist anymore.</p>
-        <Button variant="outline" size="sm" onClick={() => navigate("/apps")}>Back to connectors</Button>
+        <p>{translateInstant("apps.notConnected.notFound")}</p>
+        <Button variant="outline" size="sm" onClick={() => navigate("/apps")}>{translateInstant("Back to connectors")}</Button>
       </div>
     );
   }
@@ -210,8 +213,8 @@ export function AppNotConnected() {
           <ReviewPanel connectionId={previousConnection.id} />
         ) : (
           <EmptyTab
-            title="Nothing is waiting for your OK right now."
-            body="Review requests will appear here after this app is connected."
+            title={translateInstant("apps.review.empty")}
+            body={translateInstant("apps.notConnected.reviewAfterConnect", { defaultValue: "Review requests will appear here after this app is connected." })}
           />
         )
       )}
@@ -235,6 +238,7 @@ function ApplicationHeader({
   darkLogoUrl: string | undefined;
   connectedCount: number;
 }) {
+  useTranslation();
   return (
     <header className="flex flex-wrap items-center gap-4">
       <AppLogo name={applicationName} logoUrl={logoUrl} darkLogoUrl={darkLogoUrl} size={48} />
@@ -242,7 +246,7 @@ function ApplicationHeader({
         <div className="flex items-center gap-2">
           <h1 className="truncate text-2xl font-bold tracking-tight">{applicationName}</h1>
           <span className="inline-flex items-center rounded-full border border-border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground">
-            {connectedCount > 0 ? `${connectedCount} connected` : "Not connected"}
+            {connectedCount > 0 ? `${connectedCount} connected` : translateInstant("apps.notConnected.notConnected")}
           </span>
         </div>
         {description && (
@@ -266,41 +270,41 @@ function ConnectionCallout({
   reconnectUnavailableMessage: string;
   onConnect: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <section className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border px-4 py-3">
       <div>
         <h2 className="text-sm font-semibold text-foreground">
-          {previousConnection ? "Needs attention" : "Not connected"}
+          {previousConnection ? t("Needs attention") : t("apps.notConnected.notConnected")}
         </h2>
         <p className="mt-0.5 text-sm text-muted-foreground">
           {previousConnection
             ? previousConnection.authKind === "oauth"
-              ? `Sign in to ${applicationName} again to restore access.`
-              : `Add a working ${applicationName} key to restore access.`
-            : `Connect ${applicationName} so agents can use it.`}
+              ? t("apps.notConnected.signInAgain", { name: applicationName, defaultValue: `Sign in to ${applicationName} again to restore access.` })
+              : t("apps.notConnected.addWorkingKey", { name: applicationName, defaultValue: `Add a working ${applicationName} key to restore access.` })
+            : t("apps.notConnected.connectSoAgentsCanUse", { name: applicationName, defaultValue: `Connect ${applicationName} so agents can use it.` })}
         </p>
         {previousConnection && !canReconnect ? (
           <p className="mt-1 text-sm text-muted-foreground">{reconnectUnavailableMessage}</p>
         ) : null}
       </div>
       {!previousConnection || canReconnect ? (
-        <Button onClick={onConnect}>{previousConnection ? "Reconnect" : "Connect"}</Button>
+        <Button onClick={onConnect}>{previousConnection ? t("apps.notConnected.reconnect") : t("Connect")}</Button>
       ) : null}
     </section>
   );
 }
 
 function PermissionsTab({ previousConnection }: { previousConnection: ToolConnection | null }) {
+  useTranslation();
   return (
     <section>
-      <h2 className="text-sm font-bold text-foreground">Permissions paused</h2>
+      <h2 className="text-sm font-bold text-foreground">{translateInstant("apps.notConnected.permissionsPaused")}</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Reconnect this app to edit who can use it and which actions need a human first.
-      </p>
+        {translateInstant("apps.notConnected.permissionsDescription")}</p>
       {previousConnection && (
         <p className="mt-3 text-xs text-muted-foreground">
-          Previous setup is retained for reconnect, but access controls stay read-only until the app is online.
-        </p>
+          {translateInstant("apps.notConnected.permissionsReadOnly")}</p>
       )}
     </section>
   );

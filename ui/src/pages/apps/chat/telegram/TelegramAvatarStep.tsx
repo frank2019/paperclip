@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useId, useState } from "react";
 import { Download, ExternalLink, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -94,7 +95,7 @@ export function TelegramAvatarContent({
           </Button>
           {downloadError && (
             <p role="alert" className="text-sm text-destructive">
-              Couldn’t download the avatar. Try downloading it again.
+              {translateInstant("Couldn’t download the avatar. Try downloading it again.", { defaultValue: "Couldn’t download the avatar. Try downloading it again." })}
             </p>
           )}
         </div>

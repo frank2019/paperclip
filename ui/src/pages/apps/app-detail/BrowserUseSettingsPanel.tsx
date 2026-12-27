@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useEffect, useId, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
@@ -18,6 +20,7 @@ function CredentialSettings({
   companyId: string;
   grantId: string;
 }) {
+  useTranslation();
   const id = useId();
   const saved = useQuery({
     queryKey: ["browser-use-cloud-settings", grantId],
@@ -51,27 +54,23 @@ function CredentialSettings({
     <div className="space-y-3">
       <div className="space-y-2">
         <Label htmlFor={`${id}-limit`}>
-          Maximum cost per browser run (USD)
-        </Label>
+          {translateInstant("Maximum cost per browser run (USD)")}</Label>
         <Input
           id={`${id}-limit`}
           type="number"
           min="0"
           step="0.01"
           value={limit}
-          placeholder="Use the remaining Paperclip budget"
+          placeholder={translateInstant("Use the remaining Paperclip budget")}
           onChange={(e) => setLimit(e.target.value)}
         />
         <p className="text-sm text-muted-foreground">
-          The agent can choose a lower limit. Paperclip also applies any
-          remaining hard budget limit.
-        </p>
+          {translateInstant("The agent can choose a lower limit. Paperclip also applies any remaining hard budget limit.")}</p>
       </div>
       <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">Allowed saved profiles</legend>
+        <legend className="text-sm font-medium">{translateInstant("Allowed saved profiles")}</legend>
         <p className="text-sm text-muted-foreground">
-          Fresh browsers are the default. Selected profiles let agents use their
-          saved website logins. Manage profiles in{" "}
+          {translateInstant("Fresh browsers are the default. Selected profiles let agents use their saved website logins. Manage profiles in")}{" "}
           <a
             href="https://cloud.browser-use.com"
             target="_blank"
@@ -80,8 +79,7 @@ function CredentialSettings({
           >
             Browser Use Cloud
           </a>
-          .
-        </p>
+          {translateInstant(".")}</p>
         {profiles.data?.map((p) => (
           <Label key={p.id} className="flex items-center gap-2">
             <Checkbox
@@ -98,10 +96,10 @@ function CredentialSettings({
           </Label>
         ))}
         {profiles.data?.length === 0 && (
-          <p className="text-sm text-muted-foreground">No saved profiles.</p>
+          <p className="text-sm text-muted-foreground">{translateInstant("No saved profiles.")}</p>
         )}
         {(profiles.isLoading || profilesView.kind === "reconnecting") && (
-          <p className="text-sm text-muted-foreground">Loading profiles…</p>
+          <p className="text-sm text-muted-foreground">{translateInstant("Loading profiles…")}</p>
         )}
         {profilesView.kind === "error" && (
           <QueryErrorState
@@ -123,14 +121,11 @@ function CredentialSettings({
       ) : null}
       {save.error ? (
         <p role="alert" className="text-sm text-destructive">
-          Could not save browser settings. Check your credential access and try
-          again.
-        </p>
+          {translateInstant("Could not save or load browser settings. Check your credential access and try again.")}</p>
       ) : null}
       {save.isSuccess && (
         <p role="status" className="text-sm text-muted-foreground">
-          Browser settings saved.
-        </p>
+          {translateInstant("Browser settings saved.")}</p>
       )}
       <div className="flex justify-end">
         <Button
@@ -144,8 +139,7 @@ function CredentialSettings({
           }
           onClick={() => save.mutate()}
         >
-          Save browser settings
-        </Button>
+          {translateInstant("Save browser settings")}</Button>
       </div>
     </div>
   );
@@ -157,6 +151,7 @@ export function BrowserUseSettingsPanel({
   connection: ToolConnection;
   grants?: ConnectionGrantsResponse;
 }) {
+  useTranslation();
   const eligible =
     grants?.grants.filter(
       (g) =>
@@ -169,18 +164,19 @@ export function BrowserUseSettingsPanel({
   const grantId = selected || eligible[0]?.id;
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Browser settings</h2>
+      <h2 className="text-lg font-semibold">{translateInstant("Browser settings")}</h2>
       {eligible.length > 1 && (
         <Label className="flex flex-col gap-2">
-          Credential
-          <select
+          {translateInstant("Credential")}<select
             value={grantId}
             onChange={(e) => setSelected(e.target.value)}
             className="rounded-md border bg-background p-2"
           >
             {eligible.map((g, i) => (
               <option key={g.id} value={g.id}>
-                {g.kind === "user" ? "Personal" : "Shared"} credential {i + 1}
+                {g.kind === "user"
+                  ? translateInstant("Personal")
+                  : translateInstant("connectionUi.browserUse.sharedCredential", { index: i + 1 })}
               </option>
             ))}
           </select>
@@ -194,9 +190,7 @@ export function BrowserUseSettingsPanel({
         />
       ) : (
         <p className="text-sm text-muted-foreground">
-          The credential owner or a shared connection manager can configure
-          saved profiles and cost limits.
-        </p>
+          {translateInstant("The credential owner or a shared connection manager can configure saved profiles and cost limits.")}</p>
       )}
     </section>
   );

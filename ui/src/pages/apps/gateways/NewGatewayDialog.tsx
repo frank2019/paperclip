@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import type { ToolMcpGatewayContextScopeType, ToolProfileWithDetails } from "@paperclipai/shared";
 import { toolsApi } from "@/api/tools";
 import { toolProfilesQuery } from "@/lib/tools-queries";
@@ -37,6 +38,7 @@ export function NewGatewayDialog({
   onOpenChange: (open: boolean) => void;
   onCreated?: (gatewayId: string) => void;
 }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { pushToast } = useToast();
   const [name, setName] = useState("");
@@ -65,7 +67,11 @@ export function NewGatewayDialog({
         contextScopeType: "company" satisfies ToolMcpGatewayContextScopeType,
       }),
     onSuccess: async (gateway) => {
-      pushToast({ title: "Gateway created", body: gateway.name, tone: "success" });
+      pushToast({
+        title: t("apps.gateways.newGateway.toast.createdTitle", { defaultValue: "Gateway created" }),
+        body: gateway.name,
+        tone: "success",
+      });
       await queryClient.invalidateQueries({ queryKey: gatewaysQueryKey(companyId) });
       setName("");
       setDescription("");
@@ -74,7 +80,9 @@ export function NewGatewayDialog({
     },
     onError: (error) => {
       pushToast({
-        title: "Gateway was not created",
+        title: t("apps.gateways.newGateway.toast.createFailedTitle", {
+          defaultValue: "Gateway was not created",
+        }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -94,25 +102,31 @@ export function NewGatewayDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className={cn("sm:max-w-lg", ANALYTICS_MASK_CLASS)}>
         <DialogHeader>
-          <DialogTitle>New gateway</DialogTitle>
+          <DialogTitle>{t("apps.gateways.newGateway.title", { defaultValue: "New gateway" })}</DialogTitle>
           <DialogDescription>
-            One safe MCP endpoint that exposes only the apps in its access profile. Hand it to a client
-            like Cursor or Claude Desktop.
+            {t("apps.gateways.newGateway.description", {
+              defaultValue:
+                "One safe MCP endpoint that exposes only the apps in its access profile. Hand it to a client like Cursor or Claude Desktop.",
+            })}
           </DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={submit}>
           <label className="block space-y-1.5">
-            <span className="text-xs font-medium text-muted-foreground">Name</span>
+            <span className="text-xs font-medium text-muted-foreground">
+              {t("apps.gateways.newGateway.nameLabel", { defaultValue: "Name" })}
+            </span>
             <Input
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="CTO agents"
+              placeholder={t("apps.gateways.newGateway.namePlaceholder", { defaultValue: "CTO agents" })}
               required
               autoFocus
             />
           </label>
           <label className="block space-y-1.5">
-            <span className="text-xs font-medium text-muted-foreground">Access profile</span>
+            <span className="text-xs font-medium text-muted-foreground">
+              {t("apps.gateways.newGateway.profileLabel", { defaultValue: "Access profile" })}
+            </span>
             <select
               className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               value={profileId}
@@ -121,7 +135,9 @@ export function NewGatewayDialog({
               disabled={noProfiles}
             >
               <option value="" disabled>
-                {profilesLoading ? "Loading profiles…" : "Choose a profile"}
+                {profilesLoading
+                  ? t("apps.gateways.newGateway.loadingProfiles", { defaultValue: "Loading profiles…" })
+                  : t("apps.gateways.newGateway.chooseProfile", { defaultValue: "Choose a profile" })}
               </option>
               {activeProfiles.map((profile) => (
                 <option key={profile.id} value={profile.id}>
@@ -130,36 +146,64 @@ export function NewGatewayDialog({
               ))}
             </select>
             <span className="text-xs text-muted-foreground">
-              The profile decides which tools this gateway allows. You can change it later.
+              {t("apps.gateways.newGateway.profileHelp", {
+                defaultValue: "The profile decides which tools this gateway allows. You can change it later.",
+              })}
             </span>
           </label>
           <label className="block space-y-1.5">
-            <span className="text-xs font-medium text-muted-foreground">Description (optional)</span>
+            <span className="text-xs font-medium text-muted-foreground">
+              {t("apps.gateways.newGateway.descriptionLabel", { defaultValue: "Description (optional)" })}
+            </span>
             <textarea
               className="min-h-16 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
-              placeholder="Who this endpoint is for and when it should be rotated."
+              placeholder={t("apps.gateways.newGateway.descriptionPlaceholder", {
+                defaultValue: "Who this endpoint is for and when it should be rotated.",
+              })}
             />
           </label>
           {noProfiles ? (
             <p className="text-xs text-destructive">
-              Create an access profile under Advanced before adding a gateway.
+              {t("apps.gateways.newGateway.noProfiles", {
+                defaultValue: "Create an access profile under Advanced before adding a gateway.",
+              })}
             </p>
           ) : null}
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              {t("apps.gateways.newGateway.cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button
               type="submit"
               disabled={createMutation.isPending || noProfiles || !name.trim() || !profileId}
             >
-              {createMutation.isPending ? "Creating…" : "Create gateway"}
+              {createMutation.isPending
+                ? t("apps.gateways.newGateway.creating", { defaultValue: "Creating…" })
+                : t("apps.gateways.newGateway.create", { defaultValue: "Create gateway" })}
             </Button>
           </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>
   );
+}
+
+function formatAllowedToolsSummary(
+  profile: ToolProfileWithDetails | undefined,
+  t: (key: string, options?: Record<string, unknown>) => string,
+): string {
+  if (!profile) {
+    return t("apps.gateways.common.profileUnavailable", { defaultValue: "Profile unavailable" });
+  }
+  const { accessMode, allowedToolCount, totalToolCount, excludedToolCount } = profile.summary;
+  const count = accessMode === "all_except" ? Math.max(totalToolCount - excludedToolCount, 0) : allowedToolCount;
+  if (count === 0) {
+    return t("apps.gateways.common.noToolsAllowed", { defaultValue: "No tools allowed" });
+  }
+  return t("apps.gateways.common.toolsCount", {
+    count,
+    defaultValue: count === 1 ? "{{count}} tool" : "{{count}} tools",
+  });
 }

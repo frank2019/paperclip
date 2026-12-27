@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, Copy, ExternalLink, Loader2 } from "lucide-react";
@@ -78,7 +79,7 @@ export function MicrosoftTeamsTryStep({
               }}
             >
               <Copy className="size-4" />
-              {starterCopied ? "Copied" : "Copy message"}
+              {starterCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("Copy message", { defaultValue: "Copy message" })}
             </Button>
           </div>
           {starterCopyError ? (

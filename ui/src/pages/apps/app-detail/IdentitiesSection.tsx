@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Building2, Loader2, Lock, RefreshCw, TriangleAlert, UserRound } from "lucide-react";
 import type {
@@ -190,7 +191,7 @@ export function IdentitiesSection({
       <section className="flex flex-col gap-3">
         <IdentitiesHeading />
         <InlineBanner tone="warning" compact>
-          We couldn't load who this connection acts as. Reload the page to try again.
+          {translateInstant("We couldn't load who this connection acts as. Reload the page to try again.", { defaultValue: "We couldn't load who this connection acts as. Reload the page to try again." })}
         </InlineBanner>
       </section>
     );
@@ -203,14 +204,14 @@ export function IdentitiesSection({
       : sharedWithAgents;
     return (
       <section className="flex flex-col gap-3">
-        <h2 className={GROUP_LABEL}>GitHub identity</h2>
+        <h2 className={GROUP_LABEL}>{translateInstant("GitHub identity", { defaultValue: "GitHub identity" })}</h2>
         <p className="px-4 text-sm text-muted-foreground">
           {identityAgents.length > 1
             ? "These agents use this GitHub account for everyone’s work, instead of the person giving instructions."
-            : "This agent uses this GitHub account for everyone’s work, instead of the person giving instructions."}
+            : translateInstant("This agent uses this GitHub account for everyone’s work, instead of the person giving instructions.", { defaultValue: "This agent uses this GitHub account for everyone’s work, instead of the person giving instructions." })}
         </p>
         <IdentityRow
-          title={github ? <span className={ANALYTICS_MASK_CLASS}>@{github.login}</span> : "Dedicated GitHub account"}
+          title={github ? <span className={ANALYTICS_MASK_CLASS}>@{github.login}</span> : translateInstant("apps.detail.identities.dedicatedGithubAccount", { defaultValue: "Dedicated GitHub account" })}
           status={agentGrant?.status ?? null}
           detail={identityAgents.length > 0 ? (
             <span>
@@ -294,7 +295,7 @@ export function IdentitiesSection({
           personalGrant ? null : (
             <IdentityRow
               id="personal-identity"
-              title="Personal account"
+              title={translateInstant("Personal account", { defaultValue: "Personal account" })}
               status={null}
               detail="Personal identity"
               actions={capabilities?.canConnectAsCurrentUser ? (
@@ -310,18 +311,18 @@ export function IdentitiesSection({
             orgGrant.capabilities?.canEditAudience ? (
               <div className="flex justify-end px-4">
                   <Button size="sm" variant="outline" onClick={() => onOpenAudience(orgGrant.id)}>
-                    Manage access
+                    {translateInstant("Manage access", { defaultValue: "Manage access" })}
                   </Button>
               </div>
             ) : null
           ) : (
             <IdentityRow
-              title="Organization account"
+              title={translateInstant("Organization account", { defaultValue: "Organization account" })}
               status={null}
               detail="Organization identity"
               actions={capabilities?.canCreateOrganizationGrant ? (
                   <Button size="sm" disabled={connectPending} onClick={onConnectOrganization}>
-                    Connect organization identity
+                    {translateInstant("Connect organization identity", { defaultValue: "Connect organization identity" })}
                   </Button>
                 ) : null}
             />
@@ -372,7 +373,7 @@ function GitHubConnectionSummary({
   return (
     <div className="divide-y divide-border overflow-hidden rounded-2xl bg-muted/50">
       <div className="flex min-h-11 items-center justify-between gap-4 px-4 py-2">
-        <div className="text-sm text-muted-foreground">GitHub account</div>
+        <div className="text-sm text-muted-foreground">{translateInstant("GitHub account", { defaultValue: "GitHub account" })}</div>
         <a className={cn("truncate text-sm text-foreground hover:underline", ANALYTICS_MASK_CLASS)} href={`https://github.com/${encodeURIComponent(github.login)}`} target="_blank" rel="noreferrer">
           @{github.login}
         </a>
@@ -380,7 +381,7 @@ function GitHubConnectionSummary({
       <div className="space-y-3 px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-sm font-medium text-foreground">Repositories</div>
+            <div className="text-sm font-medium text-foreground">{translateInstant("Repositories", { defaultValue: "Repositories" })}</div>
             {repositoryWarning ? (
               <div
                 role="note"
@@ -395,13 +396,13 @@ function GitHubConnectionSummary({
           </div>
           <div className="flex items-center gap-2">
             {onRefreshAccess && configurationUrl ? (
-              <Button size="icon-sm" variant="ghost" aria-label="Refresh access" title="Refresh access" disabled={refreshPending} onClick={onRefreshAccess}>
+              <Button size="icon-sm" variant="ghost" aria-label={translateInstant("Refresh access", { defaultValue: "Refresh access" })} title={translateInstant("Refresh access", { defaultValue: "Refresh access" })} disabled={refreshPending} onClick={onRefreshAccess}>
                 {refreshPending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <RefreshCw aria-hidden="true" />}
               </Button>
             ) : null}
             {configurationUrl ? (
               <Button asChild size="sm" variant="outline">
-                <a href={configurationUrl} target="_blank" rel="noreferrer">Add More Repos on GitHub</a>
+                <a href={configurationUrl} target="_blank" rel="noreferrer">{translateInstant("Add More Repos on GitHub", { defaultValue: "Add More Repos on GitHub" })}</a>
               </Button>
             ) : onRefreshAccess ? (
               <Button size="sm" variant="outline" disabled={refreshPending} onClick={onRefreshAccess}>
@@ -412,24 +413,24 @@ function GitHubConnectionSummary({
           </div>
         </div>
         {github.repositories ? (
-          github.repositories.length ? <ul aria-label="Accessible GitHub repositories" tabIndex={0} className={cn("max-h-(--sz-github-repository-list) space-y-2 overflow-y-auto text-sm", ANALYTICS_MASK_CLASS)}>
+          github.repositories.length ? <ul aria-label={translateInstant("Accessible GitHub repositories", { defaultValue: "Accessible GitHub repositories" })} tabIndex={0} className={cn("max-h-(--sz-github-repository-list) space-y-2 overflow-y-auto text-sm", ANALYTICS_MASK_CLASS)}>
             {github.repositories.map((repository) => (
               <li key={repository.id}>
                 <a className="flex items-center gap-2 text-muted-foreground hover:underline" href={`https://github.com/${repository.fullName.split("/").map(encodeURIComponent).join("/")}`} target="_blank" rel="noreferrer">
                   <GithubIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="break-all">{repository.fullName}</span>
-                  {repository.private === true ? <Lock className="h-3 w-3 shrink-0" role="img" aria-label="Private repository" /> : null}
+                  {repository.private === true ? <Lock className="h-3 w-3 shrink-0" role="img" aria-label={translateInstant("Private repository", { defaultValue: "Private repository" })} /> : null}
                 </a>
               </li>
             ))}
           </ul> : <p role="status" className="text-sm text-muted-foreground">
-            No accessible repositories.
+            {translateInstant("No accessible repositories.", { defaultValue: "No accessible repositories." })}
           </p>
         ) : (
-          <p className="text-sm text-muted-foreground">Refresh access to load the current repository list.</p>
+          <p className="text-sm text-muted-foreground">{translateInstant("Refresh access to load the current repository list.", { defaultValue: "Refresh access to load the current repository list." })}</p>
         )}
         {configurationUrl ? <p className="text-xs text-muted-foreground">
-          Missing an organization or repository? <a href={configurationUrl} target="_blank" rel="noreferrer" className="text-foreground hover:underline">Configure access on GitHub</a>, then refresh this list.
+          {translateInstant("Missing an organization or repository?", { defaultValue: "Missing an organization or repository?" })} <a href={configurationUrl} target="_blank" rel="noreferrer" className="text-foreground hover:underline">{translateInstant("Configure access on GitHub", { defaultValue: "Configure access on GitHub" })}</a>{translateInstant(", then refresh this list.", { defaultValue: ", then refresh this list." })}
         </p> : null}
       </div>
     </div>
@@ -437,7 +438,7 @@ function GitHubConnectionSummary({
 }
 
 function IdentitiesHeading() {
-  return <h2 className={GROUP_LABEL}>Which humans can use this credential?</h2>;
+  return <h2 className={GROUP_LABEL}>{translateInstant("Which humans can use this credential?", { defaultValue: "Which humans can use this credential?" })}</h2>;
 }
 
 function HumanAccessCards({
@@ -473,22 +474,22 @@ function HumanAccessCards({
         options={personal ? [
           {
             value: "personal",
-            title: "Just me",
-            description: "Only you can use this connection.",
+            title: translateInstant("Just me", { defaultValue: "Just me" }),
+            description: translateInstant("Only you can use this connection.", { defaultValue: "Only you can use this connection." }),
             icon: <UserRound className="h-4 w-4" />,
           },
         ] : [
           {
             value: "selected",
-            title: "Humans I pick",
-            description: "Only selected people in your company.",
+            title: translateInstant("Humans I pick", { defaultValue: "Humans I pick" }),
+            description: translateInstant("Only selected people in your company.", { defaultValue: "Only selected people in your company." }),
             icon: <UserRound className="h-4 w-4" />,
             disabled: !canEditAudience,
           },
           {
             value: "company",
-            title: "Any human in the company",
-            description: "Anyone in your company can use this connection.",
+            title: translateInstant("Any human in the company", { defaultValue: "Any human in the company" }),
+            description: translateInstant("Anyone in your company can use this connection.", { defaultValue: "Anyone in your company can use this connection." }),
             icon: <Building2 className="h-4 w-4" />,
             disabled: !canEditAudience,
           },
@@ -568,7 +569,7 @@ export function AudienceDialog({
     <Dialog open onOpenChange={(open) => { if (!open) onCancel(); }}>
       <DialogContent className={ANALYTICS_MASK_CLASS}>
         <DialogHeader>
-          <DialogTitle>Who can use this identity</DialogTitle>
+          <DialogTitle>{translateInstant("Who can use this identity", { defaultValue: "Who can use this identity" })}</DialogTitle>
           <DialogDescription className={ANALYTICS_MASK_CLASS}>
             {grantAccountLabel(grant)} · {appName}
           </DialogDescription>
@@ -582,13 +583,13 @@ export function AudienceDialog({
             options={[
               {
                 value: "all",
-                title: "All organization members",
-                description: "Anyone in this organization can have work use this identity.",
+                title: translateInstant("All organization members", { defaultValue: "All organization members" }),
+                description: translateInstant("Anyone in this organization can have work use this identity.", { defaultValue: "Anyone in this organization can have work use this identity." }),
               },
               {
                 value: "selected",
-                title: "Selected members",
-                description: "Only the people you choose.",
+                title: translateInstant("Selected members", { defaultValue: "Selected members" }),
+                description: translateInstant("Only the people you choose.", { defaultValue: "Only the people you choose." }),
               },
             ]}
           />
@@ -622,7 +623,7 @@ export function AudienceDialog({
 
         <DialogFooter>
           <Button variant="ghost" onClick={onCancel} disabled={pending}>
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </Button>
           <Button
             disabled={pending || !canSave}
@@ -688,7 +689,7 @@ export function RevokeGrantDialog({
         {children}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending} autoFocus>
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </AlertDialogCancel>
           <AlertDialogAction
             disabled={pending}
@@ -697,7 +698,7 @@ export function RevokeGrantDialog({
               onConfirm();
             }}
           >
-            Revoke identity
+            {translateInstant("Revoke identity", { defaultValue: "Revoke identity" })}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

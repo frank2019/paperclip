@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -141,7 +142,7 @@ export function MicrosoftTeamsCredentialsStep({
           role="alert"
           className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
         >
-          <p className="font-medium">Connection failed</p>
+          <p className="font-medium">{translateInstant("companySettings.customImage.terminalStatus.error", { defaultValue: "Connection failed" })}</p>
           <p className="mt-1">{setupError}</p>
         </div>
       )}
@@ -153,7 +154,7 @@ export function MicrosoftTeamsCredentialsStep({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open Microsoft Entra <ExternalLink className="size-3.5" />
+            {translateInstant("Open Microsoft Entra", { defaultValue: "Open Microsoft Entra" })} <ExternalLink className="size-3.5" />
           </a>
         </Button>
         <Button asChild variant="outline" size="sm">
@@ -162,7 +163,7 @@ export function MicrosoftTeamsCredentialsStep({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Create Azure Bot <ExternalLink className="size-3.5" />
+            {translateInstant("Create Azure Bot", { defaultValue: "Create Azure Bot" })} <ExternalLink className="size-3.5" />
           </a>
         </Button>
       </div>
@@ -195,7 +196,7 @@ export function MicrosoftTeamsCredentialsStep({
               }}
             >
               <Copy className="size-4" />
-              {endpointCopied ? "Copied" : "Copy URL"}
+              {endpointCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("agentConfig.copyUrl", { defaultValue: "Copy URL" })}
             </Button>
           ) : null}
         </div>
@@ -208,26 +209,26 @@ export function MicrosoftTeamsCredentialsStep({
 
       <ol className="list-decimal space-y-2.5 pl-5 text-sm">
         <li>
-          <strong>Microsoft Entra admin center · App registrations</strong>:
-          select <strong>New registration</strong>, choose{" "}
+          <strong>{translateInstant("Microsoft Entra admin center · App registrations", { defaultValue: "Microsoft Entra admin center · App registrations" })}</strong>:
+          select <strong>{translateInstant("New registration", { defaultValue: "New registration" })}</strong>, choose{" "}
           <strong>
-            Accounts in this organizational directory only (Single tenant)
+            {translateInstant("Accounts in this organizational directory only (Single tenant)", { defaultValue: "Accounts in this organizational directory only (Single tenant)" })}
           </strong>
-          , and select <strong>Register</strong>. Copy{" "}
-          <strong>Application (client) ID</strong> and{" "}
-          <strong>Directory (tenant) ID</strong>, then open{" "}
+          , and select <strong>{translateInstant("Register", { defaultValue: "Register" })}</strong>. Copy{" "}
+          <strong>{translateInstant("Application (client) ID", { defaultValue: "Application (client) ID" })}</strong> and{" "}
+          <strong>{translateInstant("Directory (tenant) ID", { defaultValue: "Directory (tenant) ID" })}</strong>, then open{" "}
           <strong>Certificates &amp; secrets · Client secrets</strong>, select{" "}
-          <strong>New client secret</strong>, and copy its{" "}
-          <strong>Value</strong> (not Secret ID).
+          <strong>{translateInstant("New client secret", { defaultValue: "New client secret" })}</strong>, and copy its{" "}
+          <strong>{translateInstant("agentConfig.value", { defaultValue: "Value" })}</strong> (not Secret ID).
         </li>
         <li>
-          <strong>Azure · Create Azure Bot</strong>: set{" "}
-          <strong>Type of App</strong> to <strong>Single Tenant</strong>, choose{" "}
-          <strong>Use existing app registration</strong>, and enter the
+          <strong>{translateInstant("Azure · Create Azure Bot", { defaultValue: "Azure · Create Azure Bot" })}</strong>: set{" "}
+          <strong>Type of App</strong> to <strong>{translateInstant("Single Tenant", { defaultValue: "Single Tenant" })}</strong>, choose{" "}
+          <strong>{translateInstant("Use existing app registration", { defaultValue: "Use existing app registration" })}</strong>, and enter the
           Application ID and Tenant ID. Open{" "}
-          <strong>Settings · Configuration</strong> to paste the{" "}
+          <strong>{translateInstant("Settings · Configuration", { defaultValue: "Settings · Configuration" })}</strong> to paste the{" "}
           <strong>Paperclip messaging endpoint</strong> above, then open{" "}
-          <strong>Settings · Channels</strong> and enable{" "}
+          <strong>{translateInstant("Settings · Channels", { defaultValue: "Settings · Channels" })}</strong> and enable{" "}
           <strong>Microsoft Teams</strong>.
         </li>
       </ol>
@@ -446,7 +447,7 @@ export function MicrosoftTeamsCredentialsStep({
         >
           {isSubmitting && <Loader2 className="size-4 animate-spin" />}
           {canContinueWithSavedCredentials
-            ? "Continue"
+            ? translateInstant("Continue", { defaultValue: "Continue" })
             : repairing || credentialsSaved
               ? "Reconnect Microsoft app"
               : "Verify Microsoft credentials"}
