@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { CompanySecret } from "@paperclipai/shared";
@@ -26,6 +28,7 @@ import { describeError } from "@/api/errors";
  * and lets them add, replace or remove it.
  */
 export function MyUserSecretsTab({ companyId }: { companyId: string }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { pushToast } = useToastActions();
   const [dialogFor, setDialogFor] = useState<MyUserSecretEntry | null>(null);
@@ -41,11 +44,11 @@ export function MyUserSecretsTab({ companyId }: { companyId: string }) {
     mutationFn: (secret: CompanySecret) => secretsApi.removeMyUserSecret(companyId, secret.id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.secrets.myUserSecrets(companyId) });
-      pushToast({ title: "Your value was removed", tone: "info" });
+      pushToast({ title: t("secrets.toast.valueRemoved", { defaultValue: "Your value was removed" }), tone: "info" });
     },
     onError: (err) =>
       pushToast({
-        title: "Couldn't remove your value",
+        title: t("secrets.toast.removeValueFailed", { defaultValue: "Couldn't remove your value" }),
         body: describeError(err).body,
         tone: "error",
       }),
@@ -60,13 +63,16 @@ export function MyUserSecretsTab({ companyId }: { companyId: string }) {
   );
 
   return (
-    <section aria-label="My secrets" className="flex flex-1 flex-col gap-4">
+    <section aria-label={t("secrets.mySecrets", { defaultValue: "My secrets" })} className="flex flex-1 flex-col gap-4">
       <p className="max-w-xl text-sm text-muted-foreground">
-        Values only you provide. Agents use them when they work for you.
+        {t("secrets.mySecretsIntro", { defaultValue: "Values only you provide. Agents use them when they work for you." })}
         {missingCount > 0 ? (
           <span className="text-foreground">
             {" "}
-            {missingCount} still {missingCount === 1 ? "needs" : "need"} your value.
+            {t("secrets.mySecretsMissingCount", {
+              count: missingCount,
+              defaultValue: missingCount === 1 ? "{{count}} still needs your value." : "{{count}} still need your value.",
+            })}
           </span>
         ) : null}
       </p>
@@ -81,7 +87,7 @@ export function MyUserSecretsTab({ companyId }: { companyId: string }) {
       ) : entries.length === 0 && !mySecretsQuery.isPending && mySecretsView.kind !== "reconnecting" ? (
         <EmptyState placement="upper"
           icon={KeyRound}
-          message="Nothing is asked of you yet. An admin decides which secrets each member provides."
+          message={t("secrets.mySecretsEmpty", { defaultValue: "Nothing is asked of you yet. An admin decides which secrets each member provides." })}
         />
       ) : (
         <ul className="divide-y divide-border border-y border-border">
@@ -121,6 +127,7 @@ function MyUserSecretRow({
   onClear: () => void;
   clearing: boolean;
 }) {
+  const { t } = useTranslation();
   const { definition, secret } = entry;
   const state = myValueState(definition, secret);
   const disabledDefinition = definition.status !== "active";
@@ -146,11 +153,11 @@ function MyUserSecretRow({
         ) : null}
         {disabledDefinition ? (
           <span className="text-xs text-muted-foreground">
-            Turned off by an admin. Agents won't ask for it.
+            {t("secrets.disabledDefinitionNote", { defaultValue: "Turned off by an admin. Agents won't ask for it." })}
           </span>
         ) : state === "inactive" ? (
           <span className="text-xs text-muted-foreground">
-            Your value is turned off. Replace it to use it again.
+            {t("secrets.inactiveValueNote", { defaultValue: "Your value is turned off. Replace it to use it again." })}
           </span>
         ) : null}
       </div>
@@ -160,12 +167,12 @@ function MyUserSecretRow({
           <span className="mr-2 flex items-center gap-1.5 text-sm text-muted-foreground">
             <Check className="size-3.5" aria-hidden />
             {replaced
-              ? `Replaced ${relativeTime(replaced)}`
-              : `Added ${relativeTime(secret.createdAt)}`}
+              ? t("secrets.replacedAgo", { time: relativeTime(replaced), defaultValue: "Replaced {{time}}" })
+              : t("secrets.addedAgo", { time: relativeTime(secret.createdAt), defaultValue: "Added {{time}}" })}
           </span>
           {!disabledDefinition ? (
             <Button variant="ghost" size="sm" onClick={onSet}>
-              Replace
+              {t("secrets.replace", { defaultValue: "Replace" })}
             </Button>
           ) : null}
           <DropdownMenu>
@@ -174,7 +181,7 @@ function MyUserSecretRow({
                 variant="ghost"
                 size="icon-sm"
                 className="text-muted-foreground"
-                aria-label={`More actions for ${definition.name}`}
+                aria-label={t("secrets.moreActionsFor", { name: definition.name, defaultValue: "More actions for {{name}}" })}
                 disabled={clearing}
               >
                 <MoreHorizontal aria-hidden />
@@ -182,14 +189,14 @@ function MyUserSecretRow({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem variant="destructive" disabled={clearing} onSelect={onClear}>
-                Remove your value
+                {t("secrets.removeYourValue", { defaultValue: "Remove your value" })}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </span>
       ) : !disabledDefinition ? (
         <Button size="sm" onClick={onSet}>
-          Set value
+          {t("secrets.setValue", { defaultValue: "Set value" })}
         </Button>
       ) : null}
     </li>

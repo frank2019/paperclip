@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -242,7 +243,7 @@ function CandidateStatusBadge({
           variant="outline"
           className="gap-1 px-1.5 py-0 font-normal text-muted-foreground border-border/60"
         >
-          <Link2 className="h-3 w-3" /> Imported
+          <Link2 className="h-3 w-3" /> {translateInstant("importSkillsFromProject.status.imported", { defaultValue: "Imported" })}
         </Badge>
       );
     case "conflict":
@@ -251,7 +252,7 @@ function CandidateStatusBadge({
           variant="outline"
           className={`gap-1 px-1.5 py-0 font-normal ${uiStyle("text-amber-600 border-amber-500/40 dark:text-amber-400", "text-warning border-warning/30")}`}
         >
-          <AlertTriangle className="h-3 w-3" /> Conflict
+          <AlertTriangle className="h-3 w-3" /> {translateInstant("importSkillsFromProject.status.conflict", { defaultValue: "Conflict" })}
         </Badge>
       );
     case "skipped":
@@ -260,7 +261,7 @@ function CandidateStatusBadge({
           variant="outline"
           className="gap-1 px-1.5 py-0 font-normal text-muted-foreground border-border/60"
         >
-          <FileWarning className="h-3 w-3" /> Skipped
+          <FileWarning className="h-3 w-3" /> {translateInstant("Skipped", { defaultValue: "Skipped" })}
         </Badge>
       );
     case "new":
@@ -270,7 +271,7 @@ function CandidateStatusBadge({
           variant="outline"
           className={`gap-1 px-1.5 py-0 font-normal ${uiStyle("text-emerald-600 border-emerald-500/40 dark:text-emerald-400", "text-success border-success/30")}`}
         >
-          <CheckCircle2 className="h-3 w-3" /> New
+          <CheckCircle2 className="h-3 w-3" /> {translateInstant("New", { defaultValue: "New" })}
         </Badge>
       );
   }
@@ -368,17 +369,17 @@ export function ImportSkillsFromProjectDialog({
       const importedCount = result.imported.length;
       toast.pushToast({
         tone: importedCount > 0 ? "success" : "warn",
-        title: importedCount > 0 ? "Skills imported" : "Nothing imported",
+        title: importedCount > 0 ? translateInstant("companySkills.skillsImported", { defaultValue: "Skills imported" }) : translateInstant("importSkillsFromProject.toast.nothingImportedTitle", { defaultValue: "Nothing imported" }),
         body:
           importedCount > 0
             ? `${importedCount} skill${importedCount === 1 ? "" : "s"} imported as references from ${selectedProject?.name ?? "the project"}.`
-            : "No skills were imported.",
+            : translateInstant("importSkillsFromProject.toast.nothingImportedBody", { defaultValue: "No skills were imported." }),
       });
     },
     onError: (error) => {
       toast.pushToast({
         tone: "error",
-        title: "Import failed",
+        title: translateInstant("companyImport.importFailedTitle", { defaultValue: "Import failed" }),
         body: readableErrorMessage(error),
       });
     },
@@ -469,7 +470,7 @@ export function ImportSkillsFromProjectDialog({
         });
       }
     } catch (error) {
-      toast.pushToast({ tone: "error", title: "Could not inspect skill", body: readableErrorMessage(error) });
+      toast.pushToast({ tone: "error", title: translateInstant("Could not inspect skill", { defaultValue: "Could not inspect skill" }), body: readableErrorMessage(error) });
     } finally {
       setBrowseAddingKey(null);
     }
@@ -514,17 +515,17 @@ export function ImportSkillsFromProjectDialog({
         <header className="flex shrink-0 items-start justify-between gap-3 border-b border-border/60 px-5 py-4">
           <div className="flex flex-col gap-1">
             <DialogTitle className="text-base font-semibold">
-              Import skills from project
+              {translateInstant("companySkills.importFromProject", { defaultValue: "Import skills from project" })}
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              Pick a project, scan its workspaces for skills, and import them as references.
+              {translateInstant("importSkillsFromProject.description", { defaultValue: "Pick a project, scan its workspaces for skills, and import them as references." })}
             </DialogDescription>
           </div>
           <button
             type="button"
             className="rounded-sm text-muted-foreground opacity-70 transition-opacity hover:opacity-100"
             onClick={handleClose}
-            aria-label="Close import dialog"
+            aria-label={translateInstant("importSkillsFromProject.closeAria", { defaultValue: "Close import dialog" })}
           >
             <X className="h-4 w-4" />
           </button>
@@ -573,7 +574,7 @@ export function ImportSkillsFromProjectDialog({
             <div className="min-w-0 flex-1 text-xs text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <Link2 className="h-3.5 w-3.5 shrink-0" />
-                Files stay in the project — Studio edits save directly to them.
+                {translateInstant("importSkillsFromProject.filesStayInProject", { defaultValue: "Files stay in the project — Studio edits save directly to them." })}
               </span>
             </div>
           ) : (
@@ -591,7 +592,7 @@ export function ImportSkillsFromProjectDialog({
                       disabled={selectableCandidates.length === 0}
                       data-testid="select-all"
                     >
-                      Select all
+                      {translateInstant("importSkillsFromProject.selectAll", { defaultValue: "Select all" })}
                     </Button>
                     <Button
                       variant="ghost"
@@ -600,12 +601,12 @@ export function ImportSkillsFromProjectDialog({
                       disabled={selectedCount === 0}
                       data-testid="deselect-all"
                     >
-                      Deselect all
+                      {translateInstant("folders.deselectAll", { defaultValue: "Deselect all" })}
                     </Button>
                   </div>
                 )}
                 <Button variant="outline" size="sm" onClick={backToPick}>
-                  <ArrowLeft className="mr-1 h-3.5 w-3.5" /> Back
+                  <ArrowLeft className="mr-1 h-3.5 w-3.5" /> {translateInstant("Back", { defaultValue: "Back" })}
                 </Button>
                 {!scanError && candidates.length > 0 && (
                   <Button
@@ -616,7 +617,7 @@ export function ImportSkillsFromProjectDialog({
                   >
                     {importMutation.isPending ? (
                       <>
-                        <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> Importing…
+                        <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> {translateInstant("importSkillsFromProject.importing", { defaultValue: "Importing…" })}
                       </>
                     ) : (
                       `Import ${selectedCount} skill${selectedCount === 1 ? "" : "s"}`
@@ -627,12 +628,12 @@ export function ImportSkillsFromProjectDialog({
             )}
             {step === "pick" && (
               <Button variant="ghost" size="sm" onClick={handleClose}>
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </Button>
             )}
             {step === "result" && (
               <Button size="sm" onClick={handleClose}>
-                Done
+                {translateInstant("Done", { defaultValue: "Done" })}
               </Button>
             )}
           </div>
@@ -674,16 +675,16 @@ function PickProjectStep({
           <Input
             value={filter}
             onChange={(event) => onFilterChange(event.target.value)}
-            placeholder="Filter projects"
+            placeholder={translateInstant("importSkillsFromProject.filterProjects", { defaultValue: "Filter projects" })}
             className="pl-7 text-xs"
-            aria-label="Filter projects"
+            aria-label={translateInstant("importSkillsFromProject.filterProjects", { defaultValue: "Filter projects" })}
             data-testid="project-filter"
           />
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
         {loading ? (
-          <div className="p-6 text-center text-sm text-muted-foreground">Loading projects…</div>
+          <div className="p-6 text-center text-sm text-muted-foreground">{translateInstant("importSkillsFromProject.loadingProjects", { defaultValue: "Loading projects…" })}</div>
         ) : error ? (
           <QueryErrorState
             className="m-5"
@@ -693,7 +694,7 @@ function PickProjectStep({
             retrying={retrying}
           />
         ) : totalProjects === 0 ? (
-          <EmptyState icon={Layers} message="This organization has no projects yet." />
+          <EmptyState icon={Layers} message={translateInstant("This organization has no projects yet.", { defaultValue: "This organization has no projects yet." })} />
         ) : projects.length === 0 ? (
           <EmptyState icon={Search} message={`No projects match "${filter}".`} />
         ) : (
@@ -727,7 +728,7 @@ function PickProjectStep({
                       </div>
                       {disabled && (
                         <div className="mt-1 text-(length:--text-micro) text-muted-foreground">
-                          Remote-only project — no locally scannable workspaces to import from.
+                          {translateInstant("importSkillsFromProject.remoteOnlyProject", { defaultValue: "Remote-only project — no locally scannable workspaces to import from." })}
                         </div>
                       )}
                     </div>
@@ -758,9 +759,9 @@ function ScanningStep({ projectName }: { projectName: string }) {
         <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
       </div>
       <div>
-        <p className="text-sm font-medium">Scanning {projectName || "project"} for skills…</p>
+        <p className="text-sm font-medium">Scanning {projectName || translateInstant("companyImport.kind.project", { defaultValue: "project" })} for skills…</p>
         <p className="mt-1 text-xs text-muted-foreground">
-          Looking in well-known skill folders across each workspace.
+          {translateInstant("importSkillsFromProject.scanningDescription", { defaultValue: "Looking in well-known skill folders across each workspace." })}
         </p>
       </div>
       <div className="flex max-w-md flex-wrap justify-center gap-1.5">
@@ -824,15 +825,15 @@ function ProjectSkillBrowser({
       <div className="shrink-0 border-b border-border/60 px-5 py-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-medium">Browse project folders</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">Open any folder and add directories or individual SKILL.md files.</p>
+            <p className="text-sm font-medium">{translateInstant("Browse project folders", { defaultValue: "Browse project folders" })}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">{translateInstant("Open any folder and add directories or individual SKILL.md files.", { defaultValue: "Open any folder and add directories or individual SKILL.md files." })}</p>
           </div>
           <Button variant="outline" size="sm" onClick={onBack}>
-            <ArrowLeft className="mr-1 h-3.5 w-3.5" /> Discovered skills
+            <ArrowLeft className="mr-1 h-3.5 w-3.5" /> {translateInstant("Discovered skills", { defaultValue: "Discovered skills" })}
           </Button>
         </div>
         {workspaces.length > 1 && (
-          <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Project workspace">
+          <div className="mt-3 flex flex-wrap gap-1.5" aria-label={translateInstant("executionWorkspace.projectWorkspace", { defaultValue: "Project workspace" })}>
             {workspaces.map((workspace) => (
               <Button
                 key={workspace.id}
@@ -853,7 +854,7 @@ function ProjectSkillBrowser({
           size="sm"
           onClick={() => result?.parentPath && setFolderPath(result.parentPath)}
           disabled={!result?.parentPath}
-          aria-label="Open parent folder"
+          aria-label={translateInstant("Open parent folder", { defaultValue: "Open parent folder" })}
         >
           <ArrowLeft className="h-3.5 w-3.5" />
         </Button>
@@ -862,7 +863,7 @@ function ProjectSkillBrowser({
       <div className="min-h-0 flex-1 overflow-y-auto">
         {browseQuery.isLoading || browseView.kind === "reconnecting" ? (
           <div className="flex items-center justify-center gap-2 p-8 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> Loading folder…
+            <Loader2 className="h-4 w-4 animate-spin" /> {translateInstant("Loading folder…", { defaultValue: "Loading folder…" })}
           </div>
         ) : browseView.kind === "error" ? (
           <QueryErrorState
@@ -896,7 +897,7 @@ function ProjectSkillBrowser({
                   </button>
                   {entry.isSkill ? (
                     <Button size="sm" onClick={() => onAddSkill(workspaceId, entry.path)} disabled={addingKey === key}>
-                      {addingKey === key ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Add skill"}
+                      {addingKey === key ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : translateInstant("Add skill", { defaultValue: "Add skill" })}
                     </Button>
                   ) : entry.kind === "directory" ? (
                     <ChevronRight className="h-4 w-4 text-muted-foreground" />
@@ -906,10 +907,10 @@ function ProjectSkillBrowser({
             })}
           </ul>
         ) : (
-          <div className="p-8 text-center text-sm text-muted-foreground">This folder is empty.</div>
+          <div className="p-8 text-center text-sm text-muted-foreground">{translateInstant("folders.empty", { defaultValue: "This folder is empty." })}</div>
         )}
         {result?.truncated && (
-          <p className="border-t border-border/60 px-5 py-2 text-xs text-muted-foreground">Showing the first 250 entries.</p>
+          <p className="border-t border-border/60 px-5 py-2 text-xs text-muted-foreground">{translateInstant("Showing the first 250 entries.", { defaultValue: "Showing the first 250 entries." })}</p>
         )}
       </div>
     </div>
@@ -966,7 +967,7 @@ function SelectStep({
             )}
           </div>
           <p className="text-base font-semibold">
-            {grant ? "You can't import skills here" : "Scan failed"}
+            {grant ? translateInstant("importSkillsFromProject.permissionDeniedTitle", { defaultValue: "You can't import skills here" }) : translateInstant("importSkillsFromProject.scanFailed", { defaultValue: "Scan failed" })}
           </p>
           <p className="mt-1.5 text-sm text-muted-foreground">
             {grant
@@ -975,7 +976,7 @@ function SelectStep({
           </p>
           {!grant && (
             <Button variant="outline" size="sm" className="mt-4" onClick={onRetry}>
-              Try again
+              {translateInstant("Try again", { defaultValue: "Try again" })}
             </Button>
           )}
         </div>
@@ -1005,7 +1006,7 @@ function SelectStep({
           <div className="mx-auto mb-4 w-fit bg-muted/50 p-4">
             <FolderSearch className="h-10 w-10 text-muted-foreground/50" />
           </div>
-          <p className="text-base font-semibold">No skills found</p>
+          <p className="text-base font-semibold">{translateInstant("importSkillsFromProject.noSkillsFound", { defaultValue: "No skills found" })}</p>
           <p className="mt-1.5 text-sm text-muted-foreground">
             None of the well-known skill folders in this project's workspaces contain a{" "}
             <code className="rounded bg-muted px-1 py-0.5 text-xs">SKILL.md</code>. We searched{" "}
@@ -1020,7 +1021,7 @@ function SelectStep({
             onClick={() => onBrowseOpenChange(true)}
             data-testid="browse-project-folders-empty"
           >
-            <FolderOpen className="mr-1.5 h-3.5 w-3.5" /> Browse project folders
+            <FolderOpen className="mr-1.5 h-3.5 w-3.5" /> {translateInstant("Browse project folders", { defaultValue: "Browse project folders" })}
           </Button>
           {onImportFromPath && (
             <p className="mt-3 text-sm text-muted-foreground">
@@ -1030,7 +1031,7 @@ function SelectStep({
                 className="font-medium text-foreground underline underline-offset-2"
                 onClick={onImportFromPath}
               >
-                Import from path or URL
+                {translateInstant("companySkills.importFromPathOrUrl", { defaultValue: "Import from path or URL" })}
               </button>
               .
             </p>
@@ -1043,9 +1044,9 @@ function SelectStep({
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="candidate-list">
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/60 px-5 py-2.5">
-        <p className="text-xs text-muted-foreground">Choose discovered skills, or browse any workspace folder.</p>
+        <p className="text-xs text-muted-foreground">{translateInstant("Choose discovered skills, or browse any workspace folder.", { defaultValue: "Choose discovered skills, or browse any workspace folder." })}</p>
         <Button variant="outline" size="sm" onClick={() => onBrowseOpenChange(true)} data-testid="browse-project-folders">
-          <FolderOpen className="mr-1.5 h-3.5 w-3.5" /> Browse folders
+          <FolderOpen className="mr-1.5 h-3.5 w-3.5" /> {translateInstant("Browse folders", { defaultValue: "Browse folders" })}
         </Button>
       </div>
       <div className="shrink-0 border-b border-border/60 px-5 py-2.5">
@@ -1054,9 +1055,9 @@ function SelectStep({
           <Input
             value={filter}
             onChange={(event) => onFilterChange(event.target.value)}
-            placeholder="Search discovered skills…"
+            placeholder={translateInstant("importSkillsFromProject.searchSkills", { defaultValue: "Search discovered skills…" })}
             className="h-8 pl-8 text-xs"
-            aria-label="Search discovered skills"
+            aria-label={translateInstant("importSkillsFromProject.searchSkillsAria", { defaultValue: "Search discovered skills" })}
           />
         </div>
       </div>
@@ -1077,7 +1078,7 @@ function SelectStep({
             <section key={group.key}>
               {groupIndex > 0 && !group.isPrimary && groups[groupIndex - 1]?.isPrimary && (
                 <header className="border-y border-border/60 bg-muted/30 px-5 py-2 text-xs uppercase tracking-wide text-muted-foreground">
-                  Other Workspaces
+                  {translateInstant("importSkillsFromProject.otherWorkspaces", { defaultValue: "Other Workspaces" })}
                 </header>
               )}
               <header className="sticky top-0 z-10 border-b border-border/60 bg-background px-5 py-2 text-sm font-medium text-foreground">
@@ -1151,7 +1152,7 @@ function SelectStep({
                                   htmlFor={`rename-${candidate.workspaceId}-${candidate.slug}`}
                                   className="shrink-0 text-xs text-muted-foreground"
                                 >
-                                  Import as
+                                  {translateInstant("importSkillsFromProject.importAs", { defaultValue: "Import as" })}
                                 </label>
                                 <Input
                                   id={`rename-${candidate.workspaceId}-${candidate.slug}`}
@@ -1169,7 +1170,7 @@ function SelectStep({
                                 />
                                 {selectedValue && !isValidSelectionSlug(selectedValue) && (
                                   <span className="text-xs text-destructive">
-                                    Use a lowercase URL-safe slug.
+                                    {translateInstant("importSkillsFromProject.invalidSlug", { defaultValue: "Use a lowercase URL-safe slug." })}
                                   </span>
                                 )}
                               </div>
@@ -1205,7 +1206,7 @@ function ResultStep({ result }: ResultStepProps) {
         <div className={`flex items-start gap-3 rounded-md border ${uiStyle("border-emerald-500/30 bg-emerald-500/5", "border-success/30 bg-success-surface")} p-3`}>
           <Link2 className={uiStyle("mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400", "mt-0.5 h-4 w-4 shrink-0 text-success")} />
           <div className="text-xs leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">No files were copied.</span> These skills
+            <span className="font-medium text-foreground">{translateInstant("importSkillsFromProject.noFilesCopied", { defaultValue: "No files were copied." })}</span> These skills
             reference the files in the project workspace — editing them in Skill Studio saves
             directly back to those files.
           </div>
@@ -1242,7 +1243,7 @@ function ResultStep({ result }: ResultStepProps) {
                     to={skillStudioRoute(skill.id)}
                     className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-foreground no-underline hover:underline"
                   >
-                    Open <ExternalLink className="h-3 w-3" />
+                    {translateInstant("Open", { defaultValue: "Open" })} <ExternalLink className="h-3 w-3" />
                   </Link>
                 </li>
               ))}

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Plug, Plus, Search, X } from "lucide-react";
@@ -22,7 +23,7 @@ import {
   toggleApp,
   toggleTool,
   toolCapability,
-  CAPABILITY_LABEL,
+  capabilityLabel,
   type AdvancedRule,
   type AdvancedRuleKind,
   type AppGroup,
@@ -75,7 +76,7 @@ export function WizardToolsStep(props: WizardToolsStepProps) {
       .filter((entry) => entry.tools.length > 0);
   }, [appGroups, search, capabilityFilter]);
 
-  if (catalogLoading) return <LoadingState label="Loading tools…" />;
+  if (catalogLoading) return <LoadingState label={translateInstant("tools.profiles.tools.loading", { defaultValue: "Loading tools…" })} />;
 
   // Cold state A (AP17): nothing connected at all.
   if (appGroups.length === 0) {
@@ -83,14 +84,14 @@ export function WizardToolsStep(props: WizardToolsStepProps) {
       <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border py-12 text-center">
         <Plug className="h-6 w-6 text-muted-foreground" />
         <div>
-          <p className="text-sm font-medium text-foreground">App connections are coming soon</p>
+          <p className="text-sm font-medium text-foreground">{translateInstant("tools.profiles.tools.connectionsComing", { defaultValue: "App connections are coming soon" })}</p>
           <p className="mx-auto max-w-sm text-sm text-muted-foreground">
             Profiles will be available once app connections are ready. Browse the planned integrations in the
             meantime.
           </p>
         </div>
         <Button asChild variant="outline">
-          <Link to="/apps">Browse app connections</Link>
+          <Link to="/apps">{translateInstant("tools.profiles.tools.browseConnections", { defaultValue: "Browse app connections" })}</Link>
         </Button>
       </div>
     );
@@ -104,7 +105,7 @@ export function WizardToolsStep(props: WizardToolsStepProps) {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search tools…"
+            placeholder={translateInstant("tools.profiles.tools.searchPlaceholder", { defaultValue: "Search tools…" })}
             className="pl-8"
           />
         </div>
@@ -121,7 +122,7 @@ export function WizardToolsStep(props: WizardToolsStepProps) {
                   : "border-border text-muted-foreground hover:bg-accent",
               )}
             >
-              {CAPABILITY_LABEL[cap]}
+              {capabilityLabel(cap)}
             </button>
           ))}
         </div>
@@ -139,7 +140,7 @@ export function WizardToolsStep(props: WizardToolsStepProps) {
             }}
             className="text-sm font-medium text-primary hover:underline"
           >
-            Clear search
+            {translateInstant("Clear search", { defaultValue: "Clear search" })}
           </button>
         </div>
       ) : (
@@ -233,7 +234,7 @@ function AppRow({
                   <span className="flex flex-wrap items-center gap-2">
                     <code className="font-mono text-xs text-foreground">{tool.toolName}</code>
                     <Badge variant={CAPABILITY_VARIANT[cap]} className="text-(length:--text-nano)">
-                      {CAPABILITY_LABEL[cap]}
+                      {capabilityLabel(cap)}
                     </Badge>
                   </span>
                   {tool.title || tool.description ? (
@@ -259,19 +260,19 @@ function NewToolsRadio({
   const options: Array<{ value: NewToolsAction; label: string; hint: string; recommended?: boolean }> = [
     {
       value: "deny",
-      label: "Stay blocked until someone allows them",
-      hint: "New tools an app adds later won't be usable until you review them.",
+      label: translateInstant("tools.profiles.futureTools.reviewLabel", { defaultValue: "Stay blocked until someone allows them" }),
+      hint: translateInstant("New tools an app adds later won't be usable until you review them.", { defaultValue: "New tools an app adds later won't be usable until you review them." }),
       recommended: true,
     },
     {
       value: "allow",
-      label: "Allowed automatically",
-      hint: "Any tool an app adds later becomes usable right away.",
+      label: translateInstant("tools.profiles.futureTools.allowedTitle", { defaultValue: "Allowed automatically" }),
+      hint: translateInstant("Any tool an app adds later becomes usable right away.", { defaultValue: "Any tool an app adds later becomes usable right away." }),
     },
   ];
   return (
     <fieldset className="space-y-2 rounded-lg border border-border p-4">
-      <legend className="px-1 text-sm font-medium text-foreground">New tools that appear later</legend>
+      <legend className="px-1 text-sm font-medium text-foreground">{translateInstant("tools.profiles.detail.futureTools", { defaultValue: "New tools that appear later" })}</legend>
       <div className="space-y-2">
         {options.map((opt) => (
           <label key={opt.value} className="flex cursor-pointer items-start gap-2.5">
@@ -287,10 +288,10 @@ function NewToolsRadio({
                 {opt.label}
                 {opt.recommended ? (
                   <Badge variant="outline" className="text-(length:--text-nano)">
-                    Recommended
+                    {translateInstant("Recommended", { defaultValue: "Recommended" })}
                   </Badge>
                 ) : (
-                  <span className={uiStyle("text-xs font-normal text-amber-600", "text-xs font-normal text-warning")}>(risky)</span>
+                  <span className={uiStyle("text-xs font-normal text-amber-600", "text-xs font-normal text-warning")}>{translateInstant("tools.common.risky", { defaultValue: "(risky)" })}</span>
                 )}
               </span>
               <span className="text-xs text-muted-foreground">{opt.hint}</span>
@@ -350,7 +351,7 @@ function AdvancedRules({
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="rounded-lg border border-border">
       <CollapsibleTrigger className="flex w-full items-center justify-between px-4 py-3 text-left">
-        <span className="text-sm font-medium text-foreground">Advanced rules</span>
+        <span className="text-sm font-medium text-foreground">{translateInstant("tools.profiles.rules.title", { defaultValue: "Advanced rules" })}</span>
         <ChevronDown className={cn("h-4 w-4 text-muted-foreground transition-transform", open && "rotate-180")} />
       </CollapsibleTrigger>
       <CollapsibleContent className="space-y-3 border-t border-border px-4 py-3">
@@ -369,7 +370,7 @@ function AdvancedRules({
                 <span className="text-foreground">{ruleSummary(rule)}</span>
                 <button
                   type="button"
-                  aria-label="Remove rule"
+                  aria-label={translateInstant("tools.profiles.rules.removeAria", { defaultValue: "Remove rule" })}
                   onClick={() => onChange(rules.filter((r) => r.id !== rule.id))}
                   className="text-muted-foreground hover:text-destructive"
                 >
@@ -386,8 +387,8 @@ function AdvancedRules({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="include">Allow</SelectItem>
-              <SelectItem value="exclude">Block</SelectItem>
+              <SelectItem value="include">{translateInstant("projectProperties.concurrency.allow", { defaultValue: "Allow" })}</SelectItem>
+              <SelectItem value="exclude">{translateInstant("tools.common.block", { defaultValue: "Block" })}</SelectItem>
             </SelectContent>
           </Select>
           <Select value={kind} onValueChange={(v) => setKind(v as AdvancedRuleKind)}>
@@ -408,22 +409,22 @@ function AdvancedRules({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="read">Read-only</SelectItem>
-                <SelectItem value="write">Makes changes</SelectItem>
-                <SelectItem value="destructive">Destructive</SelectItem>
+                <SelectItem value="read">{translateInstant("companySkills.readOnly", { defaultValue: "Read-only" })}</SelectItem>
+                <SelectItem value="write">{translateInstant("tools.policies.capability.write.label", { defaultValue: "Makes changes" })}</SelectItem>
+                <SelectItem value="destructive">{translateInstant("Destructive", { defaultValue: "Destructive" })}</SelectItem>
               </SelectContent>
             </Select>
           ) : (
             <Input
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              placeholder={kind === "tool_name" ? "e.g. gmail.send*" : "tool ID"}
+              placeholder={kind === "tool_name" ? translateInstant("tools.profiles.rules.patternPlaceholder", { defaultValue: "e.g. gmail.send*" }) : translateInstant("tools.profiles.rules.toolIdPlaceholder", { defaultValue: "tool ID" })}
               className="w-44"
             />
           )}
           <Button type="button" variant="outline" size="sm" onClick={addRule}>
             <Plus className="mr-1 h-3.5 w-3.5" />
-            Add rule
+            {translateInstant("tools.profiles.rules.add", { defaultValue: "Add rule" })}
           </Button>
         </div>
       </CollapsibleContent>

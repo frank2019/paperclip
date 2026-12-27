@@ -1,3 +1,4 @@
+import { translateInstant, useUiLocale } from "@/i18n";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { HeartbeatRun, RoutineRunSummary } from "@paperclipai/shared";
@@ -11,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { usePageContentReady } from "@/hooks/usePageContentReady";
 import { companyAgentsQuery } from "@/lib/company-agents-query";
 import { formatRunDuration, invocationSourceLabel, readableSource, runInvocationSource } from "@/lib/heartbeat-runs";
+import { localizeStatusLabel } from "@/lib/execution-label";
 import {
   Select,
   SelectContent,
@@ -29,6 +31,21 @@ const MAX_RUN_LIMIT = 200;
 const ROUTINE_RUN_MAX_LIMIT = 200;
 const RUNS_STALE_TIME_MS = 30_000;
 
+const ROUTINE_RUN_SOURCE_KEYS: Record<string, string> = {
+  schedule: "auditRuns.routineSource.schedule",
+  manual: "auditRuns.routineSource.manual",
+  api: "auditRuns.routineSource.api",
+  webhook: "auditRuns.routineSource.webhook",
+  heartbeat: "auditRuns.routineSource.heartbeat",
+};
+
+function routineRunSourceLabel(source: string) {
+  const key = ROUTINE_RUN_SOURCE_KEYS[source];
+  return key
+    ? translateInstant(key, { defaultValue: readableSource(source) })
+    : translateInstant(source, { defaultValue: readableSource(source) });
+}
+
 function runSummary(run: HeartbeatRun) {
   const result = run.resultJson as { summary?: unknown; result?: unknown } | null;
   const value = result?.summary ?? result?.result ?? run.error;
@@ -36,7 +53,7 @@ function runSummary(run: HeartbeatRun) {
 }
 
 function routineRunTitle(run: RoutineRunSummary) {
-  return run.linkedIssue?.title ?? run.trigger?.label ?? "Routine run";
+  return run.linkedIssue?.title ?? run.trigger?.label ?? translateInstant("Routine run", { defaultValue: "Routine run" });
 }
 
 function RoutineScopedRuns({
@@ -54,12 +71,13 @@ function RoutineScopedRuns({
   disableLoadMore: boolean;
   onLoadMore: () => void;
 }) {
+  useUiLocale();
   // A loaded list stays on screen through a failed refetch; an outage before
   // the first load reads as loading, and only a real failure shows copy.
   if (view.kind === "loading" || view.kind === "reconnecting") {
     return (
       <div className="border-y border-border py-14 text-center text-sm text-muted-foreground">
-        Loading routine runs…
+        {translateInstant("Loading routine runs…", { defaultValue: "Loading routine runs…" })}
       </div>
     );
   }
@@ -68,7 +86,7 @@ function RoutineScopedRuns({
     return (
       <QueryErrorState
         error={view.error}
-        action="load routine runs"
+        action={translateInstant("load routine runs", { defaultValue: "load routine runs" })}
         onRetry={view.retry}
         retrying={view.isFetching}
       />
@@ -76,18 +94,18 @@ function RoutineScopedRuns({
   }
 
   if (runs.length === 0) {
-    return <EmptyState icon={Activity} message="No routine runs yet." />;
+    return <EmptyState icon={Activity} message={translateInstant("No routine runs yet.", { defaultValue: "No routine runs yet." })} />;
   }
 
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold text-foreground">Routine runs</h2>
+        <h2 className="text-lg font-semibold text-foreground">{translateInstant("Routine runs", { defaultValue: "Routine runs" })}</h2>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-          Executions created by this routine, newest first.
+          {translateInstant("Executions created by this routine, newest first.", { defaultValue: "Executions created by this routine, newest first." })}
         </p>
       </div>
-      <ul className="divide-y divide-border border-y border-border" aria-label="Routine runs">
+      <ul className="divide-y divide-border border-y border-border" aria-label={translateInstant("Routine runs", { defaultValue: "Routine runs" })}>
         {runs.map((run) => {
           const content = (
             <>
@@ -97,11 +115,11 @@ function RoutineScopedRuns({
                   <StatusBadge status={run.status} />
                 </div>
                 <p className="mt-1 truncate text-sm text-muted-foreground">
-                  {run.trigger?.label ?? readableSource(run.source)}
+                  {run.trigger?.label ?? routineRunSourceLabel(run.source)}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground sm:justify-end">
-                <span className="capitalize">{readableSource(run.source)}</span>
+                <span className="capitalize">{routineRunSourceLabel(run.source)}</span>
                 <time dateTime={new Date(run.triggeredAt).toISOString()}>
                   {relativeTime(run.triggeredAt)}
                 </time>
@@ -124,7 +142,10 @@ function RoutineScopedRuns({
       </ul>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-muted-foreground">
-          Showing {runs.length} most recent routine {runs.length === 1 ? "run" : "runs"}.
+          {translateInstant(
+            runs.length === 1 ? "auditRuns.showingRecentRoutineRun" : "auditRuns.showingRecentRoutineRuns",
+            { count: runs.length, defaultValue: `Showing ${runs.length} most recent routine ${runs.length === 1 ? "run" : "runs"}.` },
+          )}
         </p>
         {canLoadMore ? (
           <Button
@@ -133,7 +154,7 @@ function RoutineScopedRuns({
             onClick={onLoadMore}
             disabled={disableLoadMore}
           >
-            {loadingMore ? "Loading more…" : "Load more"}
+            {loadingMore ? translateInstant("Loading more…", { defaultValue: "Loading more…" }) : translateInstant("Load more", { defaultValue: "Load more" })}
           </Button>
         ) : null}
       </div>
@@ -153,6 +174,7 @@ export function AuditRuns({
   lockedAgentId?: string;
   hideHeader?: boolean;
 }) {
+  useUiLocale();
   const [searchParams, setSearchParams] = useSearchParams();
   const [routineLimitState, setRoutineLimitState] = useState<{
     routineId: string | undefined;
@@ -288,23 +310,28 @@ export function AuditRuns({
     <div className="space-y-4">
       {hideHeader ? null : (
         <div>
-          <h2 className="text-lg font-semibold text-foreground">Runs</h2>
+          <h2 className="text-lg font-semibold text-foreground">{translateInstant("Runs", { defaultValue: "Runs" })}</h2>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Recent agent executions across the organization. Open a run to inspect its transcript,
-            output, and task context.
+            {translateInstant(
+              "Recent agent executions across the organization. Open a run to inspect its transcript, output, and task context.",
+              {
+                defaultValue:
+                  "Recent agent executions across the organization. Open a run to inspect its transcript, output, and task context.",
+              },
+            )}
           </p>
         </div>
       )}
 
-      <div data-canonical-toolbar="audit-runs" role="toolbar" aria-label="Audit filters" className="flex flex-wrap items-end gap-3 border-y border-border py-3">
+      <div data-canonical-toolbar="audit-runs" role="toolbar" aria-label={translateInstant("Audit filters", { defaultValue: "Audit filters" })} className="flex flex-wrap items-end gap-3 border-y border-border py-3">
         {lockedAgentId ? null : <label className="grid gap-1 text-(length:--text-micro) font-medium text-muted-foreground">
-          <span>Agent</span>
+          <span>{translateInstant("Agent", { defaultValue: "Agent" })}</span>
           <Select value={agentId} onValueChange={(value) => updateFilter("agentId", value)}>
             <SelectTrigger className="w-48">
-              <SelectValue placeholder="All agents" />
+              <SelectValue placeholder={translateInstant("All agents", { defaultValue: "All agents" })} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL}>All agents</SelectItem>
+              <SelectItem value={ALL}>{translateInstant("All agents", { defaultValue: "All agents" })}</SelectItem>
               {(agents.data ?? []).map((agent) => (
                 <SelectItem key={agent.id} value={agent.id}>
                   {agent.name}
@@ -314,16 +341,16 @@ export function AuditRuns({
           </Select>
         </label>}
         <label className="grid gap-1 text-(length:--text-micro) font-medium text-muted-foreground">
-          <span>Status</span>
+          <span>{translateInstant("Status", { defaultValue: "Status" })}</span>
           <Select value={status} onValueChange={(value) => updateFilter("runStatus", value)}>
             <SelectTrigger className="w-40">
-              <SelectValue placeholder="All statuses" />
+              <SelectValue placeholder={translateInstant("agents.filters.allStatuses", { defaultValue: "All statuses" })} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL}>All statuses</SelectItem>
+              <SelectItem value={ALL}>{translateInstant("agents.filters.allStatuses", { defaultValue: "All statuses" })}</SelectItem>
               {statuses.map((value) => (
                 <SelectItem key={value} value={value}>
-                  {readableSource(value)}
+                  {localizeStatusLabel(value)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -331,14 +358,14 @@ export function AuditRuns({
         </label>
         {(!lockedAgentId && agentId !== ALL) || status !== ALL ? (
           <Button variant="ghost" size="sm" onClick={clearFilters}>
-            Clear filters
+            {translateInstant("Clear filters", { defaultValue: "Clear filters" })}
           </Button>
         ) : null}
       </div>
 
       {runsView.kind === "loading" || runsView.kind === "reconnecting" ? (
         <div className="border-y border-border py-14 text-center text-sm text-muted-foreground">
-          Loading runs…
+          {translateInstant("decisions.runHistory.loading", { defaultValue: "Loading runs…" })}
         </div>
       ) : runsView.kind === "error" ? (
         <QueryErrorState
@@ -350,12 +377,12 @@ export function AuditRuns({
       ) : visibleRuns.length === 0 ? (
         <EmptyState
           icon={agentId !== ALL || status !== ALL ? CircleDotDashed : Activity}
-          message={agentId !== ALL || status !== ALL ? "No runs match these filters." : "No runs yet."}
+          message={agentId !== ALL || status !== ALL ? translateInstant("routineDetail.noRunsMatchFilters", { defaultValue: "No runs match these filters." }) : translateInstant("No runs yet.", { defaultValue: "No runs yet." })}
         />
       ) : lockedAgentId ? (
         <AgentScopedRuns companyId={companyId} runs={visibleRuns} />
       ) : (
-        <ul className="divide-y divide-border border-y border-border" aria-label="Recent runs">
+        <ul className="divide-y divide-border border-y border-border" aria-label={translateInstant("Recent runs", { defaultValue: "Recent runs" })}>
           {visibleRuns.map((run) => {
             const agent = agentById.get(run.agentId);
             const summary = runSummary(run);
@@ -370,7 +397,7 @@ export function AuditRuns({
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium text-foreground">
-                        {agent?.name ?? "Unknown agent"}
+                        {agent?.name ?? translateInstant("Unknown agent", { defaultValue: "Unknown agent" })}
                       </span>
                       <span className="font-mono text-(length:--text-micro) text-muted-foreground">
                         {run.id.slice(0, 8)}
@@ -378,7 +405,7 @@ export function AuditRuns({
                       <StatusBadge status={run.status} />
                     </div>
                     <p className="mt-1 truncate text-sm text-muted-foreground">
-                      {summary ?? `${sourceLabel} run`}
+                      {summary ?? translateInstant("auditRuns.sourceRunSummary", { source: sourceLabel, defaultValue: `${sourceLabel} run` })}
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground sm:justify-end">
@@ -399,7 +426,10 @@ export function AuditRuns({
         loadedRuns.length > 0 ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs text-muted-foreground">
-              Showing {loadedRuns.length} most recent {loadedRuns.length === 1 ? "run" : "runs"}.
+              {translateInstant(
+                loadedRuns.length === 1 ? "auditRuns.showingRecentRun" : "auditRuns.showingRecentRuns",
+                { count: loadedRuns.length, defaultValue: `Showing ${loadedRuns.length} most recent ${loadedRuns.length === 1 ? "run" : "runs"}.` },
+              )}
             </p>
             {hasMoreRuns ? (
               <Button
@@ -408,7 +438,7 @@ export function AuditRuns({
                 onClick={loadMoreRuns}
                 disabled={runs.isFetching}
               >
-                {loadingMoreRuns ? "Loading more…" : "Load more"}
+                {loadingMoreRuns ? translateInstant("Loading more…", { defaultValue: "Loading more…" }) : translateInstant("Load more", { defaultValue: "Load more" })}
               </Button>
             ) : null}
           </div>

@@ -1,3 +1,4 @@
+import { translateInstant, useUiLocale } from "@/i18n";
 import { useMemo } from "react";
 import { useQueries, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { isUuidLike, type CompactIssue, type HeartbeatRun } from "@paperclipai/shared";
@@ -44,7 +45,7 @@ function TaskBatchError({ failures }: { failures: UseQueryResult<CompactIssue[]>
     if (status !== "online") connectivity.probeNow();
     void Promise.all(failures.map(result => result.refetch()));
   };
-  return <QueryErrorState error={failure.error} action="load run tasks" onRetry={retry} retrying={failure.isFetching} size="inline" />;
+  return <QueryErrorState error={failure.error} action={translateInstant("load run tasks", { defaultValue: "load run tasks" })} onRetry={retry} retrying={failure.isFetching} size="inline" />;
 }
 
 function AgentRunRow({ run, task, taskId, loadingTask }: {
@@ -53,15 +54,22 @@ function AgentRunRow({ run, task, taskId, loadingTask }: {
   taskId: string | null;
   loadingTask: boolean;
 }) {
+  useUiLocale();
   const source = runInvocationSource(run);
   const sourceLabel = invocationSourceLabel(source);
   const taskHref = task ? issueUrl(task) : null;
   const routineId = issueOriginRoutineId(task);
   const sourceHref = source === "automation" && routineId ? routinePath(routineId) : source === "assignment" ? taskHref : null;
-  const runLabel = `Run ${run.id.slice(0, 8)}`;
+  const runLabel = translateInstant("auditRuns.runLabel", { runId: run.id.slice(0, 8), defaultValue: `Run ${run.id.slice(0, 8)}` });
   const when = run.startedAt ?? run.createdAt;
   const duration = formatRunDuration(run);
-  const title = task?.title ?? (loadingTask ? "Loading task…" : run.redacted || taskId ? "Task unavailable" : "Agent run");
+  const title =
+    task?.title ??
+    (loadingTask
+      ? translateInstant("Loading task…", { defaultValue: "Loading task…" })
+      : run.redacted || taskId
+        ? translateInstant("Task unavailable", { defaultValue: "Task unavailable" })
+        : translateInstant("Agent run", { defaultValue: "Agent run" }));
 
   return (
     <li className="flex flex-col gap-3 px-1 py-3 sm:px-3 @2xl:flex-row @2xl:items-center @2xl:justify-between">
@@ -85,11 +93,11 @@ function AgentRunRow({ run, task, taskId, loadingTask }: {
       </div>
       <dl className={columnsClass}>
         <div>
-          <dt className="text-xs text-muted-foreground @2xl:sr-only">Runtime</dt>
+          <dt className="text-xs text-muted-foreground @2xl:sr-only">{translateInstant("agentDetail.runtime", { defaultValue: "Runtime" })}</dt>
           <dd className="font-mono text-xs">{duration ?? "—"}</dd>
         </div>
         <div>
-          <dt className="text-xs text-muted-foreground @2xl:sr-only">When</dt>
+          <dt className="text-xs text-muted-foreground @2xl:sr-only">{translateInstant("tools.policies.when", { defaultValue: "When" })}</dt>
           <dd className="font-mono text-xs">
             <time dateTime={new Date(when).toISOString()} title={formatDateTime(when, { includeTimeZone: true })}>
               {relativeTime(when)}
@@ -97,7 +105,7 @@ function AgentRunRow({ run, task, taskId, loadingTask }: {
           </dd>
         </div>
         <div className="@2xl:text-right">
-          <dt className="text-xs text-muted-foreground @2xl:sr-only">Source</dt>
+          <dt className="text-xs text-muted-foreground @2xl:sr-only">{translateInstant("Source", { defaultValue: "Source" })}</dt>
           <dd className="text-xs capitalize">
             {sourceHref ? <Link to={sourceHref} className={linkClass} disableIssueQuicklook>{sourceLabel}</Link> : sourceLabel}
           </dd>
@@ -108,6 +116,7 @@ function AgentRunRow({ run, task, taskId, loadingTask }: {
 }
 
 export function AgentScopedRuns({ companyId, runs }: { companyId: string; runs: HeartbeatRun[] }) {
+  useUiLocale();
   const queryClient = useQueryClient();
   const rows = useMemo(() => runs.map(run => ({ run, taskId: runTaskId(run) })), [runs]);
   const batches = useMemo(() => {
@@ -150,14 +159,14 @@ export function AgentScopedRuns({ companyId, runs }: { companyId: string; runs: 
     <div className="@container">
       {tasks.failures.length > 0 && <TaskBatchError failures={tasks.failures} />}
       <div aria-hidden className="hidden items-center justify-between border-b border-border px-3 pb-2 text-xs font-medium text-muted-foreground @2xl:flex">
-        <span>Task / run</span>
+        <span>{translateInstant("auditRuns.taskRunHeader", { defaultValue: "Task / run" })}</span>
         <div className={columnsClass}>
-          <span>Runtime</span>
-          <span>When</span>
-          <span className="text-right">Source</span>
+          <span>{translateInstant("agentDetail.runtime", { defaultValue: "Runtime" })}</span>
+          <span>{translateInstant("tools.policies.when", { defaultValue: "When" })}</span>
+          <span className="text-right">{translateInstant("Source", { defaultValue: "Source" })}</span>
         </div>
       </div>
-      <ul className="divide-y divide-border border-b border-border" aria-label="Recent runs">
+      <ul className="divide-y divide-border border-b border-border" aria-label={translateInstant("Recent runs", { defaultValue: "Recent runs" })}>
         {rows.map(({ run, taskId }) => {
           const isPending = taskId !== null && pendingTaskIds.has(taskId);
           const task = taskId

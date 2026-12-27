@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useEffect, useMemo, useState } from "react";
@@ -20,8 +21,8 @@ import { Identity } from "@/components/Identity";
 import { cn, relativeTime } from "@/lib/utils";
 import { ANALYTICS_WORK_CONTENT_CLASS } from "@/lib/analytics/privacy";
 import { queryKeys } from "@/lib/queryKeys";
-import { formatActivityVerb } from "@/lib/activity-format";
-import { buildCompanyUserProfileMap, type CompanyUserProfile } from "@/lib/company-members";
+import { formatActivityEntityLabel, formatActivityVerb } from "@/lib/activity-format";
+import { buildCompanyUserProfileMap, localizeLocalBoardName, type CompanyUserProfile } from "@/lib/company-members";
 import { auditApi, type AuditActionRecord, type AuditActionFilters } from "@/api/audit";
 import { agentsApi } from "@/api/agents";
 import { accessApi, evaluateBoardAccessPermission } from "@/api/access";
@@ -34,8 +35,8 @@ const PAGE_SIZE = 50;
 const ALL = "__all";
 
 /** Action-domain prefixes offered in the filter (server does a prefix match). */
-const ACTION_DOMAINS: { value: string; label: string }[] = [
-  { value: ALL, label: "All actions" },
+const ACTION_DOMAINS: { value: string; label: string; labelKey?: string }[] = [
+  { value: ALL, label: "All actions", labelKey: "auditFeed.allActions" },
   { value: "issue.", label: "Tasks" },
   { value: "agent.", label: "Agents" },
   { value: "heartbeat.", label: "Runs" },
@@ -48,8 +49,8 @@ const ACTION_DOMAINS: { value: string; label: string }[] = [
 ];
 
 /** Entity types offered in the filter (server does an exact match). */
-const ENTITY_TYPES: { value: string; label: string }[] = [
-  { value: ALL, label: "All entities" },
+const ENTITY_TYPES: { value: string; label: string; labelKey?: string }[] = [
+  { value: ALL, label: "All entities", labelKey: "auditFeed.allEntities" },
   { value: "issue", label: "Task" },
   { value: "agent", label: "Agent" },
   { value: "project", label: "Project" },
@@ -126,7 +127,7 @@ function AuditActor({
     const profile = userProfileMap.get(record.actorId);
     return (
       <Identity
-        name={profile?.label ?? "User"}
+        name={profile?.label ?? translateInstant("User", { defaultValue: "User" })}
         avatarUrl={profile?.image ?? null}
         size="sm"
         className="font-medium text-foreground"
@@ -137,12 +138,12 @@ function AuditActor({
   // deleted or authorization-filtered agents that are absent from the directory.
   const label =
     record.actorType === "plugin"
-      ? "Plugin"
+      ? translateInstant("Plugin", { defaultValue: "Plugin" })
       : record.actorType === "agent"
-        ? "Agent"
+        ? translateInstant("Agent", { defaultValue: "Agent" })
         : record.actorType === "user"
-          ? "User"
-          : "System";
+          ? translateInstant("User", { defaultValue: "User" })
+          : translateInstant("System", { defaultValue: "System" });
   return <Identity name={label} size="sm" className="font-medium text-foreground" />;
 }
 
@@ -160,7 +161,7 @@ function AuditEntityNode({ record }: { record: AuditActionRecord }) {
   if (issueRef) {
     return (
       <Link to={`/issues/${issueRef}`} className="font-medium text-primary hover:underline">
-        {issue?.identifier ? <>{issue.identifier}{issue.title ? <> · <span className={ANALYTICS_WORK_CONTENT_CLASS}>{issue.title}</span></> : null}</> : "the task"}
+        {issue?.identifier ? <>{issue.identifier}{issue.title ? <> · <span className={ANALYTICS_WORK_CONTENT_CLASS}>{issue.title}</span></> : null}</> : translateInstant("auditFeed.taskFallback", { defaultValue: "the task" })}
       </Link>
     );
   }
@@ -168,7 +169,7 @@ function AuditEntityNode({ record }: { record: AuditActionRecord }) {
     return <span className="font-medium text-foreground">{document.key}</span>;
   }
   // Non-linkable entities (company, agent, goal, …) — show a plain descriptor.
-  return <span className="text-muted-foreground">{record.entityType}</span>;
+  return <span className="text-muted-foreground">{formatActivityEntityLabel(record.entityType, record.details)}</span>;
 }
 
 function AuditRow({
@@ -187,7 +188,7 @@ function AuditRow({
     record.responsibleUserId
       && !(record.actorType === "user" && record.actorId === record.responsibleUserId),
   );
-  const responsibleLabel = responsible?.label ?? (record.responsibleUserId ? "a user" : null);
+  const responsibleLabel = responsible?.label ?? (record.responsibleUserId ? translateInstant("auditFeed.userFallback", { defaultValue: "a user" }) : null);
   const excerpt = record.entity.comment?.excerpt?.trim();
   // Show the document key only when it isn't already the linked entity node.
   const documentKey = record.entity.issue && record.entity.document ? record.entity.document.key : null;
@@ -208,13 +209,13 @@ function AuditRow({
           ) : null}
           {documentKey ? (
             <p className="text-xs text-muted-foreground">
-              Document <span className="font-mono text-(length:--text-micro)">{documentKey}</span>
+              {translateInstant("Document", { defaultValue: "Document" })} <span className="font-mono text-(length:--text-micro)">{documentKey}</span>
             </p>
           ) : null}
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             {showOnBehalf && responsibleLabel ? (
               <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5">
-                on behalf of {responsibleLabel}
+                {translateInstant("issueRunLedger.onBehalfOf", { defaultValue: "on behalf of" })} {responsibleLabel}
               </span>
             ) : null}
             {record.runId && record.agentId ? (
@@ -222,10 +223,10 @@ function AuditRow({
                 to={`/agents/${record.agentId}/runs/${record.runId}`}
                 className="text-primary hover:underline"
               >
-                View run
+                {translateInstant("View run", { defaultValue: "View run" })}
               </Link>
             ) : null}
-            <span className={uiStyle("font-mono text-(length:--text-micro) opacity-70", "font-mono text-(length:--text-micro) text-muted-foreground")}>{record.action}</span>
+            <code className={uiStyle("font-mono text-(length:--text-micro) opacity-70", "font-mono text-(length:--text-micro) text-muted-foreground")}>{record.action}</code>
           </div>
         </div>
         <time
@@ -247,13 +248,11 @@ function AuditUpsell() {
       <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
         <ShieldAlert className="h-10 w-10 text-muted-foreground/50" />
         <div>
-          <p className="text-sm font-medium text-foreground">Agent audit is a Paperclip Enterprise view</p>
+          <p className="text-sm font-medium text-foreground">{translateInstant("auditFeed.enterpriseTitle", { defaultValue: "Agent audit is a Paperclip Enterprise view" })}</p>
           <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
-            The agent audit log gives you a searchable, exportable record of everything your agents
-            did — every comment, task change, approval, and run — with the responsible person for
-            each action. Ask an administrator to grant you the{" "}
+            {translateInstant("auditFeed.permissionPrefix", { defaultValue: "The agent audit log gives you a searchable, exportable record of everything your agents did — every comment, task change, approval, and run — with the responsible person for each action. Ask an administrator to grant you the" })}{" "}
             <span className="font-mono text-(length:--text-micro)">audit:view_agent_actions</span>{" "}
-            permission to view it.
+            {translateInstant("auditFeed.permissionSuffix", { defaultValue: "permission to view it." })}
           </p>
         </div>
       </CardContent>
@@ -313,7 +312,7 @@ export function AuditFeed({
   );
   const userProfileMap = useMemo(
     () => buildCompanyUserProfileMap(userDirectory.data?.users),
-    [userDirectory.data],
+    [userDirectory.data, getLocaleRevision()],
   );
 
   // The per-agent tab keeps the legacy privileged scope because it always
@@ -485,10 +484,10 @@ export function AuditFeed({
       // Browsers may read blob URLs lazily after click(), so keep the URL alive
       // long enough for the download to start.
       window.setTimeout(() => URL.revokeObjectURL(url), 5_000);
-      pushToast({ title: "Audit exported", body: "Your CSV download has started.", tone: "success" });
+      pushToast({ title: translateInstant("auditFeed.exportedTitle", { defaultValue: "Audit exported" }), body: translateInstant("auditFeed.exportedBody", { defaultValue: "Your CSV download has started." }), tone: "success" });
     } catch (error) {
       pushToast({
-        title: "Export failed",
+        title: translateInstant("auditFeed.exportFailedTitle", { defaultValue: "Export failed" }),
         body: describeError(error, { action: "export the audit log" }).body,
         tone: "error",
       });
@@ -506,11 +505,11 @@ export function AuditFeed({
       {!hideHeader ? (
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-lg font-semibold text-foreground">Activity</h1>
+            <h1 className="text-lg font-semibold text-foreground">{translateInstant("Activity", { defaultValue: "Activity" })}</h1>
             <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
               {resolvedMode === "agents"
-                ? "Every recorded agent action, newest first — with the responsible person and run behind each one."
-                : "Everything happening in your company, newest first — people, agents, and the system. Each line is one recorded action."}
+                ? translateInstant("companyActivity.agentDescription", { defaultValue: "Every recorded agent action, newest first — with the responsible person and run behind each one." })
+                : translateInstant("companyActivity.allDescription", { defaultValue: "Everything happening in your company, newest first — people, agents, and the system. Each line is one recorded action." })}
             </p>
           </div>
         </div>
@@ -518,9 +517,9 @@ export function AuditFeed({
 
       {showModeToggle ? (
         <Tabs value={resolvedMode} onValueChange={(value) => onModeChange?.(value as AuditFeedMode)}>
-          <TabsList aria-label="Activity scope">
-            <TabsTrigger value="all">All activity</TabsTrigger>
-            <TabsTrigger value="agents">Agent actions</TabsTrigger>
+          <TabsList aria-label={translateInstant("companyActivity.scopeLabel", { defaultValue: "Activity scope" })}>
+            <TabsTrigger value="all">{translateInstant("caseComponents.activity.allActivity", { defaultValue: "All activity" })}</TabsTrigger>
+            <TabsTrigger value="agents">{translateInstant("companyActivity.agentScope", { defaultValue: "Agent actions" })}</TabsTrigger>
           </TabsList>
         </Tabs>
       ) : null}
@@ -530,10 +529,10 @@ export function AuditFeed({
           {!lockedAgentId ? (
             <Select value={agent} onValueChange={setAgent}>
               <SelectTrigger className="w-40">
-                <SelectValue placeholder="Agent" />
+                <SelectValue placeholder={translateInstant("Agent", { defaultValue: "Agent" })} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={ALL}>All agents</SelectItem>
+                <SelectItem value={ALL}>{translateInstant("All agents", { defaultValue: "All agents" })}</SelectItem>
                 {(agents.data ?? []).map((a) => (
                   <SelectItem key={a.id} value={a.id}>
                     {a.name}
@@ -545,44 +544,44 @@ export function AuditFeed({
           <Select value={responsibleUser} onValueChange={setResponsibleUser}>
             {/* Wide enough for "All responsible users" — w-44 truncated it. */}
             <SelectTrigger className="w-52">
-              <SelectValue placeholder="Responsible user" />
+              <SelectValue placeholder={translateInstant("auditFeed.responsibleUser", { defaultValue: "Responsible user" })} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL}>All responsible users</SelectItem>
+              <SelectItem value={ALL}>{translateInstant("auditFeed.allResponsibleUsers", { defaultValue: "All responsible users" })}</SelectItem>
               {(userDirectory.data?.users ?? []).map((u) => (
                 <SelectItem key={u.principalId} value={u.principalId}>
-                  {u.user?.name ?? u.user?.email ?? u.principalId.slice(0, 8)}
+                  {localizeLocalBoardName(u.user?.name, u.principalId) ?? u.user?.email ?? u.principalId.slice(0, 8)}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
           <Select value={actionDomain} onValueChange={setActionDomain}>
             <SelectTrigger className="w-36">
-              <SelectValue placeholder="Action" />
+              <SelectValue placeholder={translateInstant("Action", { defaultValue: "Action" })} />
             </SelectTrigger>
             <SelectContent>
               {ACTION_DOMAINS.map((d) => (
                 <SelectItem key={d.value} value={d.value}>
-                  {d.label}
+                  {translateInstant(d.labelKey ?? d.label, { defaultValue: d.label })}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
           <Select value={entityType} onValueChange={setEntityType}>
             <SelectTrigger className="w-36">
-              <SelectValue placeholder="Entity" />
+              <SelectValue placeholder={translateInstant("auditFeed.entity", { defaultValue: "Entity" })} />
             </SelectTrigger>
             <SelectContent>
               {ENTITY_TYPES.map((e) => (
                 <SelectItem key={e.value} value={e.value}>
-                  {e.label}
+                  {translateInstant(e.labelKey ?? e.label, { defaultValue: e.label })}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
           <Input
             type="date"
-            aria-label="From date"
+            aria-label={translateInstant("auditFeed.fromDate", { defaultValue: "From date" })}
             value={dateFrom}
             max={dateTo || undefined}
             onChange={(e) => setDateFrom(e.target.value)}
@@ -590,7 +589,7 @@ export function AuditFeed({
           />
           <Input
             type="date"
-            aria-label="To date"
+            aria-label={translateInstant("auditFeed.toDate", { defaultValue: "To date" })}
             value={dateTo}
             min={dateFrom || undefined}
             onChange={(e) => setDateTo(e.target.value)}
@@ -598,7 +597,7 @@ export function AuditFeed({
           />
           {hasActiveFilters ? (
             <Button variant="ghost" size="sm" onClick={clearFilters}>
-              Clear filters
+              {translateInstant("Clear filters", { defaultValue: "Clear filters" })}
             </Button>
           ) : null}
           <Button
@@ -609,7 +608,7 @@ export function AuditFeed({
             disabled={exporting || feed.isLoading || items.length === 0}
           >
             <Download className="mr-1.5 h-4 w-4" />
-            {exporting ? "Exporting…" : "Export CSV"}
+            {exporting ? translateInstant("auditFeed.exporting", { defaultValue: "Exporting…" }) : translateInstant("auditFeed.exportCsv", { defaultValue: "Export CSV" })}
           </Button>
         </div>
       ) : null}
@@ -617,12 +616,12 @@ export function AuditFeed({
       {recoveringFromAccessDowngrade || fallingBackToAllActivity ? (
         <Card>
           <CardContent className="py-14 text-center text-sm text-muted-foreground">
-            Refreshing audit access…
+            {translateInstant("auditFeed.refreshingAccess", { defaultValue: "Refreshing audit access…" })}
           </CardContent>
         </Card>
       ) : feedView.kind === "loading" || feedView.kind === "reconnecting" ? (
         <Card>
-          <CardContent className="py-14 text-center text-sm text-muted-foreground">Loading…</CardContent>
+          <CardContent className="py-14 text-center text-sm text-muted-foreground">{translateInstant("Loading…", { defaultValue: "Loading…" })}</CardContent>
         </Card>
       ) : feedView.kind === "error" ? (
         <QueryErrorState
@@ -637,19 +636,19 @@ export function AuditFeed({
             <ScrollText className="h-10 w-10 text-muted-foreground/40" />
             <div>
               <p className="text-sm font-medium text-foreground">
-                {hasActiveFilters ? "No actions match these filters" : "Nothing here yet"}
+                {hasActiveFilters ? translateInstant("auditFeed.noMatchingActions", { defaultValue: "No actions match these filters" }) : translateInstant("tools.audit.emptyTitle", { defaultValue: "Nothing here yet" })}
               </p>
               <p className="mt-1 max-w-md text-sm text-muted-foreground">
                 {hasActiveFilters
-                  ? "Try a wider date range or different filters."
+                  ? translateInstant("auditFeed.tryDifferentFilters", { defaultValue: "Try a wider date range or different filters." })
                   : resolvedMode === "agents"
-                    ? "As soon as your agents start doing things, their actions show up here."
-                    : "As soon as anyone in your company does something, it shows up here."}
+                    ? translateInstant("auditFeed.emptyAgentDescription", { defaultValue: "As soon as your agents start doing things, their actions show up here." })
+                    : translateInstant("auditFeed.emptyAllCompanyDescription", { defaultValue: "As soon as anyone in your company does something, it shows up here." })}
               </p>
             </div>
             {hasActiveFilters ? (
               <Button variant="outline" size="sm" onClick={clearFilters}>
-                Clear filters
+                {translateInstant("Clear filters", { defaultValue: "Clear filters" })}
               </Button>
             ) : null}
           </CardContent>
@@ -679,13 +678,13 @@ export function AuditFeed({
             onClick={() => feed.fetchNextPage()}
             disabled={feed.isFetchingNextPage}
           >
-            {feed.isFetchingNextPage ? "Loading…" : "Load more"}
+            {feed.isFetchingNextPage ? translateInstant("Loading…", { defaultValue: "Loading…" }) : translateInstant("Load more", { defaultValue: "Load more" })}
           </Button>
         </div>
       ) : null}
 
       <p className="text-xs text-muted-foreground">
-        Recorded by Paperclip — entries can't be edited. Sensitive values are never stored.
+        {translateInstant("tools.audit.immutabilityNotice", { defaultValue: "Recorded by Paperclip — entries can't be edited. Sensitive values are never stored." })}
       </p>
     </div>
   );

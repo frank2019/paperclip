@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { translateInstant } from "@/i18n";
 import type { ToolProfileStatus, ToolProfileSummary, ToolProfileWithDetails } from "@paperclipai/shared";
 
 /**
@@ -44,10 +46,10 @@ export function assignedLabel(summary: ToolProfileSummary): AssignedLabel {
 }
 
 export const STATUS_LABEL: Record<ToolProfileStatus, string> = {
-  draft: "Draft",
-  active: "Active",
-  disabled: "Off",
-  archived: "Archived",
+  draft: translateInstant("Draft"),
+  active: translateInstant("Active"),
+  disabled: translateInstant("Off"),
+  archived: translateInstant("Archived"),
 };
 
 export function isDraft(profile: Pick<ToolProfileWithDetails, "status">): boolean {

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, Eye, EyeOff, Key, Plus } from "lucide-react";
@@ -127,7 +128,7 @@ function KeysTabBody({
         setTimeout(() => setCopied(false), 2000);
       })
       .catch(() => {
-        pushToast({ title: "Copy failed", body: "Clipboard access is unavailable.", tone: "error" });
+        pushToast({ title: translateInstant("Copy failed", { defaultValue: "Copy failed" }), body: translateInstant("agentAction.clipboardUnavailable", { defaultValue: "Clipboard access is unavailable." }), tone: "error" });
       });
   }
 
@@ -140,7 +141,7 @@ function KeysTabBody({
       {newToken && (
         <div className={`border ${uiStyle("border-yellow-300 dark:border-yellow-600/40 bg-yellow-50 dark:bg-yellow-500/5", "border-warning/30 bg-warning-surface")} rounded-lg p-4 space-y-2`}>
           <p className={uiStyle("text-sm font-medium text-yellow-700 dark:text-yellow-400", "text-sm font-medium text-warning")}>
-            API key created — copy it now, it will not be shown again.
+            {translateInstant("API key created — copy it now, it will not be shown again.", { defaultValue: "API key created — copy it now, it will not be shown again." })}
           </p>
           <div className="flex items-center gap-2">
             <code className={cn(uiStyle("flex-1 bg-neutral-100 dark:bg-neutral-950 rounded px-3 py-1.5 text-xs font-mono text-green-700 dark:text-green-300 truncate", "flex-1 bg-muted rounded px-3 py-1.5 text-xs font-mono text-success truncate"), ANALYTICS_NO_CAPTURE_CLASS)}>
@@ -150,7 +151,7 @@ function KeysTabBody({
               variant="ghost"
               size="icon-sm"
               onClick={() => setTokenVisible((v) => !v)}
-              title={tokenVisible ? "Hide" : "Show"}
+              title={tokenVisible ? translateInstant("Hide", { defaultValue: "Hide" }) : translateInstant("Show", { defaultValue: "Show" })}
             >
               {tokenVisible ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
             </Button>
@@ -158,11 +159,11 @@ function KeysTabBody({
               variant="ghost"
               size="icon-sm"
               onClick={copyToken}
-              title="Copy"
+              title={translateInstant("Copy", { defaultValue: "Copy" })}
             >
               <Copy className="h-3.5 w-3.5" />
             </Button>
-            {copied && <span className={uiStyle("text-xs text-green-400", "text-xs text-success")}>Copied!</span>}
+            {copied && <span className={uiStyle("text-xs text-green-400", "text-xs text-success")}>{translateInstant("Copied!", { defaultValue: "Copied!" })}</span>}
           </div>
           <Button
             variant="ghost"
@@ -170,7 +171,7 @@ function KeysTabBody({
             className="text-muted-foreground text-xs"
             onClick={() => setNewToken(null)}
           >
-            Dismiss
+            {translateInstant("Dismiss", { defaultValue: "Dismiss" })}
           </Button>
         </div>
       )}
@@ -179,10 +180,10 @@ function KeysTabBody({
       <div className="border border-border rounded-lg p-4 space-y-3">
         <h3 className="text-xs font-medium text-muted-foreground flex items-center gap-2">
           <Key className="h-3.5 w-3.5" />
-          Create API Key
+          {translateInstant("Create API Key", { defaultValue: "Create API Key" })}
         </h3>
         <p className="text-xs text-muted-foreground">
-          API keys allow this agent to authenticate calls to the Paperclip server.
+          {translateInstant("API keys allow this agent to authenticate calls to the Paperclip server.", { defaultValue: "API keys allow this agent to authenticate calls to the Paperclip server." })}
         </p>
         {keyCreationBlockedMessage && (
           <div className={`flex flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2 text-xs ${uiStyle("border-amber-300/60 bg-amber-50 text-amber-900 dark:border-amber-400/40 dark:bg-amber-950/30 dark:text-amber-200", "border-warning/30 bg-warning-surface text-warning")}`}>
@@ -196,7 +197,7 @@ function KeysTabBody({
         )}
         <div className="flex items-center gap-2">
           <Input
-            placeholder="Key name (e.g. production)"
+            placeholder={translateInstant("Key name (e.g. production)", { defaultValue: "Key name (e.g. production)" })}
             value={newKeyName}
             onChange={(e) => setNewKeyName(e.target.value)}
             className="h-8 text-sm"
@@ -217,23 +218,23 @@ function KeysTabBody({
             disabled={keyCreationBlocked || createKey.isPending}
           >
             <Plus className="h-3.5 w-3.5 mr-1" />
-            Create
+            {translateInstant("Create", { defaultValue: "Create" })}
           </Button>
         </div>
         <KeyActionErrorAlert error={createKey.error} action="create an API key" />
       </div>
 
       {/* Active keys */}
-      {isLoading && <p className="text-sm text-muted-foreground">Loading keys...</p>}
+      {isLoading && <p className="text-sm text-muted-foreground">{translateInstant("Loading keys...", { defaultValue: "Loading keys..." })}</p>}
 
       {!isLoading && activeKeys.length === 0 && !newToken && (
-        <p className="text-sm text-muted-foreground">No active API keys.</p>
+        <p className="text-sm text-muted-foreground">{translateInstant("No active API keys.", { defaultValue: "No active API keys." })}</p>
       )}
 
       {activeKeys.length > 0 && (
         <div>
           <h3 className="text-xs font-medium text-muted-foreground mb-2">
-            Active Keys
+            {translateInstant("Active Keys", { defaultValue: "Active Keys" })}
           </h3>
           <KeyActionErrorAlert error={revokeKey.error} action="revoke the API key" className="mb-2" />
           <div className="border border-border rounded-lg divide-y divide-border">
@@ -252,7 +253,7 @@ function KeysTabBody({
                   onClick={() => revokeKey.mutate(key.id)}
                   disabled={revokeKey.isPending}
                 >
-                  Revoke
+                  {translateInstant("Revoke", { defaultValue: "Revoke" })}
                 </Button>
               </div>
             ))}
@@ -264,7 +265,7 @@ function KeysTabBody({
       {revokedKeys.length > 0 && (
         <div>
           <h3 className="text-xs font-medium text-muted-foreground mb-2">
-            Revoked Keys
+            {translateInstant("Revoked Keys", { defaultValue: "Revoked Keys" })}
           </h3>
           <div className="border border-border rounded-lg divide-y divide-border opacity-50">
             {revokedKeys.map((key: AgentKey) => (

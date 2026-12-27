@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { CompanySecret, UserSecretDefinition } from "@paperclipai/shared";
 import { Eye, EyeOff } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
   Dialog,
   DialogContent,
@@ -40,6 +41,7 @@ export function SetMyUserSecretDialog({
   onOpenChange: (open: boolean) => void;
   onSaved?: (secret: CompanySecret) => void;
 }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { pushToast } = useToastActions();
   const [value, setValue] = useState("");
@@ -61,7 +63,9 @@ export function SetMyUserSecretDialog({
 
   const save = useMutation({
     mutationFn: async () => {
-      if (!definition) throw new Error("No definition selected");
+      if (!definition) {
+        throw new Error(t("secrets.noDefinitionSelected", { defaultValue: "No definition selected" }));
+      }
       const payload = isExternal
         ? { externalRef: externalRef.trim() }
         : { value: value.trim() };
@@ -79,7 +83,9 @@ export function SetMyUserSecretDialog({
       queryClient.invalidateQueries({ queryKey: queryKeys.secrets.myUserSecrets(companyId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.secrets.userDefinitions(companyId) });
       pushToast({
-        title: existingSecret ? "Your value was replaced" : "Your value was saved",
+        title: existingSecret
+          ? t("secrets.toast.userSecretReplaced", { defaultValue: "Your value was replaced" })
+          : t("secrets.toast.userSecretSaved", { defaultValue: "Your value was saved" }),
         body: definition?.name,
         tone: "success",
       });
@@ -100,11 +106,18 @@ export function SetMyUserSecretDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {existingSecret ? "Replace your value" : "Set your value"}
-            {definition ? ` for ${definition.name}` : ""}
+            {existingSecret
+              ? definition
+                ? t("secrets.replaceYourValueFor", { name: definition.name, defaultValue: `Replace your value for ${definition.name}` })
+                : t("secrets.replaceYourValue", { defaultValue: "Replace your value" })
+              : definition
+                ? t("secrets.setYourValueFor", { name: definition.name, defaultValue: `Set your value for ${definition.name}` })
+                : t("secrets.setYourValue", { defaultValue: "Set your value" })}
           </DialogTitle>
           <DialogDescription>
-            Only you provide this value. Agents use it when they work for you.
+            {t("secrets.personalValueDescription", {
+              defaultValue: "Only you provide this value. Agents use it when they work for you.",
+            })}
           </DialogDescription>
         </DialogHeader>
 
@@ -120,34 +133,35 @@ export function SetMyUserSecretDialog({
             {isExternal ? (
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-medium text-foreground" htmlFor={fieldId}>
-                  Where your value is stored
+                  {t("secrets.whereValueStored", { defaultValue: "Where your value is stored" })}
                 </label>
                 <Input
                   id={fieldId}
                   value={externalRef}
                   onChange={(event) => setExternalRef(event.target.value)}
-                  placeholder="Reference or ARN"
+                  placeholder={t("secrets.referenceOrArnPlaceholder", { defaultValue: "Reference or ARN" })}
                   className="font-mono text-sm"
                   autoComplete="off"
                   spellCheck={false}
                   autoFocus
                 />
                 <p className="text-xs text-muted-foreground">
-                  Points to your own secret in your organization's vault. Paperclip saves the
-                  reference, not the value.
+                  {t("secrets.personalVaultReferenceHelp", {
+                    defaultValue: "Points to your own secret in your organization's vault. Paperclip saves the reference, not the value.",
+                  })}
                 </p>
               </div>
             ) : (
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-medium text-foreground" htmlFor={fieldId}>
-                  Your value
+                  {t("secrets.yourValue", { defaultValue: "Your value" })}
                 </label>
                 <div className="relative">
                   <Textarea
                     id={fieldId}
                     value={value}
                     onChange={(event) => setValue(event.target.value)}
-                    placeholder="Paste your token or key"
+                    placeholder={t("secrets.pasteTokenOrKeyPlaceholder", { defaultValue: "Paste your token or key" })}
                     className={`min-h-(--sz-80px) pr-11 font-mono text-sm${showValue ? "" : " secret-value-masked"}`}
                     autoComplete="off"
                     spellCheck={false}
@@ -158,7 +172,7 @@ export function SetMyUserSecretDialog({
                     variant="ghost"
                     size="icon-xs"
                     className="absolute right-2 top-2"
-                    aria-label={showValue ? "Hide value" : "Show value"}
+                    aria-label={showValue ? t("secrets.hideValue", { defaultValue: "Hide value" }) : t("secrets.showValue", { defaultValue: "Show value" })}
                     aria-pressed={showValue}
                     onClick={() => setShowValue((current) => !current)}
                   >
@@ -166,7 +180,9 @@ export function SetMyUserSecretDialog({
                   </Button>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Encrypted when saved. After that it can be replaced, never viewed.
+                  {t("secrets.personalValueEncryptedHelp", {
+                    defaultValue: "Encrypted when saved. After that it can be replaced, never viewed.",
+                  })}
                 </p>
               </div>
             )}
@@ -181,10 +197,14 @@ export function SetMyUserSecretDialog({
 
         <DialogFooter className="flex-row items-center justify-between sm:justify-between">
           <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={save.isPending}>
-            Cancel
+            {t("common.cancel", { defaultValue: "Cancel" })}
           </Button>
           <Button onClick={() => save.mutate()} disabled={!canSave || save.isPending}>
-            {save.isPending ? "Saving…" : existingSecret ? "Replace value" : "Save value"}
+            {save.isPending
+              ? t("common.saving", { defaultValue: "Saving..." })
+              : existingSecret
+                ? t("secrets.replaceValue", { defaultValue: "Replace value" })
+                : t("secrets.saveValue", { defaultValue: "Save value" })}
           </Button>
         </DialogFooter>
       </DialogContent>

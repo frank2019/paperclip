@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Download } from "lucide-react";
 import { MarkdownBody } from "@/components/MarkdownBody";
@@ -158,7 +159,9 @@ export function AgentInstructionFileView({
       <div className="space-y-4 px-(--agent-identity-panel-gap) py-5" data-testid="instructions-image-preview">
         {imageError ? (
           <p className="text-sm text-muted-foreground">
-            Unable to preview this image in the browser. Download it to inspect its contents.
+            {translateInstant("agentDetail.instructions.previewImageUnavailable", {
+              defaultValue: "Unable to preview this image in the browser. Download it to inspect its contents.",
+            })}
           </p>
         ) : (
           <div className="flex min-h-60 items-center justify-center rounded-md border border-border bg-background/60 p-4">
@@ -178,7 +181,7 @@ export function AgentInstructionFileView({
             download
           >
             <Download className="size-3.5" aria-hidden />
-            Download {filePath}
+            {translateInstant("agentDetail.instructions.downloadFile", { file: filePath, defaultValue: `Download ${filePath}` })}
           </a>
         </div>
       </div>
@@ -199,7 +202,7 @@ export function AgentInstructionFileView({
             download
           >
             <Download className="size-3.5" aria-hidden />
-            Download {filePath}
+            {translateInstant("agentDetail.instructions.downloadFile", { file: filePath, defaultValue: `Download ${filePath}` })}
           </a>
         </div>
       </div>
@@ -218,7 +221,7 @@ export function AgentInstructionFileView({
             download
           >
             <Download className="size-3.5" aria-hidden />
-            Download {filePath}
+            {translateInstant("agentDetail.instructions.downloadFile", { file: filePath, defaultValue: `Download ${filePath}` })}
           </a>
         </div>
       </div>
@@ -241,7 +244,7 @@ export function AgentInstructionFileView({
             download
           >
             <Download className="size-3.5" aria-hidden />
-            Download {filePath}
+            {translateInstant("agentDetail.instructions.downloadFile", { file: filePath, defaultValue: `Download ${filePath}` })}
           </a>
         </div>
       </div>
@@ -252,10 +255,10 @@ export function AgentInstructionFileView({
     return (
       <div className="space-y-3 px-(--agent-identity-panel-gap) py-5">
         <p className="text-sm text-muted-foreground">
-          This file is preserved with the agent directory. Download it to view its contents.
+          {translateInstant("This file is preserved with the agent directory. Download it to view its contents.", { defaultValue: "This file is preserved with the agent directory. Download it to view its contents." })}
         </p>
         <a className="text-sm text-primary underline" href={downloadUrl} download>
-          Download {filePath}
+          {translateInstant("agentDetail.instructions.downloadFile", { file: filePath, defaultValue: `Download ${filePath}` })}
         </a>
       </div>
     );
@@ -278,8 +281,8 @@ export function AgentInstructionFileView({
               key={filePath}
               value={value}
               onChange={onMarkdownChange}
-              ariaLabel="Instruction file editor"
-              placeholder="Write instructions in Markdown… Type / to insert a skill"
+              ariaLabel={translateInstant("Instruction file editor", { defaultValue: "Instruction file editor" })}
+              placeholder={translateInstant("agentDetail.instructions.editorPlaceholder", { defaultValue: "Write instructions in Markdown… Type / to insert a skill" })}
               bordered={false}
               formattingToolbar
               imageUploadHandler={onUploadImage}
@@ -296,7 +299,7 @@ export function AgentInstructionFileView({
       <div
         role="button"
         tabIndex={0}
-        aria-label={`Edit ${filePath} contents`}
+        aria-label={translateInstant("agentDetail.instructions.editFileContents", { file: filePath, defaultValue: `Edit ${filePath} contents` })}
         data-testid="instructions-markdown-preview"
         className="cursor-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
         onMouseEnter={preloadMarkdownEditor}
@@ -320,7 +323,7 @@ export function AgentInstructionFileView({
           </div>
         ) : (
           <p className="min-h-(--sz-420px) p-(--agent-identity-panel-gap) text-sm text-muted-foreground">
-            This instruction file is empty.
+            {translateInstant("This instruction file is empty.", { defaultValue: "This instruction file is empty." })}
           </p>
         )}
       </div>
@@ -330,14 +333,14 @@ export function AgentInstructionFileView({
   if (mode !== "raw") {
     return (
       <textarea
-        aria-label="Instruction file editor"
+        aria-label={translateInstant("Instruction file editor", { defaultValue: "Instruction file editor" })}
         data-testid="instructions-text-editor"
         autoFocus={autoFocus}
         value={value}
         spellCheck={false}
         onChange={(event) => onTextChange(event.target.value)}
         className="block min-h-(--sz-420px) w-full field-sizing-content resize-none bg-transparent p-(--agent-identity-panel-gap) font-mono text-xs leading-5 whitespace-pre-wrap text-foreground outline-none"
-        placeholder="File contents"
+        placeholder={translateInstant("File contents", { defaultValue: "File contents" })}
       />
     );
   }
@@ -346,7 +349,7 @@ export function AgentInstructionFileView({
     <div
       role="button"
       tabIndex={0}
-      aria-label={`Edit ${filePath} contents`}
+      aria-label={translateInstant("agentDetail.instructions.editFileContents", { file: filePath, defaultValue: `Edit ${filePath} contents` })}
       className="cursor-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
       onClick={() => onEnterEdit()}
       onKeyDown={(event) => {
@@ -368,7 +371,7 @@ export function AgentInstructionFileView({
         </pre>
       ) : (
         <p className="min-h-(--sz-420px) p-(--agent-identity-panel-gap) text-sm text-muted-foreground">
-          This instruction file is empty.
+          {translateInstant("This instruction file is empty.", { defaultValue: "This instruction file is empty." })}
         </p>
       )}
     </div>

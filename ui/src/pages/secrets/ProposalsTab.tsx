@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useId, useMemo, useState } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -33,11 +35,11 @@ const DECIDED_LIMIT = 10;
 function expiryLabel(expiresAt: string): { text: string; urgent: boolean } | null {
   const ms = new Date(expiresAt).getTime() - Date.now();
   if (Number.isNaN(ms)) return null;
-  if (ms <= 0) return { text: "Expired", urgent: true };
+  if (ms <= 0) return { text: translateInstant("secrets.proposals.expired", { defaultValue: "Expired" }), urgent: true };
   const hours = Math.floor(ms / 3_600_000);
-  if (hours < 24) return { text: `Expires in ${hours}h`, urgent: true };
+  if (hours < 24) return { text: translateInstant("secrets.proposals.expiresInHours", { hours, defaultValue: "Expires in {{hours}}h" }), urgent: true };
   const days = Math.floor(hours / 24);
-  return { text: `Expires in ${days}d`, urgent: days <= 2 };
+  return { text: translateInstant("secrets.proposals.expiresInDays", { days, defaultValue: "Expires in {{days}}d" }), urgent: days <= 2 };
 }
 
 /** Trim a typed secret name and drop stray leading/trailing slashes. */
@@ -51,8 +53,8 @@ function RequestSentence({ proposal }: { proposal: SecretProposalView }) {
   if (proposal.kind === "secret") {
     return (
       <>
-        {proposer} wants to save a new secret,{" "}
-        <span className="break-all font-medium">{proposal.proposedName ?? "unnamed"}</span>
+        {translateInstant("secrets.proposals.wantsToSaveSecretPrefix", { agent: proposal.proposedBy.name, defaultValue: "{{agent}} wants to save a new secret," })}{" "}
+        <span className="break-all font-medium">{proposal.proposedName ?? translateInstant("secrets.proposals.unnamed", { defaultValue: "unnamed" })}</span>
       </>
     );
   }
@@ -60,13 +62,13 @@ function RequestSentence({ proposal }: { proposal: SecretProposalView }) {
   if (proposal.target && proposal.target.id !== proposal.proposedBy.id) {
     return (
       <>
-        {proposer} wants <span className="font-medium">{proposal.target.name}</span> to use {secret}
+        {proposer} {translateInstant("secrets.proposals.wantsTargetToUse", { defaultValue: "wants" })} <span className="font-medium">{proposal.target.name}</span> {translateInstant("secrets.proposals.toUse", { defaultValue: "to use" })} {secret}
       </>
     );
   }
   return (
     <>
-      {proposer} wants to use {secret}
+      {proposer} {translateInstant("secrets.proposals.wantsToUse", { defaultValue: "wants to use" })} {secret}
     </>
   );
 }
@@ -76,17 +78,21 @@ function DeliveryLine({ proposal }: { proposal: SecretProposalView }) {
   const mode = deliveryModeForConfigPath(proposal.configPath);
   const alias = bindingEnvKey(proposal);
   const code = <code className="font-mono text-foreground">{alias}</code>;
-  const agent = proposal.target?.name ?? "the agent";
+  const agent = proposal.target?.name ?? translateInstant("secrets.proposals.theAgent", { defaultValue: "the agent" });
   return (
     <p className="text-xs text-muted-foreground">
       {mode === "env" ? (
-        <>It would be available in {agent}’s runs as the environment variable {code}.</>
+        <>
+          {translateInstant("secrets.proposals.deliveryEnvPrefix", { agent, defaultValue: "It would be available in {{agent}}’s runs as the environment variable" })} {code}.
+        </>
       ) : mode === "api" ? (
-        <>{agent} could ask for it during a run as {code}. It is never written to the environment.</>
+        <>
+          {translateInstant("secrets.proposals.deliveryApiPrefix", { agent, defaultValue: "{{agent}} could ask for it during a run as" })} {code}. {translateInstant("secrets.proposals.deliveryApiSuffix", { defaultValue: "It is never written to the environment." })}
+        </>
       ) : (
-        <>It would be provided through {agent}’s settings.</>
+        <>{translateInstant("secrets.proposals.deliverySettings", { agent, defaultValue: "It would be provided through {{agent}}’s settings." })}</>
       )}{" "}
-      Access is granted with your permissions.
+      {translateInstant("secrets.proposals.accessGrantedWithYourPermissions", { defaultValue: "Access is granted with your permissions." })}
     </p>
   );
 }
@@ -104,6 +110,7 @@ function PendingProposal({
   /** Environment variable names that pending access requests would expose this new secret as. */
   readAs: string[];
 }) {
+  useTranslation();
   const fieldId = useId();
   const isSecret = proposal.kind === "secret";
   const canDecide = proposal.viewerCanApprove;
@@ -151,7 +158,7 @@ function PendingProposal({
           <p className="text-xs text-muted-foreground">
             {proposal.originIssue ? (
               <>
-                While working on{" "}
+                {translateInstant("secrets.proposals.whileWorkingOn", { defaultValue: "While working on" })}{" "}
                 <Link
                   to={`/issues/${proposal.originIssue.key}`}
                   className="hover:text-foreground hover:underline"
@@ -181,7 +188,7 @@ function PendingProposal({
               htmlFor={`${fieldId}-name`}
               className="flex min-w-48 flex-1 flex-col gap-1.5 text-sm font-medium"
             >
-              Name
+              {translateInstant("common.name", { defaultValue: "Name" })}
               <Input
                 id={`${fieldId}-name`}
                 value={name}
@@ -196,7 +203,7 @@ function PendingProposal({
                 htmlFor={`${fieldId}-vault`}
                 className="flex flex-col gap-1.5 text-sm font-medium"
               >
-                Stored in
+                {translateInstant("secrets.proposals.storedIn", { defaultValue: "Stored in" })}
                 <NativeSelect
                   id={`${fieldId}-vault`}
                   value={vaultId}
@@ -204,7 +211,7 @@ function PendingProposal({
                   disabled={!canDecide || decision.isBusy}
                   className="font-normal"
                 >
-                  {defaultVaultId ? null : <option value="">Paperclip</option>}
+                  {defaultVaultId ? null : <option value="">{translateInstant("Paperclip", { defaultValue: "Paperclip" })}</option>}
                   {vaults.map((vault) => (
                     <option key={vault.id} value={vault.id}>
                       {vault.displayName}
@@ -220,13 +227,13 @@ function PendingProposal({
               htmlFor={`${fieldId}-description`}
               className="flex flex-col gap-1.5 text-sm font-medium"
             >
-              Description
+              {translateInstant("common.description", { defaultValue: "Description" })}
               <Input
                 id={`${fieldId}-description`}
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 disabled={!canDecide || decision.isBusy}
-                placeholder="Optional"
+                placeholder={translateInstant("common.optional", { defaultValue: "Optional" })}
                 className="font-normal"
               />
             </label>
@@ -238,14 +245,14 @@ function PendingProposal({
               className="h-auto self-start p-0 text-xs text-muted-foreground"
               onClick={() => setEditingDescription(true)}
             >
-              Add a description
+              {translateInstant("secrets.proposals.addDescription", { defaultValue: "Add a description" })}
             </Button>
           ) : null}
 
           <p className="text-xs text-muted-foreground">
             {readAs.length > 0 ? (
               <>
-                Agents given access will read it as{" "}
+                {translateInstant("secrets.proposals.agentsWillReadAs", { defaultValue: "Agents given access will read it as" })}{" "}
                 {readAs.map((key, index) => (
                   <span key={key}>
                     {index > 0 ? ", " : null}
@@ -255,8 +262,7 @@ function PendingProposal({
                 .{" "}
               </>
             ) : null}
-            The value stays hidden and is saved exactly as the agent recorded it. Its fingerprint
-            lets you confirm it with the agent:{" "}
+            {translateInstant("secrets.proposals.hiddenValueFingerprintLead", { defaultValue: "The value stays hidden and is saved exactly as the agent recorded it. Its fingerprint lets you confirm it with the agent:" })}{" "}
             <FingerprintChip
               fingerprint={proposal.valueFingerprintSha256}
               length={proposal.valueLength}
@@ -273,12 +279,11 @@ function PendingProposal({
                 checked={alsoSaveSecret}
                 onCheckedChange={(checked) => setAlsoSaveSecret(checked === true)}
                 disabled={!canDecide || decision.isBusy}
-                aria-label="Also save the new secret"
+                aria-label={translateInstant("secrets.proposals.alsoSaveSecretAria", { defaultValue: "Also save the new secret" })}
               />
               <span>
-                <span className="font-medium text-foreground">{secretLabel}</span> is a new secret
-                that hasn’t been saved yet. Save it as part of this approval. Access can’t be
-                approved without it.
+                <span className="font-medium text-foreground">{secretLabel}</span>{" "}
+                {translateInstant("secrets.proposals.newSecretSaveWithApprovalSuffix", { defaultValue: "is a new secret that hasn’t been saved yet. Save it as part of this approval. Access can’t be approved without it." })}
               </span>
             </label>
           ) : null}
@@ -294,8 +299,8 @@ function PendingProposal({
       {!canDecide ? (
         <p className="text-sm text-muted-foreground">
           {isSecret
-            ? "Only organization admins can approve or reject this."
-            : `Only people who can change ${proposal.target?.name ?? "this agent"}’s settings can approve or reject this.`}
+            ? translateInstant("secrets.proposals.onlyAdminsCanDecide", { defaultValue: "Only organization admins can approve or reject this." })
+            : translateInstant("secrets.proposals.onlyAgentManagersCanDecide", { agent: proposal.target?.name ?? translateInstant("secrets.proposals.thisAgent", { defaultValue: "this agent" }), defaultValue: "Only people who can change {{agent}}’s settings can approve or reject this." })}
         </p>
       ) : rejecting ? (
         <form
@@ -309,11 +314,11 @@ function PendingProposal({
         >
           <div className="flex flex-wrap items-center gap-2">
             <Input
-              aria-label="Reason for rejecting"
+              aria-label={translateInstant("secrets.proposals.reasonForRejectingAria", { defaultValue: "Reason for rejecting" })}
               autoFocus
               required
               className="min-w-48 flex-1"
-              placeholder="Tell the agent why"
+              placeholder={translateInstant("secrets.proposals.tellAgentWhy", { defaultValue: "Tell the agent why" })}
               value={reason}
               onChange={(event) => setReason(event.target.value)}
               disabled={decision.isBusy}
@@ -329,7 +334,7 @@ function PendingProposal({
                 decision.clearError();
               }}
             >
-              Cancel
+              {translateInstant("common.cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button
               type="submit"
@@ -337,12 +342,14 @@ function PendingProposal({
               size="sm"
               disabled={decision.isBusy || !reason.trim()}
             >
-              {decision.rejecting ? "Rejecting…" : "Reject"}
+              {decision.rejecting
+                ? translateInstant("secrets.proposals.rejecting", { defaultValue: "Rejecting…" })
+                : translateInstant("secrets.proposals.reject", { defaultValue: "Reject" })}
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            A reason is required. It is sent to {proposal.proposedBy.name}.
-            {isSecret ? " Requests to use this secret are rejected too." : null}
+            {translateInstant("secrets.proposals.reasonRequiredSentTo", { agent: proposal.proposedBy.name, defaultValue: "A reason is required. It is sent to {{agent}}." })}
+            {isSecret ? ` ${translateInstant("secrets.proposals.accessRequestsRejectedToo", { defaultValue: "Requests to use this secret are rejected too." })}` : null}
           </p>
         </form>
       ) : (
@@ -356,16 +363,16 @@ function PendingProposal({
               setRejecting(true);
             }}
           >
-            Reject
+            {translateInstant("secrets.proposals.reject", { defaultValue: "Reject" })}
           </Button>
           <Button size="sm" disabled={decision.isBusy || (isSecret && !secretName)} onClick={approve}>
             {decision.approving
-              ? "Approving…"
+              ? translateInstant("secrets.proposals.approving", { defaultValue: "Approving…" })
               : isSecret
-                ? "Approve and save secret"
+                ? translateInstant("secrets.proposals.approveAndSaveSecret", { defaultValue: "Approve and save secret" })
                 : alsoSaveSecret
-                  ? "Approve access and save secret"
-                  : "Approve access"}
+                  ? translateInstant("secrets.proposals.approveAccessAndSaveSecret", { defaultValue: "Approve access and save secret" })
+                  : translateInstant("secrets.proposals.approveAccess", { defaultValue: "Approve access" })}
           </Button>
         </div>
       )}
@@ -375,7 +382,11 @@ function PendingProposal({
 
 function decidedLabel(proposal: SecretProposalView): string {
   const outcome =
-    proposal.status === "approved" ? "Approved" : proposal.status === "rejected" ? "Rejected" : "Expired";
+    proposal.status === "approved"
+      ? translateInstant("secrets.proposals.approved", { defaultValue: "Approved" })
+      : proposal.status === "rejected"
+        ? translateInstant("secrets.proposals.rejected", { defaultValue: "Rejected" })
+        : translateInstant("secrets.proposals.expired", { defaultValue: "Expired" });
   const at = proposal.resolvedAt ?? proposal.createdAt;
   return `${outcome} · ${relativeTime(at)}`;
 }
@@ -387,6 +398,7 @@ export function ProposalsTab({
   companyId: string;
   providerConfigs: CompanySecretProviderConfig[];
 }) {
+  useTranslation();
   const proposalsQuery = useQuery({
     queryKey: queryKeys.secrets.proposals(companyId, "pending"),
     queryFn: () => secretsApi.listProposals(companyId, "pending"),
@@ -456,7 +468,7 @@ export function ProposalsTab({
   ) {
     return (
       <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground">
-        <Loader2 className="size-4 animate-spin" /> Loading requests…
+        <Loader2 className="size-4 animate-spin" /> {translateInstant("secrets.proposals.loadingRequests", { defaultValue: "Loading requests…" })}
       </div>
     );
   }
@@ -465,18 +477,17 @@ export function ProposalsTab({
     return (
       <EmptyState placement="upper"
         icon={Inbox}
-        title="Nothing to review"
-        message="When an agent asks to save a secret or to use one, the request appears here."
+        title={translateInstant("secrets.proposals.nothingToReviewTitle", { defaultValue: "Nothing to review" })}
+        message={translateInstant("secrets.proposals.nothingToReviewMessage", { defaultValue: "When an agent asks to save a secret or to use one, the request appears here." })}
       />
     );
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <section aria-label="Waiting for a decision" className="flex flex-col gap-2">
+      <section aria-label={translateInstant("secrets.proposals.waitingForDecisionAria", { defaultValue: "Waiting for a decision" })} className="flex flex-col gap-2">
         <p className="max-w-xl text-sm text-muted-foreground">
-          Agents ask here before they save a secret or use one they don’t have. Nothing changes
-          until you approve.
+          {translateInstant("secrets.proposals.sectionDescription", { defaultValue: "Agents ask here before they save a secret or use one they don’t have. Nothing changes until you approve." })}
         </p>
         {pending.length > 0 ? (
           <ul className="divide-y divide-border border-y border-border">
@@ -507,14 +518,14 @@ export function ProposalsTab({
           </ul>
         ) : (
           <p className="border-y border-border px-3 py-4 text-sm text-muted-foreground">
-            You’re caught up. No requests are waiting.
+            {translateInstant("secrets.proposals.caughtUp", { defaultValue: "You’re caught up. No requests are waiting." })}
           </p>
         )}
       </section>
 
       {decided.length > 0 || decidedFailed ? (
-        <section aria-label="Recently decided" className="flex flex-col gap-2">
-          <h2 className="text-xs font-medium text-muted-foreground">Recently decided</h2>
+        <section aria-label={translateInstant("secrets.proposals.recentlyDecided", { defaultValue: "Recently decided" })} className="flex flex-col gap-2">
+          <h2 className="text-xs font-medium text-muted-foreground">{translateInstant("secrets.proposals.recentlyDecided", { defaultValue: "Recently decided" })}</h2>
           {decided.length > 0 ? (
             <ul className="divide-y divide-border border-y border-border">
               {decided.map((proposal) => (
@@ -534,7 +545,7 @@ export function ProposalsTab({
           ) : null}
           {decidedFailed ? (
             <p className="text-xs text-muted-foreground">
-              Some earlier decisions couldn’t be loaded. Reload the page to try again.
+              {translateInstant("secrets.proposals.earlierDecisionsLoadError", { defaultValue: "Some earlier decisions couldn’t be loaded. Reload the page to try again." })}
             </p>
           ) : null}
         </section>

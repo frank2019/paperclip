@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useCallback, useMemo, useState } from "react";
@@ -78,8 +79,8 @@ export function FingerprintChip({
       type="button"
       onClick={() => {
         copyTextToClipboard(full)
-          .then(() => pushToast({ title: "Fingerprint copied", tone: "success" }))
-          .catch(() => pushToast({ title: "Couldn’t copy fingerprint", tone: "error" }));
+          .then(() => pushToast({ title: translateInstant("Fingerprint copied", { defaultValue: "Fingerprint copied" }), tone: "success" }))
+          .catch(() => pushToast({ title: translateInstant("Couldn’t copy fingerprint", { defaultValue: "Couldn’t copy fingerprint" }), tone: "error" }));
       }}
       title={`Copy full digest — ${full}`}
       className={cn(
@@ -129,7 +130,7 @@ export function ProposalJustification({
   }
   return (
     <div className={cn("space-y-0.5", className)}>
-      <p className="text-(length:--text-micro) text-muted-foreground">Reason given by the agent</p>
+      <p className="text-(length:--text-micro) text-muted-foreground">{translateInstant("Reason given by the agent", { defaultValue: "Reason given by the agent" })}</p>
       <p className="whitespace-pre-wrap break-words text-xs text-foreground/80">
         “{justification}”
       </p>
@@ -185,7 +186,7 @@ export function ProposedBadge({ className }: { className?: string }) {
         className,
       )}
     >
-      <ShieldAlert className="size-3" /> Proposed
+      <ShieldAlert className="size-3" /> {translateInstant("Proposed", { defaultValue: "Proposed" })}
     </Badge>
   );
 }
@@ -275,10 +276,10 @@ export function useProposalDecision(
       secretsApi.approveProposal(companyId!, proposal.id, input),
     onSuccess: (result) => {
       pushToast({
-        title: result.kind === "secret" ? "Secret approved" : "Access approved",
+        title: result.kind === "secret" ? "Secret approved" : translateInstant("Access approved", { defaultValue: "Access approved" }),
         body:
           result.kind === "secret"
-            ? (result.proposedName ?? "Secret created")
+            ? (result.proposedName ?? translateInstant("secrets.toast.secretCreated", { defaultValue: "Secret created" }))
             : `${result.target?.name ?? "Agent"} · ${bindingEnvKey(result) || "access"}`,
         tone: "success",
       });
@@ -471,7 +472,7 @@ function ApproveDialog({
           <>
             <DialogHeader>
               <DialogTitle>
-                {isSecret ? "Approve and save secret" : "Approve access"}
+                {isSecret ? translateInstant("secrets.proposals.approveAndSaveSecret", { defaultValue: "Approve and save secret" }) : translateInstant("attentionQueue.joinRequest.approveAccess", { defaultValue: "Approve access" })}
               </DialogTitle>
               <DialogDescription>
                 {isSecret
@@ -483,7 +484,7 @@ function ApproveDialog({
             {/* Provenance recap — keeps the social-engineering surface visible. */}
             <div className="space-y-1.5 rounded-md border border-border bg-muted/30 p-2.5 text-xs">
               <div className="flex items-center gap-1.5 text-muted-foreground">
-                <span>Proposed by</span>
+                <span>{translateInstant("decisionCard.proposedBy", { defaultValue: "Proposed by" })}</span>
                 <AgentRefChip agent={draft.proposal.proposedBy} className="font-medium text-foreground" />
               </div>
               <ProposalJustification justification={draft.proposal.justification} />
@@ -493,7 +494,7 @@ function ApproveDialog({
               <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
-                    <Label htmlFor="approve-folder">Folder</Label>
+                    <Label htmlFor="approve-folder">{translateInstant("Folder", { defaultValue: "Folder" })}</Label>
                     <Input
                       id="approve-folder"
                       value={draft.folder}
@@ -503,7 +504,7 @@ function ApproveDialog({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label htmlFor="approve-name">Name</Label>
+                    <Label htmlFor="approve-name">{translateInstant("Name", { defaultValue: "Name" })}</Label>
                     <Input
                       id="approve-name"
                       value={draft.leaf}
@@ -520,23 +521,23 @@ function ApproveDialog({
                   {previewName ? (
                     <SecretPathName name={previewName} className="font-mono" />
                   ) : (
-                    <span className="italic">enter a name</span>
+                    <span className="italic">{translateInstant("enter a name", { defaultValue: "enter a name" })}</span>
                   )}
                 </p>
 
                 <div className="space-y-1">
-                  <Label htmlFor="approve-description">Description</Label>
+                  <Label htmlFor="approve-description">{translateInstant("Description", { defaultValue: "Description" })}</Label>
                   <Input
                     id="approve-description"
                     value={draft.description}
                     onChange={(event) => onChange({ ...draft, description: event.target.value })}
-                    placeholder="Optional"
+                    placeholder={translateInstant("Optional", { defaultValue: "Optional" })}
                   />
                 </div>
 
                 {localConfigs.length > 0 ? (
                   <div className="space-y-1">
-                    <Label htmlFor="approve-provider-config">Stored in</Label>
+                    <Label htmlFor="approve-provider-config">{translateInstant("secrets.proposals.storedIn", { defaultValue: "Stored in" })}</Label>
                     <select
                       id="approve-provider-config"
                       value={draft.providerConfigId}
@@ -545,7 +546,7 @@ function ApproveDialog({
                       }
                       className="h-9 w-full rounded-md border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                     >
-                      <option value="">Default vault</option>
+                      <option value="">{translateInstant("secrets.defaultVault", { defaultValue: "Default vault" })}</option>
                       {localConfigs.map((config) => (
                         <option key={config.id} value={config.id}>
                           {config.displayName}
@@ -574,16 +575,16 @@ function ApproveDialog({
 
             <DialogFooter>
               <Button variant="ghost" onClick={onCancel} disabled={pending}>
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </Button>
               <Button onClick={onConfirm} disabled={pending || !canConfirm}>
                 {pending
-                  ? "Approving…"
+                  ? translateInstant("issueThreadInteraction.toolAction.approving", { defaultValue: "Approving…" })
                   : isSecret
-                    ? "Approve and save secret"
+                    ? translateInstant("secrets.proposals.approveAndSaveSecret", { defaultValue: "Approve and save secret" })
                     : draft.cascade
-                      ? "Approve access and save secret"
-                      : "Approve access"}
+                      ? translateInstant("secrets.proposals.approveAccessAndSaveSecret", { defaultValue: "Approve access and save secret" })
+                      : translateInstant("attentionQueue.joinRequest.approveAccess", { defaultValue: "Approve access" })}
               </Button>
             </DialogFooter>
           </>
@@ -607,7 +608,7 @@ function BindingApproveBody({
     <div className="space-y-3 text-sm">
       <div className="space-y-2 rounded-md border border-border p-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs text-muted-foreground">Agent</span>
+          <span className="text-xs text-muted-foreground">{translateInstant("Agent", { defaultValue: "Agent" })}</span>
           {proposal.target ? (
             <AgentRefChip agent={proposal.target} className="text-sm font-medium" />
           ) : (
@@ -615,14 +616,14 @@ function BindingApproveBody({
           )}
         </div>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs text-muted-foreground">Delivered as</span>
+          <span className="text-xs text-muted-foreground">{translateInstant("Delivered as", { defaultValue: "Delivered as" })}</span>
           <span className="flex items-center gap-1.5">
             <DeliveryBadge configPath={proposal.configPath} />
             <code className="font-mono text-xs">{envKey || proposal.configPath}</code>
           </span>
         </div>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs text-muted-foreground">Secret</span>
+          <span className="text-xs text-muted-foreground">{translateInstant("Secret", { defaultValue: "Secret" })}</span>
           <span className="flex items-center gap-1.5">
             <KeyRound className="size-3.5 text-muted-foreground" />
             <span className="font-medium">{secret.name}</span>
@@ -638,7 +639,7 @@ function BindingApproveBody({
             checked={draft.cascade}
             onCheckedChange={(checked) => onChange({ ...draft, cascade: checked === true })}
             className="mt-0.5"
-            aria-label="Also approve the proposed secret"
+            aria-label={translateInstant("Also approve the proposed secret", { defaultValue: "Also approve the proposed secret" })}
           />
           <span className="text-foreground/90">
             Also approve the proposed secret{" "}
@@ -679,7 +680,7 @@ function RejectDialog({
         {proposal ? (
           <>
             <DialogHeader>
-              <DialogTitle>Reject proposal</DialogTitle>
+              <DialogTitle>{translateInstant("Reject proposal", { defaultValue: "Reject proposal" })}</DialogTitle>
               <DialogDescription>
                 The reason is sent back to{" "}
                 <AgentRefChip agent={proposal.proposedBy} className="text-foreground" />. Requests to
@@ -687,14 +688,14 @@ function RejectDialog({
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-1">
-              <Label htmlFor="reject-reason">Reason</Label>
+              <Label htmlFor="reject-reason">{translateInstant("issueRecoveryAction.breakGlass.reason", { defaultValue: "Reason" })}</Label>
               <Textarea
                 id="reject-reason"
                 value={reason}
                 onChange={(event) => onReasonChange(event.target.value)}
                 rows={3}
                 autoFocus
-                placeholder="Why is this being rejected?"
+                placeholder={translateInstant("Why is this being rejected?", { defaultValue: "Why is this being rejected?" })}
               />
             </div>
             {error ? (
@@ -704,10 +705,10 @@ function RejectDialog({
             ) : null}
             <DialogFooter>
               <Button variant="ghost" onClick={onCancel} disabled={pending}>
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </Button>
               <Button variant="destructive" onClick={onConfirm} disabled={pending || !canConfirm}>
-                {pending ? "Rejecting…" : "Reject"}
+                {pending ? translateInstant("Rejecting…", { defaultValue: "Rejecting…" }) : translateInstant("Reject", { defaultValue: "Reject" })}
               </Button>
             </DialogFooter>
           </>
@@ -743,7 +744,7 @@ export function ProposalActions({
       disabled={disabled || blocked}
       onClick={() => onApprove(proposal)}
     >
-      Approve
+      {translateInstant("Approve", { defaultValue: "Approve" })}
     </Button>
   );
   return (
@@ -769,7 +770,7 @@ export function ProposalActions({
         disabled={disabled}
         onClick={() => onReject(proposal)}
       >
-        Reject
+        {translateInstant("Reject", { defaultValue: "Reject" })}
       </Button>
     </div>
   );

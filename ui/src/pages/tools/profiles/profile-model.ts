@@ -5,6 +5,7 @@ import type {
   ToolRiskLevel,
 } from "@paperclipai/shared";
 import type { ToolProfileEntryInput } from "@/api/tools";
+import { translateInstant } from "@/i18n";
 
 /**
  * Pure domain model for the prosumer access-profile wizard (PAP-10997).
@@ -30,11 +31,11 @@ export function toolCapability(tool: ToolCatalogEntry): ToolCapability {
   return "read";
 }
 
-export const CAPABILITY_LABEL: Record<ToolCapability, string> = {
-  read: "Read-only",
-  write: "Makes changes",
-  destructive: "Destructive",
-};
+export function capabilityLabel(capability: ToolCapability): string {
+  if (capability === "read") return translateInstant("companySkills.readOnly", { defaultValue: "Read-only" });
+  if (capability === "write") return translateInstant("tools.policies.capability.write.label", { defaultValue: "Makes changes" });
+  return translateInstant("Destructive");
+}
 
 // --- App grouping ----------------------------------------------------------
 
@@ -66,7 +67,7 @@ export function groupCatalogByApp(
       const name =
         (tool.applicationId ? applicationsById.get(tool.applicationId) : null) ??
         connectionsById.get(tool.connectionId) ??
-        "Tools";
+        translateInstant("tools.profiles.model.unnamedTools", { defaultValue: "Tools" });
       group = {
         appKey,
         applicationId: tool.applicationId,
@@ -131,16 +132,31 @@ export function appCheckState(group: AppGroup, selection: AppSelection | undefin
 export function appSelectionLabel(group: AppGroup, selection: AppSelection | undefined): string {
   const total = group.tools.length;
   const state = appCheckState(group, selection);
-  if (state === "unchecked") return "None selected";
+  if (state === "unchecked") {
+    return translateInstant("tools.profiles.selection.none", { defaultValue: "None selected" });
+  }
   if (selection?.kind === "all" || (selection?.kind === "all_except" && selection.excluded.length === 0)) {
-    return `All ${group.name} tools (${total})`;
+    return translateInstant("tools.profiles.selection.all", {
+      defaultValue: "All {{app}} tools ({{count}})",
+      app: group.name,
+      count: total,
+    });
   }
   if (selection?.kind === "all_except") {
     const n = selection.excluded.length;
-    return `All ${group.name} except ${n}`;
+    return translateInstant("tools.profiles.selection.allExcept", {
+      defaultValue: "All {{app}} except {{count}}",
+      app: group.name,
+      count: n,
+    });
   }
   const n = selectedToolIds(group, selection).size;
-  return `${n} of ${total} ${group.name} tools`;
+  return translateInstant("tools.profiles.selection.some", {
+    defaultValue: "{{selected}} of {{total}} {{app}} tools",
+    selected: n,
+    total,
+    app: group.name,
+  });
 }
 
 // --- Checkbox reducers -----------------------------------------------------
@@ -374,6 +390,22 @@ export const TEMPLATES: TemplateDef[] = [
   { key: "scratch", title: "Start from scratch", description: "An empty profile you build up tool by tool." },
   { key: "copy", title: "Copy an existing profile", description: "Start from a profile you already have." },
 ];
+
+const TEMPLATE_TRANSLATION_KEYS: Record<TemplateKey, { title: string; description: string }> = {
+  read_only: { title: "tools.profiles.templates.readOnly.title", description: "tools.profiles.templates.readOnly.description" },
+  everyday: { title: "tools.profiles.templates.everyday.title", description: "tools.profiles.templates.everyday.description" },
+  full_access: { title: "tools.profiles.templates.fullAccess.title", description: "tools.profiles.templates.fullAccess.description" },
+  scratch: { title: "tools.profiles.templates.scratch.title", description: "tools.profiles.templates.scratch.description" },
+  copy: { title: "tools.profiles.templates.copy.title", description: "tools.profiles.templates.copy.description" },
+};
+
+export function templateCopy(template: TemplateDef): Pick<TemplateDef, "title" | "description"> {
+  const keys = TEMPLATE_TRANSLATION_KEYS[template.key];
+  return {
+    title: translateInstant(keys.title, { defaultValue: template.title }),
+    description: translateInstant(keys.description, { defaultValue: template.description }),
+  };
+}
 
 function capabilityPredicate(key: TemplateKey): (tool: ToolCatalogEntry) => boolean {
   if (key === "read_only") return (t) => toolCapability(t) === "read";

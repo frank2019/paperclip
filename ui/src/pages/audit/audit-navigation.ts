@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+
 export type AuditSection = "activity" | "runs" | "costs" | "budgets" | "timeline" | "commentary";
 
 export const AUDIT_SECTIONS: ReadonlyArray<{
@@ -5,12 +7,12 @@ export const AUDIT_SECTIONS: ReadonlyArray<{
   label: string;
   href: string;
 }> = [
-  { value: "activity", label: "Activity", href: "/activity" },
-  { value: "runs", label: "Runs", href: "/activity/runs" },
-  { value: "commentary", label: "Commentary", href: "/activity/commentary" },
-  { value: "costs", label: "Costs", href: "/activity/costs" },
-  { value: "budgets", label: "Budgets", href: "/activity/budgets" },
-  { value: "timeline", label: "Timeline", href: "/activity/timeline" },
+  { value: "activity", get label() { return translateInstant("audit.section.activity", { defaultValue: "Activity" }); }, href: "/activity" },
+  { value: "runs", get label() { return translateInstant("audit.section.runs", { defaultValue: "Runs" }); }, href: "/activity/runs" },
+  { value: "commentary", get label() { return translateInstant("audit.section.commentary", { defaultValue: "Commentary" }); }, href: "/activity/commentary" },
+  { value: "costs", get label() { return translateInstant("audit.section.costs", { defaultValue: "Costs" }); }, href: "/activity/costs" },
+  { value: "budgets", get label() { return translateInstant("audit.section.budgets", { defaultValue: "Budgets" }); }, href: "/activity/budgets" },
+  { value: "timeline", get label() { return translateInstant("audit.section.timeline", { defaultValue: "Timeline" }); }, href: "/activity/timeline" },
 ];
 
 export interface AuditLinkScope {

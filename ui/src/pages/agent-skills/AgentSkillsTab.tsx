@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { ToolbarSearch } from "@/components/ToolbarSearch";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -325,7 +326,7 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
         description: skill.description,
         categories: skill.categories,
       })),
-    [companySkills, skillSnapshot],
+    [companySkills, skillSnapshot, getLocaleRevision()],
   );
 
   // Adapter-detected, user-installed / unmanaged skills → read-only rows.
@@ -536,25 +537,25 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
             unsaved={hasUnsavedChanges}
             error={syncSkills.isError && hasUnsavedChanges} // query-error-ok: syncSkills is a save mutation result, not a query read
           />
-          <div data-canonical-toolbar="agent-skills" role="toolbar" aria-label="Agent skills controls" className="ml-auto flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <div data-canonical-toolbar="agent-skills" role="toolbar" aria-label={translateInstant("agentSkills.toolbarAria", { defaultValue: "Agent skills controls" })} className="ml-auto flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center">
             {uiRefresh ? (
-              <ToolbarSearch query={search} onQueryChange={setSearch} label="Search skills" placeholder="Search skills" />
+              <ToolbarSearch query={search} onQueryChange={setSearch} label={translateInstant("agentSkills.searchAriaLabel", { defaultValue: "Search skills" })} placeholder={translateInstant("agentSkills.searchAriaLabel", { defaultValue: "Search skills" })} />
             ) : (
               <div className="relative w-full sm:w-auto">
                 <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search skills"
+                  placeholder={translateInstant("agentSkills.searchAriaLabel", { defaultValue: "Search skills" })}
                   className="h-8 w-full pl-8 sm:w-56"
-                  aria-label="Search skills"
+                  aria-label={translateInstant("agentSkills.searchAriaLabel", { defaultValue: "Search skills" })}
                 />
               </div>
             )}
             <Button asChild variant="outline" size="sm" className="shrink-0">
               <Link to="/skills" className="no-underline">
                 <Store className="h-3.5 w-3.5" />
-                Browse skills store
+                {translateInstant("agentSkills.browseStore", { defaultValue: "Browse skills store" })}
               </Link>
             </Button>
           </div>
@@ -629,7 +630,7 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
               className={`flex items-center justify-between gap-3 border-b ${uiStyle("border-amber-300/40 bg-amber-50/60 px-3 py-2 text-xs text-amber-800 last:border-b-0 dark:border-amber-500/20 dark:bg-amber-950/20 dark:text-amber-200", "border-warning/30 bg-warning-surface px-3 py-2 text-xs text-warning last:border-b-0")}`}
             >
               <span className="min-w-0 truncate">
-                <span className="font-medium">{key}</span> is enabled but missing from the organization library.
+                <span className="font-medium">{key}</span> {translateInstant("is enabled but missing from the organization library.", { defaultValue: "is enabled but missing from the organization library." })}
               </span>
               <button
                 type="button"
@@ -637,7 +638,7 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
                 className={`inline-flex shrink-0 items-center gap-1 rounded-md border ${uiStyle("border-amber-400/50 px-2 py-0.5 font-medium transition-colors hover:bg-amber-100/60 dark:hover:bg-amber-900/30", "border-warning/30 px-2 py-0.5 font-medium transition-colors hover:bg-warning/15")}`}
               >
                 <X className="h-3 w-3" />
-                Remove
+                {translateInstant("Remove", { defaultValue: "Remove" })}
               </button>
             </div>
           ))}
@@ -667,7 +668,7 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
       ) : (
         <div className="space-y-4">
           <SkillSection
-            title={supportsOnDemandLibrary ? "Pinned (always-on)" : "Enabled on this agent"}
+            title={supportsOnDemandLibrary ? "Pinned (always-on)" : translateInstant("agentSkills.enabledSection", { defaultValue: "Enabled on this agent" })}
             description={
               supportsOnDemandLibrary
                 ? "Loaded into every run's prompt. Keep this small (≤10) for fast startup and sharp context."
@@ -682,16 +683,16 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
                 {search
                   ? supportsOnDemandLibrary
                     ? "No pinned skills match your search."
-                    : "No enabled skills match your search."
+                    : translateInstant("agentSkills.noEnabledSearchResults", { defaultValue: "No enabled skills match your search." })
                   : supportsOnDemandLibrary
                     ? "No skills pinned yet. This agent can still discover library skills on demand."
-                    : "No skills enabled on this agent yet."}
+                    : translateInstant("agentSkills.noEnabledSkills", { defaultValue: "No skills enabled on this agent yet." })}
               </SectionEmpty>
             )}
           </SkillSection>
 
           <SkillSection
-            title={supportsOnDemandLibrary ? "Library (on-demand)" : "Available from the library"}
+            title={supportsOnDemandLibrary ? "Library (on-demand)" : translateInstant("agentSkills.availableSection", { defaultValue: "Available from the library" })}
             description={
               supportsOnDemandLibrary
                 ? "Already discoverable on demand via search_skills — pin only what this agent needs on every run."
@@ -706,12 +707,12 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
                 {search
                   ? supportsOnDemandLibrary
                     ? "No library skills match your search."
-                    : "No available skills match your search."
+                    : translateInstant("agentSkills.noAvailableSearchResults", { defaultValue: "No available skills match your search." })
                   : libraryEmpty
-                    ? "Import skills into the organization library to enable them here."
+                    ? translateInstant("agentSkills.emptyImportPrompt", { defaultValue: "Import skills into the organization library to enable them here." })
                     : supportsOnDemandLibrary
                       ? "Every library skill is pinned on this agent."
-                      : "Every library skill is enabled on this agent."}
+                      : translateInstant("agentSkills.allLibrarySkillsEnabled", { defaultValue: "Every library skill is enabled on this agent." })}
               </SectionEmpty>
             )}
           </SkillSection>
@@ -727,7 +728,7 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
                     )}
                   />
                   <span className="text-xs font-medium text-muted-foreground">
-                    Automatic and detected skills (read-only)
+                    {translateInstant("Automatic and detected skills (read-only)", { defaultValue: "Automatic and detected skills (read-only)" })}
                   </span>
                   <span className={uiStyle("text-xs text-muted-foreground/70", "text-xs text-muted-foreground")}>{filteredDetected.length}</span>
                 </CollapsibleTrigger>
@@ -737,7 +738,7 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
                       <AgentSkillRow key={row.key} variant="readonly" data={row} />
                     ))
                   ) : (
-                    <SectionEmpty>No detected skills match your search.</SectionEmpty>
+                    <SectionEmpty>{translateInstant("agentSkills.noDetectedSearchResults", { defaultValue: "No detected skills match your search." })}</SectionEmpty>
                   )}
                 </CollapsibleContent>
               </div>
@@ -766,7 +767,7 @@ function SaveStatusChip({
     return (
       <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
         <Loader2 className="h-3.5 w-3.5 animate-spin" />
-        Saving…
+        {translateInstant("Saving…", { defaultValue: "Saving…" })}
       </span>
     );
   }
@@ -774,7 +775,7 @@ function SaveStatusChip({
     return (
       <span className="inline-flex items-center gap-1.5 text-xs text-destructive">
         <AlertCircle className="h-3.5 w-3.5" />
-        Couldn’t save
+        {translateInstant("agentSkills.saveFailed", { defaultValue: "Couldn’t save" })}
       </span>
     );
   }
@@ -782,14 +783,14 @@ function SaveStatusChip({
     return (
       <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
         <Loader2 className="h-3.5 w-3.5 animate-spin" />
-        Saving soon…
+        {translateInstant("Saving soon…", { defaultValue: "Saving soon…" })}
       </span>
     );
   }
   return (
     <span className={`inline-flex items-center gap-1.5 text-xs ${uiStyle("text-(--status-task-done)", "text-(--status-task-label-done)")}`}>
       <CheckCircle2 className="h-3.5 w-3.5" />
-      Saved
+      {translateInstant("Saved", { defaultValue: "Saved" })}
     </span>
   );
 }
@@ -830,15 +831,15 @@ function EmptyLibraryCard() {
     <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border px-6 py-10 text-center">
       <Store className="h-8 w-8 text-muted-foreground/60" />
       <div className="space-y-1">
-        <p className="text-sm font-medium text-foreground">No skills in the organization library</p>
+        <p className="text-sm font-medium text-foreground">{translateInstant("No skills in the organization library", { defaultValue: "No skills in the organization library" })}</p>
         <p className="text-xs text-muted-foreground">
-          Install skills to the organization, then enable them on this agent.
+          {translateInstant("Install skills to the organization, then enable them on this agent.", { defaultValue: "Install skills to the organization, then enable them on this agent." })}
         </p>
       </div>
       <Button asChild variant="outline" size="sm">
         <Link to="/skills" className="no-underline">
           <Store className="h-3.5 w-3.5" />
-          Browse skills store
+          {translateInstant("agentSkills.browseStore", { defaultValue: "Browse skills store" })}
         </Link>
       </Button>
     </div>

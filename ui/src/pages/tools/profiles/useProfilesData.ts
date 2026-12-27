@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { useMemo } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { groupCatalogByApp } from "./profile-model";
@@ -54,7 +55,7 @@ export function useProfilesData(companyId: string) {
 
   const appGroups = useMemo(
     () => groupCatalogByApp(catalog, maps.applicationsById, maps.connectionsById),
-    [catalog, maps.applicationsById, maps.connectionsById],
+    [catalog, maps.applicationsById, maps.connectionsById, getLocaleRevision()],
   );
 
   return {

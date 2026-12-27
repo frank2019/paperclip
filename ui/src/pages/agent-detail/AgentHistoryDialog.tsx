@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -63,16 +64,17 @@ function useRevisionAuthor(agent: AgentDetailRecord, companyId: string | undefin
     if (revision.createdByAgentId) {
       const matchedAgent = agentsQuery.data?.find((candidate) => candidate.id === revision.createdByAgentId);
       if (matchedAgent) return matchedAgent.name;
-      return agentsQuery.isPending ? "Loading…" : "An agent";
+      return agentsQuery.isPending ? translateInstant("Loading…", { defaultValue: "Loading…" }) : translateInstant("An agent", { defaultValue: "An agent" });
     }
     if (revision.createdByUserId) {
       const entry = directoryQuery.data?.users.find((candidate) => candidate.principalId === revision.createdByUserId);
       const label = entry?.user?.name?.trim() || entry?.user?.email;
-      if (label) return label;
-      if (revision.createdByUserId === "local-board") return "Local user";
-      return directoryQuery.isPending ? "Loading…" : "Former member";
+      const localizedLabel = label && revision.createdByUserId === "local-board" && label === "Local user" ? translateInstant("Local user", { defaultValue: "Local user" }) : label;
+      if (localizedLabel) return localizedLabel;
+      if (revision.createdByUserId === "local-board") return translateInstant("Local user", { defaultValue: "Local user" });
+      return directoryQuery.isPending ? translateInstant("Loading…", { defaultValue: "Loading…" }) : translateInstant("Former member", { defaultValue: "Former member" });
     }
-    return "Unknown";
+    return translateInstant("Unknown", { defaultValue: "Unknown" });
   };
 }
 
@@ -117,7 +119,7 @@ export function AgentHistoryDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-(--agent-detail-dialog-max-h) flex-col gap-5 sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle className="text-base">Agent history</DialogTitle>
+          <DialogTitle className="text-base">{translateInstant("agentDetail.header.agentHistory", { defaultValue: "Agent history" })}</DialogTitle>
           <DialogDescription>Every saved change to {agent.name}&rsquo;s identity and configuration. Restore any version.</DialogDescription>
         </DialogHeader>
         {error ? (
@@ -129,7 +131,7 @@ export function AgentHistoryDialog({
         ) : (
           <div className="min-h-0 overflow-y-auto rounded-lg border border-border">
             <div className={`${agentTableHeadClass} grid-cols-(--agent-detail-history-cols)`}>
-              <span>Configuration</span>
+              <span>{translateInstant("Configuration", { defaultValue: "Configuration" })}</span>
               <span>Team member</span>
               <span>Date configured</span>
               <span aria-hidden />
@@ -161,7 +163,7 @@ export function AgentHistoryDialog({
                   disabled={rollback.isPending}
                 >
                   <RotateCcw />
-                  Restore
+                  {translateInstant("Restore", { defaultValue: "Restore" })}
                 </Button>
               </div>
             ))}
@@ -202,7 +204,7 @@ export function AgentHistoryDialog({
             <p role="alert" className="text-sm text-destructive">{restoreError}</p>
           ) : null}
           <AlertDialogFooter className="sm:justify-between">
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translateInstant("Cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
             <AlertDialogAction
               disabled={rollback.isPending}
               onClick={(event) => {
@@ -211,7 +213,7 @@ export function AgentHistoryDialog({
               }}
             >
               <RotateCcw />
-              {rollback.isPending ? "Restoring…" : "Restore version"}
+              {rollback.isPending ? translateInstant("routineHistory.restoring", { defaultValue: "Restoring…" }) : "Restore version"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

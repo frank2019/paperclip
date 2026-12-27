@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import type { ReactNode } from "react";
 import type {
@@ -10,17 +11,23 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { QueryErrorState } from "@/components/QueryView";
 import { StatusBadge } from "@/components/StatusBadge";
+import { ApiError } from "@/api/client";
+import { useTranslation } from "react-i18next";
+import { getCurrentLocale } from "@/i18n";
 
 /** Risk classification badge for a catalog tool. */
 export function RiskBadge({ risk }: { risk: ToolRiskLevel | null | undefined }) {
-  if (!risk) return <Badge variant="outline">unknown</Badge>;
+  const { t } = useTranslation();
+  if (!risk) {
+    return <Badge variant="outline">{t("tools.shared.risk.unknown", { defaultValue: "unknown" })}</Badge>;
+  }
   const variant =
     risk === "high" || risk === "critical"
       ? "destructive"
       : risk === "medium"
         ? "secondary"
         : "outline";
-  return <Badge variant={variant}>{risk}</Badge>;
+  return <Badge variant={variant}>{t(`tools.shared.risk.${risk}`, { defaultValue: risk })}</Badge>;
 }
 
 /** Read/Write/Destructive capability chips. */
@@ -33,11 +40,12 @@ export function CapabilityBadges({
   isWrite?: boolean;
   isDestructive?: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <span className="inline-flex flex-wrap gap-1">
-      {isReadOnly ? <Badge variant="outline">read-only</Badge> : null}
-      {isWrite ? <Badge variant="secondary">write</Badge> : null}
-      {isDestructive ? <Badge variant="destructive">destructive</Badge> : null}
+      {isReadOnly ? <Badge variant="outline">{t("tools.shared.capability.readOnly", { defaultValue: "read-only" })}</Badge> : null}
+      {isWrite ? <Badge variant="secondary">{t("tools.shared.capability.write", { defaultValue: "write" })}</Badge> : null}
+      {isDestructive ? <Badge variant="destructive">{t("tools.shared.capability.destructive", { defaultValue: "destructive" })}</Badge> : null}
     </span>
   );
 }
@@ -76,8 +84,9 @@ export function HealthBadge({
   status: ToolConnectionHealthStatus | string | null | undefined;
   label?: string;
 }) {
+  const { t } = useTranslation();
   const raw = (status ?? "unknown").toString();
-  return <StatusBadge status={healthToStatusKey(raw)} label={label ?? raw} />;
+  return <StatusBadge status={healthToStatusKey(raw)} label={t(`tools.shared.health.${raw}`, { defaultValue: label ?? raw })} />;
 }
 
 function decisionToStatusKey(decision: string): { key: string; label: string } {
@@ -89,10 +98,10 @@ function decisionToStatusKey(decision: string): { key: string; label: string } {
     case "denied":
       return { key: "denied", label: "denied" };
     case "block":
-      return { key: "block", label: "block" };
+      return { key: "block", label: translateInstant("tools.agent.policyEffects.block", { defaultValue: "block" }) };
     case "require_approval":
     case "requires_approval":
-      return { key: "require-approval", label: "require approval" };
+      return { key: "require-approval", label: translateInstant("tools.agent.policyEffects.requireApproval", { defaultValue: "require approval" }) };
     case "redact":
     case "redacted":
       return { key: "redacted", label: "redacted" };
@@ -110,14 +119,16 @@ function decisionToStatusKey(decision: string): { key: string; label: string } {
 
 /** Policy/gateway decision badge — canonical status colors. */
 export function DecisionBadge({ decision }: { decision: ToolPolicyDecision | string | null | undefined }) {
+  const { t } = useTranslation();
   if (!decision) return <Badge variant="outline">—</Badge>;
   const { key, label } = decisionToStatusKey(decision.toString());
-  return <StatusBadge status={key} label={label} />;
+  return <StatusBadge status={key} label={t(`tools.shared.decision.${key}`, { defaultValue: label })} />;
 }
 
 /** Compact relative time, falling back to absolute. */
 export function RelativeTime({ value }: { value: Date | string | null | undefined }) {
-  if (!value) return <span className="text-muted-foreground">never</span>;
+  const { t } = useTranslation();
+  if (!value) return <span className="text-muted-foreground">{t("tools.shared.time.never", { defaultValue: "never" })}</span>;
   const date = typeof value === "string" ? new Date(value) : value;
   if (Number.isNaN(date.getTime())) return <span className="text-muted-foreground">—</span>;
   const diffMs = Date.now() - date.getTime();
@@ -125,14 +136,16 @@ export function RelativeTime({ value }: { value: Date | string | null | undefine
   const mins = Math.round(abs / 60000);
   const isFuture = diffMs < 0;
   let text: string;
-  if (mins < 1) text = "just now";
+  if (mins < 1) text = t("tools.shared.time.justNow", { defaultValue: "just now" });
   else {
     const value =
       mins < 60 ? `${mins}m` : mins < 1440 ? `${Math.round(mins / 60)}h` : `${Math.round(mins / 1440)}d`;
-    text = isFuture ? `in ${value}` : `${value} ago`;
+    text = isFuture
+      ? t("tools.shared.time.in", { defaultValue: "in {{value}}", value })
+      : t("tools.shared.time.ago", { defaultValue: "{{value}} ago", value });
   }
   return (
-    <span title={date.toLocaleString()} className="text-muted-foreground">
+    <span title={date.toLocaleString(getCurrentLocale())} className="text-muted-foreground">
       {text}
     </span>
   );
@@ -158,31 +171,60 @@ export function ToolsPageHeader({
   );
 }
 
-export function LoadingState({ label = "Loading…" }: { label?: string }) {
+export function LoadingState({ label }: { label?: string }) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center gap-2 py-10 text-sm text-muted-foreground">
       <span className="h-4 w-4 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-muted-foreground" />
-      {label}
+      {label ?? t("tools.shared.loading", { defaultValue: "Loading…" })}
     </div>
   );
 }
 
-/**
- * Compatibility wrapper over the shared `QueryErrorState`. Reads in this folder
- * gate on `useQueryView` and render `QueryErrorState` directly; this stays
- * exported only because `ui/src/pages/AgentToolsTab.tsx` (owned by another
- * task) still imports it. Remove after that migration lands.
- */
-export function ErrorState({
-  error,
-  onRetry,
-  action,
-}: {
-  error: unknown;
-  onRetry?: () => void;
-  action?: string;
-}) {
-  return <QueryErrorState error={error} action={action ?? "load Tools & Access"} onRetry={onRetry} size="panel" />;
+/** Actionable error surface — surfaces the server message and HTTP status. */
+export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
+  const { t } = useTranslation();
+  let message: string;
+  if (error instanceof ApiError) {
+    if (error.status === 403) {
+      message = t("tools.shared.error.forbidden", {
+        defaultValue: "You do not have permission to view this. Tools & Access requires board/admin access.",
+      });
+    } else if (error.status === 404 || /route not found/i.test(error.message)) {
+      // Snapshot-skew window: the route exists in this build but not on the live server snapshot yet.
+      message = t("tools.shared.error.unavailable", {
+        defaultValue: "Tools & Access isn't available on this server yet — try refreshing after the next deployment.",
+      });
+    } else {
+      message = error.message;
+    }
+  } else if (error instanceof Error) {
+    message = error.message;
+  } else {
+    message = t("tools.shared.error.generic", { defaultValue: "Something went wrong." });
+  }
+  return (
+    <Card className="border-destructive/40">
+      <CardContent className="flex flex-col gap-3 py-6">
+        <div className="flex items-start gap-2 text-sm text-destructive">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <div>
+            <p className="font-medium">{t("tools.shared.error.loadView", { defaultValue: "Could not load this view" })}</p>
+            <p className="text-destructive/80">{message}</p>
+          </div>
+        </div>
+        {onRetry ? (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="self-start rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent"
+          >
+            {t("tools.shared.retry", { defaultValue: "Retry" })}
+          </button>
+        ) : null}
+      </CardContent>
+    </Card>
+  );
 }
 
 /**
@@ -199,6 +241,7 @@ export function PendingBackendNotice({
   body: ReactNode;
   issue?: { identifier: string; href: string };
 }) {
+  const { t } = useTranslation();
   return (
     <Card className="border-dashed">
       <CardContent className="flex flex-col gap-2 py-8">
@@ -209,7 +252,7 @@ export function PendingBackendNotice({
         <p className="max-w-2xl text-sm text-muted-foreground">{body}</p>
         {issue ? (
           <a href={issue.href} className="text-sm font-medium text-primary hover:underline">
-            Tracked in {issue.identifier} →
+            {t("tools.shared.trackedIn", { defaultValue: "Tracked in {{identifier}} →", identifier: issue.identifier })}
           </a>
         ) : null}
       </CardContent>
