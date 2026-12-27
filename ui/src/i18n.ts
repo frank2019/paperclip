@@ -1,7 +1,5 @@
 import { useSyncExternalStore } from "react";
-import i18n, { type TOptions } from "i18next";
-import Backend from "i18next-http-backend";
-import LanguageDetector from "i18next-browser-languagedetector";
+import i18n, { type BackendModule, type LanguageDetectorModule, type TOptions } from "i18next";
 import { initReactI18next } from "react-i18next";
 import { useTranslation as useReactI18nextTranslation } from "react-i18next";
 import {
@@ -25,6 +23,83 @@ function resolveDetectionOrder() {
     : ["querystring", "localStorage", "htmlTag"] as const;
 }
 
+function readSupportedLocale(value: string | null | undefined): string | undefined {
+  if (!value) return undefined;
+  return convertDetectedUiLocale(value);
+}
+
+function readQueryLocale(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  return readSupportedLocale(new URLSearchParams(window.location.search).get("lng"));
+}
+
+function readStoredLocale(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  try {
+    return readSupportedLocale(window.localStorage.getItem(LOCALE_STORAGE_KEY));
+  } catch {
+    return undefined;
+  }
+}
+
+function readHtmlLocale(): string | undefined {
+  if (typeof document === "undefined") return undefined;
+  return readSupportedLocale(document.documentElement.lang);
+}
+
+function readNavigatorLocale(): string | undefined {
+  if (typeof navigator === "undefined") return undefined;
+  const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const language of languages) {
+    const detected = readSupportedLocale(language);
+    if (detected) return detected;
+  }
+  return undefined;
+}
+
+const localeBackend: BackendModule = {
+  type: "backend",
+  init() {},
+  read(language, namespace, callback) {
+    if (namespace !== "common") {
+      callback(null, {});
+      return;
+    }
+    void fetch(`/locales/${encodeURIComponent(language)}/common.json`)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Failed to load locale ${language}: ${response.status}`);
+        return response.json() as Promise<Record<string, string>>;
+      })
+      .then((data) => callback(null, data))
+      .catch((error: unknown) => callback(error instanceof Error ? error : new Error(String(error)), null));
+  },
+};
+
+const localeDetector: LanguageDetectorModule = {
+  type: "languageDetector",
+  detect() {
+    const readers: Record<string, () => string | undefined> = {
+      querystring: readQueryLocale,
+      localStorage: readStoredLocale,
+      htmlTag: readHtmlLocale,
+      navigator: readNavigatorLocale,
+    };
+    for (const source of resolveDetectionOrder()) {
+      const detected = readers[source]?.();
+      if (detected) return detected;
+    }
+    return undefined;
+  },
+  cacheUserLanguage(language) {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, normalizeUiLocale(language));
+    } catch {
+      // Storage can be unavailable in private or restricted browsing contexts.
+    }
+  },
+};
+
 function applyDocumentLanguage(language: string) {
   if (typeof document === "undefined") return;
   document.documentElement.lang = normalizeUiLocale(language);
@@ -32,8 +107,8 @@ function applyDocumentLanguage(language: string) {
 
 if (!i18n.isInitialized) {
   void i18n
-    .use(Backend)
-    .use(LanguageDetector)
+    .use(localeBackend)
+    .use(localeDetector)
     .use(initReactI18next)
     .init({
       fallbackLng: "en",
@@ -46,15 +121,6 @@ if (!i18n.isInitialized) {
       returnNull: false,
       interpolation: {
         escapeValue: false,
-      },
-      backend: {
-        loadPath: "/locales/{{lng}}/common.json",
-      },
-      detection: {
-        order: [...resolveDetectionOrder()],
-        caches: ["localStorage"],
-        lookupLocalStorage: LOCALE_STORAGE_KEY,
-        convertDetectedLanguage: convertDetectedUiLocale,
       },
     });
 }
