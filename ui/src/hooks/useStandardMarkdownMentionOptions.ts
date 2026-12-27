@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useCompany } from "../context/CompanyContext";
@@ -38,6 +39,6 @@ export function useStandardMarkdownMentionOptions(args: StandardMarkdownMentionO
 
   return useMemo(
     () => buildMarkdownMentionOptions({ agents, projects, members }),
-    [agents, members, projects],
+    [agents, members, projects, getLocaleRevision()],
   );
 }

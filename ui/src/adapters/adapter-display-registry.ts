@@ -19,6 +19,7 @@ import {
   Cpu,
 } from "lucide-react";
 import { OpenCodeLogoIcon } from "@/components/OpenCodeLogoIcon";
+import { translateInstant } from "../i18n";
 import { pendingAgentSetupDisplayAdapter } from "@/lib/agent-setup-choice";
 
 // ---------------------------------------------------------------------------
@@ -199,27 +200,29 @@ export function getAdapterLabel(type: string): string {
   // suffix, so labels like "OpenClaw Gateway" don't become
   // "OpenClaw Gateway (gateway)".
   const known = adapterDisplayMap[type];
-  if (known) return known.label;
+  if (known) return translateInstant(known.label);
   return withSuffix(humanizeType(type), getTypeSuffix(type));
 }
 
 export function getAdapterLabels(): Record<string, string> {
   const labels: Record<string, string> = {};
   for (const [type, info] of Object.entries(adapterDisplayMap)) {
-    labels[type] = info.label;
+    labels[type] = translateInstant(info.label);
   }
   return labels;
 }
 
 export function getAdapterDisplay(type: string): AdapterDisplayInfo {
   const known = adapterDisplayMap[type];
-  if (known) return known;
+  if (known) {
+    return { ...known, label: translateInstant(known.label), description: translateInstant(known.description), disabledLabel: known.disabledLabel ? translateInstant(known.disabledLabel) : undefined };
+  }
 
   const suffix = getTypeSuffix(type);
   const label = withSuffix(humanizeType(type), suffix);
   return {
     label,
-    description: suffix ? `External ${suffix} adapter` : "External adapter",
+    description: translateInstant(suffix ? `External ${suffix} adapter` : "External adapter"),
     icon: Cpu,
   };
 }

@@ -10,7 +10,9 @@ import type {
 } from "@assistant-ui/react";
 import type { Agent, IssueComment } from "@paperclipai/shared";
 import type { ActiveRunForIssue, LiveRunForIssue } from "../api/heartbeats";
+import { translateInstant } from "@/i18n";
 import { formatAssigneeUserLabel } from "./assignees";
+import { localizeStatusLabel } from "./execution-label";
 import { isOperatorInterruptedRun } from "./interrupt-handoff";
 import {
   buildIssueThreadInteractionSummary,
@@ -550,14 +552,14 @@ function authorNameForComment(
   const actorProfile = comment.actorProfile?.trim();
   if (actorProfile) return actorProfile;
   const authorUserId = comment.authorUserId ?? null;
-  if (!authorUserId) return options?.isSystemNotice ? "Paperclip" : "You";
+  if (!authorUserId) return options?.isSystemNotice ? "Paperclip" : translateInstant("You", { defaultValue: "You" });
   const userLabel = userLabelMap?.get(authorUserId)?.trim();
   if (userLabel) return userLabel;
-  return formatAssigneeUserLabel(authorUserId, currentUserId, userLabelMap) ?? "You";
+  return formatAssigneeUserLabel(authorUserId, currentUserId, userLabelMap) ?? translateInstant("You", { defaultValue: "You" });
 }
 
 function formatStatusLabel(status: string) {
-  return status.replace(/_/g, " ");
+  return localizeStatusLabel(status);
 }
 
 function createCommentMessage(args: {
@@ -660,29 +662,37 @@ function createTimelineEventMessage(args: {
   const actorName = event.actorType === "agent"
     ? (agentMap?.get(event.actorId)?.name ?? event.actorId.slice(0, 8))
     : event.actorType === "system"
-      ? "System"
-      : (formatAssigneeUserLabel(event.actorId, currentUserId, userLabelMap) ?? "User");
+      ? translateInstant("System", { defaultValue: "System" })
+      : (formatAssigneeUserLabel(event.actorId, currentUserId, userLabelMap) ?? translateInstant("User", { defaultValue: "User" }));
 
   const lines: string[] = [
-    event.followUpRequested ? `${actorName} requested follow-up` : `${actorName} updated this issue`,
+    event.followUpRequested
+      ? `${actorName} ${translateInstant("requested follow-up", { defaultValue: "requested follow-up" })}`
+      : `${actorName} ${translateInstant("updated this issue", { defaultValue: "updated this issue" })}`,
   ];
   if (event.statusChange) {
+    const noneLabel = translateInstant("none", { defaultValue: "none" });
+    const fromStatus = event.statusChange.from ? localizeStatusLabel(event.statusChange.from) : noneLabel;
+    const toStatus = event.statusChange.to ? localizeStatusLabel(event.statusChange.to) : noneLabel;
     lines.push(
-      `Status: ${event.statusChange.from ?? "none"} -> ${event.statusChange.to ?? "none"}`,
+      translateInstant("Status: {{from}} -> {{to}}", { from: fromStatus, to: toStatus, defaultValue: `Status: ${fromStatus} -> ${toStatus}` }),
     );
   }
   if (event.assigneeChange) {
     const from = event.assigneeChange.from.agentId
       ? (agentMap?.get(event.assigneeChange.from.agentId)?.name ?? event.assigneeChange.from.agentId.slice(0, 8))
-      : (formatAssigneeUserLabel(event.assigneeChange.from.userId, currentUserId, userLabelMap) ?? "Unassigned");
+      : (formatAssigneeUserLabel(event.assigneeChange.from.userId, currentUserId, userLabelMap) ?? translateInstant("Unassigned", { defaultValue: "Unassigned" }));
     const to = event.assigneeChange.to.agentId
       ? (agentMap?.get(event.assigneeChange.to.agentId)?.name ?? event.assigneeChange.to.agentId.slice(0, 8))
-      : (formatAssigneeUserLabel(event.assigneeChange.to.userId, currentUserId, userLabelMap) ?? "Unassigned");
-    lines.push(`Assignee: ${from} -> ${to}`);
+      : (formatAssigneeUserLabel(event.assigneeChange.to.userId, currentUserId, userLabelMap) ?? translateInstant("Unassigned", { defaultValue: "Unassigned" }));
+    lines.push(translateInstant("Assignee: {{from}} -> {{to}}", { from, to, defaultValue: `Assignee: ${from} -> ${to}` }));
   }
   if (event.workspaceChange) {
+    const noneLabel = translateInstant("none", { defaultValue: "none" });
+    const fromWorkspace = event.workspaceChange.from.label ?? noneLabel;
+    const toWorkspace = event.workspaceChange.to.label ?? noneLabel;
     lines.push(
-      `Workspace: ${event.workspaceChange.from.label ?? "none"} -> ${event.workspaceChange.to.label ?? "none"}`,
+      translateInstant("Workspace: {{from}} -> {{to}}", { from: fromWorkspace, to: toWorkspace, defaultValue: `Workspace: ${fromWorkspace} -> ${toWorkspace}` }),
     );
   }
 
@@ -787,18 +797,23 @@ export function formatDurationWords(ms: number | null) {
   if (ms === null || !Number.isFinite(ms) || ms <= 0) return null;
   const totalSeconds = Math.max(1, Math.round(ms / 1000));
   if (totalSeconds < 60) {
-    return `${totalSeconds} second${totalSeconds === 1 ? "" : "s"}`;
+    return translateInstant(totalSeconds === 1 ? "durationWords.second" : "durationWords.seconds", { count: totalSeconds });
   }
   const totalMinutes = Math.round(totalSeconds / 60);
   if (totalMinutes < 60) {
-    return `${totalMinutes} minute${totalMinutes === 1 ? "" : "s"}`;
+    return translateInstant(totalMinutes === 1 ? "durationWords.minute" : "durationWords.minutes", { count: totalMinutes });
   }
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
   if (minutes === 0) {
-    return `${hours} hour${hours === 1 ? "" : "s"}`;
+    return translateInstant(hours === 1 ? "durationWords.hour" : "durationWords.hours", { count: hours });
   }
-  return `${hours} hour${hours === 1 ? "" : "s"} ${minutes} minute${minutes === 1 ? "" : "s"}`;
+  return translateInstant("durationWords.hoursMinutes", {
+    hours,
+    hourWord: translateInstant(hours === 1 ? "durationWords.hourWord" : "durationWords.hoursWord"),
+    minutes,
+    minuteWord: translateInstant(minutes === 1 ? "durationWords.minuteWord" : "durationWords.minutesWord"),
+  });
 }
 
 function runDurationLabel(run: {
@@ -816,24 +831,36 @@ function runDurationLabel(run: {
   const stopReason = typeof run.resultJson?.stopReason === "string" ? run.resultJson.stopReason : null;
   switch (run.status) {
     case "succeeded":
-      return durationText ? `Worked for ${durationText}` : "Finished work";
+      return durationText
+        ? translateInstant("Worked for {{duration}}", { duration: durationText })
+        : translateInstant("Finished work");
     case "failed":
     case "error":
-      return durationText ? `Failed after ${durationText}` : "Run failed";
+      return durationText
+        ? translateInstant("Failed after {{duration}}", { duration: durationText })
+        : translateInstant("Run failed");
     case "timed_out":
-      return durationText ? `Timed out after ${durationText}` : "Run timed out";
+      return durationText
+        ? translateInstant("Timed out after {{duration}}", { duration: durationText })
+        : translateInstant("Run timed out");
     case "cancelled":
       if (isOperatorInterruptedRun(run.resultJson, run.errorCode)) {
-        return durationText ? `Interrupted by a user after ${durationText}` : "Interrupted by a user";
+        return durationText
+          ? translateInstant("Interrupted by a user after {{duration}}", { duration: durationText })
+          : translateInstant("Interrupted by a user");
       }
       if (stopReason === "paused") {
-        return durationText ? `Paused by a user after ${durationText}` : "Paused by a user";
+        return durationText
+          ? translateInstant("Paused by a user after {{duration}}", { duration: durationText })
+          : translateInstant("Paused by a user");
       }
-      return durationText ? `Cancelled after ${durationText}` : "Run cancelled";
+      return durationText
+        ? translateInstant("Cancelled after {{duration}}", { duration: durationText })
+        : translateInstant("Run cancelled");
     case "queued":
-      return "Queued";
+      return translateInstant("Queued");
     case "running":
-      return "Working...";
+      return translateInstant("Working...");
     default:
       return formatStatusLabel(run.status);
   }
@@ -845,7 +872,14 @@ function createHistoricalRunMessage(run: IssueChatLinkedRun, agentMap?: Map<stri
     id: `run:${run.runId}`,
     role: "system",
     createdAt: toDate(runTimestamp(run)),
-    content: [{ type: "text", text: `${agentName} run ${run.runId.slice(0, 8)} ${formatStatusLabel(run.status)}` }],
+    content: [{
+      type: "text",
+      text: translateInstant("issueChat.historicalRunSummary", {
+        agentName,
+        runId: run.runId.slice(0, 8),
+        status: formatStatusLabel(run.status),
+      }),
+    }],
     metadata: {
       custom: {
         kind: "run",
@@ -1019,13 +1053,13 @@ export function buildAssistantPartsFromTranscript(entries: readonly IssueChatTra
     if (entry.kind === "result") {
       if (entry.isError && entry.errors?.length) { // query-error-ok: chat-message entry flag, not a query read
         for (const error of entry.errors) {
-          orderedParts.push({ type: "reasoning", text: `Run error: ${summarizeNotice(error)}` });
+          orderedParts.push({ type: "reasoning", text: translateInstant("Run error: {{message}}", { message: summarizeNotice(error) }) });
         }
       } else if (entry.text) {
         orderedParts.push({
           type: "reasoning",
           text: entry.isError
-            ? `Run error: ${summarizeNotice(entry.text)}`
+            ? translateInstant("Run error: {{message}}", { message: summarizeNotice(entry.text) })
             : summarizeNotice(entry.text),
         });
       }
@@ -1116,10 +1150,10 @@ function createLiveRunMessage(args: {
   const { parts, notices, segments } = buildAssistantPartsFromTranscript(compactedTranscript);
   const waitingText =
     run.status === "queued"
-      ? "Queued..."
+      ? translateInstant("Queued...")
       : parts.length > 0
         ? ""
-        : "Working...";
+        : translateInstant("Working...");
 
   const content = parts;
 

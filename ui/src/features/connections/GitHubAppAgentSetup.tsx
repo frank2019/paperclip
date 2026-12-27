@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronRight, ExternalLink, Eye, EyeOff, KeyRound, Loader2, Upload, X } from "lucide-react";
 import type {
@@ -200,7 +201,7 @@ export function GitHubAppAgentSetup({
             <InlineBanner tone="warning" title="Live progress isn’t available">
               {agentProgress.error} The prompt still works; your agent just won’t send credentials automatically.{" "}
               <Button type="button" variant="outline" size="sm" className="ml-1" onClick={agentProgress.renew}>
-                Try again
+                {translateInstant("Try again", { defaultValue: "Try again" })}
               </Button>
             </InlineBanner>
           ) : null}
@@ -310,7 +311,7 @@ export function GitHubAppAgentSetup({
                         onClick={() => setShowPrivateKey((prev) => !prev)}
                       >
                         {showPrivateKey ? <EyeOff className="mr-1 h-3 w-3" /> : <Eye className="mr-1 h-3 w-3" />}
-                        {showPrivateKey ? "Hide" : "Show"}
+                        {showPrivateKey ? translateInstant("Hide", { defaultValue: "Hide" }) : translateInstant("Show", { defaultValue: "Show" })}
                       </Button>
                       <Button
                         type="button"
@@ -325,7 +326,7 @@ export function GitHubAppAgentSetup({
                         }}
                       >
                         <X className="mr-1 h-3 w-3" />
-                        Clear
+                        {translateInstant("Clear", { defaultValue: "Clear" })}
                       </Button>
                     </>
                   ) : null}
@@ -399,7 +400,7 @@ export function GitHubAppAgentSetup({
 
         <div className="flex items-center justify-between gap-3 pt-1">
           <Button type="button" variant="ghost" onClick={onBack} disabled={submitting}>
-            Back
+            {translateInstant("Back", { defaultValue: "Back" })}
           </Button>
           <Button
             type="button"

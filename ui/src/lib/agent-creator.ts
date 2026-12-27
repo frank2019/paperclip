@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { CompanyUserDirectoryEntry } from "../api/access";
 import type { CompanyUserProfile } from "./company-members";
 
@@ -22,8 +23,8 @@ export function resolveAgentCreatorLabel(
   const humans = users.filter((entry) => entry.principalId !== LOCAL_BOARD_USER_ID);
   if (humans.length < 2) return null;
   const creator = humans.find((entry) => entry.principalId === creatorUserId);
-  if (!creator) return "Former member";
-  return creator.user?.name?.trim() || creator.user?.email || "Unknown user";
+  if (!creator) return translateInstant("Former member", { defaultValue: "Former member" });
+  return creator.user?.name?.trim() || creator.user?.email || translateInstant("Unknown user", { defaultValue: "Unknown user" });
 }
 
 /**
@@ -43,8 +44,8 @@ export function resolveAgentCreatorProfile(
     return { label: profile.label, avatarUrl: profile.image };
   }
   if (createdByUserId === LOCAL_BOARD_USER_ID) {
-    return { label: "Local user", avatarUrl: null };
+    return { label: translateInstant("Local user", { defaultValue: "Local user" }), avatarUrl: null };
   }
   if (!directoryLoaded) return null;
-  return { label: "Former member", avatarUrl: null, isFormerMember: true };
+  return { label: translateInstant("Former member", { defaultValue: "Former member" }), avatarUrl: null, isFormerMember: true };
 }

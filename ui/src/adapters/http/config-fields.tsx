@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { configFieldsForSection } from "../config-sections";
 import type { AdapterConfigFieldsProps } from "../types";
@@ -20,7 +21,7 @@ export function HttpConfigFields({
   mark,
 }: AdapterConfigFieldsProps) {
   return configFieldsForSection(section, (
-    <Field label="Webhook URL" hint={help.webhookUrl}>
+    <Field label={translateInstant("Webhook URL", { defaultValue: "Webhook URL" })} hint={help.webhookUrl}>
       <DraftInput
         value={
           isCreate

@@ -1,4 +1,5 @@
 import type { ExecutionAgentQueue, ExecutionProjection } from "@paperclipai/shared";
+import { translateInstant } from "@/i18n";
 import { agentDetailHref } from "../pages/agent-detail-navigation";
 import { agentRouteRef } from "./utils";
 
@@ -16,10 +17,23 @@ export function isWaitingToStart(run: { status: string; startedAt?: string | Dat
 
 /** "Waiting for Codie", "20 slots max", "41 of 295 in line". */
 export function agentQueueWaitParts(queue: ExecutionAgentQueue): [string, string, string] {
+  const rawWaiting = `Waiting for ${queue.agentName}`;
+  const rawLimit = `${queue.maxConcurrentRuns} ${queue.maxConcurrentRuns === 1 ? "slot" : "slots"} max`;
+  const rawLine = `${queue.position} of ${queue.queuedCount} in line`;
   return [
-    `Waiting for ${queue.agentName}`,
-    `${queue.maxConcurrentRuns} ${queue.maxConcurrentRuns === 1 ? "slot" : "slots"} max`,
-    `${queue.position} of ${queue.queuedCount} in line`,
+    translateInstant("agentQueueWait.waitingFor", {
+      agentName: queue.agentName,
+      defaultValue: rawWaiting,
+    }),
+    translateInstant("agentQueueWait.slotsMax", {
+      count: queue.maxConcurrentRuns,
+      defaultValue: rawLimit,
+    }),
+    translateInstant("agentQueueWait.positionOfLine", {
+      position: queue.position,
+      count: queue.queuedCount,
+      defaultValue: rawLine,
+    }),
   ];
 }
 

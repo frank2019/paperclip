@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronRight, Download, Loader2 } from "lucide-react";
 import type { AwsConnectionSetup } from "@paperclipai/shared";
@@ -199,7 +200,7 @@ export function AwsRoleSetup({
             {agentProgress.error ? (
               <InlineBanner tone="warning" title="Live progress isn’t available">
                 {agentProgress.error} The prompt still works; your agent just won’t show its steps here.{" "}
-                <Button type="button" variant="outline" size="sm" className="ml-1" onClick={agentProgress.renew}>Try again</Button>
+                <Button type="button" variant="outline" size="sm" className="ml-1" onClick={agentProgress.renew}>{translateInstant("Try again", { defaultValue: "Try again" })}</Button>
               </InlineBanner>
             ) : null}
             {promptReady ? (
@@ -294,7 +295,7 @@ export function AwsRoleSetup({
                   </li>
                   <li>Attach AWSMCPSignInOAuthAccessPolicy and the permissions agents should have, then paste the role ARN below.</li>
                 </ol>
-                <CopyRow label="Provider URL" value={ready.issuer} />
+                <CopyRow label={translateInstant("Provider URL", { defaultValue: "Provider URL" })} value={ready.issuer} />
                 <CopyRow label="Audience" value={ready.audience} />
                 <CopyRow label="Role name" value={ready.roleName} />
                 <CopyRow label="Connection subject" value={ready.subject} />
@@ -326,10 +327,10 @@ export function AwsRoleSetup({
       {beforeFooter}
 
       <div className="flex items-center justify-between pt-3">
-        <Button variant="ghost" onClick={onBack} disabled={testing}>Back</Button>
+        <Button variant="ghost" onClick={onBack} disabled={testing}>{translateInstant("Back", { defaultValue: "Back" })}</Button>
         <Button onClick={() => onTest(trimmedArn)} disabled={testing || !ready || !trimmedArn || arnInvalid}>
           {testing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          {testing ? "Testing…" : "Test connection"}
+          {testing ? translateInstant("Testing…", { defaultValue: "Testing…" }) : translateInstant("companySettings.testConnection", { defaultValue: "Test connection" })}
         </Button>
       </div>
     </div>
@@ -429,7 +430,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
         await copyTextToClipboard(value).then(() => setCopied(true), () => setCopied(false));
       }}
     >
-      {copied ? "Copied" : "Copy"}
+      {copied ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("Copy", { defaultValue: "Copy" })}
     </Button>
   );
 }

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import {
   DEFAULT_TRUST_PRESET,
   LOW_TRUST_REVIEW_PRESET,
@@ -15,8 +16,8 @@ export type LowTrustBoundaryTarget =
   | { type: "issue"; id: string };
 
 export const TRUST_PRESET_LABELS: Record<TrustPreset, string> = {
-  standard: "Standard",
-  low_trust_review: "Low-trust review",
+  get standard() { return translateInstant("trustPreset.label.standard", { defaultValue: "Standard" }); },
+  get low_trust_review() { return translateInstant("trustPreset.label.lowTrustReview", { defaultValue: "Low-trust review" }); },
 };
 
 export const TRUST_PRESET_DESCRIPTIONS: Record<TrustPreset, string> = {
@@ -162,11 +163,11 @@ export function summarizeLowTrustBoundaryTarget(
   boundary: LowTrustBoundary | null | undefined,
 ) {
   const target = getSingleLowTrustBoundaryTarget(boundary);
-  if (target?.type === "project") return `Project ${target.id.slice(0, 8)}`;
-  if (target?.type === "root_issue") return `Root issue ${target.id.slice(0, 8)}`;
-  if (target?.type === "issue") return `Issue ${target.id.slice(0, 8)}`;
-  if (!boundary || countBoundaryTargets(boundary) === 0) return "No boundary selected";
-  return `${countBoundaryTargets(boundary)} boundaries`;
+  if (target?.type === "project") return translateInstant("trustPreset.boundarySummary.project", { id: target.id.slice(0, 8), defaultValue: "Project {{id}}" });
+  if (target?.type === "root_issue") return translateInstant("trustPreset.boundarySummary.rootIssue", { id: target.id.slice(0, 8), defaultValue: "Root issue {{id}}" });
+  if (target?.type === "issue") return translateInstant("trustPreset.boundarySummary.issue", { id: target.id.slice(0, 8), defaultValue: "Issue {{id}}" });
+  if (!boundary || countBoundaryTargets(boundary) === 0) return translateInstant("trustPreset.boundarySummary.none", { defaultValue: "No boundary selected" });
+  return translateInstant("trustPreset.boundarySummary.count", { count: countBoundaryTargets(boundary), defaultValue: "{{count}} boundaries" });
 }
 
 export function lowTrustBoundaryHasScope(boundary: LowTrustBoundary | null | undefined) {

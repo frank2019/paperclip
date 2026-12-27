@@ -10,7 +10,7 @@ import {
 import {
   MINE_ROUTE_EVALUATION_CONSTANTS,
   evaluateMineRouteDecision,
-} from "./task-views";
+} from "./mine-route-routing";
 
 const LAZY_EDITOR_CHUNK_FILE_RE =
   /(?:^|\/)(?:MarkdownEditor|CodeMirror|Lexical)(?:[-.]|$)|(?:codemirror|lexical|mdxeditor)/i;

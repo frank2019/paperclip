@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useRef, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAccountBoundMutation } from "@/hooks/useAccountBoundMutation";
@@ -39,7 +40,7 @@ export function PrimaryAgentProvider({ children }: { children: ReactNode }) {
       if (context) client.setQueryData(keyFor(choice), context.previous);
       if (!isCurrentScope(choice)) return;
       pushToast({ title: "Couldn't change your primary agent.", body: describeError(error).body, tone: "error",
-        action: { label: "Retry", onClick: () => { if (isCurrentScope(choice)) mutation.mutate(choice); } } });
+        action: { label: translateInstant("Retry", { defaultValue: "Retry" }), onClick: () => { if (isCurrentScope(choice)) mutation.mutate(choice); } } });
     },
     onSuccess: (data, choice) => client.setQueryData(keyFor(choice), data),
     onFinished: (choice, context) => {

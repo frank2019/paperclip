@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { useCallback, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { Agent } from "@paperclipai/shared";
@@ -26,7 +27,7 @@ export function useTaskPanelPeople(companyId: string, enabled = true) {
     enabled: Boolean(companyId) && enabled,
   });
   const agentMap = useMemo(() => new Map((agents ?? []).map((agent) => [agent.id, agent])), [agents]);
-  const userMap = useMemo(() => buildCompanyUserProfileMap(directory?.users), [directory?.users]);
+  const userMap = useMemo(() => buildCompanyUserProfileMap(directory?.users), [directory?.users, getLocaleRevision()]);
 
   const person = useCallback(
     (agentId: string | null | undefined, userId: string | null | undefined, fallback: string): TaskPanelPerson => {

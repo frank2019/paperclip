@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { describeError, type ErrorDescription } from "@/api/errors";
 import { useConnectivity, useConnectivityStore, usePendingWritesReporter } from "@/lib/connectivity";
@@ -259,7 +260,7 @@ export function useDurableSubmit<T, R>(options: DurableSubmitOptions<T, R>): Dur
         if (inFlight.current === record.idempotencyKey) inFlight.current = null;
       }
     },
-    [setPending, storage],
+    [setPending, storage, getLocaleRevision()],
   );
 
   const submit = useCallback(

@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { useCallback, useMemo, useState } from "react";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { isSidebarPinKeyForCompany, type SidebarPinnedNavigationPreference } from "@paperclipai/shared";
@@ -155,7 +156,7 @@ export function usePinnedNavigation(companyId: string | null | undefined, userId
     const list = current();
     if (!list) return;
     save(list.includes(to) ? list.filter(entry => entry !== to) : [...list, to]);
-  }, [current, enabled, save]);
+  }, [current, enabled, save, getLocaleRevision()]);
 
   const reorder = useCallback((visibleOrder: string[]) => {
     if (!enabled) return;
@@ -167,7 +168,7 @@ export function usePinnedNavigation(companyId: string | null | undefined, userId
     let index = 0;
     // Pins that are not on screen (a deleted agent, a hidden page) keep their slots.
     save(list.map(entry => visible.has(entry) ? ordered[index++]! : entry));
-  }, [current, enabled, save]);
+  }, [current, enabled, save, getLocaleRevision()]);
 
   // While the server is unreachable the app's connection banner explains it,
   // so a failed read only shows here when nothing else does.

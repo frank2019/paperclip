@@ -1,5 +1,6 @@
 import type { HeartbeatInvocationSource, HeartbeatRun } from "@paperclipai/shared";
 import { formatDurationMs } from "@/lib/utils";
+import { translateInstant } from "@/i18n";
 
 export function formatRunDuration(run: Pick<HeartbeatRun, "startedAt" | "finishedAt">): string | null {
   if (!run.startedAt || !run.finishedAt) return null;
@@ -23,7 +24,9 @@ export function runInvocationSource(run: Pick<HeartbeatRun, "invocationSource" |
 }
 
 export function invocationSourceLabel(source: HeartbeatInvocationSource): string {
-  return invocationSourceLabels[source] ?? readableSource(source);
+  const label = invocationSourceLabels[source];
+  if (!label) return readableSource(source);
+  return translateInstant(label, { defaultValue: label });
 }
 
 /** Snapshot tasks use issueId, with taskId retained for older runs. */

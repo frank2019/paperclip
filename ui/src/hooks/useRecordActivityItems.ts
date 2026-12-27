@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { useCallback, useEffect, useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
@@ -196,7 +197,7 @@ export function useRecordActivityItems(
     }
 
     return { records, redacted, failed, databases, redactedDatabases };
-  }, [batchQuery.data, batchQuery.error, databaseIds, preRedactedIds, recordIds]);
+  }, [batchQuery.data, batchQuery.error, databaseIds, preRedactedIds, recordIds, getLocaleRevision()]);
 
   const pendingRecordIds = useMemo(() => {
     if (!batchQuery.isPlaceholderData) return undefined;

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import {
   COMPANY_SEARCH_UPDATED_WITHIN_OPTIONS,
   ISSUE_PRIORITIES,
@@ -39,15 +40,25 @@ export interface SearchOperatorSuggestion {
 
 export const SEARCH_OPERATOR_QUICK_FILTERS = ["assignee:me", "is:open", "updated:>7d"] as const;
 
-export const SEARCH_OPERATOR_SUGGESTIONS: SearchOperatorSuggestion[] = [
-  { token: "status:todo", label: "Open todo tasks", description: "Filter by task status" },
-  { token: "status:blocked", label: "Blocked tasks", description: "Find blocked work" },
-  { token: "assignee:me", label: "Assigned to me", description: "Use your account" },
-  { token: "project:\"Paperclip App\"", label: "Project name", description: "Quote multi-word project names" },
-  { token: "label:bug", label: "Label", description: "Filter by issue label" },
-  { token: "priority:high", label: "High priority", description: "Filter by priority" },
-  { token: "updated:>7d", label: "Recently updated", description: "Updated in the last 7 days" },
-];
+const SEARCH_OPERATOR_SUGGESTION_DEFS = [
+  { token: "status:todo", labelKey: "searchPage.operator.statusTodo.label", label: "Open todo tasks", descriptionKey: "searchPage.operator.statusTodo.description", description: "Filter by task status" },
+  { token: "status:blocked", labelKey: "searchPage.operator.statusBlocked.label", label: "Blocked tasks", descriptionKey: "searchPage.operator.statusBlocked.description", description: "Find blocked work" },
+  { token: "assignee:me", labelKey: "searchPage.operator.assigneeMe.label", label: "Assigned to me", descriptionKey: "searchPage.operator.assigneeMe.description", description: "Use your account" },
+  { token: "project:\"Paperclip App\"", labelKey: "searchPage.operator.project.label", label: "Project name", descriptionKey: "searchPage.operator.project.description", description: "Quote multi-word project names" },
+  { token: "label:bug", labelKey: "searchPage.operator.label.label", label: "Label", descriptionKey: "searchPage.operator.label.description", description: "Filter by issue label" },
+  { token: "priority:high", labelKey: "searchPage.operator.priority.label", label: "High priority", descriptionKey: "searchPage.operator.priority.description", description: "Filter by priority" },
+  { token: "updated:>7d", labelKey: "searchPage.operator.updated.label", label: "Recently updated", descriptionKey: "searchPage.operator.updated.description", description: "Updated in the last 7 days" },
+] as const;
+
+export const SEARCH_OPERATOR_SUGGESTIONS: SearchOperatorSuggestion[] = SEARCH_OPERATOR_SUGGESTION_DEFS.map((definition) => ({
+  token: definition.token,
+  get label() {
+    return translateInstant(definition.labelKey, { defaultValue: definition.label });
+  },
+  get description() {
+    return translateInstant(definition.descriptionKey, { defaultValue: definition.description });
+  },
+}));
 
 export interface SearchQueryParserContext {
   currentAgentId?: string | null;

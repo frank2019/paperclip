@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { Agent, AiConnectionList } from "@paperclipai/shared";
 import { getAdapterLabel } from "@/adapters/adapter-display-registry";
 import { findManagedAiHarnessForAgent } from "@/components/ai-connections/managed-harness";
@@ -9,6 +10,39 @@ import { agentConnection, agentDefaultModel, bulkAgentHarness } from "./bulk-age
 
 export const agentRosterFilterFields = ["model", "status", "harness", "connection", "createdBy"] as const;
 export type AgentRosterFilterField = (typeof agentRosterFilterFields)[number];
+
+const fieldLabelKeys: Record<AgentRosterFilterField, string> = {
+  model: "agents.filters.model",
+  status: "agents.filters.status",
+  harness: "agents.filters.harness",
+  connection: "agents.filters.connection",
+  createdBy: "agents.filters.createdBy",
+};
+const fieldLabelDefaults: Record<AgentRosterFilterField, string> = {
+  model: "Model", status: "Status", harness: "Harness", connection: "Connection", createdBy: "Created by",
+};
+const searchFieldLabelKeys: Record<AgentRosterFilterField, string> = {
+  model: "agents.filters.searchModels",
+  status: "agents.filters.searchStatuses",
+  harness: "agents.filters.searchHarnesses",
+  connection: "agents.filters.searchConnections",
+  createdBy: "agents.filters.searchCreators",
+};
+const searchFieldLabelDefaults: Record<AgentRosterFilterField, string> = {
+  model: "models", status: "statuses", harness: "harnesses", connection: "connections", createdBy: "creators",
+};
+export function agentRosterFilterLabel(field: AgentRosterFilterField): string {
+  return translateInstant(fieldLabelKeys[field], { defaultValue: fieldLabelDefaults[field] });
+}
+export function agentRosterSearchLabel(field: AgentRosterFilterField): string {
+  return translateInstant(searchFieldLabelKeys[field], { defaultValue: searchFieldLabelDefaults[field] });
+}
+export function agentRosterFilterDefaultLabel(field: AgentRosterFilterField): string {
+  return fieldLabelDefaults[field];
+}
+export function agentRosterSearchDefaultLabel(field: AgentRosterFilterField): string {
+  return searchFieldLabelDefaults[field];
+}
 export type AgentRosterFilters = Record<AgentRosterFilterField, string[]>;
 export type AgentRosterOption = {
   value: string;
@@ -89,17 +123,17 @@ export function buildAgentRosterIndex(
         })
       : null;
     let connection: AgentRosterOption;
-    if (pending) connection = { value: "unconfigured", label: "Not configured" };
-    else if (managedHarness) connection = { value: `managed:${managedHarness.pluginKey}`, label: "Managed" };
-    else if (["http", "process"].includes(agent.adapterType)) connection = { value: "external", label: "Managed externally" };
-    else if (!binding) connection = { value: "local", label: "Local credentials" };
-    else if (binding.mode === "responsible_user") connection = { value: "responsible_user", label: "Responsible user's default" };
-    else if (binding.mode === "router") connection = { value: `pool:${binding.connectionId}`, label: poolNames.get(binding.connectionId) ?? "Connection pool" };
-    else connection = { value: `connection:${binding.connectionId}`, label: connectionNames.get(JSON.stringify([binding.connectionId, binding.grantId])) ?? "Assigned connection" };
+    if (pending) connection = { value: "unconfigured", label: translateInstant("agents.filters.unconfigured", { defaultValue: "Not configured" }) };
+    else if (managedHarness) connection = { value: `managed:${managedHarness.pluginKey}`, label: translateInstant("agents.filters.managed", { defaultValue: "Managed" }) };
+    else if (["http", "process"].includes(agent.adapterType)) connection = { value: "external", label: translateInstant("agents.filters.external", { defaultValue: "Managed externally" }) };
+    else if (!binding) connection = { value: "local", label: translateInstant("agents.filters.localCredentials", { defaultValue: "Local credentials" }) };
+    else if (binding.mode === "responsible_user") connection = { value: "responsible_user", label: translateInstant("agents.filters.responsibleUserDefault", { defaultValue: "Responsible user's default" }) };
+    else if (binding.mode === "router") connection = { value: `pool:${binding.connectionId}`, label: poolNames.get(binding.connectionId) ?? translateInstant("agents.filters.connectionPool", { defaultValue: "Connection pool" }) };
+    else connection = { value: `connection:${binding.connectionId}`, label: connectionNames.get(JSON.stringify([binding.connectionId, binding.grantId])) ?? translateInstant("agents.filters.assignedConnection", { defaultValue: "Assigned connection" }) };
 
     let createdBy: AgentRosterOption;
     if (!agent.createdByUserId) {
-      createdBy = { value: "unknown", label: "Unknown", avatarUrl: null };
+      createdBy = { value: "unknown", label: translateInstant("agents.filters.unknown", { defaultValue: "Unknown" }), avatarUrl: null };
     } else {
       const creatorProfile = resolveAgentCreatorProfile(agent.createdByUserId, userProfiles, directoryLoaded);
       if (creatorProfile?.isFormerMember) {
@@ -125,10 +159,10 @@ export function buildAgentRosterIndex(
       harness: managedHarness
         ? { value: managedHarness.choiceId, label: managedHarness.label }
         : { value: harness, label: getAdapterLabel(harness) },
-      model: pending ? { value: "unconfigured", label: "Not available yet" }
-        : managedHarness?.hideModelSelector ? { value: "managed", label: "Managed" }
-        : model ? { value: `model:${model}`, label: model } : { value: "default", label: "Harness default" },
-      status: { value: agent.status, label: agent.status.charAt(0).toUpperCase() + agent.status.slice(1) },
+      model: pending ? { value: "unconfigured", label: translateInstant("agents.filters.notAvailableYet", { defaultValue: "Not available yet" }) }
+        : managedHarness?.hideModelSelector ? { value: "managed", label: translateInstant("agents.filters.managed", { defaultValue: "Managed" }) }
+        : model ? { value: `model:${model}`, label: model } : { value: "default", label: translateInstant("agents.filters.harnessDefault", { defaultValue: "Harness default" }) },
+      status: { value: agent.status, label: translateInstant(`status.${agent.status.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase())}`, { defaultValue: agent.status.charAt(0).toUpperCase() + agent.status.slice(1) }) },
       connection,
       createdBy,
     };

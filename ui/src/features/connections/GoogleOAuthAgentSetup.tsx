@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronRight, Loader2 } from "lucide-react";
 import {
@@ -311,7 +312,7 @@ export function GoogleOAuthAgentSetup({
           <InlineBanner tone="warning" title="Live progress isn’t available">
             {agentProgress.error} The prompt still works; your agent just won’t show its steps here.{" "}
             <Button type="button" variant="outline" size="sm" className="ml-1" onClick={agentProgress.renew}>
-              Try again
+              {translateInstant("Try again", { defaultValue: "Try again" })}
             </Button>
           </InlineBanner>
         ) : null}
@@ -361,7 +362,7 @@ export function GoogleOAuthAgentSetup({
                 size="sm"
                 onClick={() => setAgentClientRetryNonce((count) => count + 1)}
               >
-                Try again
+                {translateInstant("Try again", { defaultValue: "Try again" })}
               </Button>
             }
           >
@@ -373,7 +374,7 @@ export function GoogleOAuthAgentSetup({
       <Collapsible open={advancedOpen} onOpenChange={setAdvancedOpen}>
         <CollapsibleTrigger className="group flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground">
           <ChevronRight className="h-4 w-4 transition-transform group-data-[state=open]:rotate-90" />
-          Advanced
+          {translateInstant("Advanced", { defaultValue: "Advanced" })}
         </CollapsibleTrigger>
         <CollapsibleContent className="mt-3">
           {manualFields}

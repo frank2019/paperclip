@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { brandChipBadge } from "./status-colors";
 import { uiStyle } from "./ui-refresh";
 import { formatDateTime } from "./utils";
@@ -21,27 +22,27 @@ export type RunRetryStateSummary = {
   retryOfRunId: string | null;
 };
 
-const RETRY_REASON_LABELS: Record<string, string> = {
-  native_provider_overloaded: "Model at capacity",
-  ai_connection_pool_wait: "Waiting for pool usage to recover",
-  provider_limit_wait: "Waiting for provider usage to reset",
-  transient_failure: "Transient failure",
-  missing_issue_comment: "Missing task comment",
-  process_lost: "Process lost",
-  assignment_recovery: "Assignment recovery",
-  issue_continuation_needed: "Continuation needed",
-  max_turns_continuation: "Max-turn continuation",
-  interrupted_preparation: "Interrupted setup",
-  server_restart: "Server update",
-  storage_unavailable_wait: "Waiting for storage",
-  ai_connection_busy: "Waiting for AI connection",
-  agent_directory_wait: "Waiting for agent files",
-  workspace_busy: "Waiting for workspace",
-  runtime_update_wait: "Waiting for computer update",
-  runner_revision_wait: "Waiting for Runner update",
-  environment_provider_wait: "Waiting for sandbox provider",
-  interaction_continuation_infra_retry: "Temporary interruption",
-  native_safe_replacement: "Fresh session continuation",
+const RETRY_REASON_KEYS: Record<string, string> = {
+  native_provider_overloaded: "runRetryState.reason.nativeProviderOverloaded",
+  ai_connection_pool_wait: "runRetryState.reason.aiConnectionPoolWait",
+  provider_limit_wait: "runRetryState.reason.providerLimitWait",
+  transient_failure: "runRetryState.reason.transientFailure",
+  missing_issue_comment: "runRetryState.reason.missingIssueComment",
+  process_lost: "runRetryState.reason.processLost",
+  assignment_recovery: "runRetryState.reason.assignmentRecovery",
+  issue_continuation_needed: "runRetryState.reason.issueContinuationNeeded",
+  max_turns_continuation: "runRetryState.reason.maxTurnsContinuation",
+  interrupted_preparation: "runRetryState.reason.interruptedPreparation",
+  server_restart: "runRetryState.reason.serverRestart",
+  storage_unavailable_wait: "runRetryState.reason.storageUnavailableWait",
+  ai_connection_busy: "runRetryState.reason.aiConnectionBusy",
+  agent_directory_wait: "runRetryState.reason.agentDirectoryWait",
+  workspace_busy: "runRetryState.reason.workspaceBusy",
+  runtime_update_wait: "runRetryState.reason.runtimeUpdateWait",
+  runner_revision_wait: "runRetryState.reason.runnerRevisionWait",
+  environment_provider_wait: "runRetryState.reason.environmentProviderWait",
+  interaction_continuation_infra_retry: "runRetryState.reason.interactionContinuationInfraRetry",
+  native_safe_replacement: "runRetryState.reason.nativeSafeReplacement",
 };
 
 function readNonEmptyString(value: unknown) {
@@ -56,7 +57,8 @@ function joinFragments(parts: Array<string | null>) {
 export function formatRetryReason(reason: string | null | undefined) {
   const normalized = readNonEmptyString(reason);
   if (!normalized) return null;
-  return RETRY_REASON_LABELS[normalized] ?? normalized.replace(/_/g, " ");
+  const key = RETRY_REASON_KEYS[normalized];
+  return key ? translateInstant(key) : normalized.replace(/_/g, " ");
 }
 
 export function describeRunRetryState(run: RetryAwareRun): RunRetryStateSummary | null {
@@ -64,7 +66,7 @@ export function describeRunRetryState(run: RetryAwareRun): RunRetryStateSummary 
     typeof run.scheduledRetryAttempt === "number" && Number.isFinite(run.scheduledRetryAttempt) && run.scheduledRetryAttempt > 0
       ? run.scheduledRetryAttempt
       : null;
-  const attemptLabel = attempt ? `Attempt ${attempt}` : null;
+  const attemptLabel = attempt ? translateInstant("runRetryState.attempt", { attempt }) : null;
   const isLegacyProviderLimitWait =
     run.scheduledRetryReason === "ai_connection_pool_wait" &&
     run.contextSnapshot?.wakeReason === "provider_limit_retry";
@@ -89,17 +91,17 @@ export function describeRunRetryState(run: RetryAwareRun): RunRetryStateSummary 
     return {
       kind: "scheduled",
       badgeLabel: effectiveRetryReason === "provider_limit_wait"
-        ? "Provider usage limit"
+        ? translateInstant("runRetryState.providerUsageLimit")
         : effectiveRetryReason === "ai_connection_pool_wait"
-          ? "Pool exhausted"
+          ? translateInstant("runRetryState.poolExhausted")
           : isMaxTurnContinuation
-            ? "Continuation scheduled"
-            : "Retry scheduled",
+            ? translateInstant("runRetryState.continuationScheduled")
+            : translateInstant("runRetryState.retryScheduled"),
       tone: uiStyle("border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300", brandChipBadge.blue),
       detail: joinFragments([attemptLabel, reasonLabel]),
       secondary: dueAt
-        ? `${isMaxTurnContinuation ? "Next continuation" : "Next retry"} ${dueAt}`
-        : `${isMaxTurnContinuation ? "Next continuation" : "Next retry"} pending schedule`,
+        ? translateInstant(isMaxTurnContinuation ? "runRetryState.nextContinuationAt" : "runRetryState.nextRetryAt", { date: dueAt })
+        : translateInstant(isMaxTurnContinuation ? "runRetryState.nextContinuationPending" : "runRetryState.nextRetryPending"),
       retryOfRunId,
     };
   }
@@ -107,19 +109,19 @@ export function describeRunRetryState(run: RetryAwareRun): RunRetryStateSummary 
   if (exhaustedReason) {
     return {
       kind: "exhausted",
-      badgeLabel: isMaxTurnContinuation ? "Continuation exhausted" : "Retry exhausted",
+      badgeLabel: translateInstant(isMaxTurnContinuation ? "runRetryState.continuationExhausted" : "runRetryState.retryExhausted"),
       tone: uiStyle("border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300", brandChipBadge.amber),
-      detail: joinFragments([attemptLabel, reasonLabel, "Automatic retries exhausted"]),
+      detail: joinFragments([attemptLabel, reasonLabel, translateInstant("runRetryState.automaticRetriesExhausted")]),
       secondary: exhaustedReason.includes("Manual intervention required")
         ? exhaustedReason
-        : `${exhaustedReason} Manual intervention required.`,
+        : translateInstant("runRetryState.manualInterventionRequired", { reason: exhaustedReason }),
       retryOfRunId,
     };
   }
 
   return {
     kind: "attempted",
-    badgeLabel: isMaxTurnContinuation ? "Continued run" : "Retried run",
+    badgeLabel: translateInstant(isMaxTurnContinuation ? "runRetryState.continuedRun" : "runRetryState.retriedRun"),
     tone: uiStyle("border-slate-500/20 bg-slate-500/10 text-slate-700 dark:text-slate-300", brandChipBadge.gray),
     detail: joinFragments([attemptLabel, reasonLabel]),
     secondary: null,

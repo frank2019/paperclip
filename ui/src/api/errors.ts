@@ -12,6 +12,7 @@
  * by hand-rolled fetches (health, uploads) classify the same way.
  */
 
+import { translateInstant } from "@/i18n";
 import {
   isRetryableUpstreamFailure,
   isTransientUpstreamHttpStatus,
@@ -136,7 +137,11 @@ const KIND_COPY: Record<ErrorKind, { title: string; body: string }> = {
 
 /** Copy for a specific code or kind, for callers that build their own messages. */
 export function errorCopy(key: string): { title: string; body: string } {
-  return CODE_COPY[key] ?? KIND_COPY[key as ErrorKind] ?? KIND_COPY.unknown;
+  const copy = CODE_COPY[key] ?? KIND_COPY[key as ErrorKind] ?? KIND_COPY.unknown;
+  return {
+    title: translateInstant(copy.title, { defaultValue: copy.title }),
+    body: translateInstant(copy.body, { defaultValue: copy.body }),
+  };
 }
 
 // --- Field extraction -------------------------------------------------------------
@@ -352,10 +357,18 @@ export function describeError(err: unknown, options: DescribeErrorOptions = {}):
   else if (kind === "transient" || kind === "aborted") body = fallback.body;
   else body = readableServerMessage(err) ?? fallback.body;
 
-  const title = options.action && kind !== "transient"
-    ? `Couldn't ${options.action}`
-    : (coded?.title ?? fallback.title);
-  return { title, body, retryable };
+  const localizedBody = translateInstant(body, { defaultValue: body });
+  if (options.action && kind !== "transient") {
+    const localizedAction = translateInstant(options.action, { defaultValue: options.action });
+    const title = translateInstant("errors.couldntAction", {
+      action: localizedAction,
+      defaultValue: `Couldn't ${options.action}`,
+    });
+    return { title, body: localizedBody, retryable };
+  }
+  const rawTitle = coded?.title ?? fallback.title;
+  const title = translateInstant(rawTitle, { defaultValue: rawTitle });
+  return { title, body: localizedBody, retryable };
 }
 
 /**

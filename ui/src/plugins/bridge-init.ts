@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 /**
  * Plugin bridge initialization.
  *
@@ -25,6 +26,7 @@ import { companyProjectsQuery } from "@/lib/company-projects-query";
 import { Component, createElement, useCallback, useEffect, useMemo, useState, type ComponentProps, type ComponentType, type ReactNode } from "react";
 import * as ReactJsxRuntimeModule from "react/jsx-runtime";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { User } from "lucide-react";
 import {
   FileTree,
@@ -490,6 +492,15 @@ function PluginSdkAssigneePicker({
   className,
   onConfirm,
 }: PluginAssigneePickerProps) {
+  const { t } = useTranslation();
+  const resolvedPlaceholder = placeholder ?? t("issueChat.assigneePlaceholder", { defaultValue: "Responsible" });
+  const resolvedNoneLabel = noneLabel ?? t("issueChat.noAssignee", { defaultValue: "No responsible" });
+  const resolvedSearchPlaceholder = searchPlaceholder ?? t("issueChat.searchAssignees", {
+    defaultValue: "Search responsible...",
+  });
+  const resolvedEmptyMessage = emptyMessage ?? t("issueChat.noAssigneesFound", {
+    defaultValue: "No responsible found.",
+  });
   const hostContext = useHostContext();
   const resolvedCompanyId = companyId ?? hostContext.companyId ?? null;
   const { data: session } = useQuery({
@@ -534,7 +545,7 @@ function PluginSdkAssigneePicker({
         searchText: `${agent.name} ${agent.role} ${agent.title ?? ""}`,
       })),
     ],
-    [companyMembers?.users, currentUserId, includeUsers, sortedAgents],
+    [companyMembers?.users, currentUserId, includeUsers, sortedAgents, getLocaleRevision()],
   );
   const selectedAssignee = parseAssigneeValue(value);
   const selectedAgent = selectedAssignee.assigneeAgentId

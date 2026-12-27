@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { agentRuntimeSettingsHarness, aiRuntimeConnectionBindingSchema, type Agent, type AiConnectionBinding, type AiConnectionList, type AiRuntimeConnectionBinding } from "@paperclipai/shared";
 import type { AdapterModel } from "@/api/agents";
 import { modelDisplayLabel } from "./model-display-name";
@@ -25,10 +26,10 @@ export function resolveBulkConnection(binding: AiConnectionBinding | undefined, 
 }
 
 export function bulkConnectionName(binding: AiRuntimeConnectionBinding | undefined, accounts?: AiConnectionList) {
-  if (!binding) return "Local credentials";
-  if (binding.mode === "router") return "Connection pool";
-  if (binding.mode === "responsible_user") return "Responsible user's default";
-  return accounts?.connections.find(c => c.id === binding.connectionId && c.grantId === binding.grantId)?.name ?? "Assigned connection";
+  if (!binding) return translateInstant("agents.filters.localCredentials", { defaultValue: "Local credentials" });
+  if (binding.mode === "router") return translateInstant("agents.filters.connectionPool", { defaultValue: "Connection pool" });
+  if (binding.mode === "responsible_user") return translateInstant("agents.filters.responsibleUserDefault", { defaultValue: "Responsible user's default" });
+  return accounts?.connections.find(c => c.id === binding.connectionId && c.grantId === binding.grantId)?.name ?? translateInstant("agents.filters.assignedConnection", { defaultValue: "Assigned connection" });
 }
 
 export function bulkModelCatalog(rows: { models: AdapterModel[]; restricted: boolean }[]) {

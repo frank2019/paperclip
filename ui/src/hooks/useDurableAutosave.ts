@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import { QueryClientContext } from "@tanstack/react-query";
 import { bindAccount } from "@/lib/account-scope";
@@ -319,7 +320,7 @@ export function useDurableAutosave<T>(options: DurableAutosaveOptions<T>): Durab
       remove();
       return { kind: "failed", error: cause };
     } finally { job.saving = false; finishWrite(); if (mounted.current) refresh(value => value + 1); else detachedWake.current?.(); }
-  }, [clearTimers, store, readOwner, client]);
+  }, [clearTimers, store, readOwner, client, getLocaleRevision()]);
   const run = useCallback(async (draft: T, overrides: DurableAutosaveJob<T> = {}) => {
     const current = optionsRef.current;
     const target = current.targetKey ?? current.sourceId;

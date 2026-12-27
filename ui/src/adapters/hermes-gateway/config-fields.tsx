@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { configFieldsForSection } from "../config-sections";
 import { useEffect, useState } from "react";
@@ -157,7 +158,7 @@ export function HermesGatewayConfigFields({
       </Field>
 
       <SecretField
-        label="API key"
+        label={translateInstant("API key", { defaultValue: "API key" })}
         value={isCreate ? String(readCreateValue(values, "apiKey", "") ?? "") : editApiKeyValue}
         onCommit={(v) => writeValue("apiKey", v || undefined)}
         placeholder="Hermes API_SERVER_KEY, not PAPERCLIP_API_KEY"
@@ -189,7 +190,7 @@ export function HermesGatewayConfigFields({
           <option value="issue">Issue scoped</option>
           <option value="agent">Agent scoped</option>
           <option value="run">Run scoped</option>
-          <option value="none">None</option>
+          <option value="none">{translateInstant("None", { defaultValue: "None" })}</option>
         </select>
       </Field>
 
@@ -242,7 +243,7 @@ export function HermesGatewayConfigFields({
         />
       </Field>
 
-      <Field label="Instructions" hint="Optional stable Hermes instructions sent separately from the wake input.">
+      <Field label={translateInstant("Instructions", { defaultValue: "Instructions" })} hint="Optional stable Hermes instructions sent separately from the wake input.">
         <DraftTextarea
           value={instructions}
           onCommit={(v) => writeValue("instructions", v || undefined)}

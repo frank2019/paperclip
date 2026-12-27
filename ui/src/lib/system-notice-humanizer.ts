@@ -1,4 +1,5 @@
 import type { IssueCommentPresentation } from "@paperclipai/shared";
+import { translateInstant } from "@/i18n";
 import type { SystemNoticeTone } from "../components/SystemNotice";
 
 /**
@@ -15,8 +16,46 @@ export interface HumanizedSystemNotice {
   detail?: string;
 }
 
-const FALLBACK_TITLE = "System update";
 const DETAIL_MAX_CHARS = 80;
+
+const SYSTEM_NOTICE_TITLE_PATTERNS: Array<{
+  pattern: RegExp;
+  key: string;
+  params: (match: RegExpExecArray) => Record<string, string>;
+}> = [
+  {
+    pattern: /^(.*) setup needs attention$/,
+    key: "systemNotice.title.agentSetupNeedsAttention",
+    params: (match) => ({ agentName: match[1] }),
+  },
+  {
+    pattern: /^Workspace ready · (.*)$/,
+    key: "systemNotice.title.workspaceReady",
+    params: (match) => ({ workspaceLabel: match[1] }),
+  },
+  {
+    pattern: /^Using (.*)$/,
+    key: "systemNotice.title.usingModel",
+    params: (match) => ({ model: match[1] }),
+  },
+  {
+    pattern: /^Choose GitHub access for (.*)$/,
+    key: "systemNotice.title.chooseGitHubAccessFor",
+    params: (match) => ({ projectName: match[1] }),
+  },
+];
+
+export function localizeSystemNoticeTitle(title: string): string {
+  const trimmed = title.trim();
+  if (!trimmed) return title;
+  for (const entry of SYSTEM_NOTICE_TITLE_PATTERNS) {
+    const match = entry.pattern.exec(trimmed);
+    if (match) {
+      return translateInstant(entry.key, { ...entry.params(match), defaultValue: title });
+    }
+  }
+  return translateInstant(trimmed, { defaultValue: title });
+}
 
 /** Failure code the recovery comments embed as "Latest retry failure: `code`". */
 function retryFailureCode(body: string): string | null {
@@ -50,7 +89,7 @@ export function humanizeSystemNotice(input: {
   const presentationTitle = input.presentation?.title?.trim();
   const presentationTone = input.presentation?.tone;
   if (presentationTitle) {
-    return { title: presentationTitle, tone: presentationTone ?? "neutral" };
+    return { title: localizeSystemNoticeTitle(presentationTitle), tone: presentationTone ?? "neutral" };
   }
 
   const body = input.body ?? "";
@@ -58,19 +97,19 @@ export function humanizeSystemNotice(input: {
 
   if (code === "claude_auth_required") {
     return {
-      title: "Task paused — Claude needs re-authentication",
+      title: translateInstant("Task paused — Claude needs re-authentication", { defaultValue: "Task paused — Claude needs re-authentication" }),
       tone: presentationTone ?? "warning",
     };
   }
   if (code === "configuration_incomplete" || body.includes("secret/env bindings are missing")) {
     return {
-      title: "Task paused — a secret/config binding is missing",
+      title: translateInstant("Task paused — a secret/config binding is missing", { defaultValue: "Task paused — a secret/config binding is missing" }),
       tone: presentationTone ?? "warning",
     };
   }
   if (code === "workspace_validation_failed" || body.includes("workspace failed validation")) {
     return {
-      title: "Task paused — workspace problem",
+      title: translateInstant("Task paused — workspace problem", { defaultValue: "Task paused — workspace problem" }),
       tone: presentationTone ?? "warning",
     };
   }
@@ -79,14 +118,14 @@ export function humanizeSystemNotice(input: {
     const owner = recoveryOwnerName(body);
     return {
       title: owner
-        ? `Task paused — waiting on ${owner}`
-        : "Task could not continue",
+        ? translateInstant("systemNotice.title.taskPausedWaitingOn", { owner, defaultValue: `Task paused — waiting on ${owner}` })
+        : translateInstant("Task could not continue", { defaultValue: "Task could not continue" }),
       tone: presentationTone ?? "warning",
     };
   }
 
   return {
-    title: FALLBACK_TITLE,
+    title: translateInstant("System update", { defaultValue: "System update" }),
     tone: presentationTone ?? "neutral",
     detail: firstSentence(body),
   };

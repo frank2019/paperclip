@@ -1,3 +1,4 @@
+import { translateInstant as t } from "@/i18n";
 import type { IssueBlockerAttention } from "@paperclipai/shared";
 
 /**
@@ -24,49 +25,97 @@ export interface TaskStatusPresentation {
 }
 
 export function taskStatusLabel(status: string): string {
-  return status.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return t(`status.${status.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase())}`, { defaultValue: status.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) });
 }
 
-function blockedAttentionLabel(blockerAttention: IssueBlockerAttention | null | undefined) {
-  if (!blockerAttention || blockerAttention.state === "none") return "Blocked";
+function blockedAttentionLabel(
+  blockerAttention: IssueBlockerAttention | null | undefined,
+) {
+  if (!blockerAttention || blockerAttention.state === "none") {
+    return t("status.blocked", { defaultValue: "Blocked" });
+  }
 
   if (blockerAttention.reason === "active_child") {
     const count = blockerAttention.coveredBlockerCount;
     if (count === 1 && blockerAttention.sampleBlockerIdentifier) {
-      return `Blocked · waiting on active sub-task ${blockerAttention.sampleBlockerIdentifier}`;
+      return t("statusIcon.blocked.waitingOnActiveSubIssueNamed", {
+        identifier: blockerAttention.sampleBlockerIdentifier,
+        defaultValue: "Blocked · waiting on active sub-task {{identifier}}",
+      });
     }
-    if (count === 1) return "Blocked · waiting on 1 active sub-task";
-    return `Blocked · waiting on ${count} active sub-tasks`;
+    if (count === 1) {
+      return t("statusIcon.blocked.waitingOnOneActiveSubIssue", {
+        defaultValue: "Blocked · waiting on 1 active sub-task",
+      });
+    }
+    return t("statusIcon.blocked.waitingOnActiveSubIssues", {
+      count,
+      defaultValue: "Blocked · waiting on {{count}} active sub-tasks",
+    });
   }
 
   if (blockerAttention.reason === "active_dependency") {
     const count = blockerAttention.coveredBlockerCount;
     if (count === 1 && blockerAttention.sampleBlockerIdentifier) {
-      return `Blocked · covered by active dependency ${blockerAttention.sampleBlockerIdentifier}`;
+      return t("statusIcon.blocked.coveredByActiveDependencyNamed", {
+        identifier: blockerAttention.sampleBlockerIdentifier,
+        defaultValue: "Blocked · covered by active dependency {{identifier}}",
+      });
     }
-    if (count === 1) return "Blocked · covered by 1 active dependency";
-    return `Blocked · covered by ${count} active dependencies`;
+    if (count === 1) {
+      return t("statusIcon.blocked.coveredByOneActiveDependency", {
+        defaultValue: "Blocked · covered by 1 active dependency",
+      });
+    }
+    return t("statusIcon.blocked.coveredByActiveDependencies", {
+      count,
+      defaultValue: "Blocked · covered by {{count}} active dependencies",
+    });
   }
 
   if (blockerAttention.reason === "stalled_review") {
     const count = blockerAttention.stalledBlockerCount;
     const leaf = blockerAttention.sampleStalledBlockerIdentifier ?? blockerAttention.sampleBlockerIdentifier;
-    if (count === 1 && leaf) return `Blocked · review stalled on ${leaf}`;
-    if (count === 1) return "Blocked · review stalled with no clear next step";
-    return `Blocked · ${count} reviews stalled with no clear next step`;
+    if (count === 1 && leaf) {
+      return t("statusIcon.blocked.reviewStalledOn", {
+        identifier: leaf,
+        defaultValue: "Blocked · review stalled on {{identifier}}",
+      });
+    }
+    if (count === 1) {
+      return t("statusIcon.blocked.oneReviewStalled", {
+        defaultValue: "Blocked · review stalled with no clear next step",
+      });
+    }
+    return t("statusIcon.blocked.reviewsStalled", {
+      count,
+      defaultValue: "Blocked · {{count}} reviews stalled with no clear next step",
+    });
   }
 
   if (blockerAttention.reason === "attention_required") {
     const count = blockerAttention.attentionBlockerCount || blockerAttention.unresolvedBlockerCount;
-    const attentionCopy = `${count} ${count === 1 ? "blocker needs" : "blockers need"} attention`;
+    const attentionCopy = count === 1
+      ? t("statusIcon.blocked.oneBlockerNeedsAttention", { defaultValue: "1 blocker needs attention" })
+      : t("statusIcon.blocked.blockersNeedAttention", {
+        count,
+        defaultValue: "{{count}} blockers need attention",
+      });
     const coveredCount = blockerAttention.coveredBlockerCount;
     if (coveredCount > 0) {
-      return `Blocked · ${attentionCopy}; ${coveredCount} covered by active work`;
+      return t("statusIcon.blocked.attentionAndCovered", {
+        attention: attentionCopy,
+        coveredCount,
+        defaultValue: "Blocked · {{attention}}; {{coveredCount}} covered by active work",
+      });
     }
-    return `Blocked · ${attentionCopy}`;
+    return t("statusIcon.blocked.attention", {
+      attention: attentionCopy,
+      defaultValue: "Blocked · {{attention}}",
+    });
   }
 
-  return "Blocked";
+  return t("status.blocked", { defaultValue: "Blocked" });
 }
 
 /**

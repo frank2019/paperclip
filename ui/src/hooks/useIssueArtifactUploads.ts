@@ -5,8 +5,11 @@ import { issuesApi } from "@/api/issues";
 import { queryKeys } from "@/lib/queryKeys";
 import { uploadedDocumentKey } from "@/lib/issue-artifact-upload";
 import type { ArtifactUploadEntry } from "@/components/artifacts/ArtifactUploadControls";
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 
 export function useIssueArtifactUploads(issue: Pick<Issue, "id" | "companyId">) {
+  useTranslation();
   const client = useQueryClient();
   const [entries, setEntries] = useState<ArtifactUploadEntry[]>([]);
   const [announcement, setAnnouncement] = useState("");
@@ -42,15 +45,15 @@ export function useIssueArtifactUploads(issue: Pick<Issue, "id" | "companyId">) 
           void client.invalidateQueries({ queryKey: queryKeys.issues.detail(issue.id) });
           files.current.delete(id);
           setEntries(current => current.filter(entry => entry.id !== id));
-          setAnnouncement(`${file.name} added to this task.`);
+          setAnnouncement(translateInstant("artifactUpload.added", { filename: file.name }));
         } catch (error) {
           setEntries(current => current.map(entry => entry.id === id ? {
-            ...entry, status: "error", error: error instanceof Error ? error.message : "Upload failed. Try again.",
+            ...entry, status: "error", error: error instanceof Error ? error.message : translateInstant("artifactUpload.failedRetry"),
           } : entry));
         }
       }
     });
-  }, [client, issue.companyId, issue.id]);
+  }, [client, issue.companyId, issue.id, getLocaleRevision()]);
 
   const upload = useCallback((picked: File[]) => enqueue(picked.map(file => ({ id: crypto.randomUUID(), file }))), [enqueue]);
   const retry = useCallback((id: string) => {

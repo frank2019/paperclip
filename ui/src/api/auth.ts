@@ -8,6 +8,7 @@ import {
 } from "@paperclipai/shared";
 import { consumeEarlySessionBootstrap } from "@/lib/early-shell-bootstrap";
 import { redactUrlSecrets } from "@/lib/redact-url-secrets";
+import { getCurrentLocale } from "../i18n";
 import { tenantSessionRecovery } from "@/lib/tenant-session-recovery";
 import { apiFetch } from "./client";
 import { apiErrorMessage, isRawErrorCode } from "./errors";
@@ -130,7 +131,7 @@ async function authPost(path: string, body: Record<string, unknown>): Promise<un
     res = await fetch(`/api/auth${path}`, {
       method: "POST",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "Accept-Language": getCurrentLocale() },
       body: JSON.stringify(body),
     });
   } catch (networkError) {
@@ -151,7 +152,7 @@ async function authPatch<T>(path: string, body: Record<string, unknown>, parse: 
   const res = await fetch(`/api/auth${path}`, {
     method: "PATCH",
     credentials: "include",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "application/json", "Accept-Language": getCurrentLocale() },
     body: JSON.stringify(body),
   });
   const payload = await res.json().catch(() => null);
@@ -175,7 +176,7 @@ export const authApi = {
     }
     const res = await apiFetch("/api/auth/get-session", {
       credentials: "include",
-      headers: { Accept: "application/json" },
+      headers: { Accept: "application/json", "Accept-Language": getCurrentLocale() },
       cache: "no-store",
     });
     const payload = await readApiJson(res);

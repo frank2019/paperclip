@@ -1,6 +1,8 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { schemaFieldSection } from "./config-sections";
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 
 import type { AdapterConfigSchema, ConfigFieldSchema, CreateConfigValues } from "@paperclipai/adapter-utils";
 
@@ -32,7 +34,7 @@ function SelectField({
       <PopoverTrigger asChild>
         <button className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-sm hover:bg-accent/50 transition-colors w-full justify-between">
           <span className={!value ? "text-muted-foreground" : ""}>
-            {selectedOpt?.label ?? value ?? "Select..."}
+            {selectedOpt?.label ?? value ?? translateInstant("schemaConfig.selectPlaceholder", { defaultValue: "Select..." })}
           </span>
           <ChevronDown className="h-3 w-3 text-muted-foreground" />
         </button>
@@ -140,7 +142,7 @@ function ComboboxField({
           type="text"
           className="flex-1 rounded-l-md border border-r-0 border-border px-2.5 py-1.5 bg-transparent outline-none text-sm font-mono placeholder:text-muted-foreground/40 focus:z-10"
           value={displayValue}
-          placeholder={placeholder ?? "Type or select..."}
+          placeholder={placeholder ?? translateInstant("schemaConfig.comboboxPlaceholder", { defaultValue: "Type or select..." })}
           onChange={(e) => {
             setFilter(e.target.value);
             if (!open) setOpen(true);
@@ -333,6 +335,33 @@ export function SchemaConfigFields({
   mark,
 }: AdapterConfigFieldsProps) {
   const schema = useConfigSchema(adapterType);
+  const { t } = useTranslation();
+  const tr = useCallback(
+    (value: string | undefined) => value ? t(value, { defaultValue: value }) : undefined,
+    [t, getLocaleRevision()],
+  );
+  const translateOptions = useCallback(
+    (options: Array<{ value: string; label: string }> | undefined) =>
+      (options ?? []).map((option) => ({
+        ...option,
+        label: tr(option.label) ?? option.label,
+      })),
+    [tr],
+  );
+  const selectPlaceholder = t("schemaConfig.selectPlaceholder", {
+    defaultValue: "Select...",
+  });
+  const comboboxPlaceholder = t("schemaConfig.comboboxPlaceholder", {
+    defaultValue: "Type or select...",
+  });
+  const customValueHint = useCallback(
+    (value: string) =>
+      t("schemaConfig.useCustomValue", {
+        value,
+        defaultValue: 'Use "{{value}}" as custom value (press Enter)',
+      }),
+    [t, getLocaleRevision()],
+  );
 
   const defaultsApplied = useRef({ adapterType, applied: false });
   useEffect(() => {

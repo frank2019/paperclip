@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { CompanyUserProfile } from "./company-members";
 
 /** Task messages load uploaded Paperclip avatars automatically, never remote URLs. */
@@ -24,7 +25,11 @@ export function resolveIssueChatHumanAuthor(args: {
       trimmedActorProfile ||
       profile?.label?.trim() ||
       authorName?.trim() ||
-      (authorUserId === "local-board" ? "Local user" : isCurrentUser ? "You" : "User"),
+      (authorUserId === "local-board"
+        ? translateInstant("Local user", { defaultValue: "Local user" })
+        : isCurrentUser
+          ? translateInstant("You", { defaultValue: "You" })
+          : translateInstant("User", { defaultValue: "User" })),
     avatarUrl: trimmedActorProfile ? null : (profile?.image ?? null),
   };
 }

@@ -25,6 +25,7 @@ import {
   type IssueThreadInteractionResolverPolicy,
   type IssueThreadInteractionResolverPolicyProvenance,
 } from "@paperclipai/shared";
+import { translateInstant } from "@/i18n";
 import type { IssueThreadInteraction } from "./issue-thread-interactions";
 
 /**
@@ -38,6 +39,12 @@ const RESOLVER_POLICY_LABELS: Record<IssueThreadInteractionCanonicalResolverPoli
   anyone: "Anyone",
   not_creator: "Anyone except creator",
   human_only: "Human only",
+};
+
+const RESOLVER_POLICY_LABEL_KEYS: Record<IssueThreadInteractionCanonicalResolverPolicy, string> = {
+  anyone: "interactionResolver.anyone",
+  not_creator: "interactionResolver.anyoneExceptCreator",
+  human_only: "interactionResolver.human_only",
 };
 
 /**
@@ -54,14 +61,32 @@ const RESOLVER_POLICY_EFFECTS: Record<IssueThreadInteractionCanonicalResolverPol
   human_only: "Only users in the organization can respond.",
 };
 
+const RESOLVER_POLICY_EFFECT_KEYS: Record<IssueThreadInteractionCanonicalResolverPolicy, string> = {
+  anyone: "interactionResolver.effect.anyone",
+  not_creator: "interactionResolver.effect.not_creator",
+  human_only: "interactionResolver.effect.human_only",
+};
+
+function localizedPolicyLabel(policy: IssueThreadInteractionCanonicalResolverPolicy): string {
+  return translateInstant(RESOLVER_POLICY_LABEL_KEYS[policy], {
+    defaultValue: RESOLVER_POLICY_LABELS[policy],
+  });
+}
+
+function localizedPolicyEffect(policy: IssueThreadInteractionCanonicalResolverPolicy): string {
+  return translateInstant(RESOLVER_POLICY_EFFECT_KEYS[policy], {
+    defaultValue: RESOLVER_POLICY_EFFECTS[policy],
+  });
+}
+
 /** Accepts canonical values and the deprecated `board_*` compatibility aliases. */
 export function resolverPolicyLabel(policy: IssueThreadInteractionResolverPolicy): string {
-  return RESOLVER_POLICY_LABELS[normalizeIssueThreadInteractionResolverPolicy(policy)];
+  return localizedPolicyLabel(normalizeIssueThreadInteractionResolverPolicy(policy));
 }
 
 /** Accepts canonical values and the deprecated `board_*` compatibility aliases. */
 export function resolverPolicyEffect(policy: IssueThreadInteractionResolverPolicy): string {
-  return RESOLVER_POLICY_EFFECTS[normalizeIssueThreadInteractionResolverPolicy(policy)];
+  return localizedPolicyEffect(normalizeIssueThreadInteractionResolverPolicy(policy));
 }
 
 /**
@@ -76,8 +101,12 @@ export const RESOLVER_POLICY_CHOICES: readonly {
   isDefault: boolean;
 }[] = ISSUE_THREAD_INTERACTION_CANONICAL_RESOLVER_POLICIES.map((value) => ({
   value,
-  label: RESOLVER_POLICY_LABELS[value],
-  effect: RESOLVER_POLICY_EFFECTS[value],
+  get label() {
+    return localizedPolicyLabel(value);
+  },
+  get effect() {
+    return localizedPolicyEffect(value);
+  },
   isDefault: value === DEFAULT_RESOLVER_POLICY,
 }));
 
@@ -181,34 +210,73 @@ export function describeResolverAudience({
   // reader, which is right for a badge and wrong mid-sentence ("Only You can
   // respond."). Every use below is inside a sentence.
   const midSentence = (label: string) => (label === "You" ? "you" : label);
-  const addressee = midSentence(
-    addresseeLabel?.trim() || (isUserAddressee ? "the addressed user" : "the addressed agent"),
+  const addresseeFallback = isUserAddressee
+    ? translateInstant("interactionResolver.addressedUser", { defaultValue: "the addressed user" })
+    : translateInstant("interactionResolver.addressedAgent", { defaultValue: "the addressed agent" });
+  const addressee = midSentence(addresseeLabel?.trim() || addresseeFallback);
+  const creator = midSentence(
+    creatorLabel?.trim() ||
+      translateInstant("interactionResolver.creatorFallback", { defaultValue: "the agent that created it" }),
   );
-  const creator = midSentence(creatorLabel?.trim() || "the agent that created it");
 
   const summary = isUserAddressee
-    ? `Only ${addressee} can respond.`
+    ? translateInstant("interactionResolver.summary.onlyAddressee", {
+        addressee,
+        defaultValue: `Only ${addressee} can respond.`,
+      })
     : policy === "human_only"
-    ? `${hasAddressee ? `Assigned to ${addressee}. ` : ""}Only users in the organization can respond.`
+    ? hasAddressee
+      ? translateInstant("interactionResolver.summary.assignedHumanOnly", {
+          addressee,
+          defaultValue: `Assigned to ${addressee}. Only users in the organization can respond.`,
+        })
+      : translateInstant("interactionResolver.summary.humanOnly", {
+          defaultValue: "Only users in the organization can respond.",
+        })
     : hasAddressee
-      ? `Only ${addressee} or a user in the organization can respond.`
+      ? translateInstant("interactionResolver.summary.addresseeOrUser", {
+          addressee,
+          defaultValue: `Only ${addressee} or a user in the organization can respond.`,
+        })
       : policy === "not_creator"
-        ? `Anyone in the organization except ${creator} can respond.`
-        : "Any user or agent in the organization can respond, including the agent that asked.";
+        ? translateInstant("interactionResolver.summary.notCreator", {
+            creator,
+            defaultValue: `Anyone in the organization except ${creator} can respond.`,
+          })
+        : translateInstant("interactionResolver.summary.anyone", {
+            defaultValue:
+              "Any user or agent in the organization can respond, including the agent that asked.",
+          });
 
   // Same fact, fewer words: a collapsed row has to answer "is this mine to
   // decide?" in one glance, next to the buttons that act on the answer.
   const shortSummary = isUserAddressee
-    ? `Only ${addressee} can respond`
+    ? translateInstant("interactionResolver.short.onlyAddressee", {
+        addressee,
+        defaultValue: `Only ${addressee} can respond`,
+      })
     : policy === "human_only"
     ? hasAddressee
-      ? `Assigned to ${addressee} · users only`
-      : "Only users can respond"
+      ? translateInstant("interactionResolver.short.assignedHumanOnly", {
+          addressee,
+          defaultValue: `Assigned to ${addressee} · users only`,
+        })
+      : translateInstant("interactionResolver.short.humanOnly", {
+          defaultValue: "Only users can respond",
+        })
     : hasAddressee
-      ? `Only ${addressee} or a user can respond`
+      ? translateInstant("interactionResolver.short.addresseeOrUser", {
+          addressee,
+          defaultValue: `Only ${addressee} or a user can respond`,
+        })
       : policy === "not_creator"
-        ? `Anyone except ${creator} can respond`
-        : "Anyone can respond";
+        ? translateInstant("interactionResolver.short.notCreator", {
+            creator,
+            defaultValue: `Anyone except ${creator} can respond`,
+          })
+        : translateInstant("interactionResolver.short.anyone", {
+            defaultValue: "Anyone can respond",
+          });
 
   const source = facts.effectiveResolverPolicySource;
   const provenance = facts.resolverPolicyProvenance;
@@ -218,11 +286,21 @@ export function describeResolverAudience({
   // open resolution existed. An explicitly requested restriction is already
   // fully described by `summary`.
   const narrowedNote = source === "governed_action"
-    ? "This card runs a governed action, so it stays human-only whatever audience was requested."
+    ? translateInstant("interactionResolver.note.governedAction", {
+        defaultValue:
+          "This card runs a governed action, so it stays human-only whatever audience was requested.",
+      })
     : source === "company_cap"
-      ? `Organization interaction governance narrowed this from ${RESOLVER_POLICY_LABELS[requestedPolicy]} to ${RESOLVER_POLICY_LABELS[policy]}.`
+      ? translateInstant("interactionResolver.note.companyCap", {
+          requested: localizedPolicyLabel(requestedPolicy),
+          effective: localizedPolicyLabel(policy),
+          defaultValue: `Organization interaction governance narrowed this from ${localizedPolicyLabel(requestedPolicy)} to ${localizedPolicyLabel(policy)}.`,
+        })
       : provenance === "legacy_inherited_restriction"
-        ? "Created before Anyone became the default, so it stays restricted. A new card would be open."
+        ? translateInstant("interactionResolver.note.legacy", {
+            defaultValue:
+              "Created before Anyone became the default, so it stays restricted. A new card would be open.",
+          })
         : null;
 
   const narrowedBy: InteractionAudienceNarrowing | null = source === "governed_action"
@@ -244,8 +322,8 @@ export function describeResolverAudience({
     // while the sentence next to it names one actor. `human_only` wins for an
     // agent addressee, while a user addressee is the narrower human audience.
     label: (policy !== "human_only" || isUserAddressee) && hasAddressee
-      ? "Addressed"
-      : RESOLVER_POLICY_LABELS[policy],
+      ? translateInstant("interactionResolver.addressed", { defaultValue: "Addressed" })
+      : localizedPolicyLabel(policy),
     summary,
     shortSummary,
     isOpen: policy === "anyone" && !hasAddressee,

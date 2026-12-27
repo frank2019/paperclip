@@ -1,4 +1,5 @@
 import type { Environment } from "@paperclipai/shared";
+import { translateInstant } from "@/i18n";
 
 /**
  * True iff the environment row was provisioned by the platform (the
@@ -20,11 +21,36 @@ export function isPlatformManagedEnvironment(
  * infrastructure vocabulary we don't surface next to it. User-created rows
  * keep the driver suffix so mixed lists (ssh vs sandbox) stay tellable apart.
  */
+export function environmentDisplayName(
+  environment: Pick<Environment, "name" | "driver">,
+): string {
+  if (environment.driver === "local" && environment.name === "Local") {
+    return translateInstant("environment.localName", { defaultValue: "Local" });
+  }
+  return environment.name;
+}
+
+export function environmentDisplayDescription(
+  environment: Pick<Environment, "name" | "driver" | "description">,
+): string | null {
+  if (
+    environment.driver === "local" &&
+    environment.name === "Local" &&
+    environment.description === "Default execution environment for Paperclip runs on this machine."
+  ) {
+    return translateInstant("environment.localDescription", {
+      defaultValue: "Default execution environment for Paperclip runs on this machine.",
+    });
+  }
+  return environment.description ?? null;
+}
+
 export function environmentDisplayLabel(
   environment: Pick<Environment, "name" | "driver" | "metadata">,
 ): string {
-  if (isPlatformManagedEnvironment(environment)) return environment.name;
-  return `${environment.name} · ${environment.driver}`;
+  const name = environmentDisplayName(environment);
+  if (isPlatformManagedEnvironment(environment)) return name;
+  return `${name} · ${environment.driver}`;
 }
 
 /**

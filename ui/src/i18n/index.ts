@@ -1,26 +1,3 @@
-import i18n, { type InitOptions, type TOptions } from "i18next";
-import { initReactI18next, useTranslation as useReactI18nextTranslation } from "react-i18next";
-
-import { DEFAULT_LOCALE, i18nextResources, supportedLocales } from "./locales";
-
-const i18nextOptions: InitOptions = {
-  resources: i18nextResources,
-  lng: DEFAULT_LOCALE,
-  fallbackLng: DEFAULT_LOCALE,
-  supportedLngs: supportedLocales,
-  defaultNS: "translation",
-  interpolation: { escapeValue: false },
-  returnObjects: false,
-  initAsync: false,
-};
-
-void i18n.use(initReactI18next).init(i18nextOptions).catch((error: unknown) => {
-  console.error("Failed to initialize i18next", error);
-});
-
-export function t(key: string, options: TOptions = {}) {
-  return i18n.t(key, options);
-}
-
-export const useTranslation = useReactI18nextTranslation;
-export { i18n };
+// `src/i18n.ts` is the canonical i18next bootstrap. This barrel keeps
+// existing `@/i18n` imports working while exposing the compatibility surface.
+export { default, getCurrentLocale, getLocaleRevision, i18n, t, translateInstant, useTranslation, useUiLocale } from "../i18n";

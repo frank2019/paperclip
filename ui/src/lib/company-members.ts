@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { CompanyMember, CompanyUserDirectoryEntry } from "@/api/access";
 import type { InlineEntityOption } from "@/components/InlineEntitySelector";
 import type { MentionOption } from "@/components/MarkdownEditor";
@@ -12,17 +13,33 @@ export interface CompanyUserProfile {
 type CompanyUserRecord = Pick<CompanyMember, "principalId" | "status" | "user">
   | CompanyUserDirectoryEntry;
 
+export function localizeLocalBoardName(
+  name: string | null | undefined,
+  principalId: string | null | undefined,
+): string | null | undefined {
+  if (principalId === "local-board" && name?.trim() === "Local user") {
+    return translateInstant("Local user", { defaultValue: "Local user" });
+  }
+  return name;
+}
+
 function fallbackUserLabel(userId: string): string {
-  if (userId === "local-board") return "Local user";
+  if (userId === "local-board") return translateInstant("Local user", { defaultValue: "Local user" });
   return userId.slice(0, 5);
 }
 
-function baseMemberLabel(member: Pick<CompanyUserRecord, "principalId" | "user">): string {
+function baseMemberLabel(
+  member: Pick<CompanyUserRecord, "principalId" | "user">,
+  principalId: string = member.principalId,
+): string {
   const name = member.user?.name?.trim();
-  if (name) return name;
+  if (principalId === "local-board" && (!name || name === "Board")) {
+    return translateInstant("Board");
+  }
+  if (name) return localizeLocalBoardName(name, principalId) ?? name;
   const email = member.user?.email?.trim();
   if (email) return email;
-  return fallbackUserLabel(member.principalId);
+  return fallbackUserLabel(principalId);
 }
 
 function activeUniqueMembers(members: CompanyUserRecord[] | null | undefined) {
@@ -49,8 +66,9 @@ export function buildCompanyUserProfileMap(
 ): Map<string, CompanyUserProfile> {
   const profiles = new Map<string, CompanyUserProfile>();
   for (const member of members ?? []) {
-    profiles.set(member.principalId, {
-      label: baseMemberLabel(member),
+    const principalId = member.principalId;
+    profiles.set(principalId, {
+      label: baseMemberLabel(member, principalId),
       image: member.user?.image ?? null,
     });
   }

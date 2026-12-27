@@ -1,6 +1,7 @@
 import { markApiFetchNetworkFailure } from "@/lib/api-fetch-network-failure";
 import { intentionalAbortReason } from "@/lib/intentional-abort";
 import { getPageVisibility, getVisibilityHeaderValue } from "@/lib/page-visibility";
+import { getCurrentLocale, translateInstant } from "../i18n";
 import { tenantSessionRecovery } from "@/lib/tenant-session-recovery";
 import { ApiError, apiErrorFromResponse } from "./api-error";
 import { errorCopy, isTransientError } from "./errors";
@@ -144,6 +145,9 @@ export async function requestResponse(path: string, init?: RequestInit): Promise
     headers.set("Content-Type", "application/json");
   }
   applyObservabilityHeaders(headers);
+  if (!headers.has("Accept-Language")) {
+    headers.set("Accept-Language", getCurrentLocale());
+  }
 
   const res = await apiFetch(`${BASE}${path}`, {
     credentials: "include",

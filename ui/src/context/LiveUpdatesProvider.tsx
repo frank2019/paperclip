@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { LiveTranscriptInterests, DISCONNECTED_TRANSCRIPT_STREAM } from "../lib/live-transcript-interests";
 import { withLocalOperatorSocketToken } from "../lib/local-operator";
 import { RUN_STARTUP_STAGES, resolveAgentAppearance, TASK_IDENTITY_CHANGED_FIELD, issueActivityChangesTaskIdentity, type RunStartupStage } from "@paperclipai/shared";
@@ -1949,7 +1950,7 @@ function buildActivityToast(
   if (isSelfActivity) return null;
 
   const title = truncate((issue.title?.trim() || issue.ref).replace(/\s+/g, " "), 120);
-  const actionLink = { label: "View task", href: issue.href };
+  const actionLink = { label: translateInstant("View task", { defaultValue: "View task" }), href: issue.href };
   if (action === "issue.created") {
     return {
       actor: toastActor,
@@ -2013,9 +2014,9 @@ function buildJoinRequestToast(
 
   return {
     title: `${label} wants to join`,
-    body: "A new join request is waiting for approval.",
+    body: translateInstant("liveUpdates.joinRequest.body", { defaultValue: "A new join request is waiting for approval." }),
     tone: "info",
-    action: { label: "View inbox", href: "/inbox/mine" },
+    action: { label: translateInstant("liveUpdates.action.viewInbox", { defaultValue: "View inbox" }), href: "/inbox/mine" },
     dedupeKey: `join-request:${entityId}`,
   };
 }
@@ -2044,7 +2045,7 @@ function buildAgentStatusToast(
     title,
     body,
     tone,
-    action: { label: "View agent", href: `/agents/${agentId}` },
+    action: { label: translateInstant("builtInAgentPaused.viewAgent", { defaultValue: "View agent" }), href: `/agents/${agentId}` },
     dedupeKey: `agent-status:${agentId}:${status}`,
   };
 }
@@ -2124,7 +2125,7 @@ function buildRunStatusToast(
     body,
     tone,
     ttlMs: status === "succeeded" ? 5000 : 7000,
-    action: { label: "View run", href: `/agents/${agentId}/runs/${runId}` },
+    action: { label: translateInstant("View run", { defaultValue: "View run" }), href: `/agents/${agentId}/runs/${runId}` },
     dedupeKey: `run-status:${runId}:${status}`,
   };
 }

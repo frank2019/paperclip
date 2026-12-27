@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { Check, Copy, Loader2, Plus, X } from "lucide-react";
 import type { AppDefinition, ConnectToolAppResult, GenericMcpProbeResult } from "@paperclipai/shared";
@@ -241,7 +242,7 @@ export function GenericMcpConnectStep({
         id="generic-mcp-key"
         type="password"
         autoComplete="off"
-        aria-label={label ? undefined : "Key or token"}
+        aria-label={label ? undefined : translateInstant("connectionUi.setup.generic.auth.bearer.label", { defaultValue: "Key or token" })}
         value={keyValue}
         onChange={(event) => onKeyChange(event.target.value)}
         placeholder="Paste the key or token"
@@ -263,8 +264,8 @@ export function GenericMcpConnectStep({
               <Input
                 value={row.name}
                 onChange={(event) => updateHeader(row.id, { name: event.target.value })}
-                placeholder="Header name"
-                aria-label="Header name"
+                placeholder={translateInstant("agentObservability.headerNameAria", { defaultValue: "Header name" })}
+                aria-label={translateInstant("agentObservability.headerNameAria", { defaultValue: "Header name" })}
                 autoComplete="off"
                 spellCheck={false}
                 className="h-10 font-mono"
@@ -274,8 +275,8 @@ export function GenericMcpConnectStep({
                 autoComplete="off"
                 value={row.value}
                 onChange={(event) => updateHeader(row.id, { value: event.target.value })}
-                placeholder="Value"
-                aria-label={row.name.trim() ? `Value for ${row.name.trim()}` : "Header value"}
+                placeholder={translateInstant("agentConfig.value", { defaultValue: "Value" })}
+                aria-label={row.name.trim() ? `Value for ${row.name.trim()}` : translateInstant("agentObservability.headerValuePlaceholder", { defaultValue: "Header value" })}
                 className="h-10 font-mono"
               />
               <Button
@@ -300,7 +301,7 @@ export function GenericMcpConnectStep({
               onClick={() => onHeadersChange([...headers, newCustomHeaderRow()])}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
-              Add header
+              {translateInstant("agentObservability.addHeader", { defaultValue: "Add header" })}
             </Button>
             <p className="text-xs text-muted-foreground">Values are stored as secrets and can’t be read back.</p>
           </div>
@@ -329,7 +330,7 @@ export function GenericMcpConnectStep({
           </p>
           {callbackUrl ? (
             <div>
-              <label className="text-sm font-medium text-foreground">Paperclip callback URL</label>
+              <label className="text-sm font-medium text-foreground">{translateInstant("connectionUi.setup.oauth.callbackUrl", { defaultValue: "Paperclip callback URL" })}</label>
               <div className="mt-2 flex min-w-0 flex-col gap-2 sm:flex-row">
                 <div
                   title={callbackUrl}
@@ -341,11 +342,11 @@ export function GenericMcpConnectStep({
                   type="button"
                   variant="outline"
                   className="shrink-0"
-                  aria-label="Copy callback URL"
+                  aria-label={translateInstant("connectionUi.setup.oauth.copyCallbackUrl", { defaultValue: "Copy callback URL" })}
                   onClick={() => void copyCallbackUrl(callbackUrl)}
                 >
                   {callbackCopied ? <Check className="mr-2 h-4 w-4" aria-hidden="true" /> : <Copy className="mr-2 h-4 w-4" aria-hidden="true" />}
-                  {callbackCopied ? "Copied" : callbackCopyFailed ? "Copy failed" : "Copy"}
+                  {callbackCopied ? translateInstant("Copied", { defaultValue: "Copied" }) : callbackCopyFailed ? translateInstant("Copy failed", { defaultValue: "Copy failed" }) : translateInstant("Copy", { defaultValue: "Copy" })}
                 </Button>
               </div>
               <p className="mt-2 text-xs text-muted-foreground">
@@ -356,7 +357,7 @@ export function GenericMcpConnectStep({
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="text-sm font-medium text-foreground" htmlFor="generic-mcp-client-id">
-                Client ID
+                {translateInstant("Client ID", { defaultValue: "Client ID" })}
               </label>
               <Input
                 id="generic-mcp-client-id"
@@ -364,13 +365,13 @@ export function GenericMcpConnectStep({
                 onChange={(event) => onOAuthClientIdChange(event.target.value)}
                 autoComplete="off"
                 spellCheck={false}
-                placeholder="Optional"
+                placeholder={translateInstant("Optional", { defaultValue: "Optional" })}
                 className="mt-2 h-10 font-mono"
               />
             </div>
             <div>
               <label className="text-sm font-medium text-foreground" htmlFor="generic-mcp-client-secret">
-                Client secret
+                {translateInstant("connectionUi.setup.oauth.clientSecret", { defaultValue: "Client secret" })}
               </label>
               <Input
                 id="generic-mcp-client-secret"
@@ -378,7 +379,7 @@ export function GenericMcpConnectStep({
                 autoComplete="off"
                 value={oauthClientSecret}
                 onChange={(event) => onOAuthClientSecretChange(event.target.value)}
-                placeholder="Optional"
+                placeholder={translateInstant("Optional", { defaultValue: "Optional" })}
                 className="mt-2 h-10 font-mono"
               />
             </div>
@@ -397,7 +398,7 @@ export function GenericMcpConnectStep({
         {onNameChange ? (
           <div>
             <label className="text-sm font-medium text-foreground" htmlFor="generic-mcp-name">
-              Display name
+              {translateInstant("Display name", { defaultValue: "Display name" })}
             </label>
             <Input
               id="generic-mcp-name"
@@ -458,7 +459,7 @@ export function GenericMcpConnectStep({
               disabled={submitting || choiceNeedsInput || machine}
               data-testid="generic-mcp-sign-in-toggle"
             >
-              {expanded ? "Done" : "Change"}
+              {expanded ? translateInstant("Done", { defaultValue: "Done" }) : translateInstant("apps.detail.common.change", { defaultValue: "Change" })}
             </Button>
           </CollapsibleTrigger>
         </div>
@@ -527,11 +528,11 @@ export function GenericMcpConnectStep({
 
           <div className="mt-8 flex items-center justify-between">
             <Button variant="ghost" onClick={onBack} disabled={submitting}>
-              Back
+              {translateInstant("Back", { defaultValue: "Back" })}
             </Button>
             <Button onClick={onConnect} disabled={submitting || !canSubmit || Boolean(headerError)}>
               {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {submitting ? "Checking…" : "Check link"}
+              {submitting ? translateInstant("Checking…", { defaultValue: "Checking…" }) : translateInstant("apps.connect.checkLink", { defaultValue: "Check link" })}
             </Button>
           </div>
         </>

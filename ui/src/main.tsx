@@ -2,11 +2,13 @@ import "./csp-bootstrap";
 import { VoiceCallProvider } from "./components/voice/VoiceCallProvider";
 import { useAccountIdentity } from "./api/companies-query";
 import * as React from "react";
-import { StrictMode, useEffect } from "react";
+import { StrictMode, Suspense, useEffect } from "react";
 import * as ReactDOM from "react-dom";
+import { I18nextProvider } from "react-i18next";
 import { BrowserRouter } from "@/lib/router";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { App } from "./App";
+import i18n from "./i18n";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { CompanyProvider, useCompany } from "./context/CompanyContext";
 import { LinkPreviewProvider } from "./context/LinkPreviewContext";
@@ -146,12 +148,25 @@ function CompanyLinkPreviews({ children }: { children: React.ReactNode }) {
   return <LinkPreviewProvider companyId={settled ? selectedCompanyId : null} userId={userId}>{children}</LinkPreviewProvider>;
 }
 
+function AppBootstrapFallback() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground" aria-busy="true">
+      {i18n.t("common.loading", { defaultValue: "" })}
+    </div>
+  );
+}
+
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Paperclip root element is missing");
 
-getOrCreatePaperclipReactRoot(window, rootElement).render(
-  <StrictMode>
-    <AppErrorBoundary>
+const root = getOrCreatePaperclipReactRoot(window, rootElement);
+
+function renderApp() {
+  root.render(
+    <StrictMode>
+    <I18nextProvider i18n={i18n}>
+      <Suspense fallback={<AppBootstrapFallback />}>
+        <AppErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
           <BrowserRouter>
@@ -184,6 +199,14 @@ getOrCreatePaperclipReactRoot(window, rootElement).render(
           </BrowserRouter>
         </ThemeProvider>
       </QueryClientProvider>
-    </AppErrorBoundary>
-  </StrictMode>
-);
+        </AppErrorBoundary>
+      </Suspense>
+    </I18nextProvider>
+    </StrictMode>
+  );
+}
+
+renderApp();
+i18n.on("languageChanged", renderApp);
+i18n.on("initialized", renderApp);
+i18n.on("loaded", renderApp);

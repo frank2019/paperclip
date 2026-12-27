@@ -1,4 +1,5 @@
 import type { ActivityEvent } from "@paperclipai/shared";
+import { translateInstant } from "@/i18n";
 
 export interface AssigneeSelection {
   assigneeAgentId: string | null;
@@ -104,7 +105,7 @@ export function formatAssigneeUserLabel(
   userLabels?: ReadonlyMap<string, string> | Record<string, string> | null,
 ): string | null {
   if (!userId) return null;
-  if (currentUserId && userId === currentUserId) return "You";
+  if (currentUserId && userId === currentUserId) return translateInstant("Me", { defaultValue: "Me" });
   return formatUserLabel(userId, userLabels);
 }
 
@@ -119,6 +120,6 @@ export function formatUserLabel(
       : (userLabels as Record<string, string>)[userId];
     if (typeof label === "string" && label.trim()) return label;
   }
-  if (userId === "local-board") return "Local user";
+  if (userId === "local-board") return translateInstant("Local user", { defaultValue: "Local user" });
   return userId.slice(0, 5);
 }
