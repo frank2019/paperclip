@@ -1,6 +1,6 @@
 {
   "inputs": {
-    "package.json": "0c8967c0728428c49da82a64e370b0ff4b41e2ef",
+    "package.json": "dbe7c5a6370f4cfa8912313ad226e4c3a2059a5d",
     "packages/plugins/sdk/package.json": "b7a4936e2803fd0d3b32dd7f17fc1ea86609ead0",
     "packages/plugins/sdk/src/bundlers.ts": "883bf3d9f2bd42877cfc0c3707cd882a6f6248d0",
     "packages/plugins/sdk/src/define-plugin.ts": "34d643acccb78f0a74edd3f61105446d22f392e0",
@@ -538,7 +538,7 @@
     "packages/shared/src/home-paths.ts": "fa4f1c440653b76b3dbb7a51026d557287deb45d",
     "packages/shared/src/humanize-connection.test.ts": "ba9e90a44c63452b0bf9f733adb90241921e8eca",
     "packages/shared/src/humanize-connection.ts": "fbd414476a0ef7106a7c80d8572208781b091699",
-    "packages/shared/src/index.ts": "0e8282c7a3f6bb155efe7c60960ce69299529f6e",
+    "packages/shared/src/index.ts": "58c7ff33c52b2d7a8c5548675c5c91a0e676cb9e",
     "packages/shared/src/issue-activity-identity.test.ts": "3dc294640f54c2be67943e3e0149cf4eff2c95ca",
     "packages/shared/src/issue-activity-identity.ts": "1b0f07ec3fe0506aaaf80a4fa9893f3baf8f0075",
     "packages/shared/src/issue-attribution.test.ts": "84563685e7f3c48029243cf1cc24a3a09ee3cde9",
@@ -770,6 +770,7 @@
     "packages/shared/src/types/workspace-readiness.ts": "c979f99c3dccb684028f8a6ab07660a018a4a3ea",
     "packages/shared/src/types/workspace-runtime.ts": "493b73a788ad2e5a1cade361df6b516da369999c",
     "packages/shared/src/types/workspace-source-verification.ts": "647f5c8817590629439813df5dc63750b316206d",
+    "packages/shared/src/ui-locale.ts": "87ce7c089fd3fa73d7e1a1e2cef55d6eb8ffc1d3",
     "packages/shared/src/unified-labels.ts": "c44801a75dc6e3d2bb426c8029bcd7b30225118f",
     "packages/shared/src/upstream-failure-codes.test.ts": "b4a12899b8daa13b4a015945f21ead45a1f36a2a",
     "packages/shared/src/upstream-failure-codes.ts": "da13407180aa18d5bb20c8dfc1d3b48538bd71d0",
