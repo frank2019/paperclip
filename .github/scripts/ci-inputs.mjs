@@ -7,6 +7,7 @@ const AUDITED_ROOT_GUIDANCE_DOCS = new Set([
   "doc/DEVELOPING.md",
   "doc/GOAL.md",
   "doc/PRODUCT.md",
+  "doc/i18n.md",
   "doc/PUBLISHING.md",
   "doc/RELEASING.md",
 ]);

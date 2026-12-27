@@ -331,6 +331,12 @@ jobs:
       - name: Test feature module boundary check
         run: node "$CI_NODE_TEST" ./scripts/check-module-boundaries.test.mjs
 
+      - name: Validate i18n translation catalog
+        run: pnpm check:i18n
+
+      - name: Test i18n translation catalog tooling
+        run: node "$CI_NODE_TEST" ./scripts/i18n-catalog.test.mjs
+
       - name: Reject raw query-error rendering
         run: node scripts/check-query-error-rendering.mjs --enforce --summary
 
@@ -650,6 +656,9 @@ jobs:
       - name: Typecheck, CLI guidance safety and release registry tests
         if: ${{ hashFiles('scripts/ci-typecheck-lane.mjs') != '' }}
         run: node scripts/ci-typecheck-lane.mjs
+
+      - name: Test i18n visible-text audit tooling
+        run: pnpm test:i18n
 
       - name: Typecheck a checkout that predates the typecheck lane script
         if: ${{ hashFiles('scripts/ci-typecheck-lane.mjs') == '' }}

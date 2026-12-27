@@ -12,7 +12,7 @@
     "i18n:build": "node scripts/i18n-catalog.mjs build",
     "check:i18n": "node scripts/i18n-catalog.mjs check",
     "i18n:review": "node scripts/i18n-catalog.mjs review",
-    "test:i18n": "node --test scripts/i18n-catalog.test.mjs",
+    "test:i18n": "node --test scripts/i18n-catalog.test.mjs scripts/i18n-visible-text-audit.test.mjs",
     "dev:list": "pnpm --filter @paperclipai/server exec tsx ../scripts/dev-service.ts list",
     "dev:stop": "pnpm --filter @paperclipai/server exec tsx ../scripts/dev-service.ts stop",
     "dev:server": "pnpm --filter @paperclipai/server dev",
@@ -99,7 +99,9 @@
     "test:lifecycle-baseline": "node tests/lifecycle-baseline/run.mjs",
     "test:lifecycle-baseline:support": "node --test tests/lifecycle-baseline/report.test.mjs",
     "test:lifecycle-baseline:typecheck": "node scripts/typecheck-test-projects.mjs tests/lifecycle-baseline",
-    "verify": "node scripts/ensure-workspace-package-links.mjs && node scripts/local-verify.mjs"
+    "verify": "node scripts/ensure-workspace-package-links.mjs && pnpm check:i18n && pnpm test:i18n && node scripts/local-verify.mjs",
+    "audit:i18n-visible": "node scripts/i18n-visible-text-audit.mjs",
+    "test:e2e:i18n": "npx playwright test --config tests/e2e/playwright.config.ts tests/e2e/i18n-completeness.spec.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",

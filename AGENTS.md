@@ -22,6 +22,7 @@ Read the doc that matches your change before you start:
 | Schema, migrations, DB clients | `doc/DATABASE.md` |
 | An Apps catalog connection | `doc/connections/CONNECTOR-PLAYBOOK.md` (the canonical connection authoring runbook) |
 | Anything under `ui/` | `DESIGN.md` |
+| Localization, translation catalogs, or user-visible copy | `doc/i18n.md` |
 
 ### Scoped repository rules
 

@@ -483,6 +483,24 @@ defines synchronization, permissions and evidence. After map edits, run
 `node scripts/check-maps.mjs` for structural/reference checks; it does not start an
 instance or qualify access as an agent.
 
+### UI localization checks
+
+UI copy is owned by the translation catalog under `ui/locales-src/`; generated
+dictionaries under `ui/public/locales/` are not edited by hand. See
+[i18n.md](i18n.md) for the translation boundary and catalog workflow.
+
+```sh
+pnpm check:i18n                 # catalog source and generated dictionaries agree
+pnpm test:i18n                  # catalog and visible-text-audit tests
+pnpm i18n:build                 # regenerate ui/public/locales/*/common.json
+pnpm audit:i18n-visible -- --out .turbo/i18n-visible.json
+pnpm test:e2e:i18n              # browser smoke coverage for locale switching
+```
+
+`pnpm check:i18n` and `pnpm test:i18n` run as part of `pnpm verify`. The visible
+text audit produces a review inventory of untranslated-looking JSX and display
+configuration; it is a review aid, not a zero-English gate.
+
 ### Agent worktree preflight
 
 Prepare a new or updated agent worktree with one command:
@@ -767,6 +785,7 @@ tests are the source of truth.
 | Managed-cloud and remote workspace storage | [workspace-storage.md](workspace-storage.md) |
 | Skills and teams catalogs | [skills-and-teams-catalog.md](skills-and-teams-catalog.md) |
 | Board UI internals, saved read cache | [ui-internals.md](ui-internals.md) |
+| Localization runtime, translation boundaries, catalog maintenance | [i18n.md](i18n.md) |
 | Storybook publishing | [STORYBOOK-DEPLOYMENT.md](STORYBOOK-DEPLOYMENT.md) |
 | Slack chat in local dev, connector diagnostics | [chat-connector-development.md](chat-connector-development.md) |
 | Environment switches and Cloud startup configuration | [instance-configuration.md](instance-configuration.md) |
