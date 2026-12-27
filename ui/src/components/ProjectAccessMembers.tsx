@@ -1,3 +1,5 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "./AgentAvatar";
 import { Identity } from "./Identity";
 import { renderAccessIdentity, type AccessSelectOption } from "./AccessSelectIdentity";
@@ -30,6 +32,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { SearchableSelect, type SearchableSelectGroup } from "@/components/SearchableSelect";
 
 export function ProjectAccessMembers({ project, canManage }: { project: Project; canManage: boolean }) {
+  useTranslation();
   const [open, setOpen] = useState(false);
   const [selection, setSelection] = useState("");
   const queryClient = useQueryClient();
@@ -75,12 +78,13 @@ export function ProjectAccessMembers({ project, canManage }: { project: Project;
     [membersQuery.data],
   );
   const groups = useMemo<SearchableSelectGroup<string, AccessSelectOption>[]>(() => {
+    const unknownUserLabel = translateInstant("Unknown user");
     const people = (directoryQuery.data?.users ?? [])
       .filter((entry) => entry.user && !activeKeys.has(`user:${entry.user.id}`))
       .map((entry) => ({
         key: `user:${entry.user!.id}`,
         value: `user:${entry.user!.id}`,
-        label: entry.user!.name ?? entry.user!.email ?? "Unknown user",
+        label: entry.user!.name ?? entry.user!.email ?? translateInstant("Unknown user", { defaultValue: "Unknown user" }),
         searchText: entry.user!.email ?? "",
         identity: <Identity name={entry.user!.name ?? entry.user!.email ?? "Unknown user"} avatarUrl={entry.user!.image} size="sm" />,
       }));
@@ -100,11 +104,11 @@ export function ProjectAccessMembers({ project, canManage }: { project: Project;
           }))
       : [];
     return [
-      ...(teamOptions.length ? [{ id: "teams", label: "Teams", options: teamOptions }] : []),
-      ...(people.length ? [{ id: "people", label: "People", options: people }] : []),
-      ...(agentOptions.length ? [{ id: "agents", label: "Agents", options: agentOptions }] : []),
+      ...(teamOptions.length ? [{ id: "teams", label: translateInstant("teamCatalog.title", { defaultValue: "Teams" }), options: teamOptions }] : []),
+      ...(people.length ? [{ id: "people", label: translateInstant("People", { defaultValue: "People" }), options: people }] : []),
+      ...(agentOptions.length ? [{ id: "agents", label: translateInstant("Agents", { defaultValue: "Agents" }), options: agentOptions }] : []),
     ];
-  }, [activeKeys, agentsQuery.data, directoryQuery.data, isCompanyAdmin, teamsEnabled, teamsQuery.data?.teams]);
+  }, [activeKeys, agentsQuery.data, directoryQuery.data, isCompanyAdmin, teamsEnabled, teamsQuery.data?.teams, getLocaleRevision()]);
   const selectedAgent = selection.startsWith("agent:")
     ? agentsQuery.data?.find(agent => agent.id === selection.slice("agent:".length)) : null;
   const selectedTeam = selection.startsWith("team:")
@@ -127,9 +131,9 @@ export function ProjectAccessMembers({ project, canManage }: { project: Project;
       queryClient.invalidateQueries({ queryKey: membersKey });
       // Project membership changes task access, descendants and cached discovery.
       queryClient.invalidateQueries({ queryKey: ["issues"] });
-      pushToast({ title: "Project access added", tone: "success" });
+      pushToast({ title: translateInstant("Project access added"), tone: "success" });
     },
-    onError: (error) => pushToast({ title: "Couldn't add project access", body: describeError(error).body, tone: "error" }),
+    onError: (error) => pushToast({ title: translateInstant("Couldn't add project access"), body: describeError(error).body, tone: "error" }),
   });
   const removeMember = useMutation({
     mutationFn: (memberId: string) => projectsApi.removeAccessMember(project.id, memberId, project.companyId),
@@ -137,23 +141,22 @@ export function ProjectAccessMembers({ project, canManage }: { project: Project;
       queryClient.invalidateQueries({ queryKey: membersKey });
       // Project membership changes task access, descendants and cached discovery.
       queryClient.invalidateQueries({ queryKey: ["issues"] });
-      pushToast({ title: "Project access removed", tone: "success" });
+      pushToast({ title: translateInstant("Project access removed"), tone: "success" });
     },
-    onError: (error) => pushToast({ title: "Couldn't remove project access", body: describeError(error).body, tone: "error" }),
+    onError: (error) => pushToast({ title: translateInstant("Couldn't remove project access"), body: describeError(error).body, tone: "error" }),
   });
 
   return (
     <>
       <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-        <Lock className="h-3.5 w-3.5" aria-hidden="true" /> {canManage ? "Manage access" : "View access"}
+        <Lock className="h-3.5 w-3.5" aria-hidden="true" /> {canManage ? translateInstant("Manage access") : translateInstant("View access")}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Private project access</DialogTitle>
+            <DialogTitle>{translateInstant("Private project access")}</DialogTitle>
             <DialogDescription>
-              Members can discover this project and read every task in it. A task can still be shared directly.
-            </DialogDescription>
+              {translateInstant("Members can discover this project and read every task in it. A task can still be shared directly.")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             {directoryView.kind === "error" ||
@@ -163,7 +166,7 @@ export function ProjectAccessMembers({ project, canManage }: { project: Project;
                 <span>
                   {teamsEnabled && teamsView.kind === "error" && directoryView.kind !== "error" && agentsView.kind !== "error"
                     ? "Couldn't load teams."
-                    : "Couldn't load the company access directory."}
+                    : translateInstant("Couldn't load the company access directory.", { defaultValue: "Couldn't load the company access directory." })}
                 </span>
                 <Button
                   type="button"
@@ -175,7 +178,7 @@ export function ProjectAccessMembers({ project, canManage }: { project: Project;
                     if (teamsEnabled && teamsView.kind === "error") teamsView.retry();
                   }}
                 >
-                  Retry
+                  {translateInstant("Retry", { defaultValue: "Retry" })}
                 </Button>
               </div>
             ) : null}
@@ -186,15 +189,14 @@ export function ProjectAccessMembers({ project, canManage }: { project: Project;
                 renderValue={(option) => option ? renderAccessIdentity(option) : teamsEnabled ? "Add a person, agent, or team" : "Add a person or agent"}
                 renderOption={renderAccessIdentity}
                 onValueChange={(value) => setSelection(value)}
-                placeholder={teamsEnabled ? "Add a person, agent, or team" : "Add a person or agent"}
-                searchPlaceholder={teamsEnabled ? "Search people, agents, and teams" : "Search people and agents"}
-                emptyMessage="No more company members to add"
+                placeholder={teamsEnabled ? "Add a person, agent, or team" : translateInstant("Add a person or agent", { defaultValue: "Add a person or agent" })}
+                searchPlaceholder={teamsEnabled ? "Search people, agents, and teams" : translateInstant("Search people and agents", { defaultValue: "Search people and agents" })}
+                emptyMessage={translateInstant("No more company members to add", { defaultValue: "No more company members to add" })}
                 loading={[directoryView.kind, agentsView.kind, ...(teamsEnabled ? [teamsView.kind] : [])].some(kind => ["loading", "reconnecting"].includes(kind))}
                 className="min-w-0 flex-1"
               />
               <Button size="sm" disabled={!canManage || !selection || addMember.isPending} onClick={() => addMember.mutate()}>
-                <UserPlus className="h-3.5 w-3.5" aria-hidden="true" /> Add
-              </Button>
+                <UserPlus className="h-3.5 w-3.5" aria-hidden="true" /> {translateInstant("Add")}</Button>
             </div>
             {selectedGrantsStandardTrustRead ? (
               <div
@@ -217,9 +219,7 @@ export function ProjectAccessMembers({ project, canManage }: { project: Project;
             ) : null}
             {sharingWithSharedAgent ? (
               <p className="rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground">
-                This agent can retain private project context in its memory and workspace for later runs.
-                Removing access cannot erase what it has already learned.
-              </p>
+                {translateInstant("This agent can retain private project context in its memory and workspace for later runs. Removing access cannot erase what it has already learned.")}</p>
             ) : null}
             <div className="divide-y divide-border/60">
               {(membersQuery.data ?? []).map((member) => {
@@ -227,16 +227,16 @@ export function ProjectAccessMembers({ project, canManage }: { project: Project;
                 return (
                   <div key={member.id} className="flex items-center gap-3 py-2">
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-medium">{member.subjectDisplayName ?? "Unknown member"}</div>
+                      <div className="truncate text-sm font-medium">{member.subjectDisplayName ?? translateInstant("Unknown member")}</div>
                       <div className="text-xs text-muted-foreground">
-                        {isPersonalOwner ? "Owner" : member.subjectType === "agent" ? "Agent" : member.subjectType === "team" ? "Team" : "Person"}
+                        {isPersonalOwner ? translateInstant("Owner", { defaultValue: "Owner" }) : member.subjectType === "agent" ? translateInstant("Agent", { defaultValue: "Agent" }) : member.subjectType === "team" ? translateInstant("goalLevel.team", { defaultValue: "Team" }) : translateInstant("Person", { defaultValue: "Person" })}
                       </div>
                     </div>
                     {!isPersonalOwner ? (
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        aria-label={`Remove ${member.subjectDisplayName ?? "member"}`}
+                        aria-label={translateInstant("projectAccess.removeMemberAria", { name: member.subjectDisplayName ?? translateInstant("member"), defaultValue: "Remove {{name}}" })}
                         disabled={!canManage || removeMember.isPending}
                         onClick={() => removeMember.mutate(member.id)}
                       >
@@ -246,9 +246,9 @@ export function ProjectAccessMembers({ project, canManage }: { project: Project;
                   </div>
                 );
               })}
-              {membersWaiting ? <p className="py-3 text-sm text-muted-foreground">Loading access…</p> : null}
+              {membersWaiting ? <p className="py-3 text-sm text-muted-foreground">{translateInstant("Loading access…")}</p> : null}
               {membersView.kind === "error" ? (
-                <p className="py-3 text-sm text-destructive">Couldn&apos;t load project access members.</p>
+                <p className="py-3 text-sm text-destructive">{translateInstant("Couldn't load project access members.")}</p>
               ) : null}
             </div>
           </div>

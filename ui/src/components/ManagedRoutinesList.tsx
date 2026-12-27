@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   RoutineListRow,
@@ -89,6 +90,7 @@ export function ManagedRoutinesList({
   onReconcile,
   onReset,
 }: ManagedRoutinesListProps) {
+  const { t } = useTranslation();
   const agentById = new Map<string, RoutineListAgentSummary>(
     agents.map((agent) => [agent.id, agent]),
   );
@@ -99,7 +101,7 @@ export function ManagedRoutinesList({
   if (routines.length === 0) {
     return (
       <div className="rounded-lg border border-border px-3 py-8 text-center text-sm text-muted-foreground">
-        {emptyMessage}
+        {emptyMessage ?? t("No managed routines.", { defaultValue: "No managed routines." })}
       </div>
     );
   }
@@ -123,8 +125,10 @@ export function ManagedRoutinesList({
               runningRoutineId={runningRoutineKey}
               statusMutationRoutineId={statusMutationRoutineKey}
               href={href}
-              configureLabel="Configure"
-              managedByLabel={managedBy ? `Managed by ${managedBy}` : null}
+              configureLabel={t("Configure", { defaultValue: "Configure" })}
+              managedByLabel={managedBy
+                ? t("Managed by {{name}}", { defaultValue: "Managed by {{name}}", name: managedBy })
+                : null}
               runNowButton
               hideArchiveAction
               disableRunNow={!canUseRoutine}
@@ -132,7 +136,14 @@ export function ManagedRoutinesList({
               secondaryDetails={
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   {routine.resourceKey ? <span>{routine.resourceKey}</span> : null}
-                  {routine.cronExpression ? <span>Schedule {routine.cronExpression}</span> : null}
+                  {routine.cronExpression ? (
+                    <span>
+                      {t("Schedule {{expression}}", {
+                        defaultValue: "Schedule {{expression}}",
+                        expression: routine.cronExpression,
+                      })}
+                    </span>
+                  ) : null}
                 </span>
               }
               onRunNow={() => onRunNow?.(routine)}
@@ -148,8 +159,13 @@ export function ManagedRoutinesList({
               >
                 <span>
                   {missingRefs.length
-                    ? `Missing ${missingRefs.map((ref) => `${ref.resourceKind}:${ref.resourceKey}`).join(", ")}`
-                    : "Routine defaults can be repaired."}
+                    ? t("Missing {{refs}}", {
+                        defaultValue: "Missing {{refs}}",
+                        refs: missingRefs.map((ref) => `${ref.resourceKind}:${ref.resourceKey}`).join(", "),
+                      })
+                    : t("Routine defaults can be repaired.", {
+                        defaultValue: "Routine defaults can be repaired.",
+                      })}
                 </span>
                 <span className="flex items-center gap-2">
                   {onReconcile ? (
@@ -159,7 +175,9 @@ export function ManagedRoutinesList({
                       disabled={reconcilingRoutineKey === routine.key}
                       onClick={() => onReconcile(routine)}
                     >
-                      {reconcilingRoutineKey === routine.key ? "Reconciling..." : "Reconcile"}
+                      {reconcilingRoutineKey === routine.key
+                        ? t("Reconciling...", { defaultValue: "Reconciling..." })
+                        : t("Reconcile", { defaultValue: "Reconcile" })}
                     </Button>
                   ) : null}
                   {onReset ? (
@@ -169,7 +187,9 @@ export function ManagedRoutinesList({
                       disabled={resettingRoutineKey === routine.key}
                       onClick={() => onReset(routine)}
                     >
-                      {resettingRoutineKey === routine.key ? "Resetting..." : "Reset"}
+                      {resettingRoutineKey === routine.key
+                        ? t("Resetting...", { defaultValue: "Resetting..." })
+                        : t("Reset", { defaultValue: "Reset" })}
                     </Button>
                   ) : null}
                 </span>

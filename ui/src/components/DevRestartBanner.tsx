@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useState } from "react";
 import { AlertTriangle, RotateCcw, TimerReset } from "lucide-react";
@@ -72,10 +73,10 @@ export function DevRestartBanner({ devServer }: { devServer?: DevServerHealthSta
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-(--tracking-caps)">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-            <span>Restart Required</span>
+            <span>{translateInstant("devRestart.required", { defaultValue: "Restart Required" })}</span>
             {devServer.autoRestartEnabled ? (
               <Badge variant="ghost" className={uiStyle("bg-amber-900/10 text-(length:--text-nano) tracking-(--tracking-eyebrow) dark:bg-amber-100/10", "bg-warning-surface text-(length:--text-nano) tracking-(--tracking-eyebrow)")}>
-                Auto-Restart On
+                {translateInstant("devRestart.autoRestartOn", { defaultValue: "Auto-Restart On" })}
               </Badge>
             ) : null}
           </div>
@@ -108,12 +109,12 @@ export function DevRestartBanner({ devServer }: { devServer?: DevServerHealthSta
           ) : devServer.autoRestartEnabled ? (
             <div className={`inline-flex items-center gap-2 rounded-full ${uiStyle("bg-amber-900/10 px-3 py-1.5 dark:bg-amber-100/10", "bg-warning-surface px-3 py-1.5")}`}>
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Auto-restart will trigger when the instance is idle</span>
+              <span>{translateInstant("devRestart.autoWhenIdle", { defaultValue: "Auto-restart will trigger when the instance is idle" })}</span>
             </div>
           ) : (
             <div className={`inline-flex items-center gap-2 rounded-full ${uiStyle("bg-amber-900/10 px-3 py-1.5 dark:bg-amber-100/10", "bg-warning-surface px-3 py-1.5")}`}>
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Restart <code>pnpm dev:once</code> after the active work is safe to interrupt</span>
+              <span>{translateInstant("devRestart.restartCommandPrefix", { defaultValue: "Restart" })} <code>pnpm dev:once</code> after the active work is safe to interrupt</span>
             </div>
           )}
           <button
@@ -125,7 +126,7 @@ export function DevRestartBanner({ devServer }: { devServer?: DevServerHealthSta
             disabled={restartPending}
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            <span>{restartPending ? "Restart requested" : "Restart now"}</span>
+            <span>{restartPending ? translateInstant("devRestart.requested", { defaultValue: "Restart requested" }) : translateInstant("devRestart.now", { defaultValue: "Restart now" })}</span>
           </button>
         </div>
       </div>

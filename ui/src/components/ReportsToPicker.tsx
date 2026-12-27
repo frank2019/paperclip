@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useState, type ReactElement } from "react";
@@ -63,7 +64,7 @@ export function ReportsToPicker({
           {unknownManager ? (
             <>
               <User className="h-3 w-3 shrink-0 text-muted-foreground" />
-              <span className="min-w-0 truncate text-muted-foreground">Unknown manager (stale ID)</span>
+              <span className="min-w-0 truncate text-muted-foreground">{translateInstant("Unknown manager (stale ID)", { defaultValue: "Unknown manager (stale ID)" })}</span>
             </>
           ) : current ? (
             <>
@@ -87,8 +88,8 @@ export function ReportsToPicker({
           )}
         </button>}
       </PopoverTrigger>
-      <PopoverContent className="w-64" align="start" aria-label="Choose manager">
-        <FlyoutHeader>Reports to</FlyoutHeader>
+      <PopoverContent className="w-64" align="start" aria-label={translateInstant("agentDetail.profile.chooseManager", { defaultValue: "Choose manager" })}>
+        <FlyoutHeader>{translateInstant("Reports to", { defaultValue: "Reports to" })}</FlyoutHeader>
         <FlyoutOptions className="max-h-80 overflow-y-auto">
         <button
           type="button"
@@ -103,7 +104,7 @@ export function ReportsToPicker({
           }}
         >
           <User className="size-5 shrink-0" aria-hidden />
-          <span className="min-w-0 flex-1 text-left">No manager</span>
+          <span className="min-w-0 flex-1 text-left">{translateInstant("No manager", { defaultValue: "No manager" })}</span>
           {value === null && <Check className="size-4 shrink-0" aria-hidden />}
         </button>
         {terminatedManager && (
@@ -116,7 +117,7 @@ export function ReportsToPicker({
         )}
         {unknownManager && (
           <div className="px-2 py-1.5 text-xs text-muted-foreground border-b border-border mb-0.5">
-            Saved manager is missing from this organization. Choose a new manager or clear.
+            {translateInstant("Saved manager is missing from this organization. Choose a new manager or clear.", { defaultValue: "Saved manager is missing from this organization. Choose a new manager or clear." })}
           </div>
         )}
         {rows.map((a) => (

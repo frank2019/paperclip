@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AlarmClock, Archive, ArrowRightLeft, Ban, Clock, MoreHorizontal, ExternalLink, RotateCcw } from "lucide-react";
@@ -121,8 +122,8 @@ export function AttentionCloseMenu({
             size="icon-xs"
             disabled={busy}
             className={className ?? "text-muted-foreground"}
-            aria-label="Close…"
-            title="Close…"
+            aria-label={translateInstant("decisions.closeMenu.triggerAria", { defaultValue: "Close…" })}
+            title={translateInstant("decisions.closeMenu.triggerAria", { defaultValue: "Close…" })}
             data-attention-close-trigger=""
             data-attention-close-menu
             onClick={(event) => event.stopPropagation()}
@@ -134,32 +135,32 @@ export function AttentionCloseMenu({
           {canWithdraw && (
             <DropdownMenuItem onSelect={() => setWithdrawOpen(true)} data-attention-close-mode="withdraw">
               <Ban className="h-4 w-4" />
-              Withdraw request
+              {translateInstant("decisions.withdrawDialog.confirm", { defaultValue: "Withdraw request" })}
             </DropdownMenuItem>
           )}
           {canRestore && (
             <DropdownMenuItem onSelect={() => onRestore?.(item)} data-attention-close-mode="restore">
               <RotateCcw className="h-4 w-4" />
-              {hidden?.kind === "snoozed" ? "Restore now" : "Restore"}
+              {hidden?.kind === "snoozed" ? translateInstant("decisions.closeMenu.restoreNow", { defaultValue: "Restore now" }) : translateInstant("Restore", { defaultValue: "Restore" })}
             </DropdownMenuItem>
           )}
           {canArchive && (
             <DropdownMenuItem onSelect={() => onArchive?.(item)} data-attention-close-mode="archive">
               <Archive className="h-4 w-4" />
-              Archive for me
+              {translateInstant("decisions.closeMenu.archiveForMe", { defaultValue: "Archive for me" })}
             </DropdownMenuItem>
           )}
           {canSnooze && (
             <SnoozeSubmenu
               onSnooze={(until) => onSnooze?.(item, until)}
-              label={hidden?.kind === "snoozed" ? "Change snooze time" : undefined}
+              label={hidden?.kind === "snoozed" ? translateInstant("decisions.closeMenu.changeSnoozeTime", { defaultValue: "Change snooze time" }) : undefined}
             />
           )}
           {targets.length > 0 && (
             <DropdownMenuSub>
               <DropdownMenuSubTrigger data-attention-close-mode="transfer">
                 <ArrowRightLeft className="h-4 w-4" />
-                Transfer to…
+                {translateInstant("decisions.closeMenu.transferTo", { defaultValue: "Transfer to…" })}
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 {targets.map((target) => {
@@ -183,7 +184,7 @@ export function AttentionCloseMenu({
               <DropdownMenuItem asChild>
                 <Link to={href}>
                   <ExternalLink className="h-4 w-4" />
-                  Open source
+                  {translateInstant("attentionQueue.openSource", { defaultValue: "Open source" })}
                 </Link>
               </DropdownMenuItem>
             </>
@@ -214,7 +215,7 @@ export function AttentionCloseMenu({
               </DialogDescription>
             </DialogHeader>
             <DialogFooter className="sm:justify-between">
-              <Button type="button" variant="outline" onClick={() => setTransferTo(null)}>Cancel</Button>
+              <Button type="button" variant="outline" onClick={() => setTransferTo(null)}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
               <Button
                 type="button"
                 onClick={() => {
@@ -255,7 +256,7 @@ function WithdrawRequestDialog({
     <Dialog open={open} onOpenChange={(next) => { if (!next) setReason(""); onOpenChange(next); }}>
       <DialogContent showCloseButton={false} onClick={(event) => event.stopPropagation()} data-attention-withdraw-dialog>
         <DialogHeader>
-          <DialogTitle>{otherName ? attentionForOtherText(otherName, "withdraw") : "Withdraw this request?"}</DialogTitle>
+          <DialogTitle>{otherName ? attentionForOtherText(otherName, "withdraw") : translateInstant("decisions.withdrawDialog.title", { defaultValue: "Withdraw this request?" })}</DialogTitle>
           <DialogDescription>
             {title ? <><span className="font-medium text-foreground">{title}</span>{" — "}</> : null}
             This closes the request for everyone and tells the agent it is out of date. It is not an approval. You cannot undo it.
@@ -264,14 +265,14 @@ function WithdrawRequestDialog({
         <Textarea
           value={reason}
           onChange={(event) => setReason(event.target.value)}
-          placeholder="Why is it out of date? (optional, shown in history and to the agent)"
-          aria-label="Reason for withdrawing"
+          placeholder={translateInstant("decisions.withdrawDialog.reasonPlaceholder", { defaultValue: "Why is it out of date? (optional, shown in history and to the agent)" })}
+          aria-label={translateInstant("decisions.withdrawDialog.reasonAria", { defaultValue: "Reason for withdrawing" })}
           className="min-h-16 text-sm"
         />
         <DialogFooter className="sm:justify-between">
-          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
           <Button type="button" variant="destructive" onClick={() => { onConfirm(reason); setReason(""); }}>
-            Withdraw request
+            {translateInstant("decisions.withdrawDialog.confirm", { defaultValue: "Withdraw request" })}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -309,17 +310,17 @@ export function SnoozeSubmenu({ onSnooze, label = "Snooze for me" }: { onSnooze:
           onClick={(e) => e.stopPropagation()}
         >
           <span className="text-(length:--text-nano) font-medium uppercase tracking-(--tracking-eyebrow) text-muted-foreground">
-            Custom
+            {translateInstant("Custom", { defaultValue: "Custom" })}
           </span>
           <input
             type="datetime-local"
             value={customValue}
             onChange={(e) => setCustomValue(e.target.value)}
-            aria-label="Snooze until"
+            aria-label={translateInstant("decisions.closeMenu.snoozeUntilAria", { defaultValue: "Snooze until" })}
             className={`w-full rounded-sm border ${uiStyle("border-border", "field-outline")} bg-background px-2 py-1 text-xs`}
           />
           <Button type="button" size="xs" disabled={!customValue} onClick={applyCustom}>
-            Snooze until…
+            {translateInstant("attentionQueue.snooze.until", { defaultValue: "Snooze until…" })}
           </Button>
         </div>
       </DropdownMenuSubContent>
@@ -374,7 +375,7 @@ export function AttentionSnoozedGroup({
 }) {
   if (count === 0) return null;
   return (
-    <section className="space-y-2" aria-label="Snoozed cards" data-attention-snoozed-group>
+    <section className="space-y-2" aria-label={translateInstant("decisions.snoozedGroup.aria", { defaultValue: "Snoozed cards" })} data-attention-snoozed-group>
       <IssueGroupHeader
         label={`Snoozed (${count})`}
         collapsible
@@ -487,10 +488,10 @@ export function AttentionForOtherGate({
                 setSubmissionPending(false);
                 waiting?.reject(new DOMException("Action cancelled.", "AbortError"));
               }}>
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </Button>
               <Button type="button" variant="outline" size="xs" onClick={(event) => { event.stopPropagation(); setConfirmedAudience(audienceKey); }}>
-                Continue
+                {translateInstant("Continue", { defaultValue: "Continue" })}
               </Button>
             </span>
           </div>
@@ -537,7 +538,7 @@ export function AttentionStaleGroup({
   const closeDialog = () => { setConfirmOpen(false); setReason(""); };
 
   return (
-    <section className="space-y-2" aria-label="Stale cards" data-attention-stale-group>
+    <section className="space-y-2" aria-label={translateInstant("decisions.staleGroup.aria", { defaultValue: "Stale cards" })} data-attention-stale-group>
       <IssueGroupHeader
         label={`Stale (${items.length})`}
         collapsible
@@ -547,7 +548,7 @@ export function AttentionStaleGroup({
         trailing={onWithdrawAll && withdrawable.length > 0 ? (
           <Button type="button" variant="outline" size="xs" disabled={busy} onClick={() => setConfirmOpen(true)}>
             <Ban aria-hidden="true" />
-            {busy ? "Withdrawing…" : "Withdraw all stale"}
+            {busy ? translateInstant("decisions.staleGroup.withdrawing", { defaultValue: "Withdrawing…" }) : translateInstant("decisions.staleGroup.withdrawAll", { defaultValue: "Withdraw all stale" })}
           </Button>
         ) : null}
       />
@@ -558,7 +559,7 @@ export function AttentionStaleGroup({
           <DialogHeader>
             <DialogTitle>Withdraw {withdrawable.length} stale {noun}?</DialogTitle>
             <DialogDescription>
-              Each request closes for everyone and its agent is told it is out of date. None of them counts as approved. You cannot undo this.
+              {translateInstant("decisions.staleGroup.confirmDescription", { defaultValue: "Each request closes for everyone and its agent is told it is out of date. None of them counts as approved. You cannot undo this." })}
             </DialogDescription>
           </DialogHeader>
           {forOthers.length > 0 && (
@@ -568,22 +569,22 @@ export function AttentionStaleGroup({
                 : `${forOthers.length} of these are for other people. Continue?`}
             </p>
           )}
-          <StaleItemList items={withdrawable} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label="Will be withdrawn" />
+          <StaleItemList items={withdrawable} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label={translateInstant("decisions.staleGroup.willBeWithdrawn", { defaultValue: "Will be withdrawn" })} />
           {required.length > 0 && (
-            <StaleItemList items={required} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label="Stay open: required, withdraw one at a time" />
+            <StaleItemList items={required} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label={translateInstant("decisions.staleGroup.stayOpenRequired", { defaultValue: "Stay open: required, withdraw one at a time" })} />
           )}
           {kept.length > 0 && (
-            <StaleItemList items={kept} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label="Stay open: no request to withdraw" />
+            <StaleItemList items={kept} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label={translateInstant("decisions.staleGroup.stayOpenNoRequest", { defaultValue: "Stay open: no request to withdraw" })} />
           )}
           <Textarea
             value={reason}
             onChange={(event) => setReason(event.target.value)}
-            placeholder="Why are they out of date? (optional, shown in history and to the agents)"
-            aria-label="Reason for withdrawing stale requests"
+            placeholder={translateInstant("decisions.staleGroup.reasonPlaceholder", { defaultValue: "Why are they out of date? (optional, shown in history and to the agents)" })}
+            aria-label={translateInstant("decisions.staleGroup.reasonAria", { defaultValue: "Reason for withdrawing stale requests" })}
             className="min-h-16 text-sm"
           />
           <DialogFooter className="sm:justify-between">
-            <Button type="button" variant="outline" onClick={closeDialog}>Cancel</Button>
+            <Button type="button" variant="outline" onClick={closeDialog}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
             <Button
               type="button"
               variant="destructive"

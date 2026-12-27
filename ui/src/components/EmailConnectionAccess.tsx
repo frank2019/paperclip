@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Agent } from "@paperclipai/shared";
 import { describeError } from "@/api/errors";
@@ -16,6 +18,7 @@ export function EmailConnectionAccess({
   connectionId: string;
   agents: Agent[];
 }) {
+  useTranslation();
   const cache = useQueryClient();
   const grants = useQuery({
     queryKey: queryKeys.tools.connectionGrants(connectionId),
@@ -48,7 +51,7 @@ export function EmailConnectionAccess({
       />
     );
   if (grants.isLoading || installs.isLoading || grantsView.kind === "reconnecting" || installsView.kind === "reconnecting")
-    return <p className="text-sm text-muted-foreground">Loading access…</p>;
+    return <p className="text-sm text-muted-foreground">{translateInstant("Loading access…", { defaultValue: "Loading access…" })}</p>;
   const active = grants.data?.grants.filter((g) => g.status === "active") ?? [];
   const everyone = active.some((g) => g.kind === "organization");
   const personal = active.find((g) => g.kind === "user");
@@ -71,22 +74,20 @@ export function EmailConnectionAccess({
     <div className="space-y-8">
       <section className="space-y-3">
         <h2 className="text-sm font-semibold">
-          Which humans can use this credential?
-        </h2>
+          {translateInstant("Which humans can use this credential?")}</h2>
         <p className="text-sm">{humanLabel}</p>
       </section>
       <section className="space-y-4">
         <h2 className="text-sm font-semibold">
-          Which agents can use this connection?
-        </h2>
+          {translateInstant("Which agents can use this connection?")}</h2>
         <RadioCardGroup
           ariaLabel="Which agents can use this connection"
           value={allAgents ? "all" : "selected"}
           disabled={disabled}
           className="sm:grid-cols-2"
           options={[
-            { value: "selected", title: "Just agents I pick" },
-            { value: "all", title: "Any agent" },
+            { value: "selected", title: translateInstant("Just agents I pick") },
+            { value: "all", title: translateInstant("Any agent") },
           ]}
           onValueChange={(value) =>
             save.mutate(
@@ -115,8 +116,7 @@ export function EmailConnectionAccess({
           />
         )}
         <p className="text-xs text-muted-foreground">
-          Removing an assigned agent stops receiving and sending from its inbox.
-        </p>
+          {translateInstant("Removing an assigned agent stops receiving and sending from its inbox.")}</p>
         {save.error && (
           <p role="alert" className="text-sm text-destructive">
             {describeError(save.error).body}

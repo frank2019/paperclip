@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Check, ChevronDown } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -59,6 +60,7 @@ export function TaskViewsMenu({
   badgeCount?: number;
   coordinator?: boolean;
 }) {
+  const { t } = useTranslation();
   const active = taskView(value);
   const onPrefetchViewRef = useRef(onPrefetchView);
   onPrefetchViewRef.current = onPrefetchView;
@@ -78,7 +80,10 @@ export function TaskViewsMenu({
           size="sm"
           variant="outline"
           className="h-8 gap-1.5"
-          aria-label={`Change view — currently ${active.label}`}
+          aria-label={t("taskViews.changeViewAria", {
+            label: active.label,
+            defaultValue: "Change view — currently {{label}}",
+          })}
         >
           <span className="max-w-(--sz-160px) truncate font-medium">{active.label}</span>
           <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo } from "react";
 import { SearchableSelect } from "@/components/SearchableSelect";
 import {
@@ -44,8 +45,8 @@ export function ReusableExecutionWorkspaceSelect<TWorkspace extends ReusableExec
       groups={groups}
       onValueChange={onValueChange}
       placeholder={placeholder}
-      searchPlaceholder="Search workspaces..."
-      emptyMessage={error ? "Workspaces failed to load." : "No matching workspaces."}
+      searchPlaceholder={translateInstant("Search workspaces...", { defaultValue: "Search workspaces..." })}
+      emptyMessage={error ? "Workspaces failed to load." : translateInstant("No matching workspaces.", { defaultValue: "No matching workspaces." })}
       loadingMessage="Loading workspaces..."
       loading={loading}
       disabled={disabled}

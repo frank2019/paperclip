@@ -1,3 +1,4 @@
+import {translateInstant, useUiLocale} from "@/i18n";
 import { memo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
@@ -131,6 +132,7 @@ export const AttentionQueueRow = memo(function AttentionQueueRow({
   selected = false,
   evidence,
 }: AttentionQueueRowProps) {
+  useUiLocale();
   const meta = sourceMeta(item.sourceKind);
   // Colour + glyph are borrowed wholesale from the task status system, so a
   // blocking decision reads exactly like a blocked task (DESIGN.md principle 5).
@@ -539,7 +541,7 @@ function CompactDecisionActions({
   if (actions.length === 0) return null;
 
   return (
-    <div className="flex w-full flex-wrap items-center gap-2 @xl:w-auto @xl:justify-end @xl:gap-1" aria-label="Decision actions">
+    <div className="flex w-full flex-wrap items-center gap-2 @xl:w-auto @xl:justify-end @xl:gap-1" aria-label={translateInstant("attentionQueue.decisionActions", { defaultValue: "Decision actions" })}>
       {actions.map(({ action, id, label, description }) => (
         <Button
           key={id}
@@ -663,7 +665,7 @@ function ExpandedImages({ images, issueHref }: { images: AttentionDetailImage[];
         >
           <span className="text-base font-semibold">{extra} more</span>
           <span className="mt-0.5 inline-flex items-center gap-1 text-(length:--text-nano)">
-            View issue
+            {translateInstant("attentionQueue.viewIssue", { defaultValue: "View issue" })}
             <ExternalLink className="h-3 w-3" />
           </span>
         </Link>
@@ -723,7 +725,7 @@ function InlineResolver({
   if (item.sourceKind === "issue_thread_interaction") {
     const issueId = (item.subject.metadata?.issueId as string | undefined) ?? item.relatedIssue?.id;
     if (!issueId) {
-      return <p className="text-xs text-muted-foreground">Missing issue reference for this decision.</p>;
+      return <p className="text-xs text-muted-foreground">{translateInstant("attentionQueue.missingIssueReference", { defaultValue: "Missing issue reference for this decision." })}</p>;
     }
     return (
       <>
@@ -834,7 +836,7 @@ export function ApprovalResolver({ item, companyId, toggle, onResolving, onResol
     onSuccess: invalidate,
     onMutate: () => {
       setActionError(null);
-      onResolving?.({ label: "Approved", outcome: "approved" });
+      onResolving?.({ label: translateInstant("Approved", { defaultValue: "Approved" }), outcome: "approved" });
     },
     onError,
   });
@@ -843,7 +845,7 @@ export function ApprovalResolver({ item, companyId, toggle, onResolving, onResol
     onSuccess: invalidate,
     onMutate: () => {
       setActionError(null);
-      onResolving?.({ label: "Rejected", outcome: "rejected" });
+      onResolving?.({ label: translateInstant("Rejected", { defaultValue: "Rejected" }), outcome: "rejected" });
     },
     onError,
   });
@@ -852,7 +854,7 @@ export function ApprovalResolver({ item, companyId, toggle, onResolving, onResol
     onSuccess: invalidate,
     onMutate: () => {
       setActionError(null);
-      onResolving?.({ label: "Revision requested", outcome: "revision_requested" });
+      onResolving?.({ label: translateInstant("training.outcomes.revisionRequested", { defaultValue: "Revision requested" }), outcome: "revision_requested" });
     },
     onError,
   });
@@ -867,14 +869,14 @@ export function ApprovalResolver({ item, companyId, toggle, onResolving, onResol
       {footerContext}
       {actionError ? <p role="alert" className="text-sm text-destructive">{actionError}</p> : null}
       <DecisionCardFooter leading={toggle}>
-        {onViewDetails ? <Button size="sm" variant="ghost" onClick={onViewDetails}>{hire ? "View configuration" : "View details"}</Button> : null}
+        {onViewDetails ? <Button size="sm" variant="ghost" onClick={onViewDetails}>{hire ? translateInstant("attentionQueue.viewConfiguration", { defaultValue: "View configuration" }) : translateInstant("View details", { defaultValue: "View details" })}</Button> : null}
         <Button size="sm" variant="outline" onClick={() => reject.mutate()} disabled={pending}>
           {working === "reject" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           Reject
         </Button>
         <Button size="sm" onClick={() => approve.mutate()} disabled={pending}>
           {working === "accept" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          {hire ? "Approve hire" : "Approve"}
+          {hire ? translateInstant("attentionQueue.approveHire", { defaultValue: "Approve hire" }) : translateInstant("Approve", { defaultValue: "Approve" })}
         </Button>
       </DecisionCardFooter>
     </>;
@@ -888,7 +890,7 @@ export function ApprovalResolver({ item, companyId, toggle, onResolving, onResol
       <Textarea
         value={note}
         onChange={(e) => setNote(e.target.value)}
-        placeholder="Optional decision note…"
+        placeholder={translateInstant("attentionQueue.optionalDecisionNote", { defaultValue: "Optional decision note…" })}
         className="min-h-16 text-sm"
         disabled={pending}
       />
@@ -933,7 +935,7 @@ export function JoinRequestResolver({ item, companyId, toggle, onResolving, onRe
     onSuccess: invalidate,
     onMutate: () => {
       setActionError(null);
-      onResolving?.({ label: "Access approved", outcome: "approved" });
+      onResolving?.({ label: translateInstant("Access approved", { defaultValue: "Access approved" }), outcome: "approved" });
     },
     onError,
   });
@@ -942,7 +944,7 @@ export function JoinRequestResolver({ item, companyId, toggle, onResolving, onRe
     onSuccess: invalidate,
     onMutate: () => {
       setActionError(null);
-      onResolving?.({ label: "Declined", outcome: "rejected" });
+      onResolving?.({ label: translateInstant("Declined", { defaultValue: "Declined" }), outcome: "rejected" });
     },
     onError,
   });
@@ -953,9 +955,9 @@ export function JoinRequestResolver({ item, companyId, toggle, onResolving, onRe
     const adapter = typeof item.subject.metadata?.adapterType === "string" ? item.subject.metadata.adapterType : null;
     return <>
       <NeedsYouPanel>
-        <NeedsYouPanelRow icon={agent ? <Bot /> : <UserRound />} title={item.subject.title ?? "Join request"}
+        <NeedsYouPanelRow icon={agent ? <Bot /> : <UserRound />} title={item.subject.title ?? translateInstant("Join request", { defaultValue: "Join request" })}
           meta={agent ? ["Agent access", adapter ? getAdapterLabel(adapter) : null].filter(Boolean).join(" · ") : "Member access"} />
-        <NeedsYouPanelNote>{agent ? "Approval adds this agent to the company." : "Approval adds them to the company as a member."}</NeedsYouPanelNote>
+        <NeedsYouPanelNote>{agent ? translateInstant("attentionQueue.joinRequest.agentNote", { defaultValue: "Approval adds this agent to the company." }) : translateInstant("attentionQueue.joinRequest.memberNote", { defaultValue: "Approval adds them to the company as a member." })}</NeedsYouPanelNote>
       </NeedsYouPanel>
       {actionError ? <p role="alert" className="text-sm text-destructive">{actionError}</p> : null}
       <DecisionCardFooter leading={toggle}>

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { QueryErrorState, useQueryView } from "@/components/QueryView";
 import { useEffect, useState, type ReactNode } from "react";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
@@ -82,29 +83,29 @@ export function DecisionHistoryPanel({
     groups.set(label, [...(groups.get(label) ?? []), item]);
   }
   return <div className="space-y-5" data-decision-history>
-    <div role="toolbar" aria-label="Decision history controls" className="space-y-5">
-      <ToolbarSearch query={search} onQueryChange={setSearch} label="Search decision history" placeholder="Search decisions or task IDs…" />
+    <div role="toolbar" aria-label={translateInstant("decisions.history.toolbarAria", { defaultValue: "Decision history controls" })} className="space-y-5">
+      <ToolbarSearch query={search} onQueryChange={setSearch} label={translateInstant("decisions.history.searchAria", { defaultValue: "Search decision history" })} placeholder={translateInstant("decisions.history.searchPlaceholder", { defaultValue: "Search decisions or task IDs…" })} />
       <div data-canonical-toolbar="history">
-        <InboxFilter<DecisionHistoryScope> label="Whose decision history" heading="Whose decisions" value={scope}
+        <InboxFilter<DecisionHistoryScope> label={translateInstant("decisions.history.scopeAria", { defaultValue: "Whose decision history" })} heading={translateInstant("decisions.history.scopeHeading", { defaultValue: "Whose decisions" })} value={scope}
           options={DECISION_HISTORY_SCOPE_OPTIONS} onChange={setScope} />
-        <InboxFilter label="Filter decision outcomes" heading="Outcome" value={outcome} onChange={setOutcome}
-          options={[{ value: "", label: "All outcomes" }, ...DECISION_HISTORY_OUTCOME_OPTIONS, { value: HANDLED_FOR_ME, label: "Handled for me" }]} />
-        <InboxFilter<typeof sort> label="Sort decision history" heading="Sort by" value={sort} onChange={setSort}
-          options={[{ value: "newest", label: "Newest first" }, { value: "oldest", label: "Oldest first" }]} />
-        <InboxFilter label="Filter decision history by agent" heading="Agents" value={agentId} onChange={setAgentId}
-          options={[{ value: "", label: "All agents" }, ...agents.map(agent => ({ value: agent.id, label: agent.name }))]} />
-        <InboxFilter label="Filter decision history by project" heading="Projects" value={projectId} onChange={setProjectId}
-          options={[{ value: "", label: "All projects" }, ...(projects.data ?? []).map(project => ({ value: project.id, label: project.name }))]} />
-        <InboxFilter<Group> label="Group decision history" heading="Group by" value={groupBy} onChange={setGroupBy}
-          options={[{ value: "none", label: "No grouping" }, { value: "task", label: "By task" }, { value: "agent", label: "By agent" }, { value: "project", label: "By project" }]} />
+        <InboxFilter label={translateInstant("decisions.history.outcomeAria", { defaultValue: "Filter decision outcomes" })} heading={translateInstant("decisions.history.outcomeHeading", { defaultValue: "Outcome" })} value={outcome} onChange={setOutcome}
+          options={[{ value: "", label: translateInstant("decisions.history.allOutcomes", { defaultValue: "All outcomes" }) }, ...DECISION_HISTORY_OUTCOME_OPTIONS, { value: HANDLED_FOR_ME, label: translateInstant("decisions.history.handledForMe", { defaultValue: "Handled for me" }) }]} />
+        <InboxFilter<typeof sort> label={translateInstant("decisions.history.sortAria", { defaultValue: "Sort decision history" })} heading={translateInstant("decisions.history.sortHeading", { defaultValue: "Sort by" })} value={sort} onChange={setSort}
+          options={[{ value: "newest", label: translateInstant("decisions.history.newestFirst", { defaultValue: "Newest first" }) }, { value: "oldest", label: translateInstant("decisions.history.oldestFirst", { defaultValue: "Oldest first" }) }]} />
+        <InboxFilter label={translateInstant("decisions.history.agentAria", { defaultValue: "Filter decision history by agent" })} heading={translateInstant("Agents", { defaultValue: "Agents" })} value={agentId} onChange={setAgentId}
+          options={[{ value: "", label: translateInstant("All agents", { defaultValue: "All agents" }) }, ...agents.map(agent => ({ value: agent.id, label: agent.name }))]} />
+        <InboxFilter label={translateInstant("decisions.history.projectAria", { defaultValue: "Filter decision history by project" })} heading={translateInstant("Projects", { defaultValue: "Projects" })} value={projectId} onChange={setProjectId}
+          options={[{ value: "", label: translateInstant("All projects", { defaultValue: "All projects" }) }, ...(projects.data ?? []).map(project => ({ value: project.id, label: project.name }))]} />
+        <InboxFilter<Group> label={translateInstant("decisions.history.groupAria", { defaultValue: "Group decision history" })} heading={translateInstant("artifacts.groupBy", { defaultValue: "Group by" })} value={groupBy} onChange={setGroupBy}
+          options={[{ value: "none", label: translateInstant("decisions.group.none", { defaultValue: "No grouping" }) }, { value: "task", label: translateInstant("decisions.group.task", { defaultValue: "By task" }) }, { value: "agent", label: translateInstant("By agent", { defaultValue: "By agent" }) }, { value: "project", label: translateInstant("By project", { defaultValue: "By project" }) }]} />
       </div>
     </div>
     {afterControls}
-    {waiting ? <p role="status" className="text-sm text-muted-foreground">Loading decisions…</p> : null}
+    {waiting ? <p role="status" className="text-sm text-muted-foreground">{translateInstant("decisions.loading", { defaultValue: "Loading decisions…" })}</p> : null}
     {historyView.kind === "error" ? <QueryErrorState error={historyView.error} onRetry={historyView.retry} /> : null}
     {!waiting && historyView.kind !== "error" && !items.length && <EmptyState placement="upper"
-      message={scope === "mine" && !debouncedSearch && !outcome && !agentId && !projectId ? "No decisions handled by you or for you yet." : "No decisions match these filters."}
-      action={scope === "mine" ? "Show everyone's decisions" : undefined}
+      message={scope === "mine" && !debouncedSearch && !outcome && !agentId && !projectId ? translateInstant("decisions.history.emptyMine", { defaultValue: "No decisions handled by you or for you yet." }) : translateInstant("decisions.history.emptyFiltered", { defaultValue: "No decisions match these filters." })}
+      action={scope === "mine" ? translateInstant("decisions.history.showEveryones", { defaultValue: "Show everyone's decisions" }) : undefined}
       onAction={() => setScope("all")}
       hideActionIcon
     />}
@@ -112,6 +113,6 @@ export function DecisionHistoryPanel({
       {label && <h3 className="text-sm font-medium text-muted-foreground">{label}</h3>}
       {entries.map(item => <Receipt key={item.id} item={item} userLabelMap={userLabelMap} showTimestamp />)}
     </section>)}</div>
-    {history.hasNextPage ? <Button variant="outline" disabled={history.isFetchingNextPage} onClick={() => void history.fetchNextPage()}>{history.isFetchingNextPage ? "Loading…" : "Load more decisions"}</Button> : null}
+    {history.hasNextPage ? <Button variant="outline" disabled={history.isFetchingNextPage} onClick={() => void history.fetchNextPage()}>{history.isFetchingNextPage ? translateInstant("Loading…", { defaultValue: "Loading…" }) : translateInstant("decisions.history.loadMore", { defaultValue: "Load more decisions" })}</Button> : null}
   </div>;
 }

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { Agent } from "@paperclipai/shared";
 import { PauseCircle } from "lucide-react";
 import { Link } from "@/lib/router";
@@ -40,22 +41,30 @@ export function IssueAssigneePausedNotice({
           compact
           title={
             <>
-              <span className="font-medium">{agent.name}</span> is still being set up.
+              {translateInstant("issuePaused.setupTitle", {
+                name: agent.name,
+                defaultValue: "{{name}} is still being set up.",
+              })}
             </>
           }
           actions={
             stillPreparing ? undefined : (
               <Button size="sm" variant="outline" asChild>
                 <Link to={agentUrl(agent)} data-testid="issue-assignee-finish-setup">
-                  Finish setup
+                  {translateInstant("Finish setup", { defaultValue: "Finish setup" })}
                 </Link>
               </Button>
             )
           }
         >
           {stillPreparing
-            ? "Its computer is being prepared. Runs start automatically when setup finishes."
-            : "Its setup isn't finished yet. Finish setup to let it start runs."}
+            ? translateInstant("issuePaused.setupPreparingBody", {
+                defaultValue:
+                  "Its computer is being prepared. Runs start automatically when setup finishes.",
+              })
+            : translateInstant("issuePaused.setupIncompleteBody", {
+                defaultValue: "Its setup isn't finished yet. Finish setup to let it start runs.",
+              })}
         </InlineBanner>
       </div>
     );
@@ -66,26 +75,37 @@ export function IssueAssigneePausedNotice({
 
   const title = isBudgetPause ? (
     <>
-      <span className="font-medium">{agent.name}</span> is paused (budget).
+      {translateInstant("issuePaused.budgetTitle", {
+        name: agent.name,
+        defaultValue: "{{name}} is paused (budget).",
+      })}
     </>
   ) : (
     <>
-      <span className="font-medium">{agent.name}</span> is paused.
+      <span className="font-medium">{agent.name}</span> {translateInstant("is paused.", { defaultValue: "is paused." })}
     </>
   );
 
   const body = isBudgetPause
-    ? "Messages won’t get a reply until this is resolved."
+    ? translateInstant("issuePaused.budgetBody", {
+        defaultValue: "Messages won’t get a reply until this is resolved.",
+      })
     : agent.pauseReason === "company_archived"
-      ? "Messages won’t get a reply while this company is archived."
+      ? translateInstant("issuePaused.archivedBody", {
+          defaultValue: "Messages won’t get a reply while this company is archived.",
+        })
       : agent.pauseReason === "import"
-        ? "Imported paused — resume to get replies."
-        : "Messages won’t get a reply until resumed.";
+        ? translateInstant("issuePaused.importedBody", {
+            defaultValue: "Imported paused — resume to get replies.",
+          })
+        : translateInstant("issuePaused.pausedBody", {
+            defaultValue: "Messages won’t get a reply until resumed.",
+          });
 
   const actions = isBudgetPause ? (
     <Button size="sm" variant="outline" asChild>
       <Link to={`${agentUrl(agent)}/budgets`} data-testid="issue-assignee-paused-budget">
-        Review budget
+        {translateInstant("issuePaused.reviewBudget", { defaultValue: "Review budget" })}
       </Link>
     </Button>
   ) : canResume ? (
@@ -96,7 +116,7 @@ export function IssueAssigneePausedNotice({
       disabled={resuming}
       data-testid="issue-assignee-paused-resume"
     >
-      {resuming ? "Resuming…" : "Resume agent"}
+      {resuming ? translateInstant("Resuming…", { defaultValue: "Resuming…" }) : translateInstant("Resume agent", { defaultValue: "Resume agent" })}
     </Button>
   ) : undefined;
 

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useRef } from "react";
 import { describeError } from "@/api/errors";
 import { Button } from "./ui/button";
@@ -24,7 +25,7 @@ export function TaskListPagination({ hasMore, isLoadingMore, error, loadMore, au
     {error ? <p role="alert">Couldn’t load more tasks. {describeError(error).body}</p> : null}
     {isLoadingMore ? <p role="status">Loading more tasks…</p> : null}
     <Button variant="outline" size="sm" disabled={isLoadingMore} onClick={loadMore}>
-      {isLoadingMore ? "Loading…" : error ? "Retry loading tasks" : "Load more tasks"}
+      {isLoadingMore ? translateInstant("Loading…", { defaultValue: "Loading…" }) : error ? "Retry loading tasks" : translateInstant("coordinatorTasks.loadMore", { defaultValue: "Load more tasks" })}
     </Button>
   </div>;
 }

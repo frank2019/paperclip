@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { brandChipBadge } from "@/lib/status-colors";
 import { useMemo, useState, type ReactNode } from "react";
@@ -339,7 +340,7 @@ export function DecisionCard({
         <div className="flex flex-wrap items-center gap-1.5">
           {open && hasCancelTree && (
             <span className={cn("inline-flex items-center gap-1 status-badge rounded-full border px-2 py-0.5 text-(length:--text-micro) font-semibold uppercase tracking-wide", BADGE.destructive)}>
-              <ShieldAlert className="h-3 w-3" aria-hidden /> Destructive
+              <ShieldAlert className="h-3 w-3" aria-hidden /> {translateInstant("Destructive", { defaultValue: "Destructive" })}
             </span>
           )}
           <span className={cn("inline-flex items-center status-badge rounded-full border px-2 py-0.5 text-(length:--text-micro) font-semibold uppercase tracking-wide", BADGE[tone])}>
@@ -350,7 +351,7 @@ export function DecisionCard({
 
       {/* Provenance */}
       <p className="mt-1 text-xs text-muted-foreground">
-        Proposed by <span className="font-medium text-foreground">{originAgentName ?? "an agent"}</span>
+        Proposed by <span className="font-medium text-foreground">{originAgentName ?? translateInstant("activityFormat.entity.agent", { defaultValue: "an agent" })}</span>
         {originIssue && (
           <>
             {" "}while running{" "}
@@ -361,7 +362,7 @@ export function DecisionCard({
         )}
         {targetRefs.length > 0 && (
           <>
-            {" · applies to "}
+            {translateInstant(" · applies to ", { defaultValue: " · applies to " })}
             {targetRefs.map(({ id, ref }, index) => (
               <span key={id}>
                 {index > 0 && ", "}
@@ -379,7 +380,7 @@ export function DecisionCard({
         {runHref && (
           <>
             {" · "}
-            <a href={runHref} className="hover:underline">view run</a>
+            <a href={runHref} className="hover:underline">{translateInstant("decisionCard.viewRun", { defaultValue: "view run" })}</a>
           </>
         )}
       </p>
@@ -407,13 +408,13 @@ export function DecisionCard({
                   <span className="font-medium">{issueLabel(ref, id)}:</span>
                   <span className="tabular-nums">{humanStatus(from?.status)}</span>
                   <ArrowRight className="h-3 w-3" aria-hidden />
-                  <span className="tabular-nums">{humanStatus(ref?.status) || "changed"}</span>
+                  <span className="tabular-nums">{humanStatus(ref?.status) || translateInstant("changed", { defaultValue: "changed" })}</span>
                 </li>
               );
             })}
           </ul>
           <p className={uiStyle("mt-1.5 text-xs text-amber-800/80 dark:text-amber-200/80", "mt-1.5 text-xs text-warning")}>
-            Options that require an unchanged target are disabled below.
+            {translateInstant("decisionCard.unchangedOptionsDisabled", { defaultValue: "Options that require an unchanged target are disabled below." })}
           </p>
         </div>
       )}
@@ -473,7 +474,7 @@ export function DecisionCard({
                     </span>
                     {blockedStale && (
                       <span className={`shrink-0 rounded-full border ${uiStyle("border-amber-500/60 bg-amber-500/10 px-2 py-0.5 text-(length:--text-micro) font-medium text-amber-800 dark:text-amber-200", "border-warning/40 bg-warning-surface px-2 py-0.5 text-(length:--text-micro) font-medium text-warning")}`}>
-                        Blocked · stale
+                        {translateInstant("decisionCard.blockedStale", { defaultValue: "Blocked · stale" })}
                       </span>
                     )}
                   </div>
@@ -502,7 +503,7 @@ export function DecisionCard({
                 {confirming && cancelTree && (
                   <div className={`rounded-lg border ${uiStyle("border-rose-500/50 bg-rose-500/5", "border-destructive/40 bg-danger-surface")} p-3`}>
                     <div className={`flex items-center gap-2 text-sm font-semibold ${uiStyle("text-rose-700 dark:text-rose-300", "text-destructive")}`}>
-                      <Ban className="h-4 w-4" aria-hidden /> This cancels an entire issue tree
+                      <Ban className="h-4 w-4" aria-hidden /> {translateInstant("decisionCard.cancelTreeTitle", { defaultValue: "This cancels an entire issue tree" })}
                     </div>
                     {previewRows && previewRows.length > 0 ? (
                       <>
@@ -523,17 +524,17 @@ export function DecisionCard({
                       </>
                     ) : (
                       <p className="mt-1 text-xs text-muted-foreground">
-                        This issue and every sub-issue beneath it will be cancelled.
+                        {translateInstant("decisionCard.cancelTreeDescription", { defaultValue: "This issue and every sub-issue beneath it will be cancelled." })}
                       </p>
                     )}
                     <p className="mt-2 text-xs text-muted-foreground">
-                      Type <span className="font-mono font-medium text-foreground">{confirmToken}</span> to confirm.
+                      {translateInstant("Type", { defaultValue: "Type" })} <span className="font-mono font-medium text-foreground">{confirmToken}</span> {translateInstant("decisionCard.toConfirm", { defaultValue: "to confirm." })}
                     </p>
                     <Input
                       value={confirmText}
                       onChange={(event) => setConfirmText(event.target.value)}
                       placeholder={confirmToken}
-                      aria-label="Type the issue identifier to confirm"
+                      aria-label={translateInstant("decisionCard.confirmIdentifierAria", { defaultValue: "Type the issue identifier to confirm" })}
                       autoFocus
                       className="mt-1"
                     />
@@ -546,7 +547,7 @@ export function DecisionCard({
                           setConfirmText("");
                         }}
                       >
-                        Cancel
+                        {translateInstant("Cancel", { defaultValue: "Cancel" })}
                       </Button>
                       <Button
                         variant="destructive"
@@ -574,7 +575,7 @@ export function DecisionCard({
           {decision.status === "expired" && (
             <div className="rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
               <div className="flex items-center gap-2 font-medium text-foreground">
-                <Clock className="h-4 w-4" aria-hidden /> The decision window closed
+                <Clock className="h-4 w-4" aria-hidden /> {translateInstant("decisionCard.windowClosed", { defaultValue: "The decision window closed" })}
               </div>
               <p className="mt-1">
                 {expiredReason === "target_gone"
@@ -588,12 +589,12 @@ export function DecisionCard({
           )}
           {decision.status === "cancelled" && (
             <p className="rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
-              This decision was withdrawn by the proposer before a response.
+              {translateInstant("decisionCard.withdrawn", { defaultValue: "This decision was withdrawn by the proposer before a response." })}
             </p>
           )}
           {decision.status === "decided" && dismissed && (
             <p className="rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
-              Dismissed — no effects were run.
+              {translateInstant("decisionCard.dismissed", { defaultValue: "Dismissed — no effects were run." })}
             </p>
           )}
           {decision.status === "decided" && !dismissed && (executions ?? []).length > 0 && (
@@ -612,7 +613,7 @@ export function DecisionCard({
               </ul>
               {decision.executionStatus !== "succeeded" && (
                 <p className="text-xs text-muted-foreground">
-                  Some effects may already have been applied. Review the results before asking the proposer to re-propose.
+                  {translateInstant("decisionCard.partialEffects", { defaultValue: "Some effects may already have been applied. Review the results before asking the proposer to re-propose." })}
                 </p>
               )}
             </>

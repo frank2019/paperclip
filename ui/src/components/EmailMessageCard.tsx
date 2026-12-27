@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { createContext, useContext, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Mail, Paperclip } from "lucide-react";
@@ -51,6 +53,7 @@ export function EmailMessageCard({
   publication?: EmailPublicationSummary;
   issueId: string;
 }) {
+  useTranslation();
   const attachments = useQuery({
     queryKey: ["email-attachments", issueId],
     queryFn: () => issuesApi.listAttachments(issueId),
@@ -77,16 +80,15 @@ export function EmailMessageCard({
           {message.from}
           {message.direction === "inbound" && (
             <span className="ml-2 rounded-md bg-muted px-2 py-1 text-xs text-muted-foreground">
-              External
-            </span>
+              {translateInstant("External")}</span>
           )}
         </p>
         <p className="break-words text-xs text-muted-foreground">
-          To: {message.to.join(", ")}
+          {translateInstant("To:")} {message.to.join(", ")}
         </p>
         {!!message.cc?.length && (
           <p className="break-words text-xs text-muted-foreground">
-            Cc: {message.cc.join(", ")}
+            {translateInstant("Cc:")} {message.cc.join(", ")}
           </p>
         )}
         <p className="text-sm font-semibold">{message.subject}</p>
@@ -114,10 +116,10 @@ export function EmailMessageCard({
         </div>
       )}
       <details className="text-xs text-muted-foreground">
-        <summary className="cursor-pointer">Email details</summary>
+        <summary className="cursor-pointer">{translateInstant("Email details")}</summary>
         <div className="space-y-2 pt-3">
-          {!!message.bcc?.length && <p>Bcc: {message.bcc.join(", ")}</p>}
-          <p className="break-all">Message ID: {message.providerMessageId}</p>
+          {!!message.bcc?.length && <p>{translateInstant("Bcc:")}{" "}{message.bcc.join(", ")}</p>}
+          <p className="break-all">{translateInstant("Message ID:")}{" "}{message.providerMessageId}</p>
           {message.fullText !== message.text && (
             <div className="whitespace-pre-wrap break-words">
               {message.fullText}
@@ -134,15 +136,14 @@ export function EmailMessageCard({
               : publication.outcome === "uncertain"
                 ? "Delivery uncertain"
                 : publication.outcome === "queued"
-                  ? "Queued"
+                  ? translateInstant("Queued", { defaultValue: "Queued" })
                   : "Sent"}
           {publication.error ? ` · ${publication.error}` : ""}
         </p>
       )}
       {attachments.error && (
         <p role="alert" className="text-xs text-destructive">
-          Attachments could not be loaded.
-        </p>
+          {translateInstant("Attachments could not be loaded.")}</p>
       )}
     </article>
   );

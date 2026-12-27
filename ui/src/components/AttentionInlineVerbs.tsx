@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useRef, useState, type ReactNode } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -87,13 +88,13 @@ export function FailedRunActions({
     },
     onMutate: () => {
       setRetryNotice(null);
-      onResolving?.({ label: "Retry requested", outcome: "retried" });
+      onResolving?.({ label: translateInstant("decisions.limit.retryRequested", { defaultValue: "Retry requested" }), outcome: "retried" });
     },
     onSuccess: (result) => {
       const notStarted = taskRetryNotStartedReason(result);
       setRetryNotice(notStarted);
       toasts?.pushToast({
-        title: notStarted ? "Retry did not start" : "Retry requested",
+        title: notStarted ? "Retry did not start" : translateInstant("decisions.limit.retryRequested", { defaultValue: "Retry requested" }),
         body: notStarted ?? item.relatedIssue?.identifier ?? undefined,
         tone: notStarted ? "info" : "success",
       });
@@ -123,7 +124,7 @@ export function FailedRunActions({
       <DecisionCardFooter leading={leading}>
         {item.subject.href && (
           <Button asChild variant={issueId ? "outline" : "default"} size="sm">
-            <Link to={item.subject.href}>View run</Link>
+            <Link to={item.subject.href}>{translateInstant("View run", { defaultValue: "View run" })}</Link>
           </Button>
         )}
         {issueId && (
@@ -143,7 +144,7 @@ export function FailedRunActions({
       {item.subject.href && (
         <Button asChild variant="outline" size="sm">
           <Link to={item.subject.href}>
-            Open run
+            {translateInstant("Open run", { defaultValue: "Open run" })}
             <ExternalLink className="h-3.5 w-3.5" />
           </Link>
         </Button>
@@ -255,7 +256,7 @@ export function BudgetAlertActions({
           <span className="truncate text-(length:--text-compact) font-medium text-foreground">{`${formatCents(observed)} spent of ${formatCents(limit)}`}</span>
           <span className="shrink-0 text-xs text-muted-foreground">{`${percent}% used`}</span>
         </div>
-        <div className="h-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Budget used" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(percent, 100)}>
+        <div className="h-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={translateInstant("agentDetail.overview.budgetUsed", { defaultValue: "Budget used" })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(percent, 100)}>
           <div className={cn("h-full rounded-full", !isWarning || percent >= 100 ? "bg-destructive" : uiStyle("bg-amber-500", "bg-warning"))} style={{ width: `${Math.min(percent, 100)}%` }} />
         </div>
         <NeedsYouPanelNote>
@@ -267,10 +268,10 @@ export function BudgetAlertActions({
       {footerContext}
       <DecisionCardFooter leading={leading}>
         <Button type="button" variant="ghost" size="sm" disabled={resolve.isPending} onClick={() => resolve.mutate({ action: "keep_paused" })}>
-          {isWarning ? "Dismiss warning" : "Keep paused"}
+          {isWarning ? translateInstant("budgetIncident.dismissWarning", { defaultValue: "Dismiss warning" }) : translateInstant("Keep paused", { defaultValue: "Keep paused" })}
         </Button>
         {raising ? <>
-          <Button type="button" variant="outline" size="sm" disabled={resolve.isPending} onClick={() => setRaising(false)}>Cancel</Button>
+          <Button type="button" variant="outline" size="sm" disabled={resolve.isPending} onClick={() => setRaising(false)}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
           <Button type="button" size="sm" disabled={raiseDisabled} onClick={raise}>
             {resolve.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
             {isWarning ? "Raise limit" : "Raise limit & resume"}
@@ -296,7 +297,7 @@ export function BudgetAlertActions({
           disabled={resolve.isPending}
           onClick={() => resolve.mutate({ action: "keep_paused" })}
         >
-          {isWarning ? "Dismiss warning" : "Keep paused"}
+          {isWarning ? translateInstant("budgetIncident.dismissWarning", { defaultValue: "Dismiss warning" }) : translateInstant("Keep paused", { defaultValue: "Keep paused" })}
         </Button>
         <Button type="button" size="sm" disabled={raiseDisabled} onClick={raise}>
           {resolve.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowUpRight className="h-3.5 w-3.5" />}

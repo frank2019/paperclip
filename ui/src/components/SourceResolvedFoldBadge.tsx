@@ -1,5 +1,7 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { Sparkles } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
 export interface SourceResolvedFoldBadgeProps {
@@ -14,6 +16,13 @@ export function SourceResolvedFoldBadge({
   title = "System folded this run as a source-resolved false positive.",
   showIcon = true,
 }: SourceResolvedFoldBadgeProps) {
+  const { t } = useTranslation();
+  const label = t("sourceResolvedFold.badge", { defaultValue: "Source-resolved" });
+  const ariaLabel = t("sourceResolvedFold.ariaLabel", { defaultValue: "Source-resolved watchdog fold" });
+  const defaultTitle = t("sourceResolvedFold.title", {
+    defaultValue: "System folded this run as a source-resolved false positive.",
+  });
+
   return (
     <span
       className={cn(
@@ -22,7 +31,7 @@ export function SourceResolvedFoldBadge({
         className,
       )}
       title={title}
-      aria-label="Source-resolved watchdog fold"
+      aria-label={translateInstant("sourceResolvedFold.ariaLabel", { defaultValue: "Source-resolved watchdog fold" })}
     >
       {showIcon ? <Sparkles className={uiStyle("h-3 w-3 text-emerald-700 dark:text-emerald-300", "h-3 w-3 text-success")} aria-hidden /> : null}
       Source-resolved

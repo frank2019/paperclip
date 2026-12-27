@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useCallback, useMemo, useState } from "react";
 import {
@@ -200,12 +201,12 @@ function collectValidation(form: FormModel, isSkillFile: boolean): ValidationIss
   const issues: ValidationIssue[] = [];
   const name = form.name.trim();
   const description = form.description.trim();
-  if (isSkillFile && !name) issues.push({ field: "name", message: "SKILL.md needs a name." });
+  if (isSkillFile && !name) issues.push({ field: "name", message: translateInstant("frontmatter.validation.nameRequired", { defaultValue: "SKILL.md needs a name." }) });
   if (name && !SLUG_RE.test(name)) {
-    issues.push({ field: "name", message: "Use lowercase letters, numbers and hyphens." });
+    issues.push({ field: "name", message: translateInstant("frontmatter.validation.slugFormat", { defaultValue: "Use lowercase letters, numbers and hyphens." }) });
   }
   if (isSkillFile && !description) {
-    issues.push({ field: "description", message: "SKILL.md needs a description." });
+    issues.push({ field: "description", message: translateInstant("frontmatter.validation.descriptionRequired", { defaultValue: "SKILL.md needs a description." }) });
   }
   if (form.allowedToolsPresent && form.allowedTools === null) {
     issues.push({ field: "allowed-tools", message: "Expected a list — edit in YAML." });
@@ -246,7 +247,7 @@ export function FrontmatterPanel({
 
   const validation = useMemo(
     () => (effectiveMode === "fields" ? collectValidation(form, isSkillFile) : []),
-    [effectiveMode, form, isSkillFile],
+    [effectiveMode, form, isSkillFile, getLocaleRevision()],
   );
 
   const emit = useCallback(
@@ -345,7 +346,7 @@ export function FrontmatterPanel({
               <span className="truncate text-xs text-muted-foreground">{summary}</span>
             ) : null}
             {!open && !present ? (
-              <span className="text-xs text-muted-foreground">None</span>
+              <span className="text-xs text-muted-foreground">{translateInstant("None", { defaultValue: "None" })}</span>
             ) : null}
           </button>
 
@@ -357,7 +358,7 @@ export function FrontmatterPanel({
               <TabsList variant="line" className="h-7">
                 {canUseFields ? (
                   <TabsTrigger value="fields" className="px-2 py-0.5 text-xs">
-                    Fields
+                    {translateInstant("caseComponents.fields.title", { defaultValue: "Fields" })}
                   </TabsTrigger>
                 ) : (
                   <Tooltip>
@@ -369,7 +370,7 @@ export function FrontmatterPanel({
                           aria-disabled="true"
                           className="px-2 py-0.5 text-xs opacity-50"
                         >
-                          Fields
+                          {translateInstant("caseComponents.fields.title", { defaultValue: "Fields" })}
                         </TabsTrigger>
                       </span>
                     </TooltipTrigger>
@@ -388,14 +389,14 @@ export function FrontmatterPanel({
           ) : !readOnly ? (
             <Button variant="ghost" size="sm" onClick={addFrontmatter} data-testid="add-frontmatter">
               <Plus className="mr-1 h-3.5 w-3.5" />
-              Add frontmatter
+              {translateInstant("frontmatter.add", { defaultValue: "Add frontmatter" })}
             </Button>
           ) : null}
 
           {present && effectiveMode === "fields" && warningCount > 0 ? (
             <Badge variant="outline" className={uiStyle("gap-1 text-amber-500", "gap-1 text-warning")} data-testid="frontmatter-warning-chip">
               <AlertTriangle className="h-3.5 w-3.5" />
-              {warningCount} {warningCount === 1 ? "issue" : "issues"}
+              {warningCount} {warningCount === 1 ? translateInstant("issue", { defaultValue: "issue" }) : translateInstant("issues", { defaultValue: "issues" })}
             </Badge>
           ) : null}
         </div>
@@ -422,7 +423,7 @@ export function FrontmatterPanel({
             </div>
           ) : (
             <div className="px-3 pb-2 text-xs text-muted-foreground">
-              This file has no frontmatter.
+              {translateInstant("frontmatter.none", { defaultValue: "This file has no frontmatter." })}
             </div>
           )}
         </CollapsibleContent>
@@ -476,7 +477,7 @@ function FieldsForm({
       {form.hasName ? (
         <div>
           <Label htmlFor="fm-name" className="text-xs text-muted-foreground">
-            name
+            {translateInstant("name", { defaultValue: "name" })}
           </Label>
           <Input
             id="fm-name"
@@ -493,7 +494,7 @@ function FieldsForm({
       {form.hasDescription ? (
         <div>
           <Label htmlFor="fm-description" className="text-xs text-muted-foreground">
-            description
+            {translateInstant("issueRelatedWork.source.description", { defaultValue: "description" })}
           </Label>
           <Textarea
             id="fm-description"
@@ -527,7 +528,7 @@ function FieldsForm({
 
       {form.metadataPresent ? (
         <div>
-          <Label className="text-xs text-muted-foreground">metadata</Label>
+          <Label className="text-xs text-muted-foreground">{translateInstant("metadata", { defaultValue: "metadata" })}</Label>
           {form.metadataComplex !== null ? (
             <p className="mt-1 text-xs text-muted-foreground">Complex value — edit in YAML.</p>
           ) : (
@@ -601,7 +602,7 @@ function MetadataRows({
             aria-label={`Metadata key ${index + 1}`}
             value={row.key}
             readOnly={readOnly}
-            placeholder="key"
+            placeholder={translateInstant("frontmatter.keyPlaceholder", { defaultValue: "key" })}
             onChange={(event) => update(index, { key: event.target.value })}
             className="h-8 flex-1 font-mono text-xs"
           />
@@ -609,7 +610,7 @@ function MetadataRows({
             aria-label={`Value for ${row.key || `field ${index + 1}`}`}
             value={row.text}
             readOnly={readOnly}
-            placeholder="value"
+            placeholder={translateInstant("frontmatter.valuePlaceholder", { defaultValue: "value" })}
             onChange={(event) => update(index, { text: event.target.value })}
             className="h-8 flex-1 text-xs"
           />
@@ -629,7 +630,7 @@ function MetadataRows({
       {!readOnly ? (
         <Button variant="ghost" size="sm" onClick={add} className="text-xs">
           <Plus className="mr-1 h-3.5 w-3.5" />
-          add field
+          {translateInstant("frontmatter.addField", { defaultValue: "add field" })}
         </Button>
       ) : null}
     </div>
@@ -687,7 +688,7 @@ function ChipInput({
             }
           }}
           onBlur={commit}
-          aria-label="Add tool"
+          aria-label={translateInstant("frontmatter.addTool", { defaultValue: "Add tool" })}
           className="min-w-24 flex-1 bg-transparent text-xs outline-none"
         />
       ) : null}
@@ -713,7 +714,7 @@ function YamlEditor({
       {!canReturnToFields && !parseError ? (
         <div className="mb-1.5 flex items-start gap-2 rounded-md bg-muted/40 px-2 py-1.5 text-xs text-muted-foreground">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>Editing raw YAML to preserve formatting the form can't reconstruct.</span>
+          <span>{translateInstant("frontmatter.rawYamlPreserve", { defaultValue: "Editing raw YAML to preserve formatting the form can't reconstruct." })}</span>
         </div>
       ) : null}
       <Textarea
@@ -726,7 +727,7 @@ function YamlEditor({
         aria-label="Frontmatter YAML"
       />
       <p className="mt-1 text-xs text-muted-foreground">
-        Raw YAML is the source of truth in this mode.
+        {translateInstant("frontmatter.yamlSourceOfTruth", { defaultValue: "Raw YAML is the source of truth in this mode." })}
       </p>
     </div>
   );

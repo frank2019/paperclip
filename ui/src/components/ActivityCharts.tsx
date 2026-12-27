@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import type { DashboardRunActivityDay, HeartbeatRun } from "@paperclipai/shared";
 
@@ -128,13 +129,13 @@ export function RunActivityChart(props: RunChartProps) {
   const hasData = activity.some(v => v.total > 0);
   const hasRecovered = activity.some(v => v.recovered > 0);
 
-  if (!hasData) return <p className="text-xs text-muted-foreground">No runs yet</p>;
+  if (!hasData) return <p className="text-xs text-muted-foreground">{translateInstant("No runs yet", { defaultValue: "No runs yet" })}</p>;
 
   const legendItems = [
-    { color: runSegmentColors.succeeded, label: "Succeeded" },
-    ...(hasRecovered ? [{ color: runSegmentColors.recovered, label: "Recovered" }] : []),
-    { color: runSegmentColors.failed, label: "Failed" },
-    { color: runSegmentColors.other, label: "Other" },
+    { color: runSegmentColors.succeeded, label: translateInstant("Succeeded", { defaultValue: "Succeeded" }) },
+    ...(hasRecovered ? [{ color: runSegmentColors.recovered, label: translateInstant("status.recovered", { defaultValue: "Recovered" }) }] : []),
+    { color: runSegmentColors.failed, label: translateInstant("Failed", { defaultValue: "Failed" }) },
+    { color: runSegmentColors.other, label: translateInstant("Other", { defaultValue: "Other" }) },
   ];
 
   return (
@@ -189,7 +190,7 @@ export function PriorityChart({ issues }: { issues: { priority: string; createdA
   const maxValue = Math.max(...Array.from(grouped.values()).map(v => Object.values(v).reduce((a, b) => a + b, 0)), 1);
   const hasData = Array.from(grouped.values()).some(v => Object.values(v).reduce((a, b) => a + b, 0) > 0);
 
-  if (!hasData) return <p className="text-xs text-muted-foreground">No tasks</p>;
+  if (!hasData) return <p className="text-xs text-muted-foreground">{translateInstant("No tasks", { defaultValue: "No tasks" })}</p>;
 
   return (
     <div>
@@ -264,7 +265,7 @@ export function IssueStatusChart({ issues }: { issues: { status: string; created
   const maxValue = Math.max(...Array.from(grouped.values()).map(v => Object.values(v).reduce((a, b) => a + b, 0)), 1);
   const hasData = allStatuses.size > 0;
 
-  if (!hasData) return <p className="text-xs text-muted-foreground">No tasks</p>;
+  if (!hasData) return <p className="text-xs text-muted-foreground">{translateInstant("No tasks", { defaultValue: "No tasks" })}</p>;
 
   return (
     <div>
@@ -300,7 +301,7 @@ export function SuccessRateChart(props: RunChartProps) {
   const grouped = new Map(activity.map((day) => [day.date, day]));
 
   const hasData = activity.some(v => v.total > 0);
-  if (!hasData) return <p className="text-xs text-muted-foreground">No runs yet</p>;
+  if (!hasData) return <p className="text-xs text-muted-foreground">{translateInstant("No runs yet", { defaultValue: "No runs yet" })}</p>;
 
   return (
     <div>

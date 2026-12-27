@@ -1,6 +1,8 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { AgentIdentity } from "@/components/AgentIdentity";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "@/lib/router";
 import {
   DndContext,
@@ -195,6 +197,7 @@ function KanbanColumn({
   revealIncrement: number;
   onShowMore: () => void;
 }) {
+  const { t } = useTranslation();
   const { setNodeRef, isOver } = useDroppable({ id: status, disabled: status === "monitoring" });
 
   const isEmpty = issues.length === 0;
@@ -351,11 +354,11 @@ function KanbanCard({
           {isSuccessfulRunHandoffRequired(issue) ? (
             <Badge variant="outline"
               className={uiStyle("border-amber-400/45 bg-amber-50/60 px-1.5 text-(length:--text-nano) text-amber-700 dark:border-amber-300/35 dark:bg-amber-400/10 dark:text-amber-300", "border-warning/30 bg-warning-surface px-1.5 text-(length:--text-nano) text-warning")}
-              title="This task needs a next step"
-              aria-label="Needs next step"
+              title={translateInstant("issuesList.needsNextStep", { defaultValue: "This task needs a next step" })}
+              aria-label={translateInstant("Needs next step", { defaultValue: "Needs next step" })}
             >
               <AlertTriangle className="h-3 w-3" />
-              Next step
+              {translateInstant("kanban.nextStepBadge", { defaultValue: "Next step" })}
             </Badge>
           ) : null}
           {isLive && (
@@ -364,7 +367,7 @@ function KanbanCard({
                 <span className={`animate-pulse absolute inline-flex h-full w-full rounded-full ${uiStyle("bg-blue-400", "bg-interactive")} opacity-75`} />
                 <span className={uiStyle("relative inline-flex rounded-full h-2 w-2 bg-blue-500", "relative inline-flex rounded-full h-2 w-2 bg-interactive")} />
               </span>
-              {compact ? "Live" : null}
+              {compact ? translateInstant("Live", { defaultValue: "Live" }) : null}
             </span>
           )}
           {!isLive && subtreeLiveCount > 0 && (

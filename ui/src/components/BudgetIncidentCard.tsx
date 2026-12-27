@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useState } from "react";
 import type { BudgetIncident, BudgetPolicySummary } from "@paperclipai/shared";
@@ -85,7 +86,7 @@ export function BudgetIncidentCard({
               <div className={isWarning
                 ? `text-(length:--text-micro) uppercase tracking-(--tracking-caps) ${uiStyle("text-amber-700 dark:text-amber-200", "text-warning")}`
                 : `text-(length:--text-micro) uppercase tracking-(--tracking-caps) ${uiStyle("text-red-700/90 dark:text-red-200/80", "text-destructive")}`}>
-                {incident.scopeType} {isWarning ? "budget warning" : "hard stop"}
+                {incident.scopeType} {isWarning ? translateInstant("budgetIncident.warning", { defaultValue: "budget warning" }) : translateInstant("hard stop", { defaultValue: "hard stop" })}
               </div>
               <Badge variant={incident.status === "resolved" ? "outline" : "secondary"}>
                 {stateLabel}
@@ -119,7 +120,7 @@ export function BudgetIncidentCard({
         {isIncompleteAccountingHardStop ? null : (
           <div className="rounded-xl border border-border/60 bg-background/60 p-3">
             <label className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">
-              {isRunCap ? "New run cap (attempted runs)" : "New budget (USD)"}
+              {isRunCap ? "New run cap (attempted runs)" : translateInstant("New budget (USD)", { defaultValue: "New budget (USD)" })}
             </label>
             <div className="mt-2 flex flex-col gap-3 sm:flex-row">
               <Input
@@ -137,7 +138,7 @@ export function BudgetIncidentCard({
               >
                 <ArrowUpRight className="h-4 w-4" />
                 {isMutating
-                  ? "Applying..."
+                  ? translateInstant("Applying...", { defaultValue: "Applying..." })
                   : isRunCap
                     ? isWarning
                       ? "Raise run cap"
@@ -162,16 +163,16 @@ export function BudgetIncidentCard({
             </p>
           ) : (
             <Button variant="ghost" size="sm" className="text-muted-foreground" disabled={isMutating} onClick={onKeepPaused}>
-              {isWarning ? "Dismiss warning" : "Keep paused"}
+              {isWarning ? translateInstant("budgetIncident.dismissWarning", { defaultValue: "Dismiss warning" }) : translateInstant("Keep paused", { defaultValue: "Keep paused" })}
             </Button>
           )}
           {isIncompleteAccountingHardStop && onAllowUnpricedUsage ? (
             <Button size="sm" disabled={isMutating} onClick={onAllowUnpricedUsage}>
-              {isMutating ? "Applying..." : "Allow unpriced usage"}
+              {isMutating ? translateInstant("Applying...", { defaultValue: "Applying..." }) : "Allow unpriced usage"}
             </Button>
           ) : isIncompleteAccountingHardStop ? (
             <Button variant="ghost" size="sm" className="text-muted-foreground" disabled={isMutating} onClick={onKeepPaused}>
-              Keep paused
+              {translateInstant("Keep paused", { defaultValue: "Keep paused" })}
             </Button>
           ) : null}
         </div>

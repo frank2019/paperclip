@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { Agent } from "@paperclipai/shared";
 import { ChevronRight } from "lucide-react";
 import {
@@ -176,7 +177,7 @@ export function SuggestedTaskDetailDialog({
                 </div>
               ) : !initialPlan ? (
                 <p className="text-sm text-muted-foreground">
-                  No description provided.
+                  {translateInstant("No description provided.", { defaultValue: "No description provided." })}
                 </p>
               ) : null}
 
@@ -252,7 +253,7 @@ export function SuggestedTaskDetailDialog({
                 variant="outline"
                 onClick={() => onOpenChange(false)}
               >
-                Close
+                {translateInstant("Close", { defaultValue: "Close" })}
               </Button>
             </DialogFooter>
           </>

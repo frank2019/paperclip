@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import type { FinanceEvent } from "@paperclipai/shared";
 import { Badge } from "@/components/ui/badge";
@@ -22,8 +23,8 @@ export function FinanceTimelineCard({
   return (
     <Card>
       <CardHeader className="px-4 pt-4 pb-1">
-        <CardTitle className="text-base">Recent financial events</CardTitle>
-        <CardDescription>Provider charges, subscriptions, fees, and credits. Reported separately from run-cost estimates.</CardDescription>
+        <CardTitle className="text-base">{translateInstant("Recent financial events", { defaultValue: "Recent financial events" })}</CardTitle>
+        <CardDescription>{translateInstant("Provider charges, subscriptions, fees, and credits. Reported separately from run-cost estimates.", { defaultValue: "Provider charges, subscriptions, fees, and credits. Reported separately from run-cost estimates." })}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3 px-4 pb-4 pt-3">
         {rows.length === 0 ? (
@@ -60,7 +61,7 @@ export function FinanceTimelineCard({
                 <div className="text-right tabular-nums">
                   <div className="text-sm font-semibold">{formatCents(row.amountCents, row.currency)}</div>
                   <div className="text-xs text-muted-foreground">{row.currency}</div>
-                  {row.estimated ? <div className={`text-(length:--text-micro) uppercase tracking-(--tracking-eyebrow) ${uiStyle("text-amber-600", "text-warning")}`}>estimated</div> : null}
+                  {row.estimated ? <div className={`text-(length:--text-micro) uppercase tracking-(--tracking-eyebrow) ${uiStyle("text-amber-600", "text-warning")}`}>{translateInstant("estimated", { defaultValue: "estimated" })}</div> : null}
                 </div>
               </div>
             </div>

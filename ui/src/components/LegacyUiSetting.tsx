@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { saveLegacyUi, uiRefresh } from "@/lib/ui-refresh";
 import { ExperimentalSettingCard } from "@/components/ExperimentalSettingCard";
@@ -8,7 +9,7 @@ export function LegacyUiSetting() {
   return (
     <ExperimentalSettingCard
       id="experimental-legacy-ui"
-      title="Legacy UI"
+      title={translateInstant("experimental.legacyUi.title", { defaultValue: "Legacy UI" })}
       titleId="legacy-ui-title"
       toggle={
         <ToggleSwitch
@@ -28,12 +29,11 @@ export function LegacyUiSetting() {
       }
     >
       <p id="legacy-ui-description">
-        Use the previous colors, typography and agent portraits.
-        This setting applies to this browser and reloads the page.
+        {translateInstant("experimental.legacyUi.description", { defaultValue: "Use the previous colors, typography and agent portraits. This setting applies to this browser and reloads the page." })}
       </p>
       {failed && (
         <p role="alert" className="mt-3 text-sm text-destructive">
-          Couldn’t save Legacy UI. Allow site storage in your browser and try again.
+          {translateInstant("experimental.legacyUi.saveError", { defaultValue: "Couldn’t save Legacy UI. Allow site storage in your browser and try again." })}
         </p>
       )}
     </ExperimentalSettingCard>

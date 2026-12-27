@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { AgentAvatar, type AvatarAgent } from "@/components/AgentAvatar";
 import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { ChevronRight, Plus } from "lucide-react";
@@ -36,6 +38,7 @@ export function AgentSelect({
   addChip?: boolean;
   id?: string;
 }) {
+  useTranslation();
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState("");
   const selectedAgent = agents.find((agent) => agent.id === value);
@@ -63,8 +66,8 @@ export function AgentSelect({
           variant="outline"
           size="sm"
           className={cn("w-full justify-between", triggerClassName)}
-          aria-label={addChip ? "Add agent" : undefined}
-          title={addChip ? "Add agent" : undefined}
+          aria-label={addChip ? translateInstant("secrets.addAgent", { defaultValue: "Add agent" }) : undefined}
+          title={addChip ? translateInstant("secrets.addAgent", { defaultValue: "Add agent" }) : undefined}
           disabled={disabled}
         >
           {addChip ? <Plus className="size-3.5" aria-hidden /> : <>
@@ -81,7 +84,7 @@ export function AgentSelect({
           <Input
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
-            placeholder="Filter agents"
+            placeholder={translateInstant("agentMultiSelect.filterPlaceholder")}
             className="h-8"
             autoFocus
           />
@@ -95,7 +98,7 @@ export function AgentSelect({
                 key={agent.id}
                 type="button"
                 className="flex w-full items-start gap-2 px-3 py-2 text-left hover:bg-accent/30"
-                aria-label={`Select ${agent.name}`}
+                aria-label={translateInstant("agentMultiSelect.selectAgent", { name: agent.name, defaultValue: `Select ${agent.name}` })}
                 onClick={() => {
                   onChange(agent.id);
                   setFilter("");
@@ -110,7 +113,7 @@ export function AgentSelect({
               </button>
             ))}
             {filteredAgents.length === 0 ? (
-              <div className="px-3 py-4 text-sm text-muted-foreground">No matches.</div>
+              <div className="px-3 py-4 text-sm text-muted-foreground">{translateInstant("agentMultiSelect.noMatches")}</div>
             ) : null}
           </div>
         )}
@@ -164,6 +167,7 @@ export function AgentMultiSelect({
   showSelectionPreview?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) {
+  useTranslation();
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState("");
   const [draftAgentIds, setDraftAgentIds] = useState<Set<string>>(new Set(selectedAgentIds));
@@ -220,7 +224,7 @@ export function AgentMultiSelect({
               {triggerIcon}
               <span className="truncate">
                 {triggerLabel ?? (selectedCount === 0
-                  ? "Select agents"
+                  ? translateInstant("agentMultiSelect.selectAgents", { defaultValue: "Select agents" })
                   : `${selectedCount} ${selectedCount === 1 ? "agent" : "agents"} selected`)}
               </span>
             </span>
@@ -232,7 +236,7 @@ export function AgentMultiSelect({
           <Input
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
-            placeholder="Filter agents"
+            placeholder={translateInstant("agentMultiSelect.filterPlaceholder")}
             className="h-8"
             autoFocus
           />
@@ -281,19 +285,18 @@ export function AgentMultiSelect({
               );
             })}
             {filteredAgents.length === 0 ? (
-              <div className="px-3 py-4 text-sm text-muted-foreground">No matches.</div>
+              <div className="px-3 py-4 text-sm text-muted-foreground">{translateInstant("agentMultiSelect.noMatches")}</div>
             ) : null}
           </div>
         )}
           <div className="flex items-center justify-between border-t border-border px-3 py-2">
             <span className="text-xs text-muted-foreground">
-              {workingAgentIds.size === 0 ? "No agents selected" : `${workingAgentIds.size} selected`}
+              {workingAgentIds.size === 0 ? translateInstant("agentMultiSelect.noneSelected", { defaultValue: "No agents selected" }) : `${workingAgentIds.size} selected`}
             </span>
             <div className="flex items-center gap-2">
               {staged ? (
                 <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(false)} disabled={pending}>
-                  Cancel
-                </Button>
+                  {translateInstant("agentMultiSelect.cancel")}</Button>
               ) : null}
               <Button
                 type="button"
@@ -304,7 +307,7 @@ export function AgentMultiSelect({
                 }}
                 disabled={pending}
               >
-                {staged ? (pending ? "Saving…" : "Save") : "Done"}
+                {staged ? (pending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : translateInstant("Save", { defaultValue: "Save" })) : translateInstant("Done", { defaultValue: "Done" })}
               </Button>
             </div>
           </div>
@@ -319,7 +322,7 @@ export function AgentMultiSelect({
             </div>
           ))}
           {selectedAgents.length > 3 ? (
-            <p className="px-1.5 pt-0.5 text-xs text-muted-foreground">and {selectedAgents.length - 3} more</p>
+            <p className="px-1.5 pt-0.5 text-xs text-muted-foreground">{translateInstant("and")} {selectedAgents.length - 3} {translateInstant("issueProperties.more")}</p>
           ) : null}
         </div>
       ) : null}

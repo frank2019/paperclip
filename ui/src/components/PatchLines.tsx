@@ -1,7 +1,9 @@
+import { useUiLocale } from "@/i18n";
 import { memo, useMemo } from "react";
 import { createUnifiedDiffClassifier } from "@/lib/patch";
 
 export const PatchLines = memo(function PatchLines({ text }: { text: string }) {
+  useUiLocale();
   const lines = useMemo(() => {
     const classify = createUnifiedDiffClassifier();
     return text.split(/(?<=\n)/).map((line) => ({

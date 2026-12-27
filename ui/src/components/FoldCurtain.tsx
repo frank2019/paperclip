@@ -5,6 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -68,6 +69,9 @@ export function FoldCurtain({
   contentClassName,
   toggleClassName,
 }: FoldCurtainProps) {
+  const { t } = useTranslation();
+  const resolvedMoreLabel = moreLabel ?? t("foldCurtain.showMore", { defaultValue: "Show more" });
+  const resolvedLessLabel = lessLabel ?? t("foldCurtain.showLess", { defaultValue: "Show less" });
   const collapsedHeight = useResponsiveCollapsedHeight(explicitCollapsedHeight);
   const contentRef = useRef<HTMLDivElement>(null);
   const [naturalHeight, setNaturalHeight] = useState(0);

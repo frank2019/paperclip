@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -119,13 +120,13 @@ export function DocumentDiffModal({
 
           <div className="flex items-center gap-4 shrink-0">
             <div className="flex items-center gap-2">
-              <Badge variant="outline" className={uiStyle("border-red-500/30 bg-red-500/10 text-(length:--text-nano) uppercase tracking-wider text-red-400", "border-destructive/30 bg-danger-surface text-(length:--text-nano) uppercase tracking-wider text-destructive")}>Old</Badge>
+              <Badge variant="outline" className={uiStyle("border-red-500/30 bg-red-500/10 text-(length:--text-nano) uppercase tracking-wider text-red-400", "border-destructive/30 bg-danger-surface text-(length:--text-nano) uppercase tracking-wider text-destructive")}>{translateInstant("Old", { defaultValue: "Old" })}</Badge>
               <Select
                 value={effectiveLeftId ?? ""}
                 onValueChange={(value) => setLeftRevisionId(value)}
               >
                 <SelectTrigger className="h-7 w-60 text-xs border-border/60">
-                  <SelectValue placeholder="Select revision" />
+                  <SelectValue placeholder={translateInstant("caseComponents.revisions.selectRevision", { defaultValue: "Select revision" })} />
                 </SelectTrigger>
                 <SelectContent>
                   {sortedRevisions.map((revision) => (
@@ -137,13 +138,13 @@ export function DocumentDiffModal({
               </Select>
             </div>
             <div className="flex items-center gap-2">
-              <Badge variant="outline" className={uiStyle("border-green-500/30 bg-green-500/10 text-(length:--text-nano) uppercase tracking-wider text-green-400", "border-success/30 bg-success-surface text-(length:--text-nano) uppercase tracking-wider text-success")}>New</Badge>
+              <Badge variant="outline" className={uiStyle("border-green-500/30 bg-green-500/10 text-(length:--text-nano) uppercase tracking-wider text-green-400", "border-success/30 bg-success-surface text-(length:--text-nano) uppercase tracking-wider text-success")}>{translateInstant("New", { defaultValue: "New" })}</Badge>
               <Select
                 value={effectiveRightId ?? ""}
                 onValueChange={(value) => setRightRevisionId(value)}
               >
                 <SelectTrigger className="h-7 w-60 text-xs border-border/60">
-                  <SelectValue placeholder="Select revision" />
+                  <SelectValue placeholder={translateInstant("caseComponents.revisions.selectRevision", { defaultValue: "Select revision" })} />
                 </SelectTrigger>
                 <SelectContent>
                   {sortedRevisions.map((revision) => (
@@ -159,18 +160,18 @@ export function DocumentDiffModal({
 
         <div className="overflow-auto flex-1 rounded-md border border-border text-xs">
           {!revisions ? (
-            <div className="p-6 text-center text-muted-foreground text-sm">Loading revisions...</div>
+            <div className="p-6 text-center text-muted-foreground text-sm">{translateInstant("Loading revisions...", { defaultValue: "Loading revisions..." })}</div>
           ) : !leftRevision || !rightRevision ? (
-            <div className="p-6 text-center text-muted-foreground text-sm">Select two revisions to compare.</div>
+            <div className="p-6 text-center text-muted-foreground text-sm">{translateInstant("caseComponents.revisions.selectTwo", { defaultValue: "Select two revisions to compare." })}</div>
           ) : leftRevision.id === rightRevision.id ? (
-            <div className="p-6 text-center text-muted-foreground text-sm">Both sides are the same revision.</div>
+            <div className="p-6 text-center text-muted-foreground text-sm">{translateInstant("caseComponents.revisions.sameRevision", { defaultValue: "Both sides are the same revision." })}</div>
           ) : (
             <div className="font-mono text-xs leading-6">
               <div className="grid grid-cols-(--gtc-1) border-b border-border/60 bg-muted/30 px-3 py-2 text-(length:--text-micro) uppercase tracking-wide text-muted-foreground">
-                <span>Old</span>
-                <span>New</span>
+                <span>{translateInstant("Old", { defaultValue: "Old" })}</span>
+                <span>{translateInstant("New", { defaultValue: "New" })}</span>
                 <span />
-                <span>Content</span>
+                <span>{translateInstant("apps.plugins.categories.content", { defaultValue: "Content" })}</span>
               </div>
               {diffRows.map((row, index) => (
                 <div

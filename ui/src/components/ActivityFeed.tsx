@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useMemo, useState, useRef, useCallback, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -371,7 +372,7 @@ export function ActivityFeed({ className }: ActivityFeedProps) {
       enabled: !!activity?.some((event) => event.actorType === "user"),
     }),
   );
-  const userLabels = useMemo(() => buildCompanyUserLabelMap(directory?.users), [directory]);
+  const userLabels = useMemo(() => buildCompanyUserLabelMap(directory?.users), [directory, getLocaleRevision()]);
 
   // Fetch agents for name resolution + empty state
   const { data: agents } = useQuery({
@@ -493,7 +494,7 @@ export function ActivityFeed({ className }: ActivityFeedProps) {
           <div className="flex items-center gap-2 px-4 py-1.5" key={`sep-${index}`}>
             <div className="h-px flex-1 bg-border" />
             <span className="text-(length:--text-nano) font-medium text-muted-foreground uppercase tracking-wider">
-              Earlier
+              {translateInstant("Earlier", { defaultValue: "Earlier" })}
             </span>
             <div className="h-px flex-1 bg-border" />
           </div>
@@ -598,22 +599,22 @@ export function ActivityFeed({ className }: ActivityFeedProps) {
     if (!agents) return null;
     if (agents.length === 0) {
       return {
-        text: "No agents set up yet. Add an agent to get started.",
+        text: translateInstant("No agents set up yet. Add an agent to get started.", { defaultValue: "No agents set up yet. Add an agent to get started." }),
         showPulse: false,
       };
     }
     const allPaused = agents.every((a) => a.status === "paused");
     if (allPaused) {
       return {
-        text: "All agents are paused. Resume agents from the sidebar to see activity.",
+        text: translateInstant("All agents are paused. Resume agents from the sidebar to see activity.", { defaultValue: "All agents are paused. Resume agents from the sidebar to see activity." }),
         showPulse: false,
       };
     }
     return {
-      text: "Your agents are running — activity will appear here shortly.",
+      text: translateInstant("Your agents are running — activity will appear here shortly.", { defaultValue: "Your agents are running — activity will appear here shortly." }),
       showPulse: true,
     };
-  }, [agents]);
+  }, [agents, getLocaleRevision()]);
 
   const isEmpty = visibleItems.length === 0;
 
@@ -629,9 +630,9 @@ export function ActivityFeed({ className }: ActivityFeedProps) {
           aria-hidden
         />
         <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-semibold">Agent Feed</h3>
+          <h3 className="text-sm font-semibold">{translateInstant("activityFeed.title", { defaultValue: "Agent Feed" })}</h3>
           <p className="text-xs text-muted-foreground">
-            Live activity from your agents
+            {translateInstant("activityFeed.subtitle", { defaultValue: "Live activity from your agents" })}
           </p>
         </div>
         <div className="flex items-center gap-1">
@@ -650,7 +651,7 @@ export function ActivityFeed({ className }: ActivityFeedProps) {
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom">
-              {groupMode === "flat" ? "Group by task" : "Show flat"}
+              {groupMode === "flat" ? translateInstant("activityFeed.groupByTask", { defaultValue: "Group by task" }) : translateInstant("activityFeed.showFlat", { defaultValue: "Show flat" })}
             </TooltipContent>
           </Tooltip>
 
@@ -670,7 +671,7 @@ export function ActivityFeed({ className }: ActivityFeedProps) {
                   </Button>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
-              <TooltipContent side="bottom">Filter by</TooltipContent>
+              <TooltipContent side="bottom">{translateInstant("activityFeed.filterBy", { defaultValue: "Filter by" })}</TooltipContent>
             </Tooltip>
             <DropdownMenuContent align="end" className="w-48">
               <DropdownMenuRadioGroup
@@ -688,7 +689,7 @@ export function ActivityFeed({ className }: ActivityFeedProps) {
                 checked={showAllActivity}
                 onCheckedChange={(v) => setShowAllActivity(!!v)}
               >
-                Show all activity
+                {translateInstant("activityFeed.showAllActivity", { defaultValue: "Show all activity" })}
               </DropdownMenuCheckboxItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -711,7 +712,7 @@ export function ActivityFeed({ className }: ActivityFeedProps) {
                 </span>
               )}
               <p className="text-center text-sm text-muted-foreground">
-                {emptyMessage?.text ?? "Activity from your agents will appear here."}
+                {emptyMessage?.text ?? translateInstant("activityFeed.empty.default", { defaultValue: "Activity from your agents will appear here." })}
               </p>
             </div>
           </div>

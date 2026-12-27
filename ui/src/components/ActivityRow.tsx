@@ -1,6 +1,8 @@
+import { translateInstant } from "@/i18n";
 import { AgentAvatar } from "./AgentAvatar";
 import { DashboardListRow } from "./DashboardListRow";
 import { Link } from "@/lib/router";
+import { useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { deriveInitials } from "./Identity";
 import { IssueReferenceActivitySummary } from "./IssueReferenceActivitySummary";
@@ -35,7 +37,9 @@ export interface ActivityRowProps {
 }
 
 export function ActivityRow({ event, agentMap, userProfileMap, entityNameMap, entityTitleMap, className, appearance = "default", density = "comfortable" }: ActivityRowProps) {
-  const verb = formatActivityVerb(event.action, event.details, { agentMap, userProfileMap });
+  const { t } = useTranslation();
+  const rawVerb = formatActivityVerb(event.action, event.details, { agentMap, userProfileMap });
+  const verb = t(rawVerb, { defaultValue: rawVerb });
 
   const isHeartbeatEvent = event.entityType === "heartbeat_run";
   const heartbeatAgentId = isHeartbeatEvent
@@ -55,7 +59,15 @@ export function ActivityRow({ event, agentMap, userProfileMap, entityNameMap, en
 
   const actor = event.actorType === "agent" ? agentMap.get(event.actorId) : null;
   const userProfile = event.actorType === "user" ? userProfileMap?.get(event.actorId) : null;
-  const actorName = actor?.name ?? (event.actorType === "system" ? "System" : userProfile?.label ?? (event.actorType === "user" ? "User" : event.actorId || "Unknown"));
+  const actorName = actor?.name ?? (
+    event.actorType === "system"
+      ? translateInstant("System", { defaultValue: "System" })
+      : userProfile?.label
+        ? translateInstant(userProfile.label, { defaultValue: userProfile.label })
+        : event.actorType === "user"
+          ? translateInstant("User", { defaultValue: "User" })
+          : event.actorId || translateInstant("Unknown", { defaultValue: "Unknown" })
+  );
   const actorAvatarUrl = userProfile?.image ?? null;
   const avatar = event.actorType === "agent" ? (
     <AgentAvatar agent={actor} name={actorName} size={24} className="@xl:self-center" />
@@ -68,7 +80,7 @@ export function ActivityRow({ event, agentMap, userProfileMap, entityNameMap, en
 
   if (appearance === "dashboard") {
     const isTask = event.entityType === "issue";
-    const subject = isTask ? entityTitle || (name ? "" : "a task") : [name, entityTitle].filter(Boolean).join(" — ");
+    const subject = isTask ? entityTitle || (name ? "" : translateInstant("a task", { defaultValue: "a task" })) : [name, entityTitle].filter(Boolean).join(" — ");
     return (
       <DashboardListRow
         leading={avatar}
@@ -84,7 +96,7 @@ export function ActivityRow({ event, agentMap, userProfileMap, entityNameMap, en
   }
 
   if (appearance === "refreshed") {
-    const subject = event.entityType === "issue" ? entityTitle || name || "Task" : [name, entityTitle].filter(Boolean).join(" — ");
+    const subject = event.entityType === "issue" ? entityTitle || name || translateInstant("Task", { defaultValue: "Task" }) : [name, entityTitle].filter(Boolean).join(" — ");
     return <RefreshedActivityRow event={event} avatar={avatar} actorName={actorName} verb={verb} subject={subject} identifier={event.entityType === "issue" ? name ?? undefined : undefined} link={link} density={density} className={className} />;
   }
 

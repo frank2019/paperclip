@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -161,7 +162,7 @@ export function getScheduleCronValidation(cron: string): {
   if (!trimmed) {
     return {
       valid: false,
-      message: "Enter a 5-field cron expression.",
+      message: translateInstant("scheduleEditor.validation.enterFiveFieldCron", { defaultValue: "Enter a 5-field cron expression." }),
       nextFires: [],
     };
   }
@@ -178,7 +179,7 @@ export function getScheduleCronValidation(cron: string): {
   if (!parseCronExpression(trimmed)) {
     return {
       valid: false,
-      message: "Cron fields must use valid numbers, ranges, lists, wildcards, or steps.",
+      message: translateInstant("scheduleEditor.validation.validCronFields", { defaultValue: "Cron fields must use valid numbers, ranges, lists, wildcards, or steps." }),
       nextFires: [],
     };
   }
@@ -186,7 +187,7 @@ export function getScheduleCronValidation(cron: string): {
   const nextFires = nextCronFires(trimmed, 3, { timeZone: "UTC" });
   return {
     valid: true,
-    message: nextFires.length > 0 ? "Valid cron." : "Valid cron, but no upcoming fires were found.",
+    message: nextFires.length > 0 ? translateInstant("scheduleEditor.validation.validCron", { defaultValue: "Valid cron." }) : translateInstant("scheduleEditor.validation.validCronNoUpcomingFires", { defaultValue: "Valid cron, but no upcoming fires were found." }),
     nextFires,
   };
 }
@@ -213,7 +214,7 @@ export function ScheduleEditor({
   const [dayOfWeek, setDayOfWeek] = useState(parsed.dayOfWeek);
   const [dayOfMonth, setDayOfMonth] = useState(parsed.dayOfMonth);
   const [customCron, setCustomCron] = useState(preset === "custom" ? value : "");
-  const customValidation = useMemo(() => getScheduleCronValidation(customCron), [customCron]);
+  const customValidation = useMemo(() => getScheduleCronValidation(customCron), [customCron, getLocaleRevision()]);
 
   useEffect(() => {
     onValidityChange?.(preset !== "custom" || customValidation.valid);
@@ -253,8 +254,8 @@ export function ScheduleEditor({
   return (
     <div className={inline ? "flex flex-wrap items-center gap-2" : "space-y-3"}>
       <Select value={preset} onValueChange={(v) => handlePresetChange(v as SchedulePreset)}>
-        <SelectTrigger className={inline ? "w-36" : "w-full"} aria-label="Schedule frequency">
-          <SelectValue placeholder="Choose frequency..." />
+        <SelectTrigger className={inline ? "w-36" : "w-full"} aria-label={translateInstant("scheduleEditor.frequencyAriaLabel", { defaultValue: "Schedule frequency" })}>
+          <SelectValue placeholder={translateInstant("Choose frequency...", { defaultValue: "Choose frequency..." })} />
         </SelectTrigger>
         <SelectContent>
           {PRESETS.map((p) => (
@@ -283,12 +284,12 @@ export function ScheduleEditor({
               }
             }}
             placeholder="0 10 * * *"
-            aria-label="Cron expression"
+            aria-label={translateInstant("scheduleEditor.cronExpression", { defaultValue: "Cron expression" })}
             aria-invalid={!customValidation.valid}
             className="font-mono text-sm"
           />
           <p className="text-xs text-muted-foreground">
-            Five fields: minute hour day-of-month month day-of-week
+            {translateInstant("Five fields: minute hour day-of-month month day-of-week", { defaultValue: "Five fields: minute hour day-of-month month day-of-week" })}
           </p>
           <p
             className={customValidation.valid ? "text-xs text-muted-foreground" : "text-xs text-destructive"}
@@ -304,7 +305,7 @@ export function ScheduleEditor({
         <div className={inline ? "contents" : "flex flex-wrap items-center gap-2"}>
           {preset !== "every_minute" && preset !== "every_hour" && (
             <>
-              <span className="text-sm text-muted-foreground">at</span>
+              <span className="text-sm text-muted-foreground">{translateInstant("at", { defaultValue: "at" })}</span>
               <Select
                 value={hour}
                 onValueChange={(h) => {
@@ -347,7 +348,7 @@ export function ScheduleEditor({
 
           {preset === "every_hour" && (
             <>
-              <span className="text-sm text-muted-foreground">at minute</span>
+              <span className="text-sm text-muted-foreground">{translateInstant("at minute", { defaultValue: "at minute" })}</span>
               <Select
                 value={minute}
                 onValueChange={(m) => {
@@ -371,7 +372,7 @@ export function ScheduleEditor({
 
           {preset === "weekly" && (
             <>
-              <span className="text-sm text-muted-foreground">on</span>
+              <span className="text-sm text-muted-foreground">{translateInstant("on", { defaultValue: "on" })}</span>
               <div className="flex gap-1">
                 {DAYS_OF_WEEK.map((d) => (
                   <Button
@@ -395,7 +396,7 @@ export function ScheduleEditor({
 
           {preset === "monthly" && (
             <>
-              <span className="text-sm text-muted-foreground">on day</span>
+              <span className="text-sm text-muted-foreground">{translateInstant("on day", { defaultValue: "on day" })}</span>
               <Select
                 value={dayOfMonth}
                 onValueChange={(dom) => {

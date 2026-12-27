@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import type { AgentInstructionsFileDetail } from "@paperclipai/shared";
 import { agentsApi } from "../api/agents";
@@ -23,6 +25,7 @@ export function InstructionHistory({
   disabled: boolean;
   onRestored: (file: AgentInstructionsFileDetail) => void;
 }) {
+  useTranslation();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const history = useInfiniteQuery({
@@ -71,7 +74,7 @@ export function InstructionHistory({
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        History
+        {translateInstant("History", { defaultValue: "History" })}
       </Button>
       {open && (
         <div className="space-y-3">
@@ -97,7 +100,7 @@ export function InstructionHistory({
             <p role="alert" className="text-sm text-destructive">{describeError(restore.error).body}</p>
           )}
           {(historyView.kind === "loading" || historyView.kind === "reconnecting") && (
-            <p role="status" className="text-sm text-muted-foreground">Loading revisions…</p>
+            <p role="status" className="text-sm text-muted-foreground">{translateInstant("caseComponents.revisions.loading")}</p>
           )}
           {history.data?.pages
             .flatMap((page) => page.revisions)
@@ -125,17 +128,17 @@ export function InstructionHistory({
               disabled={history.isFetchingNextPage}
               onClick={() => void history.fetchNextPage()}
             >
-              Older revisions
+              {translateInstant("Older revisions", { defaultValue: "Older revisions" })}
             </Button>
           )}
           {diff.data && (
             <>
-              <p className="text-sm text-muted-foreground">Selected revision</p>
+              <p className="text-sm text-muted-foreground">{translateInstant("Selected revision")}</p>
               <pre className={cn("whitespace-pre-wrap break-words rounded-md border border-border p-3 font-mono text-sm", ANALYTICS_MASK_CLASS)}>
                 {diff.data.from.content}
               </pre>
               <p className="text-sm text-muted-foreground">
-                Changes from selected revision to current
+                {translateInstant("Changes from selected revision to current", { defaultValue: "Changes from selected revision to current" })}
               </p>
               <pre className={cn("whitespace-pre-wrap break-words rounded-md border border-border p-3 font-mono text-sm", ANALYTICS_MASK_CLASS)}>
                 {diff.data.removed && `Removed:\n${diff.data.removed}\n`}
@@ -153,11 +156,11 @@ export function InstructionHistory({
                 }
                 onClick={() => restore.mutate()}
               >
-                Restore as new revision
+                {translateInstant("routineHistory.restoreAsNewRevision", { defaultValue: "Restore as new revision" })}
               </Button>
               {disabled && (
                 <p className="text-sm text-muted-foreground">
-                  Save or cancel your edits before restoring.
+                  {translateInstant("Save or cancel your edits before restoring.", { defaultValue: "Save or cancel your edits before restoring." })}
                 </p>
               )}
             </>

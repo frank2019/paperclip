@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { createContext, useContext, useEffect, useId, useRef, useState, type ClipboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Copy, Check, Loader2 } from "lucide-react";
@@ -111,7 +112,7 @@ export function OnboardingLoginCard({
           {children}
         </div>
         {loading && (
-          <div role="status" aria-label="Preparing the sign-in" className="absolute inset-0 grid place-items-center">
+          <div role="status" aria-label={translateInstant("Preparing the sign-in", { defaultValue: "Preparing the sign-in" })} className="absolute inset-0 grid place-items-center">
             <Loader2 className="size-4 animate-spin text-muted-foreground" />
           </div>
         )}
@@ -125,7 +126,7 @@ export function OnboardingLoginCard({
         data-login-card=""
         className="flex min-h-(--sz-108px) items-center justify-center rounded-xl bg-muted/40"
         role="status"
-        aria-label="Preparing the sign-in"
+        aria-label={translateInstant("Preparing the sign-in", { defaultValue: "Preparing the sign-in" })}
       >
         <Loader2 className="size-4 animate-spin text-muted-foreground" />
       </div>
@@ -336,13 +337,13 @@ export function OnboardingLoginCodeRow({
             animate={{ opacity: 1, y: 0, transition: COPIED_REVEAL }}
             exit={{ opacity: 0, transition: COPIED_REVEAL }}
           >
-            Copied!
+            {translateInstant("Copied!", { defaultValue: "Copied!" })}
           </motion.span>
         )}
       </AnimatePresence>
       <LoginCardCopyButton
         value={code}
-        label="Copy the code"
+        label={translateInstant("Copy the code", { defaultValue: "Copy the code" })}
         onCopied={() => {
           // No wait here. A press is a direct action, and delaying its
           // acknowledgement would read as the button having missed.
@@ -560,7 +561,7 @@ export function ProviderSubscriptionCard({
           {waiting ? (
             <Button type="button" disabled className="rounded-full px-5">
               <Loader2 className="size-4 motion-safe:animate-spin" />
-              {mode === "submitted_code" ? "Waiting for code…" : "Waiting…"}
+              {mode === "submitted_code" ? "Waiting for code…" : translateInstant("newAgent.dotWaiting", { defaultValue: "Waiting…" })}
             </Button>
           ) : authorizationUrl ? (
             <Button asChild className={cn("gap-1 rounded-full py-0 pl-3 pr-6", ANALYTICS_NO_CAPTURE_CLASS)}>
@@ -605,7 +606,7 @@ export function ProviderSubscriptionCard({
                   className="underline underline-offset-2 hover:text-foreground"
                   onClick={refresh}
                 >
-                  Get a new link
+                  {translateInstant("Get a new link", { defaultValue: "Get a new link" })}
                 </button>
               </span>
             )}
@@ -626,7 +627,7 @@ export function ProviderApiKeyCard({
     <OnboardingLoginCard
       instruction={`Provide your ${providerName} API key to connect`}
     >
-      <OnboardingCardField {...field} label="API key" masked />
+      <OnboardingCardField {...field} label={translateInstant("API key", { defaultValue: "API key" })} masked />
     </OnboardingLoginCard>
   );
 }
@@ -681,18 +682,18 @@ export function resolveLocalLoginPrimaryAction({
   if (!login || login.status === "ready") return null;
   const browserLogin = isBrowserLoginAdapter(adapterType);
   if (login.preparing) {
-    return { kind: "preparing", label: "Preparing sign-in…", icon: "spinner", disabled: true };
+    return { kind: "preparing", label: translateInstant("Preparing sign-in…", { defaultValue: "Preparing sign-in…" }), icon: "spinner", disabled: true };
   }
   if (Boolean(login.error) || login.status === "expired") {
     return {
       kind: "retry",
-      label: login.isolated === false ? "Check again" : "Start sign in",
+      label: login.isolated === false ? translateInstant("Check again", { defaultValue: "Check again" }) : "Start sign in",
       icon: "arrow",
       disabled: false,
     };
   }
   if (submitting) {
-    return { kind: "connecting", label: "Connecting", icon: "spinner", disabled: true };
+    return { kind: "connecting", label: translateInstant("companySettings.customImage.terminalStatus.connecting", { defaultValue: "Connecting" }), icon: "spinner", disabled: true };
   }
   if (browserLogin && isHttpAuthorizationUrl(login.authorizationUrl)) {
     return {
@@ -704,9 +705,9 @@ export function resolveLocalLoginPrimaryAction({
     };
   }
   if (browserLogin && !login.authorizationUrl) {
-    return { kind: "preparing", label: "Preparing sign-in…", icon: "spinner", disabled: true };
+    return { kind: "preparing", label: translateInstant("Preparing sign-in…", { defaultValue: "Preparing sign-in…" }), icon: "spinner", disabled: true };
   }
-  return { kind: "waiting", label: "Connect", icon: "arrow", disabled: true };
+  return { kind: "waiting", label: translateInstant("Connect", { defaultValue: "Connect" }), icon: "arrow", disabled: true };
 }
 
 /** Shared controller hook that wires local/hosted sign-in state to a host's FooterNav primary CTA. */
@@ -828,7 +829,7 @@ export function LocalProviderLoginInstructions({ adapterType, login, hostedRedir
     setBrowserCode(value);
     void submitBrowserCode(value);
   }
-  if (login?.preparing) return <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Preparing sign-in…</p>;
+  if (login?.preparing) return <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />{translateInstant("Preparing sign-in…", { defaultValue: "Preparing sign-in…" })}</p>;
   const ready = login?.status === "ready";
   const needsRetry = Boolean(login?.error) || login?.status === "expired";
   const safeAuthorizationUrl = isHttpAuthorizationUrl(login?.authorizationUrl) ? login.authorizationUrl : null;
@@ -844,15 +845,15 @@ export function LocalProviderLoginInstructions({ adapterType, login, hostedRedir
   return <div className="min-w-0 max-w-full space-y-3 text-sm text-muted-foreground">
     {ready ? <>
       <p role="status" className={cn("flex items-center gap-2 text-foreground", ANALYTICS_MASK_CLASS)}><Check className="size-4 shrink-0 text-(--status-task-icon-done)" />{login?.accountLabel ?? provider} is signed in. Click Connect to use this account.</p>
-      {browserLogin && <button type="button" className="underline underline-offset-4" onClick={() => login?.retry()}>Use a different account</button>}
+      {browserLogin && <button type="button" className="underline underline-offset-4" onClick={() => login?.retry()}>{translateInstant("Use a different account", { defaultValue: "Use a different account" })}</button>}
     </> : !browserLogin && <p>{isolated ? `Sign in to ${provider} for this connection on the machine running Paperclip. Your existing terminal login stays separate.` : `Connect uses your local ${provider} account on the machine running Paperclip.`}</p>}
     {awaitingBrowserSignIn && <p role="status" className="flex items-center justify-center gap-2">
       <Loader2 aria-hidden="true" className="size-4 shrink-0 motion-safe:animate-spin" />
-      Preparing browser sign-in…
+      {translateInstant("Preparing browser sign-in…", { defaultValue: "Preparing browser sign-in…" })}
     </p>}
     {(submitting || codeSubmitted) && !ready && !needsRetry && <p role="status" className="flex items-center gap-2">
       <Loader2 aria-hidden="true" className="size-4 shrink-0 animate-spin" />
-      Finishing sign-in…
+      {translateInstant("adapterLogin.finishingSignIn", { defaultValue: "Finishing sign-in…" })}
     </p>}
     {browserLogin && !ready && !submitting && !codeSubmitted && !needsRetry && safeAuthorizationUrl && <ProviderSubscriptionCard
       adapterType={adapterType}
@@ -877,7 +878,7 @@ export function LocalProviderLoginInstructions({ adapterType, login, hostedRedir
             disabled={submitting}
           />
           <Button type="button" disabled={!browserCode.trim() || submitting} onClick={() => void submitBrowserCode()}>
-            Submit code
+            {translateInstant("Submit code", { defaultValue: "Submit code" })}
           </Button>
         </div>
         {submitError && <p role="alert" className="px-2 text-xs text-destructive">{submitError}</p>}
@@ -900,14 +901,14 @@ export function LocalProviderLoginInstructions({ adapterType, login, hostedRedir
             disabled={submitting}
           />
           <Button type="button" disabled={!browserCode.trim() || submitting} onClick={() => void submitBrowserCode()}>
-            Submit
+            {translateInstant("Submit", { defaultValue: "Submit" })}
           </Button>
         </div>
         {submitError && <p role="alert" className="px-2 text-xs text-destructive">{submitError}</p>}
-      </div> : adapterType === "antigravity_runtime" ? <p>Finish signing in in the Antigravity browser window, then return here.</p>
+      </div> : adapterType === "antigravity_runtime" ? <p>{translateInstant("adapterLogin.finishAntigravitySignIn", { defaultValue: "Finish signing in in the Antigravity browser window, then return here." })}</p>
         : adapterType === "grok_local" && !login?.code ? <p>Finish signing in in the browser window, then return here. Grok signs in through Cursor, so the page may say Cursor.</p>
         : <OnboardingLoginCodeRow code={login?.code ?? ""} />}
     </ProviderSubscriptionCard>}
-    {showInlineRetry && <button type="button" className="underline underline-offset-4" onClick={login!.retry}>{isolated ? "Restart sign-in" : "Check again"}</button>}
+    {showInlineRetry && <button type="button" className="underline underline-offset-4" onClick={login!.retry}>{isolated ? "Restart sign-in" : translateInstant("Check again", { defaultValue: "Check again" })}</button>}
   </div>;
 }

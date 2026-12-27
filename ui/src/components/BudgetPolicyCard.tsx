@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { centsToUsd, usdToCents } from "@paperclipai/shared";
 import { useEffect, useId, useState } from "react";
@@ -44,6 +45,32 @@ const WINDOW_SHORT_LABELS: Record<BudgetWindowKind, string> = {
   lifetime: "Lifetime",
 };
 
+const WINDOW_LABEL_KEYS: Record<BudgetWindowKind, string> = {
+  calendar_month_utc: "budgetPolicy.window.calendarMonthUtc",
+  lifetime: "budgetPolicy.window.lifetime",
+  rolling_24h: "budgetPolicy.window.rolling24h",
+  rolling_72h: "budgetPolicy.window.rolling72h",
+  rolling_7d: "budgetPolicy.window.rolling7d",
+};
+
+const WINDOW_SHORT_LABEL_KEYS: Record<BudgetWindowKind, string> = {
+  rolling_24h: "budgetPolicy.windowShort.rolling24h",
+  rolling_72h: "budgetPolicy.windowShort.rolling72h",
+  rolling_7d: "budgetPolicy.windowShort.rolling7d",
+  calendar_month_utc: "budgetPolicy.windowShort.calendarMonthUtc",
+  lifetime: "budgetPolicy.windowShort.lifetime",
+};
+
+const PAUSE_REASON_KEYS: Record<string, string> = {
+  manual: "budgetPolicy.pauseReason.manual",
+  budget: "budgetPolicy.pauseReason.budget",
+  emergency_stop: "budgetPolicy.pauseReason.emergencyStop",
+  system: "budgetPolicy.pauseReason.system",
+  company_archived: "budgetPolicy.pauseReason.companyArchived",
+  import: "budgetPolicy.pauseReason.import",
+  setup: "budgetPolicy.pauseReason.setup",
+};
+
 const RUN_CAP_WINDOW_OPTIONS: BudgetWindowKind[] = [
   "rolling_24h",
   "rolling_72h",
@@ -52,13 +79,40 @@ const RUN_CAP_WINDOW_OPTIONS: BudgetWindowKind[] = [
   "lifetime",
 ];
 
+function windowShortLabel(windowKind: BudgetWindowKind) {
+  const fallback = WINDOW_SHORT_LABELS[windowKind];
+  return translateInstant(
+    WINDOW_SHORT_LABEL_KEYS[windowKind] ?? "budgetPolicy.windowShort.calendarMonthUtc",
+    { defaultValue: fallback },
+  );
+}
+
 function windowLabel(windowKind: BudgetPolicySummary["windowKind"], metric: BudgetPolicySummary["metric"]) {
-  const prefix = WINDOW_LABELS[windowKind] ?? "Monthly UTC";
-  return metric === "attempted_runs" ? `${prefix} attempted-run cap` : `${prefix} budget`;
+  const fallback = WINDOW_LABELS[windowKind] ?? "Monthly UTC";
+  const prefix = translateInstant(
+    WINDOW_LABEL_KEYS[windowKind] ?? "budgetPolicy.window.calendarMonthUtc",
+    { defaultValue: fallback },
+  );
+  return metric === "attempted_runs"
+    ? translateInstant("budgetPolicy.windowLabel.attemptedRunCap", {
+        window: prefix,
+        defaultValue: `${prefix} attempted-run cap`,
+      })
+    : translateInstant("budgetPolicy.windowLabel.budget", {
+        window: prefix,
+        defaultValue: `${prefix} budget`,
+      });
 }
 
 function formatRunCount(value: number) {
-  return `${Math.round(value)} ${Math.round(value) === 1 ? "run" : "runs"}`;
+  const rounded = Math.round(value);
+  return rounded === 1
+    ? translateInstant("budgetPolicy.runCountOne", { count: rounded, defaultValue: `${rounded} run` })
+    : translateInstant("budgetPolicy.runCountOther", { count: rounded, defaultValue: `${rounded} runs` });
+}
+
+function pauseReasonLabel(reason: string) {
+  return translateInstant(PAUSE_REASON_KEYS[reason] ?? reason, { defaultValue: reason });
 }
 
 function policyIndicator({ status, paused, metric }: BudgetPolicySummary) {
@@ -66,7 +120,7 @@ function policyIndicator({ status, paused, metric }: BudgetPolicySummary) {
     const hard = status === "hard_stop";
     const warning = status === "warning";
     return {
-      label: paused ? "Paused" : warning ? "Warning" : hard ? "Hard stop" : "Healthy",
+      label: paused ? translateInstant("Paused", { defaultValue: "Paused" }) : warning ? translateInstant("Warning", { defaultValue: "Warning" }) : hard ? translateInstant("Hard stop", { defaultValue: "Hard stop" }) : translateInstant("Healthy", { defaultValue: "Healthy" }),
       icon: hard ? ShieldAlert : warning ? AlertTriangle : metric === "attempted_runs" ? Clock : Wallet,
       text: hard ? "text-red-700 dark:text-red-300" : warning ? "text-amber-800 dark:text-amber-200" : "text-muted-foreground",
       surface: hard ? "text-red-700 dark:text-red-300 border-red-500/30 bg-red-500/10"
@@ -75,12 +129,12 @@ function policyIndicator({ status, paused, metric }: BudgetPolicySummary) {
     };
   }
   if (status === "hard_stop") {
-    return { label: paused ? "Paused" : "Hard stop", icon: ShieldAlert, text: "text-destructive", surface: "border-destructive/30 bg-danger-surface" };
+    return { label: paused ? translateInstant("Paused", { defaultValue: "Paused" }) : translateInstant("Hard stop", { defaultValue: "Hard stop" }), icon: ShieldAlert, text: "text-destructive", surface: "border-destructive/30 bg-danger-surface" };
   }
   if (paused || status === "warning") {
-    return { label: paused ? "Paused" : "Warning", icon: paused ? PauseCircle : AlertTriangle, text: "text-warning", surface: "border-warning/30 bg-warning-surface" };
+    return { label: paused ? translateInstant("Paused", { defaultValue: "Paused" }) : translateInstant("Warning", { defaultValue: "Warning" }), icon: paused ? PauseCircle : AlertTriangle, text: "text-warning", surface: "border-warning/30 bg-warning-surface" };
   }
-  return { label: "Healthy", icon: metric === "attempted_runs" ? Clock : Wallet, text: "text-success", surface: "border-success/30 bg-success-surface" };
+  return { label: translateInstant("Healthy", { defaultValue: "Healthy" }), icon: metric === "attempted_runs" ? Clock : Wallet, text: "text-success", surface: "border-success/30 bg-success-surface" };
 }
 
 export function BudgetPolicyCard({
@@ -117,26 +171,24 @@ export function BudgetPolicyCard({
   let reservationCents: string | null = null;
   try { if (!reservation.trim().startsWith("-")) reservationCents = usdToCents(reservation.trim()); } catch { /* Shown as invalid input below. */ }
   const reservationSection = onReservationChange ? <div className="space-y-2">
-    <label className="text-sm">Reserve per run (USD)
-      <Input aria-label="Reserve per run (USD)" aria-invalid={reservationCents === null} aria-describedby={reservationCents === null ? reservationErrorId : undefined}
+    <label className="text-sm">{translateInstant("Reserve per run (USD)")}<Input aria-label={translateInstant("Reserve per run (USD)")} aria-invalid={reservationCents === null} aria-describedby={reservationCents === null ? reservationErrorId : undefined}
         value={reservation} onChange={event => setReservation(event.target.value)} inputMode="decimal" />
     </label>
-    {reservationCents === null && <p id={reservationErrorId} role="alert" className="text-xs text-destructive">Enter a valid amount of zero or more.</p>}
-    <p className="text-xs text-muted-foreground">An estimate held before each run starts. Zero disables the estimate. Actual provider charges may exceed it.</p>
+    {reservationCents === null && <p id={reservationErrorId} role="alert" className="text-xs text-destructive">{translateInstant("Enter a valid amount of zero or more.")}</p>}
+    <p className="text-xs text-muted-foreground">{translateInstant("An estimate held before each run starts. Zero disables the estimate. Actual provider charges may exceed it.")}</p>
     <Button variant="outline" disabled={isSaving || reservationCents === null || reservationCents === (summary.reservationCents ?? "0.0000000")}
-      onClick={() => { if (reservationCents !== null) onReservationChange(reservationCents); }}>Update reservation</Button>
+      onClick={() => { if (reservationCents !== null) onReservationChange(reservationCents); }}>{translateInstant("Update reservation")}</Button>
   </div> : null;
 
   const advancedSettings = !isRunCap && (onReservationChange || onUnpricedUsagePolicyChange) ? (
     <details className="space-y-3">
-      <summary className="cursor-pointer text-sm font-medium">Advanced settings</summary>
+      <summary className="cursor-pointer text-sm font-medium">{translateInstant("Advanced settings")}</summary>
       <div className="space-y-4">
         {onUnpricedUsagePolicyChange && (
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={summary.unpricedUsagePolicy !== "allow"} disabled={isSaving}
               onChange={(event) => onUnpricedUsagePolicyChange(event.target.checked ? "block" : "allow")} />
-            Block new work when usage has no reliable price
-          </label>
+            {translateInstant("Block new work when usage has no reliable price")}</label>
         )}
         {reservationSection}
       </div>
@@ -149,27 +201,44 @@ export function BudgetPolicyCard({
   const { label, icon: StatusIcon, text, surface } = policyIndicator(summary);
   const isPlain = variant === "plain";
   const formatAmount = (value: number) => (isRunCap ? formatRunCount(value) : formatCents(value));
+  const attemptedStartsLabel = translateInstant("budgetPolicy.attemptedStarts", {
+    window: windowShortLabel(summary.windowKind),
+    defaultValue: `Attempted starts (${WINDOW_SHORT_LABELS[summary.windowKind]})`,
+  });
+  const softAlert = `${translateInstant("budgetPolicy.softAlert", {
+    percent: summary.warnPercent,
+    defaultValue: `Soft alert at ${summary.warnPercent}%`,
+  })}${isRunCap ? ` · ${translateInstant("budgetPolicy.preLeaseEnforced", { defaultValue: "Pre-lease enforced" })}` : ""}${
+    summary.paused && summary.pauseReason
+      ? ` · ${translateInstant("budgetPolicy.pauseWithReason", {
+          reason: pauseReasonLabel(summary.pauseReason),
+          defaultValue: `${summary.pauseReason} pause`,
+        })}`
+      : ""
+  }`;
 
   const observedBudgetGrid = isPlain ? (
     <div className="grid gap-6 sm:grid-cols-2">
       <div>
         <div className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">
-          {isRunCap ? `Attempted starts (${WINDOW_SHORT_LABELS[summary.windowKind]})` : "Observed"}
+          {isRunCap ? attemptedStartsLabel : translateInstant("Observed", { defaultValue: "Observed" })}
         </div>
         <div className="mt-2 text-xl font-semibold tabular-nums">{formatAmount(summary.observedAmount)}</div>
         <div className="mt-1 text-xs text-muted-foreground">
-          {summary.amount > 0 ? `${summary.utilizationPercent}% of limit` : "No cap configured"}
+          {summary.amount > 0
+            ? translateInstant("{{percent}}% of limit", { percent: summary.utilizationPercent })
+            : translateInstant("No cap configured")}
         </div>
       </div>
       <div>
         <div className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">
-          {isRunCap ? "Hard cap" : "Budget"}
+          {isRunCap ? translateInstant("budgetPolicy.hardCap", { defaultValue: "Hard cap" }) : translateInstant("Budget", { defaultValue: "Budget" })}
         </div>
         <div className="mt-2 text-xl font-semibold tabular-nums">
-          {summary.amount > 0 ? formatAmount(summary.amount) : "Disabled"}
+          {summary.amount > 0 ? formatAmount(summary.amount) : translateInstant("Disabled", { defaultValue: "Disabled" })}
         </div>
         <div className="mt-1 text-xs text-muted-foreground">
-          Soft alert at {summary.warnPercent}%{isRunCap ? " · Pre-lease enforced" : ""}{summary.paused && summary.pauseReason ? ` · ${summary.pauseReason} pause` : ""}
+          {softAlert}
         </div>
       </div>
     </div>
@@ -177,22 +246,24 @@ export function BudgetPolicyCard({
     <div className="grid gap-3 sm:grid-cols-2">
       <div className={`rounded-xl border border-border/70 ${uiStyle("bg-black/[0.18]", "bg-muted")} px-4 py-3`}>
         <div className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">
-          {isRunCap ? `Attempted starts (${WINDOW_SHORT_LABELS[summary.windowKind]})` : "Observed"}
+          {isRunCap ? attemptedStartsLabel : translateInstant("Observed", { defaultValue: "Observed" })}
         </div>
         <div className="mt-2 text-xl font-semibold tabular-nums">{formatAmount(summary.observedAmount)}</div>
         <div className="mt-1 text-xs text-muted-foreground">
-          {summary.amount > 0 ? `${summary.utilizationPercent}% of limit` : "No cap configured"}
+          {summary.amount > 0
+            ? translateInstant("{{percent}}% of limit", { percent: summary.utilizationPercent })
+            : translateInstant("No cap configured")}
         </div>
       </div>
       <div className={`rounded-xl border border-border/70 ${uiStyle("bg-black/[0.18]", "bg-muted")} px-4 py-3`}>
         <div className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">
-          {isRunCap ? "Hard cap" : "Budget"}
+          {isRunCap ? translateInstant("budgetPolicy.hardCap", { defaultValue: "Hard cap" }) : translateInstant("Budget", { defaultValue: "Budget" })}
         </div>
         <div className="mt-2 text-xl font-semibold tabular-nums">
-          {summary.amount > 0 ? formatAmount(summary.amount) : "Disabled"}
+          {summary.amount > 0 ? formatAmount(summary.amount) : translateInstant("Disabled", { defaultValue: "Disabled" })}
         </div>
         <div className="mt-1 text-xs text-muted-foreground">
-          Soft alert at {summary.warnPercent}%{isRunCap ? " · Pre-lease enforced" : ""}{summary.paused && summary.pauseReason ? ` · ${summary.pauseReason} pause` : ""}
+          {softAlert}
         </div>
       </div>
     </div>
@@ -200,13 +271,19 @@ export function BudgetPolicyCard({
 
   const progressSection = (
     <div className="space-y-2">
-      {!isRunCap && summary.pendingRunCount > 0 && <p className="text-sm text-destructive">{summary.pendingRunCount} completed runs await accounting.</p>}
+      {!isRunCap && summary.pendingRunCount > 0 && <p className="text-sm text-destructive">{translateInstant("budgetPolicy.pendingRuns", {
+        count: summary.pendingRunCount,
+        defaultValue: `${summary.pendingRunCount} completed runs await accounting.`,
+      })}</p>}
       {!isRunCap && summary.unpricedEventCount > 0 && (
-        <p className="text-sm text-destructive">{summary.unpricedEventCount} usage events are unpriced. Known spend excludes their unknown cost.</p>
+        <p className="text-sm text-destructive">{translateInstant("budgetPolicy.unpricedEvents", {
+          count: summary.unpricedEventCount,
+          defaultValue: `${summary.unpricedEventCount} usage events are unpriced. Known spend excludes their unknown cost.`,
+        })}</p>
       )}
       <div className="flex items-center justify-between text-xs text-muted-foreground">
-        <span>Remaining</span>
-        <span>{summary.amount > 0 ? formatAmount(summary.remainingAmount) : "Unlimited"}</span>
+        <span>{translateInstant("Remaining", { defaultValue: "Remaining" })}</span>
+        <span>{summary.amount > 0 ? formatAmount(summary.remainingAmount) : translateInstant("Unlimited", { defaultValue: "Unlimited" })}</span>
       </div>
       <div className={cn("h-2 overflow-hidden rounded-full", isPlain ? "bg-border/70" : "bg-muted/70")}>
         <div
@@ -214,7 +291,7 @@ export function BudgetPolicyCard({
           aria-valuenow={Math.round(progress)}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label={`Budget utilization: ${Math.round(progress)}% used`}
+          aria-label={translateInstant("budgetPolicy.utilizationLabel", { percent: Math.round(progress) })}
           className={cn(
             "h-full rounded-full transition-(--tp-width-background-color) duration-200",
             summary.status === "hard_stop"
@@ -228,12 +305,12 @@ export function BudgetPolicyCard({
       </div>
       {isRunCap && summary.attemptBreakdown && (
         <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs text-muted-foreground tabular-nums">
-          <span>Manual: <strong className="text-foreground">{summary.attemptBreakdown.manual}</strong></span>
-          <span>Scheduled: <strong className="text-foreground">{summary.attemptBreakdown.scheduled}</strong></span>
-          <span>Delegated: <strong className="text-foreground">{summary.attemptBreakdown.delegated}</strong></span>
-          <span>Webhook: <strong className="text-foreground">{summary.attemptBreakdown.webhook}</strong></span>
-          <span>Retried: <strong className="text-foreground">{summary.attemptBreakdown.retried}</strong></span>
-          <span>Pre-lease failed: <strong className="text-foreground">{summary.attemptBreakdown.preLeaseFailed}</strong></span>
+          <span>{translateInstant("budgetPolicy.attempt.manual", { defaultValue: "Manual" })}: <strong className="text-foreground">{summary.attemptBreakdown.manual}</strong></span>
+          <span>{translateInstant("budgetPolicy.attempt.scheduled", { defaultValue: "Scheduled" })}: <strong className="text-foreground">{summary.attemptBreakdown.scheduled}</strong></span>
+          <span>{translateInstant("budgetPolicy.attempt.delegated", { defaultValue: "Delegated" })}: <strong className="text-foreground">{summary.attemptBreakdown.delegated}</strong></span>
+          <span>{translateInstant("budgetPolicy.attempt.webhook", { defaultValue: "Webhook" })}: <strong className="text-foreground">{summary.attemptBreakdown.webhook}</strong></span>
+          <span>{translateInstant("budgetPolicy.attempt.retried", { defaultValue: "Retried" })}: <strong className="text-foreground">{summary.attemptBreakdown.retried}</strong></span>
+          <span>{translateInstant("budgetPolicy.attempt.preLeaseFailed", { defaultValue: "Pre-lease failed" })}: <strong className="text-foreground">{summary.attemptBreakdown.preLeaseFailed}</strong></span>
         </div>
       )}
     </div>
@@ -244,8 +321,8 @@ export function BudgetPolicyCard({
       <PauseCircle className="mt-0.5 h-4 w-4 shrink-0" />
       <div>
         {summary.scopeType === "project"
-          ? "Execution is paused for this project until the budget block is resolved."
-          : "Heartbeats are paused for this scope until the budget block is resolved."}
+          ? translateInstant("budgetPolicy.projectPaused")
+          : translateInstant("budgetPolicy.scopePaused")}
       </div>
     </div>
   ) : null;
@@ -255,7 +332,7 @@ export function BudgetPolicyCard({
       {isRunCap && onWindowKindChange && (
         <div className="space-y-1.5">
           <div className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">
-            Rolling window
+            {translateInstant("budgetPolicy.rollingWindow", { defaultValue: "Rolling window" })}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {RUN_CAP_WINDOW_OPTIONS.map((kind) => (
@@ -271,7 +348,7 @@ export function BudgetPolicyCard({
                     : "border-border bg-background text-muted-foreground hover:text-foreground",
                 )}
               >
-                {WINDOW_SHORT_LABELS[kind]}
+                {windowShortLabel(kind)}
               </button>
             ))}
           </div>
@@ -280,7 +357,7 @@ export function BudgetPolicyCard({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <label className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">
-            {isRunCap ? "Max attempted runs" : "Budget (USD)"}
+            {isRunCap ? translateInstant("budgetPolicy.maxAttemptedRuns", { defaultValue: "Max attempted runs" }) : translateInstant("Budget (USD)", { defaultValue: "Budget (USD)" })}
           </label>
           <Input
             value={draftBudget}
@@ -297,14 +374,14 @@ export function BudgetPolicyCard({
           disabled={!canSave || isSaving || parsedDraft === null}
         >
           {isSaving
-            ? "Saving..."
+            ? translateInstant("Saving...", { defaultValue: "Saving..." })
             : isRunCap
               ? summary.amount > 0
-                ? "Update cap"
-                : "Set cap"
+                ? translateInstant("budgetPolicy.updateCap", { defaultValue: "Update cap" })
+                : translateInstant("budgetPolicy.setCap", { defaultValue: "Set cap" })
               : summary.amount > 0
-                ? "Update budget"
-                : "Set budget"}
+                ? translateInstant("Update budget", { defaultValue: "Update budget" })
+                : translateInstant("Set budget", { defaultValue: "Set budget" })}
         </Button>
       </div>
     </div>
@@ -316,7 +393,7 @@ export function BudgetPolicyCard({
         <div className="flex items-start justify-between gap-6">
           <div>
             <div className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">
-              {summary.scopeType}
+              {translateInstant(`budgetPolicy.scope.${summary.scopeType}`, { defaultValue: summary.scopeType })}
             </div>
             <div className="mt-2 text-xl font-semibold">{summary.scopeName}</div>
             <div className="mt-2 text-sm text-muted-foreground">{windowLabel(summary.windowKind, summary.metric)}</div>
@@ -339,7 +416,7 @@ export function BudgetPolicyCard({
         {advancedSettings}
         {parsedDraft === null ? (
           <p className="text-xs text-destructive">
-            {isRunCap ? "Enter a valid non-negative integer run cap." : "Enter a valid non-negative dollar amount."}
+            {isRunCap ? translateInstant("budgetPolicy.invalidRunCap", { defaultValue: "Enter a valid non-negative integer run cap." }) : translateInstant("Enter a valid non-negative dollar amount.", { defaultValue: "Enter a valid non-negative dollar amount." })}
           </p>
         ) : null}
       </div>
@@ -352,7 +429,7 @@ export function BudgetPolicyCard({
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">
-              {summary.scopeType}
+              {translateInstant(`budgetPolicy.scope.${summary.scopeType}`, { defaultValue: summary.scopeType })}
             </div>
             <CardTitle className="mt-1 text-base">{summary.scopeName}</CardTitle>
             <CardDescription className="mt-1">{windowLabel(summary.windowKind, summary.metric)}</CardDescription>
@@ -371,7 +448,7 @@ export function BudgetPolicyCard({
         {advancedSettings}
         {parsedDraft === null ? (
           <p className="text-xs text-destructive">
-            {isRunCap ? "Enter a valid non-negative integer run cap." : "Enter a valid non-negative dollar amount."}
+            {isRunCap ? translateInstant("budgetPolicy.invalidRunCap", { defaultValue: "Enter a valid non-negative integer run cap." }) : translateInstant("Enter a valid non-negative dollar amount.", { defaultValue: "Enter a valid non-negative dollar amount." })}
           </p>
         ) : null}
       </CardContent>

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -72,16 +73,16 @@ function statusBadge(status: string) {
   switch (status) {
     case "active":
     case "draft":
-      return { label: "In Progress", className: uiStyle("bg-blue-500/10 text-blue-600 dark:text-blue-400", "bg-info-surface text-info") };
+      return { label: translateInstant("In Progress", { defaultValue: "In Progress" }), className: uiStyle("bg-blue-500/10 text-blue-600 dark:text-blue-400", "bg-info-surface text-info") };
     case "ready_for_review":
-      return { label: "For Review", className: uiStyle("bg-amber-500/10 text-amber-600 dark:text-amber-400", "bg-review-surface text-review") };
+      return { label: translateInstant("artifactsPanel.filter.forReview", { defaultValue: "For Review" }), className: uiStyle("bg-amber-500/10 text-amber-600 dark:text-amber-400", "bg-review-surface text-review") };
     case "approved":
     case "merged":
-      return { label: "Completed", className: uiStyle("bg-green-500/10 text-green-600 dark:text-green-400", "bg-success-surface text-success") };
+      return { label: translateInstant("Completed", { defaultValue: "Completed" }), className: uiStyle("bg-green-500/10 text-green-600 dark:text-green-400", "bg-success-surface text-success") };
     case "changes_requested":
-      return { label: "Changes Requested", className: uiStyle("bg-orange-500/10 text-orange-600 dark:text-orange-400", "bg-warning-surface text-warning") };
+      return { label: translateInstant("artifactsPanel.status.changesRequested", { defaultValue: "Changes Requested" }), className: uiStyle("bg-orange-500/10 text-orange-600 dark:text-orange-400", "bg-warning-surface text-warning") };
     case "failed":
-      return { label: "Failed", className: uiStyle("bg-red-500/10 text-red-600 dark:text-red-400", "bg-danger-surface text-destructive") };
+      return { label: translateInstant("Failed", { defaultValue: "Failed" }), className: uiStyle("bg-red-500/10 text-red-600 dark:text-red-400", "bg-danger-surface text-destructive") };
     default:
       return { label: status, className: "bg-muted text-muted-foreground" };
   }
@@ -101,7 +102,7 @@ export function ArtifactsPanel({ taskId, isAgentWorking, openDocKey, openDocTitl
 
   // Open doc from parent (e.g. clicking plan link in chat)
   const effectiveViewingDoc = openDocKey
-    ? { key: openDocKey, title: openDocTitle ?? "Document" }
+    ? { key: openDocKey, title: openDocTitle ?? translateInstant("Document", { defaultValue: "Document" }) }
     : viewingDoc;
 
   const handleBack = () => {
@@ -136,7 +137,7 @@ export function ArtifactsPanel({ taskId, isAgentWorking, openDocKey, openDocTitl
     <div className="flex flex-col h-full" data-artifacts-panel>
       <div className="px-4 py-3 border-b border-border flex items-center gap-2">
         <Package className="h-4 w-4 text-muted-foreground shrink-0" />
-        <h3 className="text-sm font-semibold">Artifacts</h3>
+        <h3 className="text-sm font-semibold">{translateInstant("Artifacts", { defaultValue: "Artifacts" })}</h3>
       </div>
 
       {/* Filter chips */}
@@ -162,15 +163,15 @@ export function ArtifactsPanel({ taskId, isAgentWorking, openDocKey, openDocTitl
         {isLoading ? (
           <div className="flex items-center justify-center py-8 text-muted-foreground text-sm">
             <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-            Loading...
+            {translateInstant("Loading...", { defaultValue: "Loading..." })}
           </div>
         ) : filtered.length === 0 ? (
           <div className="px-4 py-8 text-center">
             <Package className="h-8 w-8 mx-auto text-muted-foreground/40 mb-3" />
             <p className="text-sm text-muted-foreground">
               {workProducts?.length === 0
-                ? "Your team's deliverables and plans will appear here as they're produced."
-                : "No artifacts match this filter."}
+                ? translateInstant("artifactsPanel.emptyAll", { defaultValue: "Your team's deliverables and plans will appear here as they're produced." })
+                : translateInstant("artifactsPanel.emptyFilter", { defaultValue: "No artifacts match this filter." })}
             </p>
           </div>
         ) : (
@@ -220,7 +221,7 @@ export function ArtifactsPanel({ taskId, isAgentWorking, openDocKey, openDocTitl
                         {showGenerating ? (
                           <Badge variant="ghost" className={`[&>svg]:size-2.5 text-(length:--text-nano) px-1.5 ${uiStyle("bg-blue-500/10 text-blue-600 dark:text-blue-400", "bg-info-surface text-info")}`}>
                             <Loader2 className="h-2.5 w-2.5 animate-spin" />
-                            Generating...
+                            {translateInstant("Generating...", { defaultValue: "Generating..." })}
                           </Badge>
                         ) : (
                           <Badge variant="ghost" className={cn("text-(length:--text-nano) px-1.5", badge.className)}>
@@ -288,32 +289,32 @@ function DocumentViewer({
         {isLoading ? (
           <div className="flex items-center justify-center py-8 text-muted-foreground text-sm">
             <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-            Loading document...
+            {translateInstant("artifactsPanel.loadingDocument", { defaultValue: "Loading document..." })}
           </div>
         ) : error ? (
-          <p className="text-sm text-muted-foreground">Document not available yet.</p>
+          <p className="text-sm text-muted-foreground">{translateInstant("artifactsPanel.documentUnavailable", { defaultValue: "Document not available yet." })}</p>
         ) : doc?.body ? (
           <div className="prose prose-sm dark:prose-invert max-w-none">
             <MarkdownBody>{doc.body}</MarkdownBody>
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">Document is empty.</p>
+          <p className="text-sm text-muted-foreground">{translateInstant("artifactsPanel.documentEmpty", { defaultValue: "Document is empty." })}</p>
         )}
       </div>
 
       {/* Sticky action footer */}
       {needsAction && (
         <div className="border-t border-border px-4 py-3 bg-background shrink-0">
-          <p className="text-(length:--text-micro) text-muted-foreground mb-2">This document needs your review.</p>
+          <p className="text-(length:--text-micro) text-muted-foreground mb-2">{translateInstant("artifactsPanel.needsReview", { defaultValue: "This document needs your review." })}</p>
           <div className="flex items-center gap-3">
             <Button size="lg" className={uiStyle("h-11 px-8 text-base font-semibold flex-1 rounded-lg bg-green-700 hover:bg-green-800 text-white border-0", "h-11 px-8 text-base font-semibold flex-1 rounded-lg")} onClick={onApprove}>
-              Approve
+              {translateInstant("Approve", { defaultValue: "Approve" })}
             </Button>
             <Button size="lg" className={cn("h-11 px-8 text-base font-semibold flex-1 rounded-lg", !uiRefresh && "bg-red-900 hover:bg-red-950 text-white border-0")} variant={uiRefresh ? "destructive" : "default"} onClick={() => {
               onReject?.();
               onBack();
             }}>
-              Reject
+              {translateInstant("Reject", { defaultValue: "Reject" })}
             </Button>
           </div>
         </div>

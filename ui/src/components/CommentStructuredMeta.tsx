@@ -1,3 +1,4 @@
+import { useUiLocale } from "@/i18n";
 import { memo, useMemo } from "react";
 import { Terminal } from "lucide-react";
 import { buildUnifiedLabelCatalogIndex, type IssueLabel } from "@paperclipai/shared";
@@ -69,6 +70,7 @@ export const ActorProfileIdentity = memo(function ActorProfileIdentity({
   showAvatar?: boolean;
   className?: string;
 }) {
+  useUiLocale();
   return (
     <span
       data-testid="comment-actor-profile"
@@ -112,6 +114,7 @@ export const CommentKvLabelsBar = memo(function CommentKvLabelsBar({
   companyId?: string | null;
   className?: string;
 }) {
+  useUiLocale();
   let contextCompanyId: string | null = null;
   try {
     contextCompanyId = useCompany().selectedCompanyId;

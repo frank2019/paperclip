@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import type { AiBillingPolicy } from "@paperclipai/shared";
 import { KeyRound, Lock, ShieldAlert, Sparkles } from "lucide-react";
@@ -21,10 +22,15 @@ export function CompanyAiBillingPolicyCard({
   onChangePolicy,
   isSaving = false,
   error = null,
-  subscriptionSummary = "Connected ChatGPT / Claude / Gemini subscriptions",
+  subscriptionSummary,
 }: CompanyAiBillingPolicyCardProps) {
   const [confirmRelax, setConfirmRelax] = useState(false);
   const isLocked = policy === "subscription_only";
+  const displayedSubscriptionSummary =
+    subscriptionSummary ??
+    translateInstant("companyAiBilling.defaultSubscriptionSummary", {
+      defaultValue: "Connected ChatGPT / Claude / Gemini subscriptions",
+    });
 
   return (
     <Card className="overflow-hidden border-border">
@@ -33,7 +39,7 @@ export function CompanyAiBillingPolicyCard({
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-(length:--text-micro) uppercase tracking-(--tracking-caps) text-muted-foreground">
-                AI billing policy
+                {translateInstant("companyAiBilling.title", { defaultValue: "AI billing policy" })}
               </span>
               <Badge
                 variant="outline"
@@ -43,12 +49,21 @@ export function CompanyAiBillingPolicyCard({
                     : "border-(--status-task-todo)/40 bg-(--status-task-todo)/10 text-(--status-task-todo)",
                 )}
               >
-                {isLocked ? "Subscription-only · No paid fallback" : "Paid API keys & credits allowed"}
+                {isLocked
+                  ? translateInstant("companyAiBilling.badgeLocked", {
+                      defaultValue: "Subscription-only · No paid fallback",
+                    })
+                  : translateInstant("companyAiBilling.badgePaid", {
+                      defaultValue: "Paid API keys & credits allowed",
+                    })}
               </Badge>
             </div>
             <CardTitle className="mt-1 text-base">{companyName}</CardTitle>
             <CardDescription className="mt-1">
-              Controls which AI authentication and billing methods agents are allowed to bind or execute against. Enforced fail-closed at binding time and run admission.
+              {translateInstant("companyAiBilling.description", {
+                defaultValue:
+                  "Controls which AI authentication and billing methods agents are allowed to bind or execute against. Enforced fail-closed at binding time and run admission.",
+              })}
             </CardDescription>
           </div>
         </div>
@@ -73,12 +88,17 @@ export function CompanyAiBillingPolicyCard({
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
                 <Lock className="h-4 w-4 text-(--status-task-done)" />
-                Subscription only
+                {translateInstant("companyAiBilling.subscriptionOnlyTitle", {
+                  defaultValue: "Subscription only",
+                })}
               </span>
-              {isLocked && <Badge variant="secondary">Active</Badge>}
+              {isLocked && <Badge variant="secondary">{translateInstant("Active", { defaultValue: "Active" })}</Badge>}
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground">
-              Agents may only run on connected ChatGPT / Claude subscriptions. Paid API keys, paid Google credits, and Cloud hosted / OpenRouter credits are blocked. If the subscription hits a limit, runs fail closed with zero overages.
+              {translateInstant("companyAiBilling.subscriptionOnlyDescription", {
+                defaultValue:
+                  "Agents may only run on connected ChatGPT / Claude subscriptions. Paid API keys, paid Google credits, and Cloud hosted / OpenRouter credits are blocked. If the subscription hits a limit, runs fail closed with zero overages.",
+              })}
             </p>
           </button>
 
@@ -102,12 +122,17 @@ export function CompanyAiBillingPolicyCard({
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
                 <KeyRound className="h-4 w-4 text-muted-foreground" />
-                Allow API keys &amp; hosted credits
+                {translateInstant("companyAiBilling.allowPaidTitle", {
+                  defaultValue: "Allow API keys & hosted credits",
+                })}
               </span>
-              {!isLocked && <Badge variant="secondary">Active</Badge>}
+              {!isLocked && <Badge variant="secondary">{translateInstant("Active", { defaultValue: "Active" })}</Badge>}
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground">
-              Permits BYOK API keys, Cloud hosted credits, and subscriptions. Usage-based spend is governed by dollar budget policies.
+              {translateInstant("companyAiBilling.allowPaidDescription", {
+                defaultValue:
+                  "Permits BYOK API keys, Cloud hosted credits, and subscriptions. Usage-based spend is governed by dollar budget policies.",
+              })}
             </p>
           </button>
         </div>
@@ -115,7 +140,10 @@ export function CompanyAiBillingPolicyCard({
         {confirmRelax && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-(--status-task-todo)/40 bg-(--status-task-todo)/10 px-4 py-3 text-xs">
             <span>
-              Allowing paid API keys and hosted credits enables metered spend on this company. Continue?
+              {translateInstant("companyAiBilling.confirmRelax", {
+                defaultValue:
+                  "Allowing paid API keys and hosted credits enables metered spend on this company. Continue?",
+              })}
             </span>
             <div className="flex gap-2">
               <Button
@@ -127,10 +155,12 @@ export function CompanyAiBillingPolicyCard({
                   onChangePolicy?.("allow_paid");
                 }}
               >
-                Allow paid billing
+                {translateInstant("companyAiBilling.allowPaidButton", {
+                  defaultValue: "Allow paid billing",
+                })}
               </Button>
               <Button size="sm" variant="ghost" onClick={() => setConfirmRelax(false)}>
-                Keep locked
+                {translateInstant("companyAiBilling.keepLocked", { defaultValue: "Keep locked" })}
               </Button>
             </div>
           </div>
@@ -140,22 +170,34 @@ export function CompanyAiBillingPolicyCard({
           <div className="flex items-center justify-between px-4 py-2.5">
             <span className="inline-flex items-center gap-2 text-foreground">
               <Sparkles className="h-3.5 w-3.5 text-(--status-task-done)" />
-              {subscriptionSummary}
+              {displayedSubscriptionSummary}
             </span>
             <Badge variant="outline" className="border-(--status-task-done)/40 bg-(--status-task-done)/10 text-(--status-task-done)">
-              Allowed
+              {translateInstant("Allowed", { defaultValue: "Allowed" })}
             </Badge>
           </div>
           <div className="flex items-center justify-between px-4 py-2.5">
-            <span className="text-muted-foreground">Metered API keys (OpenAI, Anthropic, Gemini, xAI, DeepSeek)</span>
+            <span className="text-muted-foreground">
+              {translateInstant("companyAiBilling.meteredKeys", {
+                defaultValue: "Metered API keys (OpenAI, Anthropic, Gemini, xAI, DeepSeek)",
+              })}
+            </span>
             <Badge variant="outline" className={cn(isLocked && "border-destructive/40 bg-destructive/10 text-destructive")}>
-              {isLocked ? "Blocked by policy" : "Allowed"}
+              {isLocked
+                ? translateInstant("companyAiBilling.blockedByPolicy", { defaultValue: "Blocked by policy" })
+                : translateInstant("Allowed", { defaultValue: "Allowed" })}
             </Badge>
           </div>
           <div className="flex items-center justify-between px-4 py-2.5">
-            <span className="text-muted-foreground">Cloud hosted / OpenRouter trial &amp; paid Google credits</span>
+            <span className="text-muted-foreground">
+              {translateInstant("companyAiBilling.cloudCredits", {
+                defaultValue: "Cloud hosted / OpenRouter trial & paid Google credits",
+              })}
+            </span>
             <Badge variant="outline" className={cn(isLocked && "border-destructive/40 bg-destructive/10 text-destructive")}>
-              {isLocked ? "Blocked by policy" : "Allowed"}
+              {isLocked
+                ? translateInstant("companyAiBilling.blockedByPolicy", { defaultValue: "Blocked by policy" })
+                : translateInstant("Allowed", { defaultValue: "Allowed" })}
             </Badge>
           </div>
         </div>

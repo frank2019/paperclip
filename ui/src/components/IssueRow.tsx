@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { requiresExecutionReconciliation } from "@paperclipai/shared";
 import { useState, type CSSProperties, type ReactNode } from "react";
@@ -218,7 +219,7 @@ export function IssueRow({
         "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
         selected ? "hover:bg-muted/80" : uiStyle("hover:bg-blue-500/20", "hover:bg-selected"),
       )}
-      aria-label="Mark as read"
+      aria-label={translateInstant("Mark as read", { defaultValue: "Mark as read" })}
     >
       <span
         className={cn(
@@ -249,10 +250,10 @@ export function IssueRow({
     <Badge variant="outline"
       data-testid="issue-row-parked-blocker"
       className={`[&>svg]:size-2.5 ml-1.5 gap-0.5 ${uiStyle("border-amber-500/60 bg-amber-500/15 text-(length:--text-nano) text-amber-700 dark:text-amber-300", "border-warning/30 bg-warning-surface text-(length:--text-nano) text-warning")}`}
-      title="Blocked by parked work — at least one assigned blocker is in backlog and will not wake its assignee."
+      title={translateInstant("issueDetail.blockedByParkedWorkDescription", { defaultValue: "Blocked by parked work — at least one assigned blocker is in backlog and will not wake its assignee." })}
     >
       <Flag className="h-2.5 w-2.5" aria-hidden />
-      Blocked by parked work
+      {translateInstant("issueBlocked.parkedWork", { defaultValue: "Blocked by parked work" })}
     </Badge>
   ) : null;
 

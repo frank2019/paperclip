@@ -1,4 +1,6 @@
+import { translateInstant } from "@/i18n";
 import { Fragment } from "react";
+import { Trans } from "react-i18next";
 import {
   ISSUE_THREAD_INTERACTION_KINDS,
   normalizeIssueThreadInteractionResolverPolicy,
@@ -31,6 +33,25 @@ const INTERACTION_KIND_LABELS: Record<IssueThreadInteractionKind, string> = {
   propose_dashboard_changes: "Proposed dashboard changes",
 };
 
+const INTERACTION_KIND_KEYS: Record<IssueThreadInteractionKind, string> = {
+  suggest_tasks: "interactionGovernance.kind.suggestTasks",
+  ask_user_questions: "interactionGovernance.kind.askUserQuestions",
+  request_confirmation: "interactionGovernance.kind.confirmations",
+  request_checkbox_confirmation: "interactionGovernance.kind.checkboxConfirmations",
+  request_item_verdicts: "interactionGovernance.kind.itemVerdicts",
+  request_decision_view: "interactionGovernance.kind.interactiveReviews",
+  connection_intent: "interactionGovernance.kind.connectionRequests",
+  suggest_routine: "interactionGovernance.kind.routineOffers",
+  recommend_routine_template: "interactionGovernance.kind.routineTemplateRecommendations",
+  propose_responsibility_bar: "interactionGovernance.kind.proposedBars",
+  propose_automation: "interactionGovernance.kind.proposedAutomations",
+  propose_dashboard_changes: "interactionGovernance.kind.proposedDashboardChanges",
+};
+
+function interactionKindLabel(kind: IssueThreadInteractionKind): string {
+  return translateInstant(INTERACTION_KIND_KEYS[kind], { defaultValue: INTERACTION_KIND_LABELS[kind] });
+}
+
 /**
  * Sentinel for "no override" — Radix Select disallows empty-string item values.
  * Under the open-default contract (PAP-17280) an absent override *is* the open
@@ -58,9 +79,19 @@ const UNSET_LABELS: Record<GovernanceField, string> = {
   cap: "No cap",
 };
 
+const UNSET_LABEL_KEYS: Record<GovernanceField, string> = {
+  defaultPolicy: "interactionGovernance.unset.defaultPolicy",
+  cap: "interactionGovernance.unset.cap",
+};
+
 const UNSET_EFFECTS: Record<GovernanceField, string> = {
   defaultPolicy: "New cards are open — users and agents can respond, including the agent that asked.",
   cap: "A request keeps whatever audience it asks for.",
+};
+
+const UNSET_EFFECT_KEYS: Record<GovernanceField, string> = {
+  defaultPolicy: "interactionGovernance.unset.defaultPolicyEffect",
+  cap: "interactionGovernance.unset.capEffect",
 };
 
 const DEFAULT_POLICY_EFFECTS: Record<IssueThreadInteractionCanonicalResolverPolicy, string> = {
@@ -69,11 +100,27 @@ const DEFAULT_POLICY_EFFECTS: Record<IssueThreadInteractionCanonicalResolverPoli
   human_only: "New cards wait for a user in the organization. Agents are turned away.",
 };
 
+const DEFAULT_POLICY_EFFECT_KEYS: Record<IssueThreadInteractionCanonicalResolverPolicy, string> = {
+  anyone: UNSET_EFFECT_KEYS.defaultPolicy,
+  not_creator: "interactionGovernance.effect.defaultNotCreator",
+  human_only: "interactionGovernance.effect.defaultHumanOnly",
+};
+
 const CAP_EFFECTS: Record<IssueThreadInteractionCanonicalResolverPolicy, string> = {
   anyone: UNSET_EFFECTS.cap,
   not_creator: "Even a card that asks for Anyone is narrowed to exclude its creator.",
   human_only: "Every card of this kind waits for a person, whatever it asked for.",
 };
+
+const CAP_EFFECT_KEYS: Record<IssueThreadInteractionCanonicalResolverPolicy, string> = {
+  anyone: UNSET_EFFECT_KEYS.cap,
+  not_creator: "interactionGovernance.effect.capNotCreator",
+  human_only: "interactionGovernance.effect.capHumanOnly",
+};
+
+function unsetLabel(field: GovernanceField): string {
+  return translateInstant(UNSET_LABEL_KEYS[field], { defaultValue: UNSET_LABELS[field] });
+}
 
 function governanceOptions(field: GovernanceField): {
   value: GovernanceSelectValue;
@@ -81,12 +128,18 @@ function governanceOptions(field: GovernanceField): {
   effect: string;
 }[] {
   const effects = field === "cap" ? CAP_EFFECTS : DEFAULT_POLICY_EFFECTS;
+  const effectKeys = field === "cap" ? CAP_EFFECT_KEYS : DEFAULT_POLICY_EFFECT_KEYS;
+  const unsetEffectKey = UNSET_EFFECT_KEYS[field];
   return [
-    { value: GOVERNANCE_UNSET, label: UNSET_LABELS[field], effect: UNSET_EFFECTS[field] },
+    {
+      value: GOVERNANCE_UNSET,
+      label: unsetLabel(field),
+      effect: translateInstant(unsetEffectKey, { defaultValue: UNSET_EFFECTS[field] }),
+    },
     ...NARROWING_POLICIES.map((policy) => ({
       value: policy as GovernanceSelectValue,
       label: resolverPolicyLabel(policy),
-      effect: effects[policy],
+      effect: translateInstant(effectKeys[policy], { defaultValue: effects[policy] }),
     })),
   ];
 }
@@ -97,7 +150,7 @@ function governanceOptions(field: GovernanceField): {
  * still renders a complete, truthful label instead of falling back to a lie.
  */
 export function governanceValueLabel(field: GovernanceField, value: GovernanceSelectValue): string {
-  return value === GOVERNANCE_UNSET ? UNSET_LABELS[field] : resolverPolicyLabel(value);
+  return value === GOVERNANCE_UNSET ? unsetLabel(field) : resolverPolicyLabel(value);
 }
 
 /**
@@ -244,18 +297,19 @@ export function InteractionGovernancePanel({
   return (
     <div className="space-y-4" data-testid="company-settings-interaction-governance-section">
       <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-        Interaction governance
+        {translateInstant("interactionGovernance.title", { defaultValue: "Interaction governance" })}
       </div>
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground">
-          Thread interactions are open by default:{" "}
-          <span className="font-medium text-foreground">Anyone</span> in the organization can respond, including the agent that asked. Narrow a kind
-          only when you need to.{" "}
-          <span className="font-medium text-foreground">Default policy</span> is the
-          audience new cards get when the requester does not ask for one;{" "}
-          <span className="font-medium text-foreground">Cap</span> narrows every request of
-          that kind and can never widen one. Tool-approval confirmations always stay{" "}
-          <span className="font-medium text-foreground">Human only</span>.
+          <Trans
+            i18nKey="interactionGovernance.description"
+            components={{
+              audience: <span className="font-medium text-foreground" />,
+              defaults: <span className="font-medium text-foreground" />,
+              cap: <span className="font-medium text-foreground" />,
+              human: <span className="font-medium text-foreground" />,
+            }}
+          />
         </p>
         {/*
          * Responsive: below `sm` the row collapses to a single column so the
@@ -266,26 +320,29 @@ export function InteractionGovernancePanel({
          */}
         <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:gap-x-4 sm:gap-y-2.5">
           <div className="hidden text-xs font-medium text-muted-foreground uppercase tracking-wide sm:block">
-            Kind
+            {translateInstant("interactionGovernance.column.kind", { defaultValue: "Kind" })}
           </div>
           <div className="hidden text-xs font-medium text-muted-foreground uppercase tracking-wide sm:block">
-            Default policy
+            {translateInstant("companySettings.governance.defaultPolicy", { defaultValue: "Default policy" })}
           </div>
           <div className="hidden text-xs font-medium text-muted-foreground uppercase tracking-wide sm:block">
-            Cap
+            {translateInstant("companySettings.governance.cap", { defaultValue: "Cap" })}
           </div>
           {ISSUE_THREAD_INTERACTION_KINDS.filter((kind) => kind !== "suggest_routine" && kind !== "recommend_routine_template" && kind !== "propose_responsibility_bar" && kind !== "propose_automation" && kind !== "propose_dashboard_changes").map((kind) => {
             // Routine offers and proposed bars are always answered by a person; there is no audience to govern.
             const entry = governance[kind] ?? {};
-            const kindLabel = INTERACTION_KIND_LABELS[kind];
+            const kindLabel = interactionKindLabel(kind);
             return (
               <Fragment key={kind}>
                 <div className="text-sm font-medium sm:font-normal">{kindLabel}</div>
                 <GovernanceSelect
                   field="defaultPolicy"
                   testId={`governance-${kind}-default`}
-                  ariaLabel={`Default resolver audience for ${kindLabel}`}
-                  mobileLabel="Default policy"
+                  ariaLabel={translateInstant("interactionGovernance.aria.defaultResolver", {
+                    kind: kindLabel,
+                    defaultValue: `Default resolver audience for ${kindLabel}`,
+                  })}
+                  mobileLabel={translateInstant("interactionGovernance.column.defaultPolicy", { defaultValue: "Default policy" })}
                   value={toGovernanceSelectValue(entry.defaultPolicy)}
                   disabled={isPending}
                   onChange={(v) => onChange(kind, "defaultPolicy", v)}
@@ -293,8 +350,11 @@ export function InteractionGovernancePanel({
                 <GovernanceSelect
                   field="cap"
                   testId={`governance-${kind}-cap`}
-                  ariaLabel={`Resolver cap for ${kindLabel}`}
-                  mobileLabel="Cap"
+                  ariaLabel={translateInstant("interactionGovernance.aria.resolverCap", {
+                    kind: kindLabel,
+                    defaultValue: `Resolver cap for ${kindLabel}`,
+                  })}
+                  mobileLabel={translateInstant("interactionGovernance.column.cap", { defaultValue: "Cap" })}
                   value={toGovernanceSelectValue(entry.cap)}
                   disabled={isPending}
                   onChange={(v) => onChange(kind, "cap", v)}

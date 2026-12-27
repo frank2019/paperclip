@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useState } from "react";
 import { ChevronDown, Diff, RotateCcw } from "lucide-react";
 import type { Agent, DocumentRevision, IssueDocument } from "@paperclipai/shared";
@@ -51,12 +52,12 @@ export function resolveDocumentRevisionActor(
       name:
         profile?.label ??
         (revision.createdByUserId === "local-board"
-          ? "Local user"
+          ? translateInstant("Local user", { defaultValue: "Local user" })
           : revision.createdByUserId.slice(0, 8)),
       imageUrl: profile?.image ?? null,
     };
   }
-  return { kind: "system", name: "System" };
+  return { kind: "system", name: translateInstant("System", { defaultValue: "System" }) };
 }
 
 function RevisionActorAvatar({ actor }: { actor: DocumentFrameHeaderRevisionActor }) {
@@ -141,7 +142,7 @@ export function DocumentRevisionPicker({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-72">
-        <DropdownMenuLabel>Revision history</DropdownMenuLabel>
+        <DropdownMenuLabel>{translateInstant("Revision history", { defaultValue: "Revision history" })}</DropdownMenuLabel>
         {hasError ? (
           <div className="space-y-1.5 px-2 py-2 text-xs">
             <p className="text-destructive">{errorMessage ?? "Couldn't load revision history."}</p>
@@ -155,12 +156,12 @@ export function DocumentRevisionPicker({
                 disabled={loading}
               >
                 <RotateCcw className="h-3 w-3" aria-hidden />
-                {loading ? "Retrying…" : "Retry"}
+                {loading ? translateInstant("Retrying…", { defaultValue: "Retrying…" }) : translateInstant("Retry", { defaultValue: "Retry" })}
               </Button>
             ) : null}
           </div>
         ) : loading && revisionState.revisions.length <= 1 ? (
-          <DropdownMenuItem disabled>Loading revisions…</DropdownMenuItem>
+          <DropdownMenuItem disabled>{translateInstant("caseComponents.revisions.loading", { defaultValue: "Loading revisions…" })}</DropdownMenuItem>
         ) : visibleRevisions.length > 0 ? (
           <div className="max-h-72 overflow-y-auto">
             <DropdownMenuRadioGroup value={activeValue}>
@@ -182,7 +183,7 @@ export function DocumentRevisionPicker({
                             variant="outline"
                             className="border-border px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-muted-foreground"
                           >
-                            Current
+                            {translateInstant("Current", { defaultValue: "Current" })}
                           </Badge>
                         ) : null}
                       </div>
@@ -215,14 +216,14 @@ export function DocumentRevisionPicker({
             ) : null}
           </div>
         ) : (
-          <DropdownMenuItem disabled>No revisions yet</DropdownMenuItem>
+          <DropdownMenuItem disabled>{translateInstant("No revisions yet", { defaultValue: "No revisions yet" })}</DropdownMenuItem>
         )}
         {canDiff ? (
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => onOpenDiff?.()}>
               <Diff className="h-3.5 w-3.5" aria-hidden />
-              View diff
+              {translateInstant("View diff", { defaultValue: "View diff" })}
             </DropdownMenuItem>
           </>
         ) : null}
@@ -270,17 +271,17 @@ export function DocumentHistoricalPreviewBanner({
             {`Viewing revision ${revisionNumber}`}
           </p>
           <p className="text-xs text-muted-foreground">
-            This is a historical preview. Restoring it creates a new latest revision and keeps history append-only.
+            {translateInstant("This is a historical preview. Restoring it creates a new latest revision and keeps history append-only.", { defaultValue: "This is a historical preview. Restoring it creates a new latest revision and keeps history append-only." })}
           </p>
           {restoreError ? <p className="text-xs text-destructive">{restoreError}</p> : null}
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Button type="button" variant="outline" size="sm" onClick={onReturnToLatest}>
-            Return to latest
+            {translateInstant("Return to latest", { defaultValue: "Return to latest" })}
           </Button>
           {canRestore && onRestore ? (
             <Button type="button" size="sm" onClick={onRestore} disabled={restoring}>
-              {restoring ? "Restoring…" : "Restore this revision"}
+              {restoring ? translateInstant("routineHistory.restoring", { defaultValue: "Restoring…" }) : translateInstant("Restore this revision", { defaultValue: "Restore this revision" })}
             </Button>
           ) : null}
         </div>

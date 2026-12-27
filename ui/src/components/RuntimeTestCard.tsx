@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import {
   CircleCheck,
@@ -12,7 +13,9 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 export type TestState = "idle" | "running" | "pass" | "fail";
 
-const copy = {
+type TestCopyState = "idle" | "running" | "pass" | "warn" | "fail";
+
+const copy: Record<TestCopyState, { title: string; description: string; action: string }> = {
   idle: {
     title: "Test your agent",
     description: "Check that your runtime and model can respond.",
@@ -38,15 +41,28 @@ const copy = {
     description: "Check your model and provider connection, then try again.",
     action: "Retry test",
   },
-} as const;
+};
 
-const prerequisiteCopy = {
+const prerequisiteCopy: Record<TestCopyState, { title: string; description: string; action: string }> = {
   idle: { title: "Check prerequisites", description: "Check instance settings and public connection configuration.", action: "Check setup" },
   running: { title: "Checking prerequisites", description: "Checking instance settings and public connection configuration…", action: "Checking…" },
   pass: { title: "Setup checks passed", description: "Review the setup details before assigning work.", action: "Check again" },
   warn: { title: "Pairing required", description: "Create this agent, then pair it and verify event delivery.", action: "Check again" },
   fail: { title: "Prerequisite check failed", description: "Review the setup details and retry.", action: "Retry check" },
-} as const;
+};
+
+function localizedCopy(
+  source: Record<TestCopyState, { title: string; description: string; action: string }>,
+  keyPrefix: string,
+  state: TestCopyState,
+) {
+  const fallback = source[state];
+  return {
+    title: translateInstant(`${keyPrefix}.${state}.title`, { defaultValue: fallback.title }),
+    description: translateInstant(`${keyPrefix}.${state}.description`, { defaultValue: fallback.description }),
+    action: translateInstant(`${keyPrefix}.${state}.action`, { defaultValue: fallback.action }),
+  };
+}
 
 function RuntimeTestDetails({
   state,
@@ -76,7 +92,7 @@ function RuntimeTestDetails({
           aria-hidden="true"
           className="size-3 transition-transform group-open:rotate-90"
         />
-        Test details
+        {translateInstant("Test details", { defaultValue: "Test details" })}
       </summary>
       <ul className="space-y-3 px-4 pb-4">
         {checks.map((check) => (
@@ -141,12 +157,18 @@ export function RuntimeTestCard({
     ? result?.checks.find(check => check.code === "acpx_runtime_package_missing")
     : undefined;
   const content = missingRuntime
-    ? { ...copy.fail, title: "Runtime missing", description: missingRuntime.message }
-    : (variant === "prerequisites" ? prerequisiteCopy : copy)[state];
+    ? { ...localizedCopy(copy, "runtimeTest.copy", "fail"), title: translateInstant("Runtime missing", { defaultValue: "Runtime missing" }), description: missingRuntime.message }
+    : variant === "prerequisites"
+      ? localizedCopy(prerequisiteCopy, "runtimeTest.prerequisite", state)
+      : localizedCopy(copy, "runtimeTest.copy", state);
   const description = metadataOnly && state === "idle"
-    ? "Verify your saved token, runtime installation, and selected model without sending a model prompt."
+    ? translateInstant("runtimeTest.metadataOnlyIdle", {
+        defaultValue: "Verify your saved token, runtime installation, and selected model without sending a model prompt.",
+      })
     : metadataOnly && state === "running"
-      ? "Checking the saved token, runtime, and selected model…"
+      ? translateInstant("runtimeTest.metadataOnlyRunning", {
+          defaultValue: "Checking the saved token, runtime, and selected model…",
+        })
       : content.description;
   const Icon =
     state === "running"
@@ -160,7 +182,7 @@ export function RuntimeTestCard({
             : Play;
   return (
     <section
-      aria-label="Runtime test"
+      aria-label={translateInstant("Runtime test", { defaultValue: "Runtime test" })}
       data-agent-tile={tone === "tile" ? "" : undefined}
       className={cn(
         "rounded-lg",

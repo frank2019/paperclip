@@ -1,3 +1,4 @@
+import {translateInstant, useUiLocale} from "@/i18n";
 import { AgentIdentity } from "@/components/AgentIdentity";
 import { memo, useMemo } from "react";
 import { Link } from "@/lib/router";
@@ -75,19 +76,21 @@ interface ActiveAgentsPanelProps {
 
 export function ActiveAgentsPanel({
   companyId,
-  title = "Agents",
+  title,
   minRunCount = MIN_DASHBOARD_RUNS,
   fetchLimit,
   cardLimit = DASHBOARD_RUN_CARD_LIMIT,
   gridClassName,
   cardClassName,
-  emptyMessage = "No recent agent runs.",
+  emptyMessage,
   queryScope = "dashboard",
   showMoreLink = true,
   showTranscripts = false,
   dedupeLinkedTasks = false,
 }: ActiveAgentsPanelProps) {
   const queryClient = useQueryClient();
+  const resolvedTitle = title ?? translateInstant("Agents", { defaultValue: "Agents" });
+  const resolvedEmptyMessage = emptyMessage ?? translateInstant("No recent agent runs.", { defaultValue: "No recent agent runs." });
   const effectiveFetchLimit = fetchLimit;
   const active = Boolean(companyId);
   const liveRunsQueryKey = [
@@ -196,7 +199,7 @@ export function ActiveAgentsPanel({
   return (
     <div>
       <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-        {title}
+        {resolvedTitle}
       </h3>
       {liveRuns === undefined && isLiveRunsLoading ? (
         <>
@@ -237,7 +240,7 @@ export function ActiveAgentsPanel({
         </>
       ) : runs.length === 0 ? (
         <div className="flex min-h-36 items-center rounded-xl border border-border p-4">
-          <p className="text-sm text-muted-foreground">{emptyMessage}</p>
+          <p className="text-sm text-muted-foreground">{resolvedEmptyMessage}</p>
         </div>
       ) : (
         <div className={cn("grid grid-cols-1 items-start gap-2 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4", gridClassName)}>
@@ -263,8 +266,11 @@ export function ActiveAgentsPanel({
         <div className="mt-3 flex justify-end text-xs text-muted-foreground">
           <Link to="/dashboard/live" className="hover:text-foreground hover:underline">
             {hiddenRunCount > 0
-              ? `${hiddenRunCount} more active/recent run${hiddenRunCount === 1 ? "" : "s"}`
-              : "View all runs"}
+              ? translateInstant("dashboardLive.moreActiveRecentRuns", {
+                  count: hiddenRunCount,
+                  defaultValue: "{{count}} more active/recent runs",
+                })
+              : translateInstant("View all runs", { defaultValue: "View all runs" })}
           </Link>
         </div>
       )}
@@ -291,13 +297,29 @@ export const AgentRunCard = memo(function AgentRunCard({
   issueLoadFailed?: boolean;
   className?: string;
 }) {
-  const statusLabel = runStatusLabels[run.status] ?? run.status.replace(/[_-]/g, " ");
+  useUiLocale();
+  const statusLabel = translateInstant(`dashboardLive.runStatus.${run.status}`, {
+    defaultValue: runStatusLabels[run.status] ?? run.status.replace(/[_-]/g, " "),
+  });
   const runUrl = `/agents/${run.agentId}/runs/${run.id}`;
   const timestamp = run.finishedAt
-    ? `Finished ${relativeTime(run.finishedAt)}`
-    : run.startedAt ? `Started ${relativeTime(run.startedAt)}` : `Queued ${relativeTime(run.createdAt)}`;
+    ? translateInstant("dashboardLive.finishedAt", {
+        time: relativeTime(run.finishedAt),
+        defaultValue: "Finished {{time}}",
+      })
+    : run.startedAt
+      ? translateInstant("dashboardLive.startedAt", {
+          time: relativeTime(run.startedAt),
+          defaultValue: "Started {{time}}",
+        })
+      : translateInstant("dashboardLive.queuedAt", {
+          time: relativeTime(run.createdAt),
+          defaultValue: "Queued {{time}}",
+        });
   const taskStatus = issue?.status === "in_review" && issue.externalConversationState === "waiting" ? "idle" : issue?.status ?? "backlog";
-  const taskTitle = issue?.title ?? (issueLoadFailed ? "Task unavailable" : "Loading task…");
+  const taskTitle = issue?.title ?? (issueLoadFailed
+    ? translateInstant("dashboardLive.taskUnavailable", { defaultValue: "Task unavailable" })
+    : translateInstant("dashboardLive.loadingTask", { defaultValue: "Loading task…" }));
 
   return (
     <div className={cn(
@@ -312,7 +334,11 @@ export const AgentRunCard = memo(function AgentRunCard({
         <Link
           to={runUrl}
           title={`${run.agentName} — ${statusLabel} · ${timestamp}`}
-          aria-label={`${run.agentName} — ${statusLabel}. View run`}
+          aria-label={translateInstant("dashboardLive.runLinkAria", {
+            agentName: run.agentName,
+            status: statusLabel,
+            defaultValue: "{{agentName}} — {{status}}. View run",
+          })}
           className="flex min-w-0 items-center gap-2 rounded-md text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <AgentIdentity agent={{ id: run.agentId, name: run.agentName, appearance: run.agentAppearance }} size="sm" className="gap-2 font-medium" />
@@ -330,7 +356,12 @@ export const AgentRunCard = memo(function AgentRunCard({
                   status={taskStatus}
                   size="md"
                   className="self-center"
-                  title={issue ? `Task ${taskStatus.replace(/_/g, " ")}` : undefined}
+                  title={issue
+                    ? translateInstant("dashboardLive.taskStatus", {
+                        status: taskStatus.replace(/_/g, " "),
+                        defaultValue: "Task {{status}}",
+                      })
+                    : undefined}
                 />
                 <span className="truncate">{taskTitle}</span>
               </span>
@@ -340,7 +371,11 @@ export const AgentRunCard = memo(function AgentRunCard({
         ) : (
           <Link to={runUrl} className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-background/60 px-2.5 py-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <Clock3 className="size-4 shrink-0" aria-hidden />
-            <span className="truncate">{run.invocationSource === "timer" ? "Scheduled heartbeat" : "No linked task"}</span>
+            <span className="truncate">
+              {run.invocationSource === "timer"
+                ? translateInstant("dashboardLive.scheduledHeartbeat", { defaultValue: "Scheduled heartbeat" })
+                : translateInstant("dashboardLive.noLinkedTask", { defaultValue: "No linked task" })}
+            </span>
           </Link>
         )}
         <time

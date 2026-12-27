@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState, type ComponentProps } from "react";
 import { Bot, User } from "lucide-react";
 import { parseLabelFilterExpr, resolveAsanaLabelSwatch } from "@paperclipai/shared";
@@ -44,10 +45,10 @@ export function IssueFilterPanel({ state, onChange, activeFilterCount, agents = 
     }
   })();
   return <>
-    <FlyoutHeader className="task-filters-header"><span>Filters</span>{activeFilterCount ? <Button variant="ghost" onClick={() => { onClear(); setQueries({ projects: "", creators: "", assignees: "", labels: "" }); }}>Clear</Button> : null}</FlyoutHeader>
+    <FlyoutHeader className="task-filters-header"><span>{translateInstant("Filters", { defaultValue: "Filters" })}</span>{activeFilterCount ? <Button variant="ghost" onClick={() => { onClear(); setQueries({ projects: "", creators: "", assignees: "", labels: "" }); }}>{translateInstant("Clear", { defaultValue: "Clear" })}</Button> : null}</FlyoutHeader>
     <div className="task-filters-grid">
       <div className="task-filter-group">
-        {state.participantAgentId ? <FilterGroup title="Agent" optionsKey="participant-agent">
+        {state.participantAgentId ? <FilterGroup title={translateInstant("Agent", { defaultValue: "Agent" })} optionsKey="participant-agent">
           <FilterRow
             label={participantAgent?.name ?? "Selected agent"}
             checked
@@ -55,15 +56,15 @@ export function IssueFilterPanel({ state, onChange, activeFilterCount, agents = 
             icon={participantAgent ? <AgentAvatar agent={participantAgent} size={16} /> : <Bot />}
           />
         </FilterGroup> : null}
-        <FilterGroup title="Status" optionsKey="statuses">
+        <FilterGroup title={translateInstant("Status", { defaultValue: "Status" })} optionsKey="statuses">
           {issueStatusOrder.map(status => <FilterRow key={status} label={issueFilterLabel(status)} checked={state.statuses.includes(status)} onToggle={() => onChange({ statuses: toggleIssueFilterValue(state.statuses, status) })} icon={<StatusIcon status={status} />} />)}
         </FilterGroup>
-        {enableLiveRunsFilter || enableAgentCreatedVisibilityFilter || enableRoutineTasksFilter ? <FilterGroup title="Visibility" optionsKey="visibility">
-          {enableLiveRunsFilter ? <FilterRow label="Live runs only" checked={state.liveOnly === true} onToggle={() => onChange({ liveOnly: !state.liveOnly })} /> : null}
-          {enableAgentCreatedVisibilityFilter ? <FilterRow label="Show agent-created tasks" checked={state.showAgentCreatedTasks} onToggle={() => onChange({ showAgentCreatedTasks: !state.showAgentCreatedTasks })} /> : null}
-          {enableRoutineTasksFilter ? <FilterRow label="Routine tasks" checked={state.routineTasksOnly === true} onToggle={() => onChange({ routineTasksOnly: !state.routineTasksOnly })} /> : null}
+        {enableLiveRunsFilter || enableAgentCreatedVisibilityFilter || enableRoutineTasksFilter ? <FilterGroup title={translateInstant("projectWorkspace.visibility", { defaultValue: "Visibility" })} optionsKey="visibility">
+          {enableLiveRunsFilter ? <FilterRow label={translateInstant("issueFilters.liveRunsOnly", { defaultValue: "Live runs only" })} checked={state.liveOnly === true} onToggle={() => onChange({ liveOnly: !state.liveOnly })} /> : null}
+          {enableAgentCreatedVisibilityFilter ? <FilterRow label={translateInstant("issueFilters.showAgentCreatedTasks", { defaultValue: "Show agent-created tasks" })} checked={state.showAgentCreatedTasks} onToggle={() => onChange({ showAgentCreatedTasks: !state.showAgentCreatedTasks })} /> : null}
+          {enableRoutineTasksFilter ? <FilterRow label={translateInstant("issueFilters.routineTasks", { defaultValue: "Routine tasks" })} checked={state.routineTasksOnly === true} onToggle={() => onChange({ routineTasksOnly: !state.routineTasksOnly })} /> : null}
         </FilterGroup> : null}
-        <FilterGroup title="Updated" optionsKey="updated">
+        <FilterGroup title={translateInstant("Updated", { defaultValue: "Updated" })} optionsKey="updated">
           {issueUpdatedWithinOptions.map(option => {
             const selected = (state.updatedWithin ?? null) === option.value;
             return <FilterRow key={option.label} label={option.label} checked={selected} onToggle={() => onChange(issueUpdatedWithinPatch(selected ? null : option.value))} />;
@@ -71,19 +72,19 @@ export function IssueFilterPanel({ state, onChange, activeFilterCount, agents = 
           {state.updatedWithin === "custom" ? <IssueUpdatedRangeInputs state={state} onChange={onChange} className="grid-cols-1" /> : null}
         </FilterGroup>
       </div>
-      <FilterGroup title="Project" optionsKey="projects" searchLabel="projects" query={queries.projects} onQueryChange={search("projects")}>
+      <FilterGroup title={translateInstant("Project", { defaultValue: "Project" })} optionsKey="projects" searchLabel="projects" query={queries.projects} onQueryChange={search("projects")}>
         {visibleProjects.map(project => <FilterRow key={project.id} label={project.name} checked={state.projects.includes(project.id)} onToggle={() => onChange({ projects: toggleIssueFilterValue(state.projects, project.id) })} />)}
-        {!visibleProjects.length ? <p className="task-filter-empty">{queries.projects ? "No projects match." : "No projects available."}</p> : null}
+        {!visibleProjects.length ? <p className="task-filter-empty">{queries.projects ? translateInstant("issueFilters.noProjectsMatch", { defaultValue: "No projects match." }) : translateInstant("issueFilters.noProjectsAvailable", { defaultValue: "No projects available." })}</p> : null}
       </FilterGroup>
-      <FilterGroup title="Creator" optionsKey="creators" searchLabel="creators" query={queries.creators} onQueryChange={search("creators")}>
+      <FilterGroup title={translateInstant("Creator", { defaultValue: "Creator" })} optionsKey="creators" searchLabel="creators" query={queries.creators} onQueryChange={search("creators")}>
         {visibleCreators.map(creator => <FilterRow key={creator.id} label={creator.label} checked={state.creators.includes(creator.id)} onToggle={() => onChange({ creators: toggleIssueFilterValue(state.creators, creator.id) })} icon={creator.kind === "agent" ? <Bot /> : <User />} />)}
-        {!visibleCreators.length ? <p className="task-filter-empty">{queries.creators ? "No creators match." : "No creators available."}</p> : null}
+        {!visibleCreators.length ? <p className="task-filter-empty">{queries.creators ? translateInstant("No creators match.", { defaultValue: "No creators match." }) : translateInstant("issueFilters.noCreatorsAvailable", { defaultValue: "No creators available." })}</p> : null}
       </FilterGroup>
-      <FilterGroup title="Assignee" optionsKey="responsible" searchLabel="assignees" query={queries.assignees} onQueryChange={search("assignees")}>
+      <FilterGroup title={translateInstant("Assignee", { defaultValue: "Assignee" })} optionsKey="responsible" searchLabel="assignees" query={queries.assignees} onQueryChange={search("assignees")}>
         {visibleAssignees.map(assignee => <FilterRow key={assignee.id} label={assignee.name} checked={state.assignees.includes(assignee.id)} onToggle={() => onChange({ assignees: toggleIssueFilterValue(state.assignees, assignee.id) })} icon={assignee.icon} />)}
-        {!visibleAssignees.length ? <p className="task-filter-empty">No assignees match.</p> : null}
+        {!visibleAssignees.length ? <p className="task-filter-empty">{translateInstant("issueFilters.noAssigneesMatch", { defaultValue: "No assignees match." })}</p> : null}
       </FilterGroup>
-      <FilterGroup title="Label" optionsKey="labels" searchLabel="labels" query={queries.labels} onQueryChange={search("labels")}>
+      <FilterGroup title={translateInstant("Label", { defaultValue: "Label" })} optionsKey="labels" searchLabel="labels" query={queries.labels} onQueryChange={search("labels")}>
         {canAddCustomLabelExpr ? (
           <FilterRow
             label={`Filter: ${trimmedLabelExpr}`}
@@ -120,7 +121,7 @@ export function IssueFilterPanel({ state, onChange, activeFilterCount, agents = 
             />
           );
         })}
-        {!visibleLabels.length && !canAddCustomLabelExpr && !customActiveExprs.length ? <p className="task-filter-empty">{queries.labels ? "No labels match." : "No labels available."}</p> : null}
+        {!visibleLabels.length && !canAddCustomLabelExpr && !customActiveExprs.length ? <p className="task-filter-empty">{queries.labels ? translateInstant("issueFilters.noLabelsMatch", { defaultValue: "No labels match." }) : translateInstant("issueFilters.noLabelsAvailable", { defaultValue: "No labels available." })}</p> : null}
       </FilterGroup>
     </div>
   </>;

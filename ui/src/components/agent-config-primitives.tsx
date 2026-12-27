@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { useState, useRef, useEffect, useCallback } from "react";
 import {
@@ -20,7 +21,7 @@ import { cn } from "../lib/utils";
 import { AGENT_ROLE_LABELS } from "@paperclipai/shared";
 
 /* ---- Help text for (?) tooltips ---- */
-export const help: Record<string, string> = {
+const rawHelp: Record<string, string> = {
   name: "Display name for this agent.",
   title: "Job title shown in the org chart.",
   role: "Organizational role. Determines position and capabilities.",
@@ -64,6 +65,15 @@ export const help: Record<string, string> = {
   maxTurnContinuationDelaySec: "Seconds to wait before starting each max-turn continuation.",
   budgetMonthlyCents: "Monthly spending limit in cents. 0 means no limit.",
 };
+
+export const help: Record<string, string> = new Proxy(rawHelp, {
+  get(target, property, receiver) {
+    const value = Reflect.get(target, property, receiver);
+    return typeof property === "string" && typeof value === "string"
+      ? translateInstant(`agentConfig.help.${property}`, { defaultValue: value })
+      : value;
+  },
+});
 
 import { getAdapterLabels } from "../adapters/adapter-display-registry";
 
@@ -391,12 +401,12 @@ export function ChoosePathButton() {
         className="inline-flex items-center rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground hover:bg-accent/50 transition-colors shrink-0"
         onClick={() => setOpen(true)}
       >
-        Choose
+        {translateInstant("issueChat.feedback.choosePrefix", { defaultValue: "Choose" })}
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Specify path manually</DialogTitle>
+            <DialogTitle>{translateInstant("pathInstructions.manualTitle", { defaultValue: "Specify path manually" })}</DialogTitle>
             <DialogDescription>
               Browser security blocks apps from reading full local paths via a file picker.
               Copy the absolute path and paste it into the input.
@@ -404,41 +414,41 @@ export function ChoosePathButton() {
           </DialogHeader>
           <div className="space-y-4 text-sm">
             <section className="space-y-1.5">
-              <p className="font-medium">macOS (Finder)</p>
+              <p className="font-medium">{translateInstant("newProject.pathHelp.macLabel", { defaultValue: "macOS (Finder)" })}</p>
               <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
-                <li>Find the folder in Finder.</li>
-                <li>Hold <kbd>Option</kbd> and right-click the folder.</li>
+                <li>{translateInstant("newProject.pathHelp.macStep1", { defaultValue: "Find the folder in Finder." })}</li>
+                <li>{translateInstant("Hold", { defaultValue: "Hold" })} <kbd>Option</kbd> {translateInstant("and right-click the folder.", { defaultValue: "and right-click the folder." })}</li>
                 <li>Click "Copy &lt;folder name&gt; as Pathname".</li>
-                <li>Paste the result into the path input.</li>
+                <li>{translateInstant("pathInstructions.manual.pasteStep", { defaultValue: "Paste the result into the path input." })}</li>
               </ol>
               <p className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
                 /Users/yourname/Documents/project
               </p>
             </section>
             <section className="space-y-1.5">
-              <p className="font-medium">Windows (File Explorer)</p>
+              <p className="font-medium">{translateInstant("newProject.pathHelp.windowsLabel", { defaultValue: "Windows (File Explorer)" })}</p>
               <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
-                <li>Find the folder in File Explorer.</li>
-                <li>Hold <kbd>Shift</kbd> and right-click the folder.</li>
-                <li>Click "Copy as path".</li>
-                <li>Paste the result into the path input.</li>
+                <li>{translateInstant("newProject.pathHelp.windowsStep1", { defaultValue: "Find the folder in File Explorer." })}</li>
+                <li>{translateInstant("Hold", { defaultValue: "Hold" })} <kbd>Shift</kbd> {translateInstant("and right-click the folder.", { defaultValue: "and right-click the folder." })}</li>
+                <li>{translateInstant("pathInstructions.manual.windows.step3", { defaultValue: "Click \"Copy as path\"." })}</li>
+                <li>{translateInstant("pathInstructions.manual.pasteStep", { defaultValue: "Paste the result into the path input." })}</li>
               </ol>
               <p className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
                 C:\Users\yourname\Documents\project
               </p>
             </section>
             <section className="space-y-1.5">
-              <p className="font-medium">Terminal fallback (macOS/Linux)</p>
+              <p className="font-medium">{translateInstant("pathInstructions.manual.terminalHeading", { defaultValue: "Terminal fallback (macOS/Linux)" })}</p>
               <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
-                <li>Run <code>cd /path/to/folder</code>.</li>
-                <li>Run <code>pwd</code>.</li>
-                <li>Copy the output and paste it into the path input.</li>
+                <li>{translateInstant("Run", { defaultValue: "Run" })} <code>cd /path/to/folder</code>.</li>
+                <li>{translateInstant("Run", { defaultValue: "Run" })} <code>pwd</code>.</li>
+                <li>{translateInstant("pathInstructions.manual.terminal.step3", { defaultValue: "Copy the output and paste it into the path input." })}</li>
               </ol>
             </section>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
-              OK
+              {translateInstant("OK", { defaultValue: "OK" })}
             </Button>
           </DialogFooter>
         </DialogContent>

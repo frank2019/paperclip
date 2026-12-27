@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { EmailMessageCard } from "./EmailMessageCard";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -94,6 +96,7 @@ function EmailDelivery({
   publication: EmailPublicationSummary;
   onResolved: () => void;
 }) {
+  useTranslation();
   const [messageId, setMessageId] = useState("");
   const resolve = useMutation({
     mutationFn: (outcome: "sent" | "failed") =>
@@ -104,7 +107,7 @@ function EmailDelivery({
     <div className="space-y-2 text-xs text-muted-foreground">
       {p.request && !p.providerMessageId && (
         <article
-          aria-label="Email send intent"
+          aria-label={translateInstant("Email send intent")}
           className={cn("task-context-notice space-y-3", ANALYTICS_MASK_CLASS)}
         >
           <p className="font-semibold">{p.request.subject ?? "Email reply"}</p>
@@ -115,24 +118,21 @@ function EmailDelivery({
         </article>
       )}
       <p>
-        Email {p.outcome}
+        {translateInstant("Email")}{" "}{p.outcome}
         {p.error ? ` — ${p.error}` : ""}
       </p>
       {p.outcome === "uncertain" && (
         <details>
           <summary className="cursor-pointer">
-            Resolve delivery after checking AgentMail
-          </summary>
+            {translateInstant("Resolve delivery after checking AgentMail")}</summary>
           <div className="space-y-2 py-2">
             <p>
-              Confirm the outcome in AgentMail before resolving. This action
-              does not resend.
-            </p>
+              {translateInstant("Confirm the outcome in AgentMail before resolving. This action does not resend.")}</p>
             <Input
-              aria-label="Provider message ID"
+              aria-label={translateInstant("Provider message ID")}
               value={messageId}
               onChange={(e) => setMessageId(e.target.value)}
-              placeholder="Provider message ID"
+              placeholder={translateInstant("Provider message ID")}
             />
             <div className="flex gap-2">
               <Button
@@ -141,16 +141,14 @@ function EmailDelivery({
                 disabled={!messageId || resolve.isPending}
                 onClick={() => resolve.mutate("sent")}
               >
-                Confirm sent
-              </Button>
+                {translateInstant("Confirm sent")}</Button>
               <Button
                 size="sm"
                 variant="outline"
                 disabled={resolve.isPending}
                 onClick={() => resolve.mutate("failed")}
               >
-                Confirm not sent
-              </Button>
+                {translateInstant("Confirm not sent")}</Button>
             </div>
             {resolve.isError && ( // query-error-ok: mutation result
               <p role="alert" className="text-destructive">

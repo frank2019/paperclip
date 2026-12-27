@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { IssueRecoveryAction, WorkspaceSourceInspection } from "@paperclipai/shared";
@@ -204,7 +205,7 @@ export function PreviousServerStopConfirmation({ action, runId: givenRunId, form
         <Textarea id={`previous-server-stop-${formId}`} value={evidence} onChange={event => setEvidence(event.target.value)}
           placeholder={copy?.placeholder ?? "For example: the old server process exited and was not restarted."} maxLength={12000} rows={3} />
         <div className="flex items-center justify-between gap-2">
-          <Button type="button" variant="ghost" size="sm" disabled={confirm.isPending} onClick={() => setOpen(false)}>Cancel</Button>
+          <Button type="button" variant="ghost" size="sm" disabled={confirm.isPending} onClick={() => setOpen(false)}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
           <Button type="submit" size="sm" disabled={!ready || confirm.isPending}>
             {confirm.isPending ? "Confirming…" : "Confirm and resume"}</Button>
         </div>

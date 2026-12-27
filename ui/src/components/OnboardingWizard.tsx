@@ -1,3 +1,5 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { uiStyle } from "@/lib/ui-refresh";
 import { selectOnboardingModel } from "../lib/onboarding-model-selection";
 import { useQueryView } from "@/components/QueryView";
@@ -459,23 +461,24 @@ function OnboardingWizardInner({
     "control",
     { trackExposure: effectiveOnboardingOpen && step === 4 },
   );
-  const connectModelHeading = connectModelHeadingForVariant(connectModelHeadingVariant);
+  const rawConnectModelHeading = connectModelHeadingForVariant(connectModelHeadingVariant);
+  const connectModelHeading = translateInstant(rawConnectModelHeading, { defaultValue: rawConnectModelHeading });
   const onboardingStepLabels = useMemo(
     () => [
-      ONBOARDING_STEP_LABELS[0],
-      ONBOARDING_STEP_LABELS[1],
+      translateInstant(ONBOARDING_STEP_LABELS[0], { defaultValue: ONBOARDING_STEP_LABELS[0] }),
+      translateInstant(ONBOARDING_STEP_LABELS[1], { defaultValue: ONBOARDING_STEP_LABELS[1] }),
       connectModelHeading,
-      ONBOARDING_STEP_LABELS[3],
+      translateInstant(ONBOARDING_STEP_LABELS[3], { defaultValue: ONBOARDING_STEP_LABELS[3] }),
     ] as const,
-    [connectModelHeading],
+    [connectModelHeading, getLocaleRevision()],
   );
   const agentArcStepLabels = useMemo(
     () => [
-      AGENT_ARC_STEP_LABELS[0],
+      translateInstant(AGENT_ARC_STEP_LABELS[0], { defaultValue: AGENT_ARC_STEP_LABELS[0] }),
       connectModelHeading,
-      AGENT_ARC_STEP_LABELS[2],
+      translateInstant(AGENT_ARC_STEP_LABELS[2], { defaultValue: AGENT_ARC_STEP_LABELS[2] }),
     ] as const,
-    [connectModelHeading],
+    [connectModelHeading, getLocaleRevision()],
   );
   // The step this run *entered* on, which bounds how far back it can walk.
   // Captured once, when the wizard opens, for the same reason the step itself
@@ -1172,7 +1175,7 @@ function OnboardingWizardInner({
         allAgents: true,
       },
     };
-  }, [adapterType, candidateHostId, managedResumeProvider]);
+  }, [adapterType, candidateHostId, managedResumeProvider, getLocaleRevision()]);
   const activeOnboardingLoginSessionQuery = useQuery({
     queryKey: [
       "onboarding-active-login-session",
@@ -2571,6 +2574,9 @@ function OnboardingWizardInner({
           className="fixed inset-0 z-50 flex"
           onKeyDown={handleKeyDown}
         >
+          <div className="absolute right-4 top-4 z-10">
+            <LanguageSwitcher variant="icon" />
+          </div>
           {/* Form column — the wizard opens directly on step 1, so there is no
               front-door choice ahead of it, and it fills the width on every
               step (the mission step's half-width split is gone). */}
@@ -2642,9 +2648,9 @@ function OnboardingWizardInner({
                   }
                   labels={
                     isFreeInferenceOnboarding
-                      ? (["Name your organization", "Create your first agent"] as const)
+                      ? ([translateInstant("Name your organization", { defaultValue: "Name your organization" }), translateInstant("Create your first agent", { defaultValue: "Create your first agent" })] as const)
                       : skipConnectStepToReview
-                        ? (["Name your organization", "Create your first agent", "Review"] as const)
+                        ? ([translateInstant("Name your organization", { defaultValue: "Name your organization" }), translateInstant("Create your first agent", { defaultValue: "Create your first agent" }), translateInstant("Review", { defaultValue: "Review" })] as const)
                         : onboardingStepLabels
                   }
                   canJumpToStep={(target) => {
@@ -2679,7 +2685,7 @@ function OnboardingWizardInner({
                   total={skipConnectStepToReview ? 2 : undefined}
                   labels={
                     skipConnectStepToReview
-                      ? (["Create your first agent", "Review"] as const)
+                      ? ([translateInstant("Create your first agent", { defaultValue: "Create your first agent" }), translateInstant("Review", { defaultValue: "Review" })] as const)
                       : agentArcStepLabels
                   }
                   canJumpToStep={(target) => {
@@ -2755,12 +2761,12 @@ function OnboardingWizardInner({
                       title={
                         <motion.span key={step} {...titleSwapMotion} className="inline-block">
                           {step === 1
-                            ? "What is the name of your organization?"
+                            ? translateInstant("onboarding.organizationNameQuestion", { defaultValue: "What is the name of your organization?" })
                             : step === 3
-                              ? "Create your first agent"
+                              ? translateInstant("Create your first agent", { defaultValue: "Create your first agent" })
                               : step === 4
                                 ? connectModelHeading
-                                : "Let's get started..."}
+                                : translateInstant("onboarding.getStartedEllipsis", { defaultValue: "Let's get started..." })}
                         </motion.span>
                       }
                     />
@@ -2782,8 +2788,11 @@ function OnboardingWizardInner({
                       <p className="pt-2 text-base leading-relaxed text-muted-foreground">
                         <motion.span key={step} {...titleSwapMotion} className="inline-block">
                           {step === 4
-                            ? "Paperclip works with your subscription or API keys."
-                            : `${agentName.trim() || "Your first agent"} is ready to work!`}
+                            ? translateInstant("Paperclip works with your subscription or API keys.", { defaultValue: "Paperclip works with your subscription or API keys." })
+                            : translateInstant("onboarding.agentReadyLede", {
+                                name: agentName.trim() || translateInstant("Your first agent", { defaultValue: "Your first agent" }),
+                                defaultValue: "{{name}} is ready to work!",
+                              })}
                         </motion.span>
                       </p>
                     </motion.div>
@@ -2809,12 +2818,12 @@ function OnboardingWizardInner({
               {step === 1 && (
                 <motion.div key="step-1" {...stepContentMotion} exit={stepHandoff ? stepContentMotion.exit : undefined} className="mx-auto flex w-full flex-col gap-9">
                   <div className="flex flex-col gap-2">
-                    <Label htmlFor="onboarding-company-name">Name</Label>
+                    <Label htmlFor="onboarding-company-name">{translateInstant("Name", { defaultValue: "Name" })}</Label>
                     <Input
                       id="onboarding-company-name"
                       aria-describedby="onboarding-company-name-hint"
                       className="h-(--sz-44px) rounded-lg border-transparent bg-muted shadow-none dark:bg-muted"
-                      placeholder="e.g. Acme Co., Marketing department, Bob's team"
+                      placeholder={translateInstant("e.g. Acme Co., Marketing department, Bob's team", { defaultValue: translateInstant("e.g. Acme Co., Marketing department, Bob's team", { defaultValue: "e.g. Acme Co., Marketing department, Bob's team" }) })}
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
                       onKeyDown={(e) => {
@@ -2826,7 +2835,7 @@ function OnboardingWizardInner({
                       autoFocus
                     />
                     <p id="onboarding-company-name-hint" className="text-sm text-muted-foreground">
-                      You can always change this later
+                      {translateInstant("You can always change this later", { defaultValue: "You can always change this later" })}
                     </p>
                   </div>
                 </motion.div>
@@ -2841,7 +2850,7 @@ function OnboardingWizardInner({
               {step === 3 && (
                 <motion.div key="step-3" {...stepContentMotion} exit={stepHandoff ? stepContentMotion.exit : undefined} className="mx-auto flex w-full flex-col gap-9">
                   <div className="flex flex-col gap-2">
-                    <Label htmlFor="onboarding-agent-name">Agent name</Label>
+                    <Label htmlFor="onboarding-agent-name">{translateInstant("Agent name", { defaultValue: "Agent name" })}</Label>
                     {/*
                       Filled, not outlined, and the column's full width — the
                       same field the naming step before the hand-off draws.
@@ -2854,7 +2863,7 @@ function OnboardingWizardInner({
                     <Input
                       id="onboarding-agent-name"
                       className="h-(--sz-44px) rounded-lg border-transparent bg-muted shadow-none dark:bg-muted"
-                      placeholder="e.g. Chief of staff"
+                      placeholder={translateInstant("e.g. Chief of staff", { defaultValue: translateInstant("e.g. Chief of staff", { defaultValue: "e.g. Chief of staff" }) })}
                       value={agentName}
                       onChange={(e) => setAgentName(e.target.value)}
                       onKeyDown={(e) => {
@@ -2886,14 +2895,14 @@ function OnboardingWizardInner({
                           <div className="flex items-center gap-2">
                             <Sparkles className="size-4 text-primary" />
                             <span className="text-sm font-semibold text-foreground">
-                              Start right away
+                              {translateInstant("Start right away", { defaultValue: translateInstant("Start right away", { defaultValue: "Start right away" }) })}
                             </span>
                             <Badge variant="secondary" className="rounded-full text-xs">
-                              {resolvedCloudTrialModel?.split("/").pop() ?? "Starter"}
+                              {resolvedCloudTrialModel?.split("/").pop() ?? translateInstant("Starter", { defaultValue: "Starter" })}
                             </Badge>
                           </div>
                           <p className="text-xs text-muted-foreground">
-                            Try Paperclip right away without connecting an account. We’ll ask you to connect a model provider when it’s time to continue.
+                            {translateInstant("Try Paperclip right away without connecting an account. We’ll ask you to connect a model provider when it’s time to continue.", { defaultValue: "Try Paperclip right away without connecting an account. We’ll ask you to connect a model provider when it’s time to continue." })}
                           </p>
                         </div>
                         <Button
@@ -2905,11 +2914,11 @@ function OnboardingWizardInner({
                           {startingCloudTrial ? (
                             <>
                               <Loader2 className="size-3.5 mr-1.5 animate-spin" />
-                              Starting…
+                              {translateInstant("Starting…", { defaultValue: "Starting…" })}
                             </>
                           ) : (
                             <>
-                              Start free
+                              {translateInstant("Start free", { defaultValue: translateInstant("Start free", { defaultValue: "Start free" }) })}
                               <ArrowRight className="size-3.5 ml-1.5" />
                             </>
                           )}
@@ -2934,7 +2943,7 @@ function OnboardingWizardInner({
                   />
                   <div ref={modelSourceContainer}>
                     <ModelSourceTiles
-                      label="Model source"
+                      label={translateInstant("Model source", { defaultValue: "Model source" })}
                       sources={[
                         ...managedHarnesses.map((managed) => ({
                           id: managed.choiceId,
@@ -3166,7 +3175,7 @@ function OnboardingWizardInner({
                       onPrimarySubmitRef={step4PrimarySubmitRef}
                       apiCardInstructionOverride={
                         hasGatewaySelection || connectionModels
-                          ? "Choose a model for your saved connection"
+                          ? translateInstant("onboarding.gateway.chooseSavedConnectionModel", { defaultValue: "Choose a model for your saved connection" })
                           : undefined
                       }
                       apiCardOverride={
@@ -3176,7 +3185,7 @@ function OnboardingWizardInner({
                               (gatewayLookupFailed ? (
                                 <>
                                   <p role="alert" className="text-sm text-destructive">
-                                    Your saved gateway connection could not be loaded. Retry to choose a model and connect your agent.
+                                    {translateInstant("onboarding.gateway.loadFailed", { defaultValue: "Your saved gateway connection could not be loaded. Retry to choose a model and connect your agent." })}
                                   </p>
                                   <Button
                                     type="button"
@@ -3186,14 +3195,14 @@ function OnboardingWizardInner({
                                       void connectionModelState.refresh();
                                     }}
                                   >
-                                    Retry loading connection
+                                    {translateInstant("onboarding.gateway.retryLoading", { defaultValue: "Retry loading connection" })}
                                   </Button>
                                 </>
                               ) : (
                                 <p role="status" className="text-sm text-muted-foreground">
                                   {connectionModelState.refreshing
-                                    ? "Loading your saved gateway connection…"
-                                    : "Gateway connection saved. Choose a model, then Connect to test it and finish setting up your agent."}
+                                    ? translateInstant("onboarding.gateway.loadingConnection", { defaultValue: "Loading your saved gateway connection…" })
+                                    : translateInstant("onboarding.gateway.connectionSaved", { defaultValue: "Gateway connection saved. Choose a model, then Connect to test it and finish setting up your agent." })}
                                 </p>
                               ))}
                             {connectionModels && (
@@ -3219,7 +3228,7 @@ function OnboardingWizardInner({
                                 setModel("");
                               }}
                             >
-                              Use a different API key
+                              {translateInstant("onboarding.gateway.useDifferentApiKey", { defaultValue: "Use a different API key" })}
                             </Button>
                           </>
                         ) : undefined
@@ -3227,7 +3236,7 @@ function OnboardingWizardInner({
                       footerPrimaryOverride={
                         setupError
                           ? {
-                              label: "Retry",
+                              label: translateInstant("Retry", { defaultValue: "Retry" }),
                               onClick: () => {
                                 setSetupError(false);
                                 setError(null);
@@ -3236,7 +3245,7 @@ function OnboardingWizardInner({
                             }
                           : hasGatewaySelection
                             ? {
-                                label: "Connect",
+                                label: translateInstant("Connect", { defaultValue: "Connect" }),
                                 disabled: !connectionModelReady || loading || adapterEnvLoading,
                                 onClick: () => {
                                   if (Date.now() - lastStep4EnterAtRef.current > 250) {
@@ -3265,7 +3274,7 @@ function OnboardingWizardInner({
                             }}
                           >
                             <summary className="cursor-pointer text-sm text-muted-foreground">
-                              Advanced
+                              {translateInstant("Advanced", { defaultValue: "Advanced" })}
                             </summary>
                             <OnboardingGatewaySetup
                               companyId={createdCompanyId}
@@ -3304,7 +3313,7 @@ function OnboardingWizardInner({
                                 }
                                 onClick={() => void retryRunnerAvailability()}
                               >
-                                Retry setup
+                                {translateInstant("Retry setup", { defaultValue: "Retry setup" })}
                               </Button>
                             )}
 
@@ -3315,7 +3324,7 @@ function OnboardingWizardInner({
                                   style={{ "--sc": "var(--status-task-done)" } as CSSProperties}
                                 >
                                   <Check className="size-3.5 shrink-0" />
-                                  <span className="font-medium">Passed</span>
+                                  <span className="font-medium">{translateInstant("Passed", { defaultValue: "Passed" })}</span>
                                 </div>
                                 <AdapterEnvironmentResult
                                   result={adapterEnvResult}
@@ -3332,9 +3341,9 @@ function OnboardingWizardInner({
                             {shouldSuggestUnsetAnthropicApiKey && (
                               <div className={`rounded-md border ${uiStyle("border-amber-300/60 bg-amber-50/40", "border-warning/30 bg-warning-surface")} px-2.5 py-2 space-y-2`}>
                                 <p className={`text-(length:--text-micro) ${uiStyle("text-amber-900/90", "text-warning")} leading-relaxed`}>
-                                  Claude failed while{" "}
+                                  {translateInstant("Claude failed while", { defaultValue: "Claude failed while" })}{" "}
                                   <span className="font-mono">ANTHROPIC_API_KEY</span>{" "}
-                                  is set. You can clear it in this adapter config and retry the probe.
+                                  {translateInstant("is set. You can clear it in this adapter config and retry the probe.", { defaultValue: "is set. You can clear it in this adapter config and retry the probe." })}
                                 </p>
                                 <Button
                                   size="sm"
@@ -3343,7 +3352,7 @@ function OnboardingWizardInner({
                                   disabled={adapterEnvLoading || unsetAnthropicLoading}
                                   onClick={() => void handleUnsetAnthropicApiKey()}
                                 >
-                                  {unsetAnthropicLoading ? "Retrying..." : "Unset ANTHROPIC_API_KEY"}
+                                  {unsetAnthropicLoading ? translateInstant("Retrying...", { defaultValue: "Retrying..." }) : translateInstant("Unset ANTHROPIC_API_KEY", { defaultValue: "Unset ANTHROPIC_API_KEY" })}
                                 </Button>
                               </div>
                             )}
@@ -3354,7 +3363,7 @@ function OnboardingWizardInner({
                               !cloudInstance &&
                               !isAntigravity && (
                                 <div className="rounded-md border border-border/70 bg-muted/20 px-2.5 py-2 text-(length:--text-micro) space-y-1.5">
-                                  <p className="font-medium">Manual debug</p>
+                                  <p className="font-medium">{translateInstant("Manual debug", { defaultValue: "Manual debug" })}</p>
                                   <p className="text-muted-foreground font-mono break-all">
                                     {adapterType === "codex_local"
                                       ? "codex exec --json -"
@@ -3363,10 +3372,10 @@ function OnboardingWizardInner({
                                         : "claude --print - --output-format stream-json --verbose"}
                                   </p>
                                   <p className="text-muted-foreground">
-                                    Prompt: <span className="font-mono">Respond with hello.</span>
+                                    {translateInstant("Prompt:", { defaultValue: "Prompt:" })} <span className="font-mono">{translateInstant("Respond with hello.", { defaultValue: "Respond with hello." })}</span>
                                   </p>
                                   <p className="text-muted-foreground">
-                                    If authentication fails, connect your subscription in the browser above or use an API key.
+                                    {translateInstant("If authentication fails, connect your subscription in the browser above or use an API key.", { defaultValue: "If authentication fails, connect your subscription in the browser above or use an API key." })}
                                   </p>
                                 </div>
                               )}
@@ -3444,23 +3453,23 @@ function OnboardingWizardInner({
                   }
                   primaryLabel={
                     step === 1
-                      ? "Continue"
+                      ? translateInstant("Continue", { defaultValue: "Continue" })
                       : step === 5
-                        ? "Get started"
+                        ? translateInstant("Get started", { defaultValue: "Get started" })
                         : step === 4
-                          ? "Next"
+                          ? translateInstant("Next", { defaultValue: "Next" })
                           : isFreeInferenceOnboarding
-                            ? "Start chatting"
-                            : "Next"
+                            ? translateInstant("Start chatting", { defaultValue: "Start chatting" })
+                            : translateInstant("Next", { defaultValue: "Next" })
                   }
                   loadingLabel={
                     step === 1
-                      ? "Creating..."
+                      ? translateInstant("Creating...", { defaultValue: "Creating..." })
                       : step === 3 && isFreeInferenceOnboarding
-                        ? "Starting..."
+                        ? translateInstant("pipelines.startingConversation", { defaultValue: "Starting..." })
                         : step === 3 && isManagedHarnessAutoOnboarding
-                          ? "Creating..."
-                          : "Launching..."
+                          ? translateInstant("Creating...", { defaultValue: "Creating..." })
+                          : translateInstant("Launching...", { defaultValue: "Launching..." })
                   }
                   loading={
                     step === 4
@@ -3598,7 +3607,7 @@ function AdapterEnvironmentResult({
             )}
             {showHints && check.hint && (
               <span className="block opacity-90 break-words">
-                Hint: {check.hint}
+                {translateInstant("onboarding.hintLine", { hint: translateInstant(check.hint, { defaultValue: check.hint }), defaultValue: "Hint: {{hint}}" })}
               </span>
             )}
           </div>

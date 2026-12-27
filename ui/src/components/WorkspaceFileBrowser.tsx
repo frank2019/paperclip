@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import {
   useEffect,
@@ -83,28 +84,28 @@ export function describeUnavailable(reason: string): { title: string; body: stri
   if (lower.includes("remote")) {
     return {
       icon: <Cloud aria-hidden="true" className="h-5 w-5 text-muted-foreground" />,
-      title: "Remote workspace preview not supported",
-      body: "This workspace is hosted remotely and is not available for inline preview yet.",
+      title: translateInstant("workspaceFileBrowser.remoteNotSupportedTitle", { defaultValue: "Remote workspace preview not supported" }),
+      body: translateInstant("workspaceFileBrowser.remoteNotSupportedBody", { defaultValue: "This workspace is hosted remotely and is not available for inline preview yet." }),
     };
   }
   if (lower.includes("no_workspace") || lower.includes("no_local")) {
     return {
       icon: <FolderOpen aria-hidden="true" className="h-5 w-5 text-muted-foreground" />,
-      title: "No workspace yet",
-      body: "This issue does not have a workspace to browse. Files appear here once a run creates one.",
+      title: translateInstant("workspaceFileBrowser.noWorkspaceTitle", { defaultValue: "No workspace yet" }),
+      body: translateInstant("workspaceFileBrowser.noWorkspaceBody", { defaultValue: "This issue does not have a workspace to browse. Files appear here once a run creates one." }),
     };
   }
   if (lower.includes("archiv") || lower.includes("cleaned") || lower.includes("unavailable")) {
     return {
       icon: <FolderOpen aria-hidden="true" className="h-5 w-5 text-muted-foreground" />,
-      title: "Workspace is no longer available",
-      body: "The isolated worktree for this issue has been cleaned up, so files cannot be previewed.",
+      title: translateInstant("workspaceFileBrowser.workspaceUnavailableTitle", { defaultValue: "Workspace is no longer available" }),
+      body: translateInstant("workspaceFileBrowser.workspaceUnavailableBody", { defaultValue: "The isolated worktree for this issue has been cleaned up, so files cannot be previewed." }),
     };
   }
   return {
     icon: <AlertTriangle aria-hidden="true" className={uiStyle("h-5 w-5 text-amber-500", "h-5 w-5 text-warning")} />,
-    title: "Workspace unavailable",
-    body: "These workspace files can't be browsed right now.",
+    title: translateInstant("decisions.recovery.workspaceValidation", { defaultValue: "Workspace unavailable" }),
+    body: translateInstant("workspaceFileBrowser.unavailableBody", { defaultValue: "These workspace files can't be browsed right now." }),
   };
 }
 
@@ -144,7 +145,7 @@ function WorkspaceFileBreadcrumbs({
   if (!rootLabel && segments.length === 0) return null;
 
   return (
-    <nav aria-label="Current folder" className="min-w-0 overflow-hidden text-(length:--text-micro) text-muted-foreground">
+    <nav aria-label={translateInstant("workspaceFileBrowser.currentFolder", { defaultValue: "Current folder" })} className="min-w-0 overflow-hidden text-(length:--text-micro) text-muted-foreground">
       <ol className="flex min-w-0 items-center gap-1 overflow-hidden">
         {rootLabel ? (
           <li className="min-w-0 shrink">
@@ -420,7 +421,7 @@ function WorkspaceFileTree({
                   style={{ paddingLeft: `${1 + (node.depth + 1) * 0.875}rem` }}
                 >
                   <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" />
-                  <span>Loading folder…</span>
+                  <span>{translateInstant("Loading folder…", { defaultValue: "Loading folder…" })}</span>
                 </div>
               ) : null}
               {truncated ? (
@@ -431,7 +432,7 @@ function WorkspaceFileTree({
                   style={{ paddingLeft: `${1 + (node.depth + 1) * 0.875}rem` }}
                 >
                   <span className="h-3.5 w-3.5 shrink-0" />
-                  <span>Load more from this folder</span>
+                  <span>{translateInstant("workspaceFileBrowser.loadMoreFromFolder", { defaultValue: "Load more from this folder" })}</span>
                 </button>
               ) : null}
             </>
@@ -456,7 +457,7 @@ function WorkspaceFileTree({
   }
 
   return (
-    <div role="tree" id={listboxId} aria-label="Workspace files" className="space-y-0.5 py-1">
+    <div role="tree" id={listboxId} aria-label={translateInstant("workspaceFileBrowser.workspaceFiles", { defaultValue: "Workspace files" })} className="space-y-0.5 py-1">
       {nodes.map(renderNode)}
     </div>
   );
@@ -847,7 +848,7 @@ export function WorkspaceFileBrowser({
     if (data?.state === "unavailable") return describeUnavailable(data.unavailableReason ?? "").title;
     if (items.length === 0) return "No matching files.";
     return `${items.length} item${items.length === 1 ? "" : "s"} found.`;
-  }, [data, items.length, listQuery.isError, listQuery.isFetching]);
+  }, [data, items.length, listQuery.isError, listQuery.isFetching, getLocaleRevision()]);
 
   function openTypedPath() {
     const value = searchInput.trim();
@@ -1009,7 +1010,7 @@ export function WorkspaceFileBrowser({
     body = (
       <StateMessage
         icon={<FolderOpen aria-hidden="true" className="h-5 w-5 text-muted-foreground" />}
-        title="No organization selected"
+        title={translateInstant("No organization selected", { defaultValue: "No organization selected" })}
         body="Choose an organization before browsing another project workspace."
       />
     );
@@ -1017,15 +1018,15 @@ export function WorkspaceFileBrowser({
     body = (
       <StateMessage
         icon={<Loader2 aria-hidden="true" className="h-5 w-5 animate-spin text-muted-foreground" />}
-        title="Loading project workspaces"
-        body="Registered workspaces will appear here."
+        title={translateInstant("workspaceFileBrowser.loadingProjectWorkspaces", { defaultValue: "Loading project workspaces" })}
+        body={translateInstant("workspaceFileBrowser.registeredWorkspacesBody", { defaultValue: "Registered workspaces will appear here." })}
       />
     );
   } else if (source === "other" && !canListFiles) {
     body = (
       <StateMessage
         icon={<FolderOpen aria-hidden="true" className="h-5 w-5 text-muted-foreground" />}
-        title="No project workspaces"
+        title={translateInstant("workspaceFileBrowser.noProjectWorkspaces", { defaultValue: "No project workspaces" })}
         body="No same-organization project has a registered workspace to browse."
       />
     );
@@ -1044,12 +1045,12 @@ export function WorkspaceFileBrowser({
     body = (
       <StateMessage
         icon={<AlertTriangle aria-hidden="true" className={uiStyle("h-5 w-5 text-amber-500", "h-5 w-5 text-warning")} />}
-        title={changedFilesTemporarilyUnavailable ? "Changed files temporarily unavailable" : "Couldn't load files"}
+        title={changedFilesTemporarilyUnavailable ? "Changed files temporarily unavailable" : translateInstant("workspaceFileBrowser.couldNotLoadFiles", { defaultValue: "Couldn't load files" })}
         body={
           changedFilesTemporarilyUnavailable
             ? "Paperclip is limiting workspace scans to keep the server responsive. Try again in a moment."
             : listErrorStatus === 404
-            ? "Workspace browsing isn't available for this issue."
+            ? translateInstant("workspaceFileBrowser.browsingUnavailableForIssue", { defaultValue: "Workspace browsing isn't available for this issue." })
             : describeError(listQuery.error, { action: "load workspace files" }).body
         }
         actions={changedFilesTemporarilyUnavailable ? (
@@ -1060,7 +1061,7 @@ export function WorkspaceFileBrowser({
             disabled={!queriesEnabled}
             onClick={() => void listQuery.refetch()}
           >
-            <RefreshCcw aria-hidden="true" className="mr-1 h-3 w-3" /> Retry
+            <RefreshCcw aria-hidden="true" className="mr-1 h-3 w-3" /> {translateInstant("Retry", { defaultValue: "Retry" })}
           </Button>
         ) : null}
       />
@@ -1072,8 +1073,8 @@ export function WorkspaceFileBrowser({
     body = (
       <StateMessage
         icon={<Search aria-hidden="true" className="h-5 w-5 text-muted-foreground" />}
-        title={isSearch ? `No files match “${q}”` : "No recently changed files yet"}
-        body="Try searching by name or path."
+        title={isSearch ? `No files match “${q}”` : translateInstant("workspaceFileBrowser.noRecentlyChangedFiles", { defaultValue: "No recently changed files yet" })}
+        body={translateInstant("workspaceFileBrowser.trySearchingByNameOrPath", { defaultValue: "Try searching by name or path." })}
       />
     );
   } else {
@@ -1112,8 +1113,8 @@ export function WorkspaceFileBrowser({
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
             onKeyDown={handleSearchKeyDown}
-            placeholder="Search files by name or path…"
-            aria-label="Search workspace files"
+            placeholder={translateInstant("Search files by name or path…", { defaultValue: "Search files by name or path…" })}
+            aria-label={translateInstant("workspaceFileBrowser.searchAria", { defaultValue: "Search workspace files" })}
             role="combobox"
             aria-expanded={items.length > 0}
             aria-controls={items.length > 0 ? listboxId : undefined}
@@ -1130,8 +1131,8 @@ export function WorkspaceFileBrowser({
           size="icon-sm"
           onClick={() => void listQuery.refetch()}
           disabled={!queriesEnabled || listQuery.isFetching}
-          aria-label="Refresh workspace files"
-          title="Refresh workspace files"
+          aria-label={translateInstant("Refresh workspace files", { defaultValue: "Refresh workspace files" })}
+          title={translateInstant("Refresh workspace files", { defaultValue: "Refresh workspace files" })}
           className="h-8 w-8 shrink-0"
         >
           <RefreshCcw aria-hidden="true" className={cn("h-3.5 w-3.5", listQuery.isFetching && "animate-spin")} />
@@ -1147,7 +1148,7 @@ export function WorkspaceFileBrowser({
       {data?.state === "available" && data.workspace?.source ? (
         <p aria-label="Workspace file source" className="text-(length:--text-micro) text-muted-foreground">
           {data.workspace.source.kind === "live" ? "Live workspace" : (
-            <>Saved copy{data.workspace.source.savedAt ? <> from <time dateTime={data.workspace.source.savedAt}>{formatDateTime(data.workspace.source.savedAt)}</time></> : null}</>
+            <>Saved copy{data.workspace.source.savedAt ? <> {translateInstant("secrets.from", { defaultValue: "from" })} <time dateTime={data.workspace.source.savedAt}>{formatDateTime(data.workspace.source.savedAt)}</time></> : null}</>
           )}
         </p>
       ) : null}
@@ -1166,7 +1167,7 @@ export function WorkspaceFileBrowser({
               onClick={() => loadMoreFolder(currentFolderKey)}
               className="rounded px-1 py-0.5 text-left hover:bg-accent hover:text-foreground"
             >
-              Load more from this folder
+              {translateInstant("workspaceFileBrowser.loadMoreFromFolder", { defaultValue: "Load more from this folder" })}
             </button>
           ) : (
             <>Showing first {items.length} — refine the search to narrow.</>

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import type {
   IssueBlockerAttention,
@@ -112,17 +113,17 @@ function SuccessfulRunRetryNowControl({
           {retryNow.isPending ? (
             <span className="inline-flex items-center gap-1.5">
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-              Retrying...
+              {translateInstant("Retrying...", { defaultValue: "Retrying..." })}
             </span>
           ) : success ? (
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              {retryNow.data?.outcome === "already_promoted" ? "Already promoted" : "Promoted"}
+              {retryNow.data?.outcome === "already_promoted" ? translateInstant("issueScheduledRetry.alreadyPromoted", { defaultValue: "Already promoted" }) : translateInstant("issueScheduledRetry.promoted", { defaultValue: "Promoted" })}
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5">
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Retry now
+              {translateInstant("issueScheduledRetry.retryNow", { defaultValue: "Retry now" })}
             </span>
           )}
         </Button>
@@ -170,7 +171,7 @@ function WaitingChipLink({
       </span>
       {running ? (
         <span className={`ml-0.5 rounded-full ${uiStyle("bg-blue-500/15 px-1.5 py-0.5 text-(length:--text-nano) font-medium uppercase tracking-wide text-blue-700 dark:bg-blue-400/20 dark:text-blue-200", "bg-info-surface px-1.5 py-0.5 text-(length:--text-nano) font-medium uppercase tracking-wide text-info")}`}>
-          running
+          {translateInstant("agentDetail.workspaceStatus.running", { defaultValue: "running" })}
         </span>
       ) : null}
     </IssueLinkQuicklook>
@@ -293,7 +294,7 @@ function WaitingOnLiveWorkNotice({
         </span>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="space-y-1">
-            <p className="font-medium leading-5">Waiting on live work</p>
+            <p className="font-medium leading-5">{translateInstant("issueBlocked.waiting.title", { defaultValue: "Waiting on live work" })}</p>
             <p className="leading-5">
               Queued behind {total} {queuedNoun} being worked in order. This task
               resumes automatically when the chain is done. Comments still notify the
@@ -308,7 +309,7 @@ function WaitingOnLiveWorkNotice({
             </div>
             <div
               role="progressbar"
-              aria-label="Blocker chain progress"
+              aria-label={translateInstant("issueBlocked.waiting.progressAria", { defaultValue: "Blocker chain progress" })}
               aria-valuemin={0}
               aria-valuenow={doneCount}
               aria-valuemax={total}
@@ -359,7 +360,7 @@ function WaitingOnLiveWorkNotice({
               </div>
               <div className="min-w-0 pb-0.5">
                 <span className={`inline-block rounded-md border border-dashed ${uiStyle("border-blue-300/70 px-2 py-1 text-xs text-blue-800 dark:border-blue-500/40 dark:text-blue-200", "border-info/50 px-2 py-1 text-xs text-info")}`}>
-                  This task — resumes automatically when the chain is done
+                  {translateInstant("issueBlockedNotice.currentTask", { defaultValue: "This task — resumes automatically when the chain is done" })}
                 </span>
               </div>
             </div>
@@ -371,7 +372,7 @@ function WaitingOnLiveWorkNotice({
               className="space-y-1 pt-0.5"
             >
               <div className={uiStyle("text-xs font-medium text-blue-800 dark:text-blue-200", "text-xs font-medium text-info")}>
-                Now running
+                {translateInstant("issueBlocked.waiting.nowRunning", { defaultValue: "Now running" })}
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 {nowRunning.map((blocker) => (
@@ -388,7 +389,7 @@ function WaitingOnLiveWorkNotice({
             >
               <span className={`inline-flex items-center gap-1 text-xs font-medium ${uiStyle("text-amber-800 dark:text-amber-200", "text-warning")}`}>
                 <Flag className="h-3 w-3" aria-hidden />
-                Blocked by parked work
+                {translateInstant("issueBlocked.parkedWork", { defaultValue: "Blocked by parked work" })}
               </span>
               {parkedBlockers.map((blocker) => renderParkedChip(blocker))}
             </div>
@@ -555,7 +556,7 @@ export function IssueBlockedNotice({
         <span key={blocker.id} className="inline-flex max-w-full items-center gap-1.5">
           <LockedIssueChip identifier={blocker.identifier} />
           <span className="text-(length:--text-micro) text-muted-foreground">
-            Private — you don't have access
+            {translateInstant("Private — you don't have access", { defaultValue: "Private — you don't have access" })}
           </span>
         </span>
       );
@@ -623,16 +624,16 @@ export function IssueBlockedNotice({
         <div className="min-w-0 space-y-1.5">
           {showSuccessfulRunHandoff ? (
             <>
-              <p className="font-medium leading-5">This task still needs a next step.</p>
+              <p className="font-medium leading-5">{translateInstant("issueBlockedNotice.needsNextStep", { defaultValue: "This task still needs a next step." })}</p>
               <p className="leading-5">
                 A run finished successfully, but the task is still open. Paperclip needs someone to choose
                 what happens next.
               </p>
               <ul className={`list-disc space-y-1 pl-5 text-xs leading-5 ${uiStyle("text-amber-900 dark:text-amber-100", "text-warning")}`}>
-                <li>Mark it done or cancelled.</li>
-                <li>Send it for review or ask for input.</li>
-                <li>Record what is blocking it and who owns that blocker.</li>
-                <li>Delegate follow-up work or queue a continuation.</li>
+                <li>{translateInstant("issueBlocked.success.action.done", { defaultValue: "Mark it done or cancelled." })}</li>
+                <li>{translateInstant("issueBlocked.success.action.review", { defaultValue: "Send it for review or ask for input." })}</li>
+                <li>{translateInstant("issueBlockedNotice.recordBlocker", { defaultValue: "Record what is blocking it and who owns that blocker." })}</li>
+                <li>{translateInstant("issueBlocked.success.action.delegate", { defaultValue: "Delegate follow-up work or queue a continuation." })}</li>
               </ul>
               <div className="flex flex-wrap gap-1.5 text-xs">
                 {successfulRunHandoff.sourceRunId && successfulRunHandoff.assigneeAgentId ? (
@@ -648,7 +649,7 @@ export function IssueBlockedNotice({
                   </span>
                 ) : null}
                 <span className={uiStyle("rounded-md border border-amber-300/70 bg-background/80 px-2 py-1 text-amber-900 dark:border-amber-500/40 dark:bg-background/40 dark:text-amber-100", "rounded-md border border-warning/50 bg-background/80 px-2 py-1 text-warning dark:bg-background/40")}>
-                  Asked {agentName ?? "the assignee"} to choose the next step
+                  Asked {agentName ?? translateInstant("the assignee", { defaultValue: "the assignee" })} to choose the next step
                 </span>
               </div>
               {successfulRunHandoff.detectedProgressSummary ? (
@@ -678,7 +679,7 @@ export function IssueBlockedNotice({
                     : reopenSuppressed
                       ? <>A message won&rsquo;t restart this task yet — it stays blocked by {blockerLabel} until {blockers.length === 1 ? "it is" : "they are"} done, then it reopens automatically. Comments still notify {responsibleName} for questions or triage in the meantime.</>
                       : <>Work on this task is blocked by {blockerLabel} until {blockers.length === 1 ? "it is" : "they are"} complete. Comments still notify the assignee for questions or triage.</>
-                  : <>Work on this task is blocked until someone moves it back to To do. Comments still notify the assignee for questions or triage.</>}
+                  : <>{translateInstant("issueBlockedNotice.moveToTodo", { defaultValue: "Work on this task is blocked until someone moves it back to To do. Comments still notify the assignee for questions or triage." })}</>}
               </p>
               {reopenSuppressed && reopenSuppressedLeafId ? (
                 <p
@@ -704,14 +705,14 @@ export function IssueBlockedNotice({
               {showStalledRow ? (
                 <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                   <span className={uiStyle("text-xs font-medium text-amber-800 dark:text-amber-200", "text-xs font-medium text-warning")}>
-                    Stalled in review
+                    {translateInstant("issueBlocked.stalledInReview", { defaultValue: "Stalled in review" })}
                   </span>
                   {stalledLeafBlockers.map(renderBlockerChip)}
                 </div>
               ) : terminalBlockers.length > 0 ? (
                 <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                   <span className={uiStyle("text-xs font-medium text-amber-800 dark:text-amber-200", "text-xs font-medium text-warning")}>
-                    Ultimately waiting on
+                    {translateInstant("issueBlocked.ultimatelyWaitingOn", { defaultValue: "Ultimately waiting on" })}
                   </span>
                   {terminalBlockers.map(renderBlockerChip)}
                 </div>
@@ -723,7 +724,7 @@ export function IssueBlockedNotice({
                 >
                   <span className={`inline-flex items-center gap-1 text-xs font-medium ${uiStyle("text-amber-800 dark:text-amber-200", "text-warning")}`}>
                     <Flag className="h-3 w-3" aria-hidden />
-                    Blocked by parked work
+                    {translateInstant("issueBlocked.parkedWork", { defaultValue: "Blocked by parked work" })}
                   </span>
                   {parkedBlockers.map(renderBlockerChip)}
                 </div>

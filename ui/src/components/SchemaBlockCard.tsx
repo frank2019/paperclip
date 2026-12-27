@@ -1,3 +1,4 @@
+import {translateInstant, useUiLocale} from "@/i18n";
 import {
   memo,
   useCallback,
@@ -82,28 +83,28 @@ function severityPresentation(rawSeverity: string | null) {
   switch (normalized) {
     case "critical":
       return {
-        label: "critical",
+        label: translateInstant("apps.riskLevel.critical", { defaultValue: "critical" }),
         badgeClass: "border-destructive/40 bg-destructive/15 text-destructive",
         statusVar: null as string | null,
         Icon: ShieldAlert,
       };
     case "high":
       return {
-        label: "high",
+        label: translateInstant("apps.riskLevel.high", { defaultValue: "high" }),
         badgeClass: "status-chip",
         statusVar: "--status-task-blocked",
         Icon: AlertTriangle,
       };
     case "medium":
       return {
-        label: "medium",
+        label: translateInstant("apps.riskLevel.medium", { defaultValue: "medium" }),
         badgeClass: "status-chip",
         statusVar: "--status-task-todo",
         Icon: AlertTriangle,
       };
     case "low":
       return {
-        label: "low",
+        label: translateInstant("apps.riskLevel.low", { defaultValue: "low" }),
         badgeClass: "status-chip",
         statusVar: "--status-task-in_progress",
         Icon: Info,
@@ -246,7 +247,7 @@ function TestReportCardBody({ data }: { data: Record<string, unknown> }) {
             ) : (
               <XCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
             )}
-            {isPassed ? "Passed" : "Failed"}
+            {isPassed ? translateInstant("Passed", { defaultValue: "Passed" }) : translateInstant("Failed", { defaultValue: "Failed" })}
           </Badge>
           {command ? (
             <span className="truncate rounded-sm border border-border bg-muted/40 px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
@@ -265,13 +266,13 @@ function TestReportCardBody({ data }: { data: Record<string, unknown> }) {
       {passedCount !== null || failedCount !== null || skippedCount !== null || computedTotal !== null ? (
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           <div className="rounded-sm border border-border bg-muted/30 px-2.5 py-1.5">
-            <div className="text-xs text-muted-foreground">Passed</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("Passed", { defaultValue: "Passed" })}</div>
             <div className="font-mono text-sm font-semibold text-(--diff-add-fg)">
               {passedCount ?? 0}
             </div>
           </div>
           <div className="rounded-sm border border-border bg-muted/30 px-2.5 py-1.5">
-            <div className="text-xs text-muted-foreground">Failed</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("Failed", { defaultValue: "Failed" })}</div>
             <div
               className={cn(
                 "font-mono text-sm font-semibold",
@@ -282,13 +283,13 @@ function TestReportCardBody({ data }: { data: Record<string, unknown> }) {
             </div>
           </div>
           <div className="rounded-sm border border-border bg-muted/30 px-2.5 py-1.5">
-            <div className="text-xs text-muted-foreground">Skipped</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("Skipped", { defaultValue: "Skipped" })}</div>
             <div className="font-mono text-sm font-semibold text-muted-foreground">
               {skippedCount ?? 0}
             </div>
           </div>
           <div className="rounded-sm border border-border bg-muted/30 px-2.5 py-1.5">
-            <div className="text-xs text-muted-foreground">Total</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("Total", { defaultValue: "Total" })}</div>
             <div className="font-mono text-sm font-semibold text-foreground">
               {computedTotal ?? 0}
             </div>
@@ -361,7 +362,7 @@ function GitCommitCardBody({ data }: { data: Record<string, unknown> }) {
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
           {filesChanged !== null ? (
             <span>
-              {filesChanged} {filesChanged === 1 ? "file" : "files"} changed
+              {filesChanged} {filesChanged === 1 ? translateInstant("companyImport.file", { defaultValue: "file" }) : "files"} changed
             </span>
           ) : null}
           {insertions !== null ? (
@@ -474,7 +475,7 @@ function CustomValueView({ value, depth = 0 }: { value: unknown; depth?: number 
   if (typeof value === "boolean") {
     return (
       <Badge variant="outline" className="font-mono text-xs font-normal">
-        {value ? "true" : "false"}
+        {value ? translateInstant("caseComponents.fields.trueValue", { defaultValue: "true" }) : "false"}
       </Badge>
     );
   }
@@ -623,6 +624,7 @@ export const SchemaBlockCard = memo(function SchemaBlockCard({
   defaultView = "structured",
   className,
 }: SchemaBlockCardProps) {
+  useUiLocale();
   const [viewMode, setViewMode] = useState<"structured" | "json">(defaultView);
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -734,6 +736,7 @@ export const StandaloneSchemaBlockList = memo(function StandaloneSchemaBlockList
   schemaBlocks?: readonly SchemaBlock[] | null;
   className?: string;
 }) {
+  useUiLocale();
   const unfenced = useMemo(
     () => getUnfencedSchemaBlocks(markdown, schemaBlocks),
     [markdown, schemaBlocks],

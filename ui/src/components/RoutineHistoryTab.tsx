@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -131,8 +132,8 @@ export function RoutineHistoryTab({
       pushToast({
         title: `Restored revision ${restoredFromNumber} as revision ${newNumber}`,
         body: data.secretMaterials.length > 0
-          ? "Trigger enabled state was restored from the snapshot. New webhook secrets are available in the banner above."
-          : "Trigger enabled state was restored from the snapshot.",
+          ? translateInstant("routineHistory.toast.restoredWithSecrets", { defaultValue: "Trigger enabled state was restored from the snapshot. New webhook secrets are available in the banner above." })
+          : translateInstant("routineHistory.toast.restored", { defaultValue: "Trigger enabled state was restored from the snapshot." }),
         tone: "success",
       });
       onRestoreSecretMaterials(data);
@@ -158,7 +159,7 @@ export function RoutineHistoryTab({
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to restore revision",
+        title: translateInstant("pipelineStageHistory.restoreFailed", { defaultValue: "Failed to restore revision" }),
         body: describeError(error, { action: "restore the revision" }).body,
         tone: "error",
       });
@@ -241,7 +242,7 @@ export function RoutineHistoryTab({
           <div className="space-y-2">
             <EmptyState
               icon={HistoryIcon}
-              message="No edits yet"
+              message={translateInstant("routineHistory.noEditsYet", { defaultValue: "No edits yet" })}
             />
             <p className="text-center text-xs text-muted-foreground">
               Revision 1 is the only history this routine has. Saving an edit creates the first
@@ -346,11 +347,11 @@ function HistoricalPreviewBanner({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={onReturn} disabled={pending}>
-            Return to current
+            {translateInstant("routineHistory.returnToCurrent", { defaultValue: "Return to current" })}
           </Button>
           <Button size="sm" onClick={onRestore} disabled={pending}>
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-            Restore as new revision
+            {translateInstant("routineHistory.restoreAsNewRevision", { defaultValue: "Restore as new revision" })}
           </Button>
         </div>
       </div>
@@ -375,7 +376,7 @@ function ConflictBanner({
     <div className={`rounded-md border ${uiStyle("border-amber-500/30 bg-amber-500/5", "border-warning/30 bg-warning-surface")} px-4 py-3`}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
-          <p className={uiStyle("text-sm font-medium text-amber-800 dark:text-amber-200", "text-sm font-medium text-warning")}>Unsaved routine edits</p>
+          <p className={uiStyle("text-sm font-medium text-amber-800 dark:text-amber-200", "text-sm font-medium text-warning")}>{translateInstant("routineHistory.unsavedRoutineEdits", { defaultValue: "Unsaved routine edits" })}</p>
           <p className="text-xs text-muted-foreground">
             You changed {fieldsText} but haven&apos;t saved yet. Save or discard before previewing or
             restoring an older revision.
@@ -383,10 +384,10 @@ function ConflictBanner({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={onDiscard}>
-            Discard changes
+            {translateInstant("agentDetail.discardDialog.discardChanges", { defaultValue: "Discard changes" })}
           </Button>
           <Button size="sm" onClick={onSave}>
-            Save and continue
+            {translateInstant("routineHistory.saveAndContinue", { defaultValue: "Save and continue" })}
           </Button>
         </div>
       </div>
@@ -429,7 +430,7 @@ function RevisionList({
     <aside className="space-y-1">
       <header className="flex items-center justify-between pb-2">
         <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-          Revisions
+          {translateInstant("caseComponents.revisions.title", { defaultValue: "Revisions" })}
         </p>
         <span className="text-(length:--text-micro) text-muted-foreground">{totalRevisions} total</span>
       </header>
@@ -462,12 +463,12 @@ function RevisionList({
               <span>rev {revision.revisionNumber}</span>
               {isCurrent && (
                 <Badge variant="outline" className="border-border px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-muted-foreground">
-                  Current
+                  {translateInstant("Current", { defaultValue: "Current" })}
                 </Badge>
               )}
               {revision.restoredFromRevisionId && (
                 <Badge variant="outline" className={uiStyle("border-amber-500/40 bg-amber-500/10 px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-amber-800 dark:text-amber-200", "border-warning/30 bg-warning-surface px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-warning")}>
-                  Restored
+                  {translateInstant("decisions.toast.restored", { defaultValue: "Restored" })}
                 </Badge>
               )}
             </div>
@@ -523,49 +524,49 @@ function RevisionPreview({
   const fieldRows: Array<{ key: string; label: string; value: string; differs: boolean }> = [
     {
       key: "title",
-      label: "Title",
+      label: translateInstant("Title", { defaultValue: "Title" }),
       value: snapshot.title,
       differs: !!currentSnapshot && currentSnapshot.title !== snapshot.title,
     },
     {
       key: "priority",
-      label: "Priority",
+      label: translateInstant("Priority", { defaultValue: "Priority" }),
       value: snapshot.priority,
       differs: !!currentSnapshot && currentSnapshot.priority !== snapshot.priority,
     },
     {
       key: "status",
-      label: "Status",
+      label: translateInstant("Status", { defaultValue: "Status" }),
       value: snapshot.status,
       differs: !!currentSnapshot && currentSnapshot.status !== snapshot.status,
     },
     {
       key: "assigneeAgentId",
-      label: "Default agent",
+      label: translateInstant("routineHistory.field.defaultAgent", { defaultValue: "Default agent" }),
       value: resolveAgentName(snapshot.assigneeAgentId, agents),
       differs: !!currentSnapshot && currentSnapshot.assigneeAgentId !== snapshot.assigneeAgentId,
     },
     {
       key: "projectId",
-      label: "Project",
+      label: translateInstant("Project", { defaultValue: "Project" }),
       value: resolveProjectName(snapshot.projectId, projects),
       differs: !!currentSnapshot && currentSnapshot.projectId !== snapshot.projectId,
     },
     {
       key: "concurrencyPolicy",
-      label: "Concurrency",
+      label: translateInstant("Concurrency", { defaultValue: "Concurrency" }),
       value: snapshot.concurrencyPolicy.replaceAll("_", " "),
       differs: !!currentSnapshot && currentSnapshot.concurrencyPolicy !== snapshot.concurrencyPolicy,
     },
     {
       key: "catchUpPolicy",
-      label: "Catch-up",
+      label: translateInstant("Catch-up", { defaultValue: "Catch-up" }),
       value: snapshot.catchUpPolicy.replaceAll("_", " "),
       differs: !!currentSnapshot && currentSnapshot.catchUpPolicy !== snapshot.catchUpPolicy,
     },
     {
       key: "env",
-      label: "Env",
+      label: translateInstant("Env", { defaultValue: "Env" }),
       value: envSummary,
       differs: envDiffers,
     },
@@ -585,7 +586,7 @@ function RevisionPreview({
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={onCompare}>
               <Search className="mr-1.5 h-3.5 w-3.5" />
-              Compare with current
+              {translateInstant("routineHistory.compareWithCurrent", { defaultValue: "Compare with current" })}
             </Button>
             <Button
               size="sm"
@@ -603,7 +604,7 @@ function RevisionPreview({
 
       <div className={`${cardWrapper} p-3`}>
         <p className="pb-2 text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-          Structured fields
+          {translateInstant("routineHistory.structuredFields", { defaultValue: "Structured fields" })}
         </p>
         <div className="grid gap-3 md:grid-cols-2 divide-y md:divide-y-0 divide-border">
           {fieldRows.map((row) => (
@@ -613,7 +614,7 @@ function RevisionPreview({
                 {row.value || <span className="text-muted-foreground">—</span>}
                 {row.differs && (
                   <Badge variant="outline" className={uiStyle("ml-2 border-amber-500/40 bg-amber-500/10 px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-amber-800 dark:text-amber-200", "ml-2 border-warning/30 bg-warning-surface px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-warning")}>
-                    differs from current
+                    {translateInstant("routineHistory.differsFromCurrent", { defaultValue: "differs from current" })}
                   </Badge>
                 )}
               </p>
@@ -624,13 +625,13 @@ function RevisionPreview({
 
       <div className={`${cardWrapper} p-3 space-y-2`}>
         <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-          Description
+          {translateInstant("Description", { defaultValue: "Description" })}
         </p>
         <div className="rounded-md bg-background/40 p-3 text-sm leading-7">
           {snapshot.description ? (
             <MarkdownBody>{snapshot.description}</MarkdownBody>
           ) : (
-            <span className="text-muted-foreground">No description</span>
+            <span className="text-muted-foreground">{translateInstant("projectProperties.noDescription", { defaultValue: "No description" })}</span>
           )}
         </div>
       </div>
@@ -640,7 +641,7 @@ function RevisionPreview({
           Triggers ({triggers.length})
         </p>
         {triggers.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No triggers in this revision.</p>
+          <p className="text-sm text-muted-foreground">{translateInstant("routineHistory.noTriggersInRevision", { defaultValue: "No triggers in this revision." })}</p>
         ) : (
           <ul className="divide-y divide-border">
             {triggers.map((trigger) => (
@@ -655,7 +656,7 @@ function RevisionPreview({
                 <span
                   className={`ml-auto text-xs ${trigger.enabled ? uiStyle("text-emerald-400", "text-success") : "text-muted-foreground"}`}
                 >
-                  {trigger.enabled ? "enabled" : "disabled"}
+                  {trigger.enabled ? translateInstant("routineHistory.enabled", { defaultValue: "enabled" }) : translateInstant("disabled", { defaultValue: "disabled" })}
                 </span>
               </li>
             ))}
@@ -726,7 +727,7 @@ function RestoreConfirmDialog({
         <ul className="space-y-2 text-sm">
           <li className="flex items-start gap-2">
             <span className={uiStyle("mt-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400", "mt-1 inline-block h-1.5 w-1.5 rounded-full bg-success")} />
-            Routine field values, variables, and schedule cron will revert.
+            {translateInstant("routineHistory.restoreFieldsNote", { defaultValue: "Routine field values, variables, and schedule cron will revert." })}
           </li>
           {envDiffCounts.total > 0 && (
             <li className="flex items-start gap-2">
@@ -736,7 +737,7 @@ function RestoreConfirmDialog({
           )}
           <li className="flex items-start gap-2">
             <span className={uiStyle("mt-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400", "mt-1 inline-block h-1.5 w-1.5 rounded-full bg-success")} />
-            Previous run history is preserved.
+            {translateInstant("routineHistory.restoreHistoryNote", { defaultValue: "Previous run history is preserved." })}
           </li>
           {recreatedWebhookLabels.map((label) => (
             <li key={label} className={uiStyle("flex items-start gap-2 text-amber-800 dark:text-amber-200", "flex items-start gap-2 text-warning")}>
@@ -748,22 +749,22 @@ function RestoreConfirmDialog({
         </ul>
         <div className="space-y-1.5">
           <Label htmlFor="restore-change-summary" className="text-xs">
-            Change summary (optional)
+            {translateInstant("routineHistory.changeSummaryOptional", { defaultValue: "Change summary (optional)" })}
           </Label>
           <Input
             id="restore-change-summary"
             value={changeSummary}
-            placeholder="Why are you restoring? Visible in history."
+            placeholder={translateInstant("routineHistory.changeSummaryPlaceholder", { defaultValue: "Why are you restoring? Visible in history." })}
             onChange={(event) => onChangeSummaryChange(event.target.value)}
           />
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={pending}>
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </Button>
           <Button onClick={onConfirm} disabled={pending}>
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-            {pending ? "Restoring…" : `Restore as revision ${newRevisionNumber}`}
+            {pending ? translateInstant("routineHistory.restoring", { defaultValue: "Restoring…" }) : `Restore as revision ${newRevisionNumber}`}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -821,18 +822,18 @@ function RoutineRevisionDiffModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="!max-w-(--pct-90) w-full max-h-(--sz-85vh) overflow-hidden flex flex-col">
         <DialogHeader>
-          <DialogTitle>Compare routine revisions</DialogTitle>
+          <DialogTitle>{translateInstant("routineHistory.compareTitle", { defaultValue: "Compare routine revisions" })}</DialogTitle>
         </DialogHeader>
         <div className="flex flex-wrap items-center gap-3">
           <RevisionPicker
-            label="Old"
+            label={translateInstant("Old", { defaultValue: "Old" })}
             value={leftId}
             onChange={setLeftId}
             revisions={revisions}
             tone="red"
           />
           <RevisionPicker
-            label="New"
+            label={translateInstant("New", { defaultValue: "New" })}
             value={rightId}
             onChange={setRightId}
             revisions={revisions}
@@ -842,18 +843,18 @@ function RoutineRevisionDiffModal({
         <div className="overflow-auto flex-1 space-y-4">
           <section className="space-y-2">
             <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-              Field changes
+              {translateInstant("routineHistory.fieldChanges", { defaultValue: "Field changes" })}
             </p>
             {fieldChanges.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No structural field changes.</p>
+              <p className="text-sm text-muted-foreground">{translateInstant("routineHistory.noFieldChanges", { defaultValue: "No structural field changes." })}</p>
             ) : (
               <div className="max-w-full overflow-x-auto rounded-md border border-border">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="text-xs uppercase tracking-wide bg-muted/30 text-muted-foreground">
-                      <th className="px-3 py-2 text-left">Field</th>
-                      <th className="px-3 py-2 text-left">Old value</th>
-                      <th className="px-3 py-2 text-left">New value</th>
+                      <th className="px-3 py-2 text-left">{translateInstant("routineHistory.fieldColumn", { defaultValue: "Field" })}</th>
+                      <th className="px-3 py-2 text-left">{translateInstant("routineHistory.oldValueColumn", { defaultValue: "Old value" })}</th>
+                      <th className="px-3 py-2 text-left">{translateInstant("routineHistory.newValueColumn", { defaultValue: "New value" })}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -875,14 +876,14 @@ function RoutineRevisionDiffModal({
           </section>
           <section className="space-y-2">
             <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-              Description diff
+              {translateInstant("routineHistory.descriptionDiff", { defaultValue: "Description diff" })}
             </p>
             <DiffTable rows={descriptionDiff} />
           </section>
         </div>
         <DialogFooter className="justify-between sm:justify-between">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Close
+            {translateInstant("Close", { defaultValue: "Close" })}
           </Button>
           {leftIsHistorical && left && (
             <Button onClick={() => onRestore(left)}>
@@ -937,10 +938,10 @@ function RevisionPicker({
 
 function DiffTable({ rows }: { rows: DiffRow[] }) {
   if (rows.length === 0) {
-    return <p className="text-sm text-muted-foreground">No description on either revision.</p>;
+    return <p className="text-sm text-muted-foreground">{translateInstant("routineHistory.noDescriptionEitherRevision", { defaultValue: "No description on either revision." })}</p>;
   }
   if (rows.every((row) => row.kind === "context")) {
-    return <p className="text-sm text-muted-foreground">Descriptions are identical.</p>;
+    return <p className="text-sm text-muted-foreground">{translateInstant("routineHistory.descriptionsIdentical", { defaultValue: "Descriptions are identical." })}</p>;
   }
   const lineClassesByKind: Record<DiffRow["kind"], string> = {
     context: "bg-transparent",
@@ -955,10 +956,10 @@ function DiffTable({ rows }: { rows: DiffRow[] }) {
   return (
     <div className="max-w-full overflow-x-auto rounded-md border border-border text-xs font-mono leading-6">
       <div className="grid grid-cols-(--gtc-1) border-b border-border/60 bg-muted/30 px-3 py-2 text-(length:--text-micro) uppercase tracking-wide text-muted-foreground">
-        <span>Old</span>
-        <span>New</span>
+        <span>{translateInstant("Old", { defaultValue: "Old" })}</span>
+        <span>{translateInstant("New", { defaultValue: "New" })}</span>
         <span />
-        <span>Content</span>
+        <span>{translateInstant("apps.plugins.categories.content", { defaultValue: "Content" })}</span>
       </div>
       {rows.map((row, index) => (
         <div

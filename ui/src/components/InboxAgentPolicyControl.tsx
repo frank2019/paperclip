@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Inbox, LoaderCircle, Save } from "lucide-react";
@@ -81,6 +82,21 @@ export function InboxAgentPolicyControl({ companyId }: { companyId: string | nul
     () => new Set(draft?.allowedAgentIds ?? []),
     [draft?.allowedAgentIds],
   );
+  const modeOptions = useMemo<RadioCardOption[]>(
+    () =>
+      MODE_OPTIONS.map((option) => ({
+        ...option,
+        title: translateInstant(`inboxAgentPolicy.mode.${option.value}.title`, {
+          defaultValue: option.title,
+        }),
+        description: option.description
+          ? translateInstant(`inboxAgentPolicy.mode.${option.value}.description`, {
+              defaultValue: option.description,
+            })
+          : option.description,
+      })),
+    [getLocaleRevision()],
+  );
 
   // Adopt server state on first load, or on refetch when the user has not
   // diverged from the previously-synced snapshot (so a background refetch never
@@ -118,7 +134,9 @@ export function InboxAgentPolicyControl({ companyId }: { companyId: string | nul
     return (
       <QueryErrorState
         error={policyView.error}
-        action="load the inbox agent policy"
+        action={translateInstant("inboxAgentPolicy.loadAction", {
+          defaultValue: "load the inbox agent policy",
+        })}
         onRetry={policyView.retry}
         retrying={policyView.isFetching}
       />
@@ -126,33 +144,41 @@ export function InboxAgentPolicyControl({ companyId }: { companyId: string | nul
   }
 
   if (policyQuery.isLoading || policyView.kind === "reconnecting" || !draft) {
-    return <div className="text-sm text-muted-foreground">Loading inbox agent policy…</div>;
+    return (
+      <div className="text-sm text-muted-foreground">
+        {translateInstant("inboxAgentPolicy.loading", { defaultValue: "Loading inbox agent policy..." })}
+      </div>
+    );
   }
 
   return (
-    <section className="space-y-4" aria-label="Let agents tidy my inbox">
+    <section className="space-y-4" aria-label={translateInstant("inboxAgentPolicy.title", { defaultValue: "Let agents tidy my inbox" })}>
       <div className="space-y-1">
         <div className="flex items-center gap-2">
           <Inbox className="h-5 w-5 text-muted-foreground" />
-          <h2 className="text-base font-semibold">Let agents tidy my inbox</h2>
+          <h2 className="text-base font-semibold">{translateInstant("inboxAgentPolicy.title", { defaultValue: "Let agents tidy my inbox" })}</h2>
         </div>
         <p className="max-w-2xl text-sm text-muted-foreground">
-          Choose whether the agents you manage may archive tasks out of your inbox on your behalf. You can
-          undo any archive, and every agent archive is attributed in the task&apos;s properties.
+          {translateInstant("inboxAgentPolicy.description", {
+            defaultValue:
+              "Choose whether the agents you manage may archive tasks out of your inbox on your behalf. You can undo any archive, and every agent archive is attributed in the task's properties.",
+          })}
         </p>
       </div>
 
       <RadioCardGroup
-        ariaLabel="Inbox agent archiving policy"
+        ariaLabel={translateInstant("inboxAgentPolicy.ariaLabel", {
+          defaultValue: "Inbox agent archiving policy",
+        })}
         value={draft.mode}
         onValueChange={(value) => setDraft((current) => (current ? { ...current, mode: value as InboxAgentPolicyMode } : current))}
-        options={MODE_OPTIONS}
+        options={modeOptions}
         className="max-w-2xl"
       />
 
       {draft.mode === "allowlist" ? (
         <div className="max-w-2xl space-y-2">
-          <div className="text-sm font-medium">Agents allowed to tidy my inbox</div>
+          <div className="text-sm font-medium">{translateInstant("inboxAgentPolicy.allowedAgents", { defaultValue: "Agents allowed to tidy my inbox" })}</div>
           <AgentMultiSelect
             agents={agentOptions}
             selectedAgentIds={selectedAgentIds}
@@ -163,25 +189,42 @@ export function InboxAgentPolicyControl({ companyId }: { companyId: string | nul
             }
             triggerLabel={
               selectedAgentIds.size === 0
-                ? "Select agents"
-                : `${selectedAgentIds.size} ${selectedAgentIds.size === 1 ? "agent" : "agents"} selected`
+                ? translateInstant("inboxAgentPolicy.selectAgents", { defaultValue: "Select agents" })
+                : translateInstant(
+                    selectedAgentIds.size === 1
+                      ? "inboxAgentPolicy.selectedAgents_one"
+                      : "inboxAgentPolicy.selectedAgents_other",
+                    {
+                      count: selectedAgentIds.size,
+                      defaultValue:
+                        selectedAgentIds.size === 1
+                          ? "1 agent selected"
+                          : `${selectedAgentIds.size} agents selected`,
+                    },
+                  )
             }
             triggerFullWidth={false}
             showSelectionPreview={false}
-            emptyMessage="You don’t manage any agents yet."
+            emptyMessage={translateInstant("inboxAgentPolicy.noAgents", {
+              defaultValue: "You don't manage any agents yet.",
+            })}
           />
         </div>
       ) : null}
 
       {updateMutation.error ? (
         <div role="alert" className="max-w-2xl rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive">
-          {describeError(updateMutation.error, { action: "save the inbox agent policy" }).body}
+          {describeError(updateMutation.error, {
+            action: translateInstant("inboxAgentPolicy.saveAction", {
+              defaultValue: "save the inbox agent policy",
+            }),
+          }).body}
         </div>
       ) : null}
 
       <div className="flex max-w-2xl items-center justify-end gap-3">
         {updateMutation.isSuccess && !isDirty ? (
-          <span className="text-xs text-muted-foreground" role="status">Saved</span>
+          <span className="text-xs text-muted-foreground" role="status">{translateInstant("Saved", { defaultValue: "Saved" })}</span>
         ) : null}
         <Button
           type="button"
@@ -189,7 +232,7 @@ export function InboxAgentPolicyControl({ companyId }: { companyId: string | nul
           onClick={() => draft && updateMutation.mutate(draft)}
         >
           {updateMutation.isPending ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}
-          {updateMutation.isPending ? "Saving…" : "Save"}
+          {updateMutation.isPending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : translateInstant("Save", { defaultValue: "Save" })}
         </Button>
       </div>
     </section>

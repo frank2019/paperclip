@@ -1,5 +1,7 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { KeyRound, Plus, ServerCog, Trash2, Variable } from "lucide-react";
 import type {
   CompanySecret,
@@ -185,14 +187,14 @@ export interface AgentSecretAccessEditorProps {
 }
 
 function DeliveryBadge({ mode }: { mode: "env" | "api" }) {
+  useTranslation();
   if (mode === "env") {
     return (
       <Badge
         variant="outline"
         className={`h-5 gap-1 px-1.5 text-(length:--text-nano) font-normal ${uiStyle("border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300", "border-info/30 bg-info-surface text-info")}`}
       >
-        <Variable className="size-3" /> Env var
-      </Badge>
+        <Variable className="size-3" /> {translateInstant("agentSecretAccess.envVar")}</Badge>
     );
   }
   return (
@@ -200,8 +202,7 @@ function DeliveryBadge({ mode }: { mode: "env" | "api" }) {
       variant="outline"
       className="h-5 gap-1 px-1.5 text-(length:--text-nano) font-normal border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300"
     >
-      <ServerCog className="size-3" /> API access
-    </Badge>
+      <ServerCog className="size-3" /> {translateInstant("agentSecretAccess.apiAccess")}</Badge>
   );
 }
 
@@ -217,6 +218,7 @@ export function AgentSecretAccessEditor({
   onApproveProposal,
   onRejectProposal,
 }: AgentSecretAccessEditorProps) {
+  const { t } = useTranslation();
   const bindingProposals = useMemo(
     () => (proposals ?? []).filter((proposal) => proposal.kind === "binding"),
     [proposals],
@@ -374,20 +376,20 @@ export function AgentSecretAccessEditor({
                       className="ml-auto inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-0.5 text-(length:--text-micro) font-medium text-foreground transition-colors hover:bg-accent"
                       title={
                         envKeyOccupied
-                          ? `$${suggestedEnvKey} already exists — click to choose a new name or confirm replacement`
-                          : `Bind as $${suggestedEnvKey} under Environment variables`
+                          ? t("agentSecrets.envKeyExistsTitle", { envKey: suggestedEnvKey, defaultValue: "${{envKey}} already exists — click to choose a new name or confirm replacement" })
+                          : t("agentSecrets.bindAsEnvTitle", { envKey: suggestedEnvKey, defaultValue: "Bind as ${{envKey}} under Environment variables" })
                       }
                     >
                       <Variable className="size-3" />
-                      Also bind as env var
+                      {t("agentSecrets.alsoBindAsEnvVar", { defaultValue: "Also bind as env var" })}
                     </button>
                   ) : null}
                 </div>
                 {conflictForRow && onBindAsEnvVar ? (
                   <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-border bg-background px-2 py-1.5 text-(length:--text-micro)">
                     <span className="text-foreground">
-                      <code className="font-mono">${conflictForRow.envKey}</code> already exists under Environment
-                      variables.
+                      <code className="font-mono">${conflictForRow.envKey}</code>{" "}
+                      {t("agentSecrets.alreadyExistsUnderEnv", { defaultValue: "already exists under Environment variables." })}
                     </span>
                     <button
                       type="button"
@@ -401,7 +403,7 @@ export function AgentSecretAccessEditor({
                       }}
                       className="inline-flex items-center rounded-md border border-border bg-muted/40 px-2 py-0.5 font-medium text-foreground transition-colors hover:bg-accent"
                     >
-                      Bind as {conflictForRow.availableEnvKey}
+                      {t("agentSecrets.bindAsKey", { envKey: conflictForRow.availableEnvKey, defaultValue: "Bind as {{envKey}}" })}
                     </button>
                     <button
                       type="button"
@@ -416,14 +418,14 @@ export function AgentSecretAccessEditor({
                       }}
                       className="inline-flex items-center rounded-md border border-destructive/40 bg-destructive/10 px-2 py-0.5 font-medium text-destructive transition-colors hover:bg-destructive/15"
                     >
-                      Replace {conflictForRow.envKey}
+                      {t("agentSecrets.replaceKey", { envKey: conflictForRow.envKey, defaultValue: "Replace {{envKey}}" })}
                     </button>
                     <button
                       type="button"
                       onClick={() => setPendingEnvConflict(null)}
                       className="ml-auto inline-flex items-center rounded-md px-1.5 py-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                     >
-                      Cancel
+                      {translateInstant("Cancel", { defaultValue: "Cancel" })}
                     </button>
                   </div>
                 ) : null}
@@ -432,14 +434,14 @@ export function AgentSecretAccessEditor({
           })}
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">No company secret references are bound to this agent yet.</p>
+          <p className="text-sm text-muted-foreground">{t("agentSecrets.empty", { defaultValue: "No company secret references are bound to this agent yet." })}</p>
       )}
 
       {/* Pending binding proposals targeting this agent (PAP-14731). */}
       {bindingProposals.length > 0 && onApproveProposal && onRejectProposal ? (
         <div className="space-y-2">
           <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-            Proposed access
+            {t("agentSecrets.proposedAccess", { defaultValue: "Proposed access" })}
           </div>
           {bindingProposals.map((proposal) => {
             const secret = bindingSecretLabel(proposal);
@@ -459,7 +461,7 @@ export function AgentSecretAccessEditor({
                     {secret.pending ? <ProposedBadge /> : null}
                   </div>
                   <p className="flex flex-wrap items-center gap-1 text-muted-foreground">
-                    <span>proposed by {proposal.proposedBy.name}</span>
+                    <span>{translateInstant("proposed by")}{" "}{proposal.proposedBy.name}</span>
                     <span aria-hidden="true">·</span>
                     <span className="truncate italic">“{proposal.justification}”</span>
                   </p>
@@ -481,11 +483,13 @@ export function AgentSecretAccessEditor({
       <div className="space-y-2">
         <div className="space-y-1">
           <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-            API access (no env var)
+            {t("agentSecrets.apiAccess", { defaultValue: "API access (no env var)" })}
           </div>
           <p className="text-(length:--text-micro) text-muted-foreground">
-            Processes and shell scripts will not see <code className="font-mono">$NAME</code> for API-access secrets.
-            To expose a secret as <code className="font-mono">$NAME</code>, bind it under Environment variables above.
+            {t("agentSecrets.apiAccessDollarNotePrefix", { defaultValue: "Processes and shell scripts will not see" })}{" "}
+            <code className="font-mono">$NAME</code>{" "}
+            {t("agentSecrets.apiAccessDollarNoteSuffix", { defaultValue: "for API-access secrets. To expose a secret as" })}{" "}
+            <code className="font-mono">$NAME</code>{t("agentSecrets.apiAccessDollarNoteEnd", { defaultValue: ", bind it under Environment variables above." })}
           </p>
         </div>
         {rows.length > 0 ? (
@@ -512,7 +516,7 @@ export function AgentSecretAccessEditor({
                           }
                         }}
                         placeholder="ALIAS"
-                        aria-label="Access alias"
+                        aria-label={t("agentSecrets.alias", { defaultValue: "Access alias" })}
                         disabled={disabled}
                         className={cn(
                           "h-9 font-mono text-sm",
@@ -625,9 +629,9 @@ export function AgentSecretAccessEditor({
                           });
                         }}
                         disabled={disabled || !selectedSecret}
-                        aria-label="Version"
+                        aria-label={t("agentSecrets.version", { defaultValue: "Version" })}
                       >
-                        <option value="latest">latest</option>
+                        <option value="latest">{translateInstant("routineHistory.env.latest")}</option>
                         {selectedSecret
                           ? Array.from({ length: Math.max(0, selectedSecret.latestVersion) }, (_, index) => {
                               const version = selectedSecret.latestVersion - index;
@@ -645,7 +649,7 @@ export function AgentSecretAccessEditor({
                       type="button"
                       onClick={() => removeRow(row.id)}
                       disabled={disabled}
-                      aria-label="Remove API access"
+                      aria-label={t("agentSecrets.removeApiAccess", { defaultValue: "Remove API access" })}
                       className="mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
                     >
                       <Trash2 className="size-3.5" />
@@ -653,14 +657,14 @@ export function AgentSecretAccessEditor({
                   </div>
                   {aliasLooksLikeSecret ? (
                     <p className="pl-0.5 text-(length:--text-micro) text-destructive">
-                      Looks like a secret value — enter an alias name (e.g. GH_TOKEN), not the token itself
+                      {t("agentSecrets.aliasLooksLikeSecret", { defaultValue: "Looks like a secret value — enter an alias name (e.g. GH_TOKEN), not the token itself" })}
                     </p>
                   ) : aliasInvalid ? (
                     <p className="pl-0.5 text-(length:--text-micro) text-destructive">
-                      Invalid alias — use letters, digits and _
+                      {t("agentSecrets.invalidAlias", { defaultValue: "Invalid alias — use letters, digits and _" })}
                     </p>
                   ) : aliasDuplicate ? (
-                    <p className="pl-0.5 text-(length:--text-micro) text-destructive">Duplicate alias</p>
+                    <p className="pl-0.5 text-(length:--text-micro) text-destructive">{t("agentSecrets.duplicateAlias", { defaultValue: "Duplicate alias" })}</p>
                   ) : null}
                 </div>
               );
@@ -675,7 +679,7 @@ export function AgentSecretAccessEditor({
           className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
         >
           <Plus className="size-3.5" />
-          Add API access
+          {t("agentSecrets.addApiAccess", { defaultValue: "Add API access" })}
         </button>
       </div>
 

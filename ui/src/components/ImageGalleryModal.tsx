@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { ChevronLeft, ChevronRight, Download, ExternalLink, X, ZoomIn, ZoomOut } from "lucide-react";
@@ -397,7 +398,7 @@ export function ImageGalleryModal({
                     disabled={transform.zoom <= MIN_ZOOM}
                     className="rounded p-1 text-white/70 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:pointer-events-none transition-colors"
                     title="Zoom out (-)"
-                    aria-label="Zoom out"
+                    aria-label={translateInstant("Zoom out", { defaultValue: "Zoom out" })}
                   >
                     <ZoomOut className="h-4 w-4" />
                   </button>
@@ -416,7 +417,7 @@ export function ImageGalleryModal({
                     disabled={transform.zoom >= MAX_ZOOM}
                     className="rounded p-1 text-white/70 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:pointer-events-none transition-colors"
                     title="Zoom in (+)"
-                    aria-label="Zoom in"
+                    aria-label={translateInstant("Zoom in", { defaultValue: "Zoom in" })}
                   >
                     <ZoomIn className="h-4 w-4" />
                   </button>
@@ -431,7 +432,7 @@ export function ImageGalleryModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white/50 hover:text-white transition-colors"
-                  title="Open original"
+                  title={translateInstant("imageGallery.openOriginal", { defaultValue: "Open original" })}
                   aria-label={`Open original ${filename}`}
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -443,7 +444,7 @@ export function ImageGalleryModal({
                   href={attachmentDownloadPath(current)}
                   download={filename}
                   className="text-white/50 hover:text-white transition-colors"
-                  title="Download"
+                  title={translateInstant("Download", { defaultValue: "Download" })}
                   aria-label={`Download ${filename}`}
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -454,8 +455,8 @@ export function ImageGalleryModal({
                 type="button"
                 onClick={() => onOpenChange(false)}
                 className="text-white/50 hover:text-white transition-colors"
-                title="Close"
-                aria-label="Close"
+                title={translateInstant("Close", { defaultValue: "Close" })}
+                aria-label={translateInstant("Close", { defaultValue: "Close" })}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -471,8 +472,8 @@ export function ImageGalleryModal({
                   type="button"
                   onClick={goPrev}
                   className="rounded-full bg-white/10 p-3 text-white/60 hover:text-white hover:bg-white/20 transition-colors"
-                  title="Previous"
-                  aria-label="Previous"
+                  title={translateInstant("Previous", { defaultValue: "Previous" })}
+                  aria-label={translateInstant("Previous", { defaultValue: "Previous" })}
                 >
                   <ChevronLeft className="h-7 w-7" />
                 </button>
@@ -522,8 +523,8 @@ export function ImageGalleryModal({
                   type="button"
                   onClick={goNext}
                   className="rounded-full bg-white/10 p-3 text-white/60 hover:text-white hover:bg-white/20 transition-colors"
-                  title="Next"
-                  aria-label="Next"
+                  title={translateInstant("Next", { defaultValue: "Next" })}
+                  aria-label={translateInstant("Next", { defaultValue: "Next" })}
                 >
                   <ChevronRight className="h-7 w-7" />
                 </button>

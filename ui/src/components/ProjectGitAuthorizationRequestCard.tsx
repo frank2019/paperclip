@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
 import { useQueryClient } from "@tanstack/react-query";
 import { ConnectionSetupFlow } from "@/features/connections/ConnectionSetupFlow";
@@ -37,15 +38,15 @@ export function ProjectGitAuthorizationRequestCard({ interaction, onAccept, onRe
     <div className="flex items-center justify-between gap-2">
       {footerSlot ?? <span />}
       <div className="flex items-center gap-2">
-        {onReject && <Button type="button" variant="ghost" disabled={pending} onClick={() => void act(onReject)}>Decline</Button>}
+        {onReject && <Button type="button" variant="ghost" disabled={pending} onClick={() => void act(onReject)}>{translateInstant("Decline", { defaultValue: "Decline" })}</Button>}
         {onAccept && <Button type="button" disabled={!selected || pending} onClick={() => void act(() => onAccept(selected))}>
-          {pending ? "Authorizing…" : "Authorize and continue"}
+          {pending ? translateInstant("connectionUi.intent.authorizing", { defaultValue: "Authorizing…" }) : "Authorize and continue"}
         </Button>}
       </div>
     </div>
     <Dialog open={connecting} onOpenChange={setConnecting}>
       <DialogContent showCloseButton={false} aria-describedby={undefined} className="max-h-(--sz-calc-18) overflow-y-auto sm:max-w-2xl">
-        <DialogTitle className="sr-only">Connect GitHub</DialogTitle>
+        <DialogTitle className="sr-only">{translateInstant("Connect GitHub", { defaultValue: "Connect GitHub" })}</DialogTitle>
         {connecting && <ConnectionSetupFlow host="dialog" serviceSlug="github" forceNewConnection
           onCancel={() => setConnecting(false)} onComplete={() => {
             void client.invalidateQueries({ queryKey: ["project-git-authorization-options", interaction.companyId] });

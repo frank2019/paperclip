@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useState, type ReactNode } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -92,8 +93,8 @@ export function StalledReviewActions({
     onError: (error) => {
       onResolveFailed?.();
       pushToast({
-        title: "Could not record the review decision",
-        body: error instanceof Error ? error.message : "Please try again.",
+        title: translateInstant("Could not record the review decision", { defaultValue: "Could not record the review decision" }),
+        body: error instanceof Error ? error.message : translateInstant("Please try again.", { defaultValue: "Please try again." }),
         tone: "error",
       });
     },
@@ -130,7 +131,7 @@ export function StalledReviewActions({
       size="sm"
       className={card ? undefined : `w-full ${uiStyle("border-amber-400/70 text-amber-900 hover:bg-amber-100 dark:border-amber-500/50 dark:text-amber-100 dark:hover:bg-amber-500/15", "border-warning/50 text-warning hover:bg-warning/15")} sm:w-auto sm:flex-1 @xl:flex-none`}
       disabled={pending || noteEmpty}
-      title={noteEmpty ? "Add a note to request changes" : undefined}
+      title={noteEmpty ? translateInstant("stalledReview.addNoteToRequestChanges", { defaultValue: "Add a note to request changes" }) : undefined}
       onClick={() => decide.mutate("request_changes")}
       data-testid="stalled-review-request-changes"
     >
@@ -180,7 +181,7 @@ export function StalledReviewActions({
       <Textarea
         value={note}
         onChange={(event) => setNote(event.target.value)}
-        placeholder="Add a note — required to request changes, optional otherwise…"
+        placeholder={translateInstant("Add a note — required to request changes, optional otherwise…", { defaultValue: "Add a note — required to request changes, optional otherwise…" })}
         className="min-h-16 text-sm"
         data-testid="stalled-review-note"
         disabled={pending}

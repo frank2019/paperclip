@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { useMemo, useRef, useState } from "react";
@@ -293,7 +294,7 @@ export function FileTree({
   loading = false,
   error,
   empty,
-  ariaLabel = "Files",
+  ariaLabel = translateInstant("Files", { defaultValue: "Files" }),
 }: FileTreeProps) {
   const effectiveCheckedFiles = checkedFiles ?? new Set<string>();
   const visibleNodes = useMemo(
@@ -385,13 +386,13 @@ export function FileTree({
                 statusBadge.error ?? statusBadgeDefault,
               )}
             >
-              error
+              {translateInstant("pluginManager.status.error", { defaultValue: "error" })}
             </Badge>
             <span className="min-w-0 text-destructive">{describeError(new Error(error.message)).body}</span>
           </div>
           {error.retry && (
             <Button type="button" size="xs" variant="outline" onClick={error.retry}>
-              Retry
+              {translateInstant("Retry", { defaultValue: "Retry" })}
             </Button>
           )}
         </div>
@@ -403,9 +404,9 @@ export function FileTree({
     return (
       <div aria-label={ariaLabel} role="tree" className="p-3">
         <div className="rounded-md border border-dashed border-border px-4 py-8 text-center">
-          <div className="text-sm font-medium">{empty?.title ?? "No files"}</div>
+          <div className="text-sm font-medium">{empty?.title ?? translateInstant("fileTree.noFiles", { defaultValue: "No files" })}</div>
           <div className="mt-1 text-xs text-muted-foreground">
-            {empty?.description ?? "Files will appear here when they are available."}
+            {empty?.description ?? translateInstant("fileTree.emptyDescription", { defaultValue: "Files will appear here when they are available." })}
           </div>
         </div>
       </div>
@@ -467,7 +468,9 @@ export function FileTree({
             {layout === "explorer" && (node.kind === "dir" ? (
               <button type="button" disabled={disabled} className="flex size-4 shrink-0 items-center justify-center rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
                 onClick={event => { event.stopPropagation(); onToggleDir(node.path); }}
-                aria-label={expanded ? `Collapse ${node.name}` : `Expand ${node.name}`}>
+                aria-label={expanded
+                  ? translateInstant("fileTree.collapseDir", { name: node.name, defaultValue: `Collapse ${node.name}` })
+                  : translateInstant("fileTree.expandDir", { name: node.name, defaultValue: `Expand ${node.name}` })}>
                 {expanded ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
               </button>
             ) : <span className="size-4 shrink-0" aria-hidden="true" />)}
@@ -475,7 +478,7 @@ export function FileTree({
               <label className={cn("flex items-center", layout === "explorer" ? "size-4 shrink-0 justify-center" : "pl-2")} onClick={(event) => event.stopPropagation()}>
                 <input
                   type="checkbox"
-                  aria-label={checkboxLabel?.(node) ?? `Select ${node.path}`}
+                  aria-label={checkboxLabel?.(node) ?? translateInstant("fileTree.selectPath", { path: node.path, defaultValue: `Select ${node.path}` })}
                   disabled={disabled}
                   checked={allChecked}
                   ref={(element) => {
@@ -524,7 +527,9 @@ export function FileTree({
                   event.stopPropagation();
                   onToggleDir(node.path);
                 }}
-                aria-label={expanded ? `Collapse ${node.name}` : `Expand ${node.name}`}
+                aria-label={expanded
+                  ? translateInstant("fileTree.collapseDir", { name: node.name, defaultValue: `Collapse ${node.name}` })
+                  : translateInstant("fileTree.expandDir", { name: node.name, defaultValue: `Expand ${node.name}` })}
               >
                 {expanded ? (
                   <ChevronDown className="h-3.5 w-3.5" />

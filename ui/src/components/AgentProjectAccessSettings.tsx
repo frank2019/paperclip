@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { isUuidLike } from "@paperclipai/shared";
+import { useTranslation } from "react-i18next";
 import { agentsApi } from "../api/agents";
 import { queryKeys } from "../lib/queryKeys";
 import { Link, useSearchParams } from "../lib/router";
@@ -8,15 +9,16 @@ import { Button } from "./ui/button";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
 
 export function AgentProjectAccessSettings({ agent }: { agent: { id: string; companyId: string; name: string; urlKey?: string } }) {
+  const { t } = useTranslation();
   const client = useQueryClient();
   const [params] = useSearchParams();
   const fromTask = params.get("fromTask");
   const access = useQuery({ queryKey: queryKeys.agents.projectAccess(agent.id), queryFn: () => agentsApi.projectAccess(agent.id) });
   const projects = useQuery({ ...companyProjectsQuery(agent.companyId) });
   if (access.error || projects.error) return <div role="alert" className="space-y-2 text-sm">
-    <p>Couldn’t load project access.</p><Button variant="outline" size="sm" onClick={() => { void access.refetch(); void projects.refetch(); }}>Try again</Button>
+    <p>{t("projectAccess.loadFailed", { defaultValue: "Couldn’t load project access." })}</p><Button variant="outline" size="sm" onClick={() => { void access.refetch(); void projects.refetch(); }}>{t("projectAccess.tryAgain", { defaultValue: "Try again" })}</Button>
   </div>;
-  if (!access.data || !projects.data) return <p role="status" className="text-sm text-muted-foreground">Loading project access…</p>;
+  if (!access.data || !projects.data) return <p role="status" className="text-sm text-muted-foreground">{t("projectAccess.loading", { defaultValue: "Loading project access…" })}</p>;
   return <div className="space-y-4">
     <AllowedProjectsEditor key={agent.id} agentName={agent.name} projects={projects.data} projectIds={access.data.projectIds} canManage={access.data.canManage}
       onSave={async projectIds => {
@@ -29,6 +31,6 @@ export function AgentProjectAccessSettings({ agent }: { agent: { id: string; com
           client.invalidateQueries({ queryKey: ["issues"] }),
         ]);
       }} />
-    {fromTask && isUuidLike(fromTask) && <Button variant="outline" size="sm" asChild><Link to={`/issues/${fromTask}`}>Return to task</Link></Button>}
+    {fromTask && isUuidLike(fromTask) && <Button variant="outline" size="sm" asChild><Link to={`/issues/${fromTask}`}>{t("projectAccess.returnToTask", { defaultValue: "Return to task" })}</Link></Button>}
   </div>;
 }

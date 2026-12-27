@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useWorkspaceIsolationControls } from "@/hooks/useWorkspaceIsolationControls";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -73,8 +74,8 @@ function CopyableInline({ value, label, mono }: { value: string; label?: string;
         type="button"
         className="shrink-0 p-0.5 rounded hover:bg-accent/50 transition-colors text-muted-foreground hover:text-foreground opacity-0 group-hover/copy:opacity-100 focus:opacity-100"
         onClick={handleCopy}
-        title={copied ? "Copied!" : "Copy"}
-        aria-label={copied ? "Copied to clipboard" : `Copy ${label ?? "value"}`}
+        title={copied ? translateInstant("Copied!", { defaultValue: "Copied!" }) : translateInstant("Copy", { defaultValue: "Copy" })}
+        aria-label={copied ? translateInstant("Copied to clipboard", { defaultValue: "Copied to clipboard" }) : `Copy ${label ?? "value"}`}
       >
         {copied ? <Check className={uiStyle("h-3 w-3 text-green-500", "h-3 w-3 text-success")} /> : <Copy className="h-3 w-3" />}
       </button>
@@ -348,7 +349,7 @@ export function IssueWorkspaceCard({
                   className="h-6 px-2 text-xs text-muted-foreground"
                   onClick={handleCancel}
                 >
-                  <X className="h-3 w-3 mr-1" />Cancel
+                  <X className="h-3 w-3 mr-1" />{translateInstant("Cancel", { defaultValue: "Cancel" })}
                 </Button>
                 <Button
                   size="sm"
@@ -356,7 +357,7 @@ export function IssueWorkspaceCard({
                   onClick={handleSave}
                   disabled={!canSaveWorkspaceConfig}
                 >
-                  Save
+                  {translateInstant("Save", { defaultValue: "Save" })}
                 </Button>
               </>
             ) : (
@@ -366,7 +367,7 @@ export function IssueWorkspaceCard({
                 className="h-6 px-2 text-xs text-muted-foreground"
                 onClick={() => setEditing(true)}
               >
-                <Pencil className="h-3 w-3 mr-1" />Edit
+                <Pencil className="h-3 w-3 mr-1" />{translateInstant("Edit", { defaultValue: "Edit" })}
               </Button>
             )}
           </div>
@@ -390,7 +391,7 @@ export function IssueWorkspaceCard({
           )}
           {workspace?.repoUrl && (
             <div className="flex items-center gap-1.5 text-muted-foreground">
-              <span className="text-(length:--text-micro)">Repo:</span>
+              <span className="text-(length:--text-micro)">{translateInstant("issueWorkspace.repo", { defaultValue: "Repo:" })}</span>
               <CopyableInline value={workspace.repoUrl} mono />
             </div>
           )}
@@ -398,14 +399,14 @@ export function IssueWorkspaceCard({
             <div className="text-muted-foreground" style={{ overflowWrap: "anywhere" }}>
               Environment: <span className="text-foreground">{currentEnvironment?.name ?? currentEnvironmentId}</span>
               {currentSelection === "reuse_existing" && currentReusableEnvironmentId === currentEnvironmentId
-                ? " · reused workspace"
+                ? translateInstant("issueWorkspace.reusedWorkspaceSuffix", { defaultValue: " · reused workspace" })
                 : null}
             </div>
           )}
           {!workspace && (
             <div className="text-muted-foreground">
               {currentSelection === "isolated_workspace"
-                ? "A fresh isolated workspace will be created when this task runs."
+                ? translateInstant("issueWorkspace.isolatedWhenRuns", { defaultValue: "A fresh isolated workspace will be created when this task runs." })
                 : currentSelection === "reuse_existing"
                   ? "This task will reuse an existing workspace when it runs."
                   : "This task will use the project default workspace configuration when it runs."}
@@ -432,7 +433,7 @@ export function IssueWorkspaceCard({
                 to={currentWorkspaceLink}
                 className="text-(length:--text-micro) text-muted-foreground hover:text-foreground hover:underline"
               >
-                View workspace details →
+                {translateInstant("issueWorkspace.viewWorkspaceDetails", { defaultValue: "View workspace details →" })}
               </Link>
             </div>
           )}
@@ -458,7 +459,7 @@ export function IssueWorkspaceCard({
             {EXECUTION_WORKSPACE_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.value === "reuse_existing" && configuredReusableWorkspace?.mode === "isolated_workspace"
-                  ? "Existing isolated workspace"
+                  ? translateInstant("issueWorkspace.existingIsolatedWorkspace", { defaultValue: "Existing isolated workspace" })
                   : option.label}
               </option>
             ))}
@@ -506,7 +507,7 @@ export function IssueWorkspaceCard({
             className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
           >
             <FolderSearch className="h-3.5 w-3.5 shrink-0" />
-            Browse files…
+            {translateInstant("issueWorkspace.browseFiles", { defaultValue: "Browse files…" })}
           </button>
           <button
             type="button"
@@ -514,7 +515,7 @@ export function IssueWorkspaceCard({
             className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
           >
             <FileSearch className="h-3.5 w-3.5 shrink-0" />
-            Open file by path…
+            {translateInstant("issueWorkspace.openFileByPath", { defaultValue: "Open file by path…" })}
           </button>
         </div>
       )}

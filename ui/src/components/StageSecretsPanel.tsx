@@ -1,4 +1,5 @@
 import { KeyRound, Save } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type { CompanySecret, RoutineEnvConfig } from "@paperclipai/shared";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "./EmptyState";
@@ -47,6 +48,7 @@ export function StageSecretsPanel({
   saving,
   dirty,
 }: StageSecretsPanelProps) {
+  const { t } = useTranslation(undefined, { useSuspense: false });
   // No backing automation/assignee → nothing can receive secrets at runtime.
   // Point the user at Automation instead of creating a hidden routine just
   // because the Secrets tab was opened.
@@ -54,14 +56,14 @@ export function StageSecretsPanel({
     return (
       <EmptyState
         icon={KeyRound}
-        message="Secrets are available only to step automation. Pick an agent to run this step, then add the secrets it needs."
-        action="Set up automation"
+        message={t("stageSecrets.requiresAutomation", { defaultValue: "Secrets are available only to step automation. Pick an agent to run this step, then add the secrets it needs." })}
+        action={t("stageSecrets.setUpAutomation", { defaultValue: "Set up automation" })}
         onAction={onSetupAutomation}
       />
     );
   }
 
-  const displayName = agentName?.trim() || "the responsible agent";
+  const displayName = agentName?.trim() || t("stageSecrets.assignedAgentFallback", { defaultValue: "the responsible agent" });
 
   return (
     <div className="space-y-5">
@@ -72,15 +74,16 @@ export function StageSecretsPanel({
           <KeyRound className="h-3.5 w-3.5 mt-0.5 shrink-0" />
         )}
         <p>
-          These env vars are injected when{" "}
-          <span className="font-medium text-foreground">{displayName}</span> runs this step. They override
-          matching project and agent env on collisions. <span className="font-mono">PAPERCLIP_*</span> names
-          are reserved.
+          {t("stageSecrets.injectedPrefix", { defaultValue: "These env vars are injected when" })}{" "}
+          <span className="font-medium text-foreground">{displayName}</span>{" "}
+          {" "}{t("stageSecrets.injectedSuffix", { defaultValue: "runs this step. They override matching project and agent env on collisions." })}{" "}
+          <span className="font-mono">PAPERCLIP_*</span>{" "}
+          {" "}{t("stageSecrets.reservedSuffix", { defaultValue: "names are reserved." })}
         </p>
       </div>
 
       {secretsLoading ? (
-        <p className="text-sm text-muted-foreground">Loading secrets…</p>
+        <p className="text-sm text-muted-foreground">{t("stageSecrets.loadingSecrets", { defaultValue: "Loading secrets..." })}</p>
       ) : (
         <EnvironmentVariablesEditor
           value={value}
@@ -93,9 +96,11 @@ export function StageSecretsPanel({
       <div className="flex items-center gap-3">
         <Button type="button" onClick={onSave} disabled={!dirty || saving}>
           <Save className="h-4 w-4 mr-1.5" />
-          {saving ? "Saving…" : "Save secrets"}
+          {saving
+            ? t("common.saving", { defaultValue: "Saving..." })
+            : t("stageSecrets.saveSecrets", { defaultValue: "Save secrets" })}
         </Button>
-        {dirty && !saving ? <span className="text-xs text-muted-foreground">Unsaved changes</span> : null}
+        {dirty && !saving ? <span className="text-xs text-muted-foreground">{t("common.unsavedChanges", { defaultValue: "Unsaved changes" })}</span> : null}
       </div>
     </div>
   );

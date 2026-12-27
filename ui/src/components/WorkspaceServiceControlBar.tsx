@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -69,21 +70,21 @@ function formatServiceUrl(url: string | null | undefined) {
 function statusMeta(entry: WorkspaceServiceControlEntry): { label: string; unhealthy: boolean } {
   switch (entry.state) {
     case "provisioning":
-      return { label: "Provisioning…", unhealthy: false };
+      return { label: translateInstant("executionWorkspace.provisionStatusProvisioning", { defaultValue: "Provisioning…" }), unhealthy: false };
     case "starting":
-      return { label: "Starting…", unhealthy: false };
+      return { label: translateInstant("Starting…", { defaultValue: "Starting…" }), unhealthy: false };
     case "stopping":
-      return { label: "Stopping…", unhealthy: false };
+      return { label: translateInstant("Stopping…", { defaultValue: "Stopping…" }), unhealthy: false };
     case "restarting":
-      return { label: "Restarting…", unhealthy: false };
+      return { label: translateInstant("workspaceService.status.restarting", { defaultValue: "Restarting…" }), unhealthy: false };
     case "failed":
-      return { label: "Failed", unhealthy: false };
+      return { label: translateInstant("Failed", { defaultValue: "Failed" }), unhealthy: false };
     case "running":
       return entry.healthStatus === "unhealthy"
-        ? { label: "Unhealthy", unhealthy: true }
-        : { label: "Running", unhealthy: false };
+        ? { label: translateInstant("workspaceService.status.unhealthy", { defaultValue: "Unhealthy" }), unhealthy: true }
+        : { label: translateInstant("Running", { defaultValue: "Running" }), unhealthy: false };
     default:
-      return { label: "Stopped", unhealthy: false };
+      return { label: translateInstant("taskChat.stopped", { defaultValue: "Stopped" }), unhealthy: false };
   }
 }
 
@@ -153,7 +154,7 @@ function UrlSegment({ entry, compact }: { entry: WorkspaceServiceControlEntry; c
   const live = entry.state === "running" && Boolean(entry.url);
 
   if (!displayUrl) {
-    return <span className="font-mono text-xs text-muted-foreground/70">no url</span>;
+    return <span className="font-mono text-xs text-muted-foreground/70">{translateInstant("workspaceServiceControl.noUrl", { defaultValue: "no url" })}</span>;
   }
   return (
     <>
@@ -183,10 +184,10 @@ function UrlSegment({ entry, compact }: { entry: WorkspaceServiceControlEntry; c
           size="icon-xs"
           disabled={!live}
           className="text-muted-foreground hover:text-foreground"
-          title="Open in new tab"
+          title={translateInstant("issueOutput.openInNewTab", { defaultValue: "Open in new tab" })}
         >
           {live ? (
-            <a href={safeExternalHttpUrl(entry.url) ?? undefined} target="_blank" rel="noreferrer" aria-label="Open in new tab">
+            <a href={safeExternalHttpUrl(entry.url) ?? undefined} target="_blank" rel="noreferrer" aria-label={translateInstant("issueOutput.openInNewTab", { defaultValue: "Open in new tab" })}>
               <ExternalLink className="size-3" />
             </a>
           ) : (
@@ -216,11 +217,11 @@ function ActionSlots({
         className="w-13 justify-center"
         disabled={!canStart}
         onClick={() => onAction("start")}
-        aria-label="Start"
-        title="Start"
+        aria-label={translateInstant("workspaceRuntime.action.start", { defaultValue: "Start" })}
+        title={translateInstant("workspaceRuntime.action.start", { defaultValue: "Start" })}
       >
         <Play className="size-3" />
-        Start
+        {translateInstant("workspaceRuntime.action.start", { defaultValue: "Start" })}
       </Button>
     );
   }
@@ -233,8 +234,8 @@ function ActionSlots({
           size="icon-xs"
           disabled={!canStart}
           onClick={() => onAction("start")}
-          aria-label="Start"
-          title="Start"
+          aria-label={translateInstant("workspaceRuntime.action.start", { defaultValue: "Start" })}
+          title={translateInstant("workspaceRuntime.action.start", { defaultValue: "Start" })}
         >
           <Play className="size-3" />
         </Button>
@@ -243,8 +244,8 @@ function ActionSlots({
           size="icon-xs"
           disabled={!canStart}
           onClick={() => onAction("restart")}
-          aria-label="Restart"
-          title="Restart"
+          aria-label={translateInstant("devRestart.restartCommandPrefix", { defaultValue: "Restart" })}
+          title={translateInstant("devRestart.restartCommandPrefix", { defaultValue: "Restart" })}
           className="border border-border text-foreground"
         >
           <RotateCcw className="size-3" />
@@ -260,8 +261,8 @@ function ActionSlots({
         size="icon-xs"
         disabled={transitional}
         onClick={() => onAction("stop")}
-        aria-label="Stop"
-        title="Stop"
+        aria-label={translateInstant("Stop", { defaultValue: "Stop" })}
+        title={translateInstant("Stop", { defaultValue: "Stop" })}
         className="border border-border text-foreground"
       >
         <Square className="size-3" />
@@ -271,8 +272,8 @@ function ActionSlots({
         size="icon-xs"
         disabled={transitional || !canStart}
         onClick={() => onAction("restart")}
-        aria-label="Restart"
-        title="Restart"
+        aria-label={translateInstant("devRestart.restartCommandPrefix", { defaultValue: "Restart" })}
+        title={translateInstant("devRestart.restartCommandPrefix", { defaultValue: "Restart" })}
         className="border border-border text-foreground"
       >
         <RotateCcw className="size-3" />
@@ -302,7 +303,7 @@ function ServiceDetail({
             onClick={onViewLogs}
             className="font-medium text-foreground underline underline-offset-2 hover:text-foreground/80"
           >
-            View logs
+            {translateInstant("workspaceServiceControl.viewLogs", { defaultValue: "View logs" })}
           </button>
         </>
       ) : null}
@@ -473,9 +474,9 @@ function MultiServiceBar({
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-1 border-t border-border px-4 py-2">
-                <Button variant="ghost" size="xs" onClick={() => onAction("start", null)}>Start all</Button>
-                <Button variant="ghost" size="xs" onClick={() => onAction("stop", null)}>Stop all</Button>
-                <Button variant="ghost" size="xs" onClick={() => onAction("restart", null)}>Restart all</Button>
+                <Button variant="ghost" size="xs" onClick={() => onAction("start", null)}>{translateInstant("workspaceServiceControl.startAll", { defaultValue: "Start all" })}</Button>
+                <Button variant="ghost" size="xs" onClick={() => onAction("stop", null)}>{translateInstant("workspaceServiceControl.stopAll", { defaultValue: "Stop all" })}</Button>
+                <Button variant="ghost" size="xs" onClick={() => onAction("restart", null)}>{translateInstant("workspaceServiceControl.restartAll", { defaultValue: "Restart all" })}</Button>
                 {onManageServices ? (
                   <Button
                     variant="link"
@@ -483,7 +484,7 @@ function MultiServiceBar({
                     className="ml-auto text-muted-foreground"
                     onClick={onManageServices}
                   >
-                    Manage in Services tab →
+                    {translateInstant("workspaceServiceControl.manageServices", { defaultValue: "Manage in Services tab →" })}
                   </Button>
                 ) : null}
               </div>
@@ -497,7 +498,7 @@ function MultiServiceBar({
                 <UrlSegment entry={primary} />
               </>
             ) : (
-              <span className="font-mono text-xs text-muted-foreground/70">no url</span>
+              <span className="font-mono text-xs text-muted-foreground/70">{translateInstant("workspaceServiceControl.noUrl", { defaultValue: "no url" })}</span>
             )}
           </div>
           <div className="mx-3 hidden h-5 w-px bg-border sm:block" />

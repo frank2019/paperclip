@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { IssueRelatedWorkItem, IssueRelatedWorkSummary } from "@paperclipai/shared";
 import { IssueReferencePill } from "./IssueReferencePill";
 import { ExternalObjectPill } from "./ExternalObjectPill";
@@ -113,7 +114,7 @@ function ExternalObjectsSection({
   return (
     <section className="space-y-3 rounded-lg border border-border p-3">
       <div className="space-y-1">
-        <h3 className="text-sm font-semibold">External objects</h3>
+        <h3 className="text-sm font-semibold">{translateInstant("issueProperties.externalObjects", { defaultValue: "External objects" })}</h3>
         <p className="text-xs text-muted-foreground">
           Remote work referenced from this issue — pull requests, deployments, tickets in other systems, and more.
         </p>
@@ -128,7 +129,7 @@ function ExternalObjectsSection({
               onClick={onRetry}
               className="text-primary underline-offset-2 hover:underline"
             >
-              Retry
+              {translateInstant("Retry", { defaultValue: "Retry" })}
             </button>
           ) : null}
         </p>
@@ -136,7 +137,7 @@ function ExternalObjectsSection({
         <p className="text-xs text-muted-foreground">Loading external objects…</p>
       ) : sorted.length === 0 ? (
         <p className="text-xs text-muted-foreground">
-          This issue does not reference any external objects yet.
+          {translateInstant("issueRelatedWork.noExternalObjects", { defaultValue: "This issue does not reference any external objects yet." })}
         </p>
       ) : (
         <ul className="-mx-1 flex flex-col">
@@ -193,7 +194,7 @@ export function IssueRelatedWorkPanel({
   return (
     <div className="space-y-3">
       <Section
-        title="References"
+        title={translateInstant("issueProperties.references", { defaultValue: "References" })}
         description="Other tasks this task currently points at in its title, description, comments, or documents."
         items={outbound}
         emptyLabel="This task does not reference any other tasks yet."
@@ -207,7 +208,7 @@ export function IssueRelatedWorkPanel({
         />
       ) : null}
       <Section
-        title="Referenced by"
+        title={translateInstant("issueRelatedWork.referencedBy", { defaultValue: "Referenced by" })}
         description="Other tasks that currently point at this task."
         items={inbound}
         emptyLabel="No other tasks reference this task yet."

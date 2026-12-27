@@ -2,6 +2,8 @@ import { AgentAvatar } from "./AgentAvatar";
 import { Identity } from "./Identity";
 import { renderAccessIdentity, type AccessSelectOption } from "./AccessSelectIdentity";
 import { useMemo, useState } from "react";
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -277,10 +279,10 @@ export function IssueShareSheet({
       setAddSelection("");
       setSelectedReferencedIssueIds([]);
       setView("list");
-      pushToast({ title: "Access granted", tone: "success" });
+      pushToast({ title: translateInstant("Access granted", { defaultValue: "Access granted" }), tone: "success" });
     },
     onError: (error) => {
-      pushToast({ title: "Couldn't add access", body: (error as Error).message, tone: "error" });
+      pushToast({ title: translateInstant("Couldn't add access", { defaultValue: "Couldn't add access" }), body: (error as Error).message, tone: "error" });
     },
   });
 
@@ -290,10 +292,10 @@ export function IssueShareSheet({
       // A task grant also changes descendant access and cached task discovery.
       queryClient.invalidateQueries({ queryKey: ["issues"] });
       setRevokeTarget(null);
-      pushToast({ title: "Access revoked", tone: "success" });
+      pushToast({ title: translateInstant("Access revoked", { defaultValue: "Access revoked" }), tone: "success" });
     },
     onError: (error) => {
-      pushToast({ title: "Couldn't revoke access", body: (error as Error).message, tone: "error" });
+      pushToast({ title: translateInstant("Couldn't revoke access", { defaultValue: "Couldn't revoke access" }), body: (error as Error).message, tone: "error" });
     },
   });
 
@@ -306,7 +308,7 @@ export function IssueShareSheet({
       .map((entry) => ({
         key: `user:${entry.user!.id}`,
         value: `user:${entry.user!.id}`,
-        label: entry.user!.name ?? entry.user!.email ?? "Unknown user",
+        label: entry.user!.name ?? entry.user!.email ?? translateInstant("Unknown user", { defaultValue: "Unknown user" }),
         searchText: [entry.user!.name, entry.user!.email].filter(Boolean).join(" "),
         identity: <Identity name={entry.user!.name ?? entry.user!.email ?? "Unknown user"} avatarUrl={entry.user!.image} size="sm" />,
       }));
@@ -334,11 +336,11 @@ export function IssueShareSheet({
           }))
       : [];
     const groups: SearchableSelectGroup<string, AccessSelectOption>[] = [];
-    if (teamOptions.length > 0) groups.push({ id: "teams", label: "Teams", options: teamOptions });
-    if (users.length > 0) groups.push({ id: "people", label: "People", options: users });
-    if (agents.length > 0) groups.push({ id: "agents", label: "Agents", options: agents });
+    if (teamOptions.length > 0) groups.push({ id: "teams", label: translateInstant("teamCatalog.title", { defaultValue: "Teams" }), options: teamOptions });
+    if (users.length > 0) groups.push({ id: "people", label: translateInstant("People", { defaultValue: "People" }), options: users });
+    if (agents.length > 0) groups.push({ id: "agents", label: translateInstant("Agents", { defaultValue: "Agents" }), options: agents });
     return groups;
-  }, [directoryQuery.data, agentsQuery.data, isCompanyAdmin, teamsEnabled, teamsQuery.data?.teams, grantedSubjectKeys]);
+  }, [directoryQuery.data, agentsQuery.data, isCompanyAdmin, teamsEnabled, teamsQuery.data?.teams, grantedSubjectKeys, getLocaleRevision()]);
 
   const selectedAgent = useMemo(() => {
     if (!addSelection.startsWith("agent:")) return null;
@@ -436,7 +438,7 @@ export function IssueShareSheet({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            Who can access this task
+            {translateInstant("Who can access this task", { defaultValue: "Who can access this task" })}
           </DialogTitle>
           <DialogDescription>{aclDescription}</DialogDescription>
         </DialogHeader>
@@ -466,7 +468,7 @@ export function IssueShareSheet({
               </div>
             ) : isEmpty ? (
               <p className="py-3 text-sm text-muted-foreground" data-testid="share-sheet-empty">
-                Only you can see this task.
+                {translateInstant("Only you can see this task.", { defaultValue: "Only you can see this task." })}
               </p>
             ) : (
               <div className="divide-y divide-border/60">
@@ -520,7 +522,7 @@ export function IssueShareSheet({
                             className="text-muted-foreground hover:text-destructive"
                             onClick={() => setRevokeTarget(grant)}
                           >
-                            {implicitPrincipal ? "Remove saved grant" : "Revoke"}
+                            {implicitPrincipal ? "Remove saved grant" : translateInstant("Revoke", { defaultValue: "Revoke" })}
                           </Button>
                         ) : grant.source === "project" ? (
                           <span className="text-(length:--text-nano) text-muted-foreground">
@@ -543,7 +545,7 @@ export function IssueShareSheet({
                   onClick={() => setView("add")}
                   disabled={isLoading}
                 >
-                  <UserPlus className="h-3.5 w-3.5" aria-hidden="true" /> Add someone
+                  <UserPlus className="h-3.5 w-3.5" aria-hidden="true" /> {translateInstant("Add someone", { defaultValue: "Add someone" })}
                 </Button>
               </div>
             ) : null}
@@ -569,7 +571,7 @@ export function IssueShareSheet({
                     if (teamsEnabled && teamsView.kind === "error") teamsView.retry();
                   }}
                 >
-                  Retry
+                  {translateInstant("Retry", { defaultValue: "Retry" })}
                 </Button>
               </div>
             ) : null}
@@ -579,11 +581,11 @@ export function IssueShareSheet({
               renderValue={(option) => option ? renderAccessIdentity(option) : teamsEnabled ? "Choose a person, agent, or team…" : "Choose a person or agent…"}
               renderOption={renderAccessIdentity}
               onValueChange={(value) => setAddSelection(value)}
-              placeholder={teamsEnabled ? "Choose a person, agent, or team…" : "Choose a person or agent…"}
+              placeholder={teamsEnabled ? "Choose a person, agent, or team…" : translateInstant("Choose a person or agent…", { defaultValue: "Choose a person or agent…" })}
               searchPlaceholder={teamsEnabled ? "Search people, agents, and teams…" : "Search people and agents…"}
               loading={directoryQuery.isLoading || agentsQuery.isLoading || (teamsEnabled && teamsQuery.isLoading)}
               loadingMessage="Loading directory…"
-              emptyMessage="No one left to add."
+              emptyMessage={translateInstant("No one left to add.", { defaultValue: "No one left to add." })}
               triggerClassName="w-full"
             />
 
@@ -630,13 +632,13 @@ export function IssueShareSheet({
             {selectedSharedAgentName ? (
               <div
                 role="note"
-                aria-label="Shared agent caution"
+                aria-label={translateInstant("Shared agent caution", { defaultValue: "Shared agent caution" })}
                 data-testid="shared-agent-caution"
                 className="flex items-start gap-2 rounded-md border border-border bg-muted px-3 py-2 text-xs leading-relaxed text-foreground"
               >
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  <span className="font-semibold">Shared agent.</span> {selectedSharedAgentName}'s
+                  <span className="font-semibold">{translateInstant("Shared agent.", { defaultValue: "Shared agent." })}</span> {selectedSharedAgentName}'s
                   memory &amp; workspace may carry residual private context from this task into its
                   later runs for other people. Grant only if that's acceptable.
                 </span>
@@ -711,10 +713,10 @@ export function IssueShareSheet({
                   setSelectedReferencedIssueIds([]);
                 }}
               >
-                Back
+                {translateInstant("Back", { defaultValue: "Back" })}
               </Button>
               <Button size="sm" onClick={submitAdd} disabled={!addSelection || addMutation.isPending}>
-                {addMutation.isPending ? "Adding…" : "Add"}
+                {addMutation.isPending ? translateInstant("tools.runYourOwn.adding", { defaultValue: "Adding…" }) : translateInstant("Add", { defaultValue: "Add" })}
               </Button>
             </div>
           </div>
@@ -730,17 +732,14 @@ export function IssueShareSheet({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Remove {revokeTarget?.subjectDisplayName ?? "this subject"}'s saved grant?
+              {translateInstant("Remove", { defaultValue: "Remove" })} {revokeTarget?.subjectDisplayName ?? "this subject"}{translateInstant("'s saved grant?", { defaultValue: "'s saved grant?" })}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              This removes this grant and the access it supplies to this task's descendants.
-              Ownership, current assignment, project membership, inherited access, or another grant
-              can still provide access. Revoking access does <span className="font-semibold">not</span> erase
-              content already seen or retained in an agent's memory.
+              {translateInstant("This removes this grant and the access it supplies to this task's descendants. Ownership, current assignment, project membership, inherited access, or another grant can still provide access. Revoking access does", { defaultValue: "This removes this grant and the access it supplies to this task's descendants. Ownership, current assignment, project membership, inherited access, or another grant can still provide access. Revoking access does" })} <span className="font-semibold">{translateInstant("issueThreadInteraction.not", { defaultValue: "not" })}</span> {translateInstant("erase content already seen or retained in an agent's memory.", { defaultValue: "erase content already seen or retained in an agent's memory." })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{translateInstant("Cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={(event) => {
@@ -749,7 +748,7 @@ export function IssueShareSheet({
               }}
               disabled={revokeMutation.isPending}
             >
-              {revokeMutation.isPending ? "Removing…" : "Remove grant"}
+              {revokeMutation.isPending ? translateInstant("Removing…", { defaultValue: "Removing…" }) : translateInstant("apps.detail.agentAccess.removeGrant", { defaultValue: "Remove grant" })}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

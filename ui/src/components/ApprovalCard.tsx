@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { AgentIdentity } from "@/components/AgentIdentity";
 import { CheckCircle2, XCircle, Clock } from "lucide-react";
@@ -72,7 +73,7 @@ export function ApprovalCard({
                 </Badge>
                 {requesterAgent && (
                   <div className="inline-flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-                    <span>Requested by</span>
+                    <span>{translateInstant("Requested by", { defaultValue: "Requested by" })}</span>
                     <AgentIdentity agent={requesterAgent} size="sm" className="inline-flex" />
                   </div>
                 )}
@@ -106,7 +107,7 @@ export function ApprovalCard({
 
       {approval.decisionNote && (
         <div className={`mt-4 rounded-lg border border-border/60 ${uiStyle("bg-muted/30", "bg-muted")} px-3.5 py-3 text-xs leading-5 text-muted-foreground`}>
-          <span className="font-medium text-foreground">Decision note.</span> {approval.decisionNote}
+          <span className="font-medium text-foreground">{translateInstant("Decision note.", { defaultValue: "Decision note." })}</span> {approval.decisionNote}
         </div>
       )}
 
@@ -122,7 +123,7 @@ export function ApprovalCard({
                   onClick={onApprove}
                   disabled={isPending}
                 >
-                  {pendingAction === "approve" ? "Approving..." : "Approve"}
+                  {pendingAction === "approve" ? translateInstant("Approving...", { defaultValue: "Approving..." }) : translateInstant("Approve", { defaultValue: "Approve" })}
                 </Button>
                 <Button
                   variant="destructive"
@@ -130,7 +131,7 @@ export function ApprovalCard({
                   onClick={onReject}
                   disabled={isPending}
                 >
-                  {pendingAction === "reject" ? "Rejecting..." : "Reject"}
+                  {pendingAction === "reject" ? translateInstant("Rejecting...", { defaultValue: "Rejecting..." }) : translateInstant("Reject", { defaultValue: "Reject" })}
                 </Button>
               </>
             )}
@@ -141,11 +142,11 @@ export function ApprovalCard({
                 to={detailLink}
                 className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-auto px-2 text-xs text-muted-foreground")}
               >
-                View details
+                {translateInstant("View details", { defaultValue: "View details" })}
               </Link>
             ) : (
               <Button variant="ghost" size="sm" className="h-auto px-2 text-xs text-muted-foreground" onClick={onOpen}>
-                View details
+                {translateInstant("View details", { defaultValue: "View details" })}
               </Button>
             )
           ) : null}

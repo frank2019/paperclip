@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useRef } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -37,8 +38,8 @@ export function TailscaleSshMachine(props: {
       <Field label="Tailnet connection">
         <select className={cn("w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm", ANALYTICS_MASK_CLASS)} value={props.connectionId}
           onChange={event => props.onChange({ connectionId: event.target.value, deviceId: "", host: "" })}>
-          <option value="">Choose a connection</option>
-          {props.connectionId && !connected.some(connection => connection.id === props.connectionId) ? <option value={props.connectionId} disabled>Unavailable connection</option> : null}
+          <option value="">{translateInstant("Choose a connection", { defaultValue: "Choose a connection" })}</option>
+          {props.connectionId && !connected.some(connection => connection.id === props.connectionId) ? <option value={props.connectionId} disabled>{translateInstant("Unavailable connection", { defaultValue: "Unavailable connection" })}</option> : null}
           {connected.map(connection => <option key={connection.id} value={connection.id}>{connection.name}</option>)}
         </select>
       </Field>

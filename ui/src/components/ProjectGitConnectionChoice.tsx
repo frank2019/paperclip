@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { projectsApi } from "@/api/projects";
@@ -17,16 +18,16 @@ export function ProjectGitConnectionChoice({ companyId, projectId, value, onChan
   const available = indexed?.filter(({ repositories }) => !repositoryIds?.length ||
     repositoryIds.every(id => repositories.has(id)));
   return <div className="space-y-2">
-    <label className="block text-sm font-medium">GitHub account
+    <label className="block text-sm font-medium">{translateInstant("GitHub account", { defaultValue: "GitHub account" })}
       <NativeSelect aria-label="GitHub account for project" className={ANALYTICS_MASK_CLASS} value={value}
         disabled={disabled || available === undefined || optionsView.kind === "error"} onChange={event => onChange(event.target.value)}>
-        <option value="">{optionsView.kind === "reconnecting" ? "Reconnecting…" : optionsView.kind === "loading" ? "Loading your connections…" : "Choose your GitHub connection"}</option>
+        <option value="">{optionsView.kind === "reconnecting" ? translateInstant("Reconnecting…", { defaultValue: "Reconnecting…" }) : optionsView.kind === "loading" ? "Loading your connections…" : "Choose your GitHub connection"}</option>
         {available?.map(({ option }) => <option key={option.grantId} value={option.grantId}>{option.login} · {option.connectionName}</option>)}
       </NativeSelect>
     </label>
     <p className="text-xs text-muted-foreground">Allow Paperclip to prepare and maintain this project's private repositories with this connection until you revoke access. Task runs keep their own identity.</p>
     {optionsView.kind === "error" && <QueryErrorState size="inline" error={optionsView.error} action="load your GitHub connections" onRetry={optionsView.retry} retrying={optionsView.isFetching} />}
     {available?.length === 0 && optionsView.kind !== "error" && <p role="status" className="text-sm text-muted-foreground">Connect your GitHub account and give it access to this project's private repositories.</p>}
-    {onConnect && <Button type="button" variant="link" disabled={disabled} onClick={onConnect}>Connect GitHub</Button>}
+    {onConnect && <Button type="button" variant="link" disabled={disabled} onClick={onConnect}>{translateInstant("Connect GitHub", { defaultValue: "Connect GitHub" })}</Button>}
   </div>;
 }

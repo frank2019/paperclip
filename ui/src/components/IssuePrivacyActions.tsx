@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Globe, Lock, Users } from "lucide-react";
@@ -78,7 +79,7 @@ export function MakePublicAlertDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Make this task public?</AlertDialogTitle>
+          <AlertDialogTitle>{translateInstant("Make this task public?", { defaultValue: "Make this task public?" })}</AlertDialogTitle>
           <AlertDialogDescription>
             Everyone in the company will be able to read this task, its comments, documents, and
             run history.{" "}
@@ -87,7 +88,7 @@ export function MakePublicAlertDialog({
               : "Existing private subtasks keep their privacy. "}
             {constraints?.leavesPersonalProject
               ? "This task will also leave its personal project. " : null}
-            <span className="font-semibold text-foreground">Content already seen by others cannot be taken back.</span>
+            <span className="font-semibold text-foreground">{translateInstant("Content already seen by others cannot be taken back.", { defaultValue: "Content already seen by others cannot be taken back." })}</span>
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -144,7 +145,7 @@ export function MakePublicAlertDialog({
         ) : null}
 
         <AlertDialogFooter>
-          <AlertDialogCancel>Keep private</AlertDialogCancel>
+          <AlertDialogCancel>{translateInstant("Keep private", { defaultValue: "Keep private" })}</AlertDialogCancel>
           <AlertDialogAction
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             onClick={(event) => {
@@ -153,7 +154,7 @@ export function MakePublicAlertDialog({
             }}
             disabled={pending || Boolean(publicBlockedReason)}
           >
-            {pending ? "Making public…" : "Make public"}
+            {pending ? "Making public…" : translateInstant("Make public", { defaultValue: "Make public" })}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -235,7 +236,7 @@ export function IssuePrivacyActions({
       });
     },
     onError: (error) => {
-      pushToast({ title: "Couldn't change visibility", body: describeError(error).body, tone: "error" });
+      pushToast({ title: translateInstant("Couldn't change visibility", { defaultValue: "Couldn't change visibility" }), body: describeError(error).body, tone: "error" });
     },
   });
 
@@ -265,7 +266,7 @@ export function IssuePrivacyActions({
                 setShareOpen(true);
               }}
             >
-              <Users className="h-4 w-4" aria-hidden="true" /> Share…
+              <Users className="h-4 w-4" aria-hidden="true" /> {translateInstant("Share…", { defaultValue: "Share…" })}
             </button>,
           )}
           {withTooltip(
@@ -278,14 +279,14 @@ export function IssuePrivacyActions({
                 setMakePublicOpen(true);
               }}
             >
-              <Globe className="h-4 w-4" aria-hidden="true" /> Make public
+              <Globe className="h-4 w-4" aria-hidden="true" /> {translateInstant("Make public", { defaultValue: "Make public" })}
             </button>,
             publicBlockedReason,
           )}
           {canManage && constraintsView.kind === "error" ? (
             <button type="button" className={MENU_ITEM_CLASS} onClick={() => {
               constraintsView.retry();
-            }}>Retry access check</button>
+            }}>{translateInstant("Retry access check", { defaultValue: "Retry access check" })}</button>
           ) : null}
         </>
       ) : (
@@ -299,7 +300,7 @@ export function IssuePrivacyActions({
               visibilityMutation.mutate({ visibility: "private" });
             }}
           >
-            <Lock className="h-4 w-4" aria-hidden="true" /> Make private
+            <Lock className="h-4 w-4" aria-hidden="true" /> {translateInstant("Make private", { defaultValue: "Make private" })}
           </button>,
         )
       ))}

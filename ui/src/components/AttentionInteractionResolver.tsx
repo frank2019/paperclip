@@ -1,5 +1,7 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
 import type { Agent } from "@paperclipai/shared";
 import { issuesApi } from "../api/issues";
@@ -155,6 +157,7 @@ export function AttentionInteractionResolver({
   onResolved,
   initialInteraction,
 }: AttentionInteractionResolverProps) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const confirmAction = useAttentionActionConfirmation();
 
@@ -234,7 +237,7 @@ export function AttentionInteractionResolver({
         selectedOptionIds: input.selectedOptionIds,
         rememberAction: input.rememberAction,
       }),
-    onMutate: () => onResolving?.({ label: "Approved", outcome: "accepted" }),
+    onMutate: () => onResolving?.({ label: translateInstant("Approved", { defaultValue: "Approved" }), outcome: "accepted" }),
     onError: (err) => onResolveFailed?.(err),
     onSuccess: invalidate,
   });
@@ -242,7 +245,7 @@ export function AttentionInteractionResolver({
   const rejectMutation = useMutation({
     mutationFn: (input: { interactionId: string; reason?: string }) =>
       issuesApi.rejectInteraction(issueId, input.interactionId, input.reason),
-    onMutate: () => onResolving?.({ label: "Rejected", outcome: "rejected" }),
+    onMutate: () => onResolving?.({ label: translateInstant("Rejected", { defaultValue: "Rejected" }), outcome: "rejected" }),
     onError: (err) => onResolveFailed?.(err),
     onSuccess: invalidate,
   });
@@ -250,7 +253,7 @@ export function AttentionInteractionResolver({
   const respondMutation = useMutation({
     mutationFn: (input: { interactionId: string; answers: AskUserQuestionsAnswer[] }) =>
       issuesApi.respondToInteraction(issueId, input.interactionId, { answers: input.answers }),
-    onMutate: () => onResolving?.({ label: "Answered", outcome: "answered" }),
+    onMutate: () => onResolving?.({ label: translateInstant("decisions.history.outcome.answered", { defaultValue: "Answered" }), outcome: "answered" }),
     onError: (err) => onResolveFailed?.(err),
     onSuccess: invalidate,
   });
@@ -268,7 +271,7 @@ export function AttentionInteractionResolver({
       interactionId: string;
       decision: { value: unknown; summary: string };
     }) => issuesApi.submitInteractionDecision(issueId, input.interactionId, input.decision),
-    onMutate: () => onResolving?.({ label: "Submitted", outcome: "answered" }),
+    onMutate: () => onResolving?.({ label: translateInstant("Submitted", { defaultValue: "Submitted" }), outcome: "answered" }),
     onError: (err) => onResolveFailed?.(err),
     onSuccess: invalidate,
   });
@@ -276,7 +279,7 @@ export function AttentionInteractionResolver({
   const cancelMutation = useMutation({
     mutationFn: (input: { interactionId: string }) =>
       issuesApi.cancelInteraction(issueId, input.interactionId),
-    onMutate: () => onResolving?.({ label: "Cancelled", outcome: "cancelled" }),
+    onMutate: () => onResolving?.({ label: translateInstant("Cancelled", { defaultValue: "Cancelled" }), outcome: "cancelled" }),
     onError: (err) => onResolveFailed?.(err),
     onSuccess: invalidate,
   });
@@ -285,7 +288,7 @@ export function AttentionInteractionResolver({
     return (
       <div className="space-y-3 py-3">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading decision…
+          <Loader2 className="h-3.5 w-3.5 animate-spin" /> {t("attentionQueue.loadingDecision", { defaultValue: "Loading decision…" })}
         </div>
         <DecisionCardFooter leading={footerSlot} />
       </div>
@@ -296,7 +299,7 @@ export function AttentionInteractionResolver({
     return (
       <div className="space-y-3 py-3">
         <p className="text-xs text-muted-foreground">
-          This decision is no longer available — it may have been resolved elsewhere.
+          {t("attentionQueue.decisionUnavailable", { defaultValue: "This decision is no longer available; it may have been resolved elsewhere." })}
         </p>
         <DecisionCardFooter leading={footerSlot} />
       </div>

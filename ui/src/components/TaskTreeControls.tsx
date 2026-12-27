@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { PauseCircle, PlayCircle, Repeat, XCircle } from "lucide-react";
@@ -35,6 +37,7 @@ export function TaskTreeControlMenuItems({
   onCancel: () => void;
   onRestore: () => void;
 }) {
+  useTranslation();
   const itemClass =
     "flex items-center gap-2 w-full px-2 py-1.5 text-xs rounded hover:bg-accent/50 disabled:opacity-50 disabled:pointer-events-none";
   return (
@@ -42,13 +45,13 @@ export function TaskTreeControlMenuItems({
       {canPause ? (
         <button disabled={pending} className={itemClass} onClick={onPause}>
           <PauseCircle className="h-3 w-3" />
-          {scope === "leaf" ? "Pause work" : "Pause subtree"}
+          {scope === "leaf" ? translateInstant("Pause work", { defaultValue: "Pause work" }) : translateInstant("Pause subtree", { defaultValue: "Pause subtree" })}
         </button>
       ) : null}
       {canResume ? (
         <button disabled={pending} className={itemClass} onClick={onResume}>
           <PlayCircle className="h-3 w-3" />
-          {scope === "leaf" ? "Resume work" : "Resume subtree"}
+          {scope === "leaf" ? translateInstant("Resume work", { defaultValue: "Resume work" }) : translateInstant("Resume subtree", { defaultValue: "Resume subtree" })}
         </button>
       ) : null}
       {canCancel ? (
@@ -58,14 +61,12 @@ export function TaskTreeControlMenuItems({
           onClick={onCancel}
         >
           <XCircle className="h-3 w-3" />
-          Cancel subtree...
-        </button>
+          {translateInstant("Cancel subtree...")}</button>
       ) : null}
       {canRestore ? (
         <button disabled={pending} className={itemClass} onClick={onRestore}>
           <Repeat className="h-3 w-3" />
-          Restore subtree...
-        </button>
+          {translateInstant("Restore subtree...")}</button>
       ) : null}
     </>
   );
@@ -104,6 +105,7 @@ export function TaskTreeControlDialog({
   onRetry: () => void;
   onApply: () => void;
 }) {
+  useTranslation();
   const cancel = mode === "cancel";
   const tasks = `${affectedCount} task${affectedCount === 1 ? "" : "s"}`;
   const title = cancel
@@ -128,7 +130,7 @@ export function TaskTreeControlDialog({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
             {loading
-              ? "Loading…"
+              ? translateInstant("Loading…", { defaultValue: "Loading…" })
               : cancel
                 ? `${tasks} will be cancelled.`
                 : mode === "restore"
@@ -147,8 +149,7 @@ export function TaskTreeControlDialog({
               disabled={pending}
               onClick={onRetry}
             >
-              Retry preview
-            </Button>
+              {translateInstant("Retry preview")}</Button>
           </div>
         ) : null}
         {!cancel ? (
@@ -159,7 +160,7 @@ export function TaskTreeControlDialog({
               disabled={pending || loading || affectedAgentCount === 0}
               onChange={(event) => onWakeAgentsChange(event.target.checked)}
             />
-            Wake affected agents ({affectedAgentCount})
+            {translateInstant("Wake affected agents (")}{affectedAgentCount})
           </label>
         ) : null}
         {!loading ? warnings.map((warning) => (
@@ -171,7 +172,7 @@ export function TaskTreeControlDialog({
             disabled={pending}
             onClick={() => onOpenChange(false)}
           >
-            {cancel ? "Keep tasks" : "Close"}
+            {cancel ? "Keep tasks" : translateInstant("Close", { defaultValue: "Close" })}
           </Button>
           <Button
             variant={cancel ? "destructive" : "default"}
@@ -179,7 +180,7 @@ export function TaskTreeControlDialog({
             onClick={onApply}
           >
             {pending
-              ? "Applying…"
+              ? translateInstant("issueThreadInteraction.verdict.applying", { defaultValue: "Applying…" })
               : cancel
                 ? `Cancel ${tasks}`
                 : mode === "restore"
@@ -225,7 +226,7 @@ export function TaskPauseNotice({
             disabled={pending}
             onClick={onResume}
           >
-            {scope === "subtree" ? "Resume subtree" : "Resume work"}
+            {scope === "subtree" ? translateInstant("Resume subtree", { defaultValue: "Resume subtree" }) : translateInstant("Resume work", { defaultValue: "Resume work" })}
           </Button>
         ) : null)}
     </div>

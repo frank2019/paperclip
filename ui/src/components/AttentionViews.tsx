@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { ArrowRight, ArrowUpRight, Hand, Mail, UserRound, X } from "lucide-react";
 import {
   type AttentionItem,
@@ -144,7 +145,7 @@ export function AttentionAudienceLine({
         <Button asChild variant="outline" size="xs">
           <Link to={alternative.href} disableIssueQuicklook data-attention-open-to-assign onClick={(event) => event.stopPropagation()}>
             <UserRound className="h-3 w-3" />
-            Open to assign
+            {translateInstant("decisions.openToAssign", { defaultValue: "Open to assign" })}
           </Link>
         </Button>
       ) : null}
@@ -160,7 +161,7 @@ export function AttentionAudienceLine({
           }}
         >
           <Hand className="h-3 w-3" />
-          {claiming ? "Claiming…" : "Claim"}
+          {claiming ? translateInstant("boardClaim.claiming", { defaultValue: "Claiming…" }) : translateInstant("decisions.claim", { defaultValue: "Claim" })}
         </Button>
       ) : null}
     </div>
@@ -213,7 +214,7 @@ export function AttentionReceiptList({
             {href ? (
               <Button asChild variant="ghost" size="xs">
                 <NeedsYouAnchor href={href} onPlainClick={onOpen ? (event) => { event.preventDefault(); onOpen(href); } : undefined}>
-                  Open
+                  {translateInstant("Open", { defaultValue: "Open" })}
                   <ArrowUpRight className="h-3 w-3" />
                 </NeedsYouAnchor>
               </Button>

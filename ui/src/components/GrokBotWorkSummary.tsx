@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { describeError } from "@/api/errors";
 import { useQuery } from "@tanstack/react-query";
 import { grokBotApi } from "@/api/grokBot";
@@ -11,9 +12,9 @@ export function GrokBotWorkSummary({ companyId, agentId }: { companyId: string; 
   const data = state.data, binding = data?.binding, routine = binding?.routine;
   return <div className="space-y-2 text-sm">
     {state.error && <p role="alert" className="text-destructive">Connection status could not be refreshed. {describeError(state.error).body}</p>}
-    <p>{data?.recoveryNeeded ? "Recovery needed" : binding?.assignment?.status === "offered" ? "Awaiting acknowledgement" : binding?.assignment ? "Working in Grok Bot" : routine?.verified ? "No active Paperclip work session" : "Connection setup incomplete"}</p>
+    <p>{data?.recoveryNeeded ? translateInstant("recoveryChip.state.needed", { defaultValue: "Recovery needed" }) : binding?.assignment?.status === "offered" ? "Awaiting acknowledgement" : binding?.assignment ? "Working in Grok Bot" : routine?.verified ? "No active Paperclip work session" : "Connection setup incomplete"}</p>
     {data?.currentTask && <Link className="underline" to={`/issues/${data.currentTask.id}`}>{data.currentTask.identifier}: {data.currentTask.title}</Link>}
-    <p className="text-muted-foreground">Queued tasks: {data?.queuedTaskCount ?? "Checking…"}</p>
+    <p className="text-muted-foreground">Queued tasks: {data?.queuedTaskCount ?? translateInstant("Checking…", { defaultValue: "Checking…" })}</p>
     <p className="text-muted-foreground">Last contact: {routine?.lastContactAt ? new Date(routine.lastContactAt).toLocaleString() : "Not observed"}</p>
     <p className="text-xs text-muted-foreground">Shows Paperclip-reported activity. {binding?.assignment && binding.assignment.status !== "offered" ? GROK_BOT_APPROVAL_GUIDANCE : "Open the Grok Bot desktop app to inspect the Bot’s complete activity."}</p>
   </div>;
