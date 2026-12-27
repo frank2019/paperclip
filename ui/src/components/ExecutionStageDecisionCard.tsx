@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useId, useRef, useState, type Ref } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import type { Issue } from "@paperclipai/shared";
@@ -91,7 +92,7 @@ export function ExecutionStageDecisionCard({
 
   return (
     <section
-      aria-label={isApproval ? "Approval required" : "Review required"}
+      aria-label={isApproval ? translateInstant("taskChat.interrupted.approvalRequired", { defaultValue: "Approval required" }) : translateInstant("companySkills.reviewRequired", { defaultValue: "Review required" })}
       data-testid="execution-stage-decision-card"
       data-stage-id={pendingStage.stageId}
       className={cn(
@@ -106,7 +107,7 @@ export function ExecutionStageDecisionCard({
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="min-w-0 space-y-0.5">
           <p className="text-sm font-medium leading-tight text-foreground">
-            {isApproval ? "Approval required" : "Review required"}
+            {isApproval ? translateInstant("taskChat.interrupted.approvalRequired", { defaultValue: "Approval required" }) : translateInstant("companySkills.reviewRequired", { defaultValue: "Review required" })}
           </p>
           <p className="text-xs leading-snug text-muted-foreground">
             {pendingStage.canRequestChanges

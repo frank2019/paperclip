@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { RunStartupStage } from "@paperclipai/shared";
+import { translateInstant } from "@/i18n";
 
 /** The startup step a claimed run is on, in the words the board shows. */
 export const RUN_STARTUP_STAGE_LABELS: Readonly<Record<RunStartupStage, string>> = {
@@ -11,13 +12,28 @@ export const RUN_STARTUP_STAGE_LABELS: Readonly<Record<RunStartupStage, string>>
   starting_agent: "Starting agent",
 };
 
+const STARTUP_STAGE_KEYS: Readonly<Record<RunStartupStage, string>> = {
+  getting_ready: "taskChat.startup.gettingReady",
+  starting_environment: "taskChat.startup.wakingUp",
+  preparing_workspace: "taskChat.startup.preparingWorkspace",
+  restoring_session: "taskChat.startup.restoringSession",
+  connecting_tools: "taskChat.startup.connectingTools",
+  starting_agent: "taskChat.startup.startingAgent",
+};
+
 export function runStartupStageLabel(
   stage: RunStartupStage | null | undefined,
   sessionResumed = false,
 ): string | null {
   if (!stage) return null;
-  if (stage === "starting_agent" && sessionResumed) return "Resuming session";
-  return RUN_STARTUP_STAGE_LABELS[stage] ?? null;
+  const fallback = stage === "starting_agent" && sessionResumed
+    ? "Resuming session"
+    : RUN_STARTUP_STAGE_LABELS[stage];
+  if (!fallback) return null;
+  const key = stage === "starting_agent" && sessionResumed
+    ? "taskChat.startup.resumingSession"
+    : STARTUP_STAGE_KEYS[stage];
+  return translateInstant(key, { defaultValue: fallback });
 }
 
 /**

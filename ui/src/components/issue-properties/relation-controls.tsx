@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useState, type MouseEvent } from "react";
 import type { Issue, IssueLockedStub } from "@paperclipai/shared";
 import { Link } from "@/lib/router";
@@ -33,6 +35,7 @@ export function RemovableIssueReferencePill({
   onRemove: (issueId: string) => void;
   isMobile?: boolean;
 }) {
+  useTranslation();
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const locked = isLockedIssueStub(issue);
   const issueLabel = locked
@@ -81,7 +84,7 @@ export function RemovableIssueReferencePill({
                 type="button"
                 data-mention-kind="issue"
                 className={chipClassName}
-                title={locked ? "Private task" : issue.title}
+                title={locked ? translateInstant("Private task", { defaultValue: "Private task" }) : issue.title}
                 aria-label={`Actions for blocker ${issueLabel}`}
               >
                 {content}
@@ -92,14 +95,12 @@ export function RemovableIssueReferencePill({
                 <DropdownMenuItem asChild>
                   <Link to={`/issues/${issue.identifier}`}>
                     <ArrowUpRight className="h-4 w-4" />
-                    Visit task
-                  </Link>
+                    {translateInstant("Visit task")}</Link>
                 </DropdownMenuItem>
               ) : null}
               <DropdownMenuItem variant="destructive" onSelect={openRemoveConfirmation}>
                 <X className="h-4 w-4" />
-                Remove blocker
-              </DropdownMenuItem>
+                {translateInstant("issueProperties.removeBlockerAction")}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
@@ -141,18 +142,17 @@ export function RemovableIssueReferencePill({
       <Dialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Remove blocker?</DialogTitle>
+            <DialogTitle>{translateInstant("issueProperties.removeBlockerTitle")}</DialogTitle>
             <DialogDescription>
-              Remove <span className={!locked ? ANALYTICS_WORK_CONTENT_CLASS : undefined}>{confirmLabel}</span> as a blocker for this task.
+              {translateInstant("Remove", { defaultValue: "Remove" })} <span className={!locked ? ANALYTICS_WORK_CONTENT_CLASS : undefined}>{confirmLabel}</span> {translateInstant("as a blocker for this task.", { defaultValue: "as a blocker for this task." })}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" variant="outline">Cancel</Button>
+              <Button type="button" variant="outline">{translateInstant("common.cancel")}</Button>
             </DialogClose>
             <Button type="button" variant="destructive" onClick={confirmRemove}>
-              Remove blocker
-            </Button>
+              {translateInstant("issueProperties.removeBlockerAction")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -177,7 +177,7 @@ export function ExpandRelationListButton({
       onClick={onClick}
       aria-label={expanded ? "Show fewer items" : `Show ${hiddenCount} more items`}
     >
-      {expanded ? "Show less" : `Show ${hiddenCount} more`}
+      {expanded ? translateInstant("companySkills.showLess", { defaultValue: "Show less" }) : `Show ${hiddenCount} more`}
     </button>
   );
 }

@@ -8,6 +8,8 @@ import { buildDocumentAnnotationHash } from "@/lib/document-annotation-hash";
 import { useCoordinatorPresentation } from "@/components/coordinator/CoordinatorPresentation";
 import { useTaskChatShimmer } from "./TaskChatShimmer";
 import type { TaskChatProviderActivityItem } from "./task-chat-model";
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 
 const PLAN_PREVIEW_LINE_COUNT = 3;
 
@@ -17,9 +19,10 @@ export function planPreviewContent(markdown: string) {
     .map((line) => line.trim())
     .filter(Boolean);
   const headingIndex = lines.findIndex((line) => /^#\s+/.test(line));
-  const title = headingIndex >= 0
-    ? lines[headingIndex]!.replace(/^#\s+/, "").trim()
-    : "Plan";
+  const title =
+    headingIndex >= 0
+      ? lines[headingIndex]!.replace(/^#\s+/, "").trim()
+      : translateInstant("issueThreadInteraction.plan");
   const preview = lines
     // Section headings ("## Steps") are structure, not plan content.
     .filter((line, index) => index !== headingIndex && !/^#{1,6}\s+/.test(line) && !/^(```|~~~|---+$|\*\*\*+$|___+$)/.test(line))
@@ -64,9 +67,10 @@ function livePlanContent(activity: TaskChatProviderActivityItem) {
     const fromMarkdown = planPreviewContent(activity.output);
     if (fromMarkdown.title !== "Plan" || fromMarkdown.preview.length > 0) return fromMarkdown;
   }
-  const title = activity.title.trim() && activity.title.trim().toLowerCase() !== "plan"
-    ? activity.title.trim()
-    : "Plan";
+  const title =
+    activity.title.trim() && activity.title.trim().toLowerCase() !== "plan"
+      ? activity.title.trim()
+      : translateInstant("issueThreadInteraction.plan");
   const preview = activity.steps
     .map((step) => step.label.trim())
     .filter(Boolean)
@@ -94,15 +98,22 @@ export function TaskChatPlanPreviewCard({
   testId = "task-chat-plan-preview",
   className,
 }: TaskChatPlanPreviewCardProps) {
+  useTranslation();
   const coordinator = useCoordinatorPresentation();
   const { enabled: artifactsV1 } = useArtifactsV1Enabled();
   const shimmer = useTaskChatShimmer(source.kind === "live" ? source.activity.id : "saved-plan");
   const revision = planRevision(source);
-  const content = source.kind === "saved" && source.document
-    ? planPreviewContent(source.document.body)
-    : source.kind === "saved"
-      ? { title: source.fallbackTitle?.trim() || "Plan", preview: [] as string[] }
-      : livePlanContent(source.activity);
+  const content =
+    source.kind === "saved" && source.document
+      ? planPreviewContent(source.document.body)
+      : source.kind === "saved"
+        ? {
+            title:
+              source.fallbackTitle?.trim() ||
+              translateInstant("issueThreadInteraction.plan"),
+            preview: [] as string[],
+          }
+        : livePlanContent(source.activity);
   const live = source.kind === "live";
   const document = source.kind === "saved" ? source.document : null;
   const sidebarHref = href === "#document-plan" && document
@@ -123,15 +134,15 @@ export function TaskChatPlanPreviewCard({
     const targetHref = sidebarHref;
     const compactClassName = cn("inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-muted/25 px-3 py-2.5 text-sm text-muted-foreground",
       targetHref && "transition-colors hover:bg-muted/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", className);
-    const compactBody = <><FileText className="size-4 shrink-0" aria-hidden /><span className="shrink-0">{live ? "Writing" : "Open"}</span>{" "}
+    const compactBody = <><FileText className="size-4 shrink-0" aria-hidden /><span className="shrink-0">{live ? "Writing" : translateInstant("Open", { defaultValue: "Open" })}</span>{" "}
       <span className={cn("min-w-0 truncate text-foreground", targetHref && "underline underline-offset-4", live && shimmer && "shimmer-text shimmer-text-muted")}>{content.title}</span>
       {targetHref ? <span className="hidden shrink-0 sm:inline">{" "}in the sidebar</span> : null}</>;
     return targetHref ? <SidebarDocumentLink href={targetHref} testId={testId}
       ariaLabel={ariaLabel ?? `Open ${content.title}${revision == null ? "" : ` revision ${revision}`} in task sidebar`} className={className}>
-      <span className="shrink-0">Open</span>{" "}<span className="min-w-0 truncate text-foreground underline underline-offset-4">{content.title}</span>
+      <span className="shrink-0">{translateInstant("Open", { defaultValue: "Open" })}</span>{" "}<span className="min-w-0 truncate text-foreground underline underline-offset-4">{content.title}</span>
       <span className="hidden shrink-0 sm:inline">{" "}in the sidebar</span>
     </SidebarDocumentLink>
-      : <section data-testid={testId} aria-label={ariaLabel ?? "Writing plan"} className={compactClassName}>{compactBody}</section>;
+      : <section data-testid={testId} aria-label={ariaLabel ?? translateInstant("taskChat.plan.writing", { defaultValue: "Writing plan" })} className={compactClassName}>{compactBody}</section>;
   }
   const headerDetail = revision == null
     ? null
@@ -143,8 +154,16 @@ export function TaskChatPlanPreviewCard({
           aria-hidden
           className={cn("h-4 w-4 shrink-0", live && "text-(--status-agent-running)")}
         />
-        <span className={cn("font-medium", live && shimmer && "shimmer-text shimmer-text-muted")} data-testid={live ? "task-chat-plan-streaming-status" : undefined}>
-          {live ? "Writing plan" : "Plan"}
+        <span
+          className={cn(
+            "font-medium",
+            live && shimmer && "shimmer-text shimmer-text-muted",
+          )}
+          data-testid={live ? "task-chat-plan-streaming-status" : undefined}
+        >
+          {live
+            ? translateInstant("taskChat.plan.writing")
+            : translateInstant("issueThreadInteraction.plan")}
         </span>
         {headerDetail ? (
           <span

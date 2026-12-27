@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { lazy, Suspense, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import { groupImageResources } from "./image-resources";
 import { McpAppTurnViews } from "@/components/mcp-app/McpAppTurnViews";
@@ -677,7 +678,7 @@ export function TaskChatThreadView({
     onTryAgainNoLiveExecutionPath, tryAgainNoLiveExecutionPathPending,
     retryableMarkerId, onRetryFailedRun, retryFailedRunId, attachments, onOpenSkill, onOpenBrowser,
     companyId, replayMask, pluginEmbedRunByItemId,
-  ]);
+  , getLocaleRevision()]);
   const body = (
     <div
       className={cn(

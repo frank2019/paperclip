@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { isCsvFile } from "@/lib/csv-preview";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -28,6 +30,7 @@ export function TaskWorkspaceFilePanel({
   payload: WorkspaceFilePayload;
   onFallbackToProject?: () => void;
 }) {
+  useTranslation();
   const [previewMode, setPreviewMode] = useState<"raw" | "rendered">("rendered");
   useEffect(() => setPreviewMode("rendered"), [payload.path, payload.workspace, payload.workspaceId, payload.projectId]);
   const [copied, setCopied] = useState(false);
@@ -79,8 +82,8 @@ export function TaskWorkspaceFilePanel({
               type="button"
               variant="ghost"
               size="icon-sm"
-              aria-label="Copy file contents"
-              title={copied ? "Copied" : "Copy file contents"}
+              aria-label={translateInstant("fileViewer.copyFileContents")}
+              title={copied ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("fileViewer.copyFileContents", { defaultValue: "Copy file contents" })}
               onClick={() => {
                 void copyTextToClipboard(contentQuery.data!.content.data).then(() => {
                   setCopied(true);
@@ -95,14 +98,14 @@ export function TaskWorkspaceFilePanel({
             <FilePreviewModeToggle
               mode={effectivePreviewMode}
               onChange={setPreviewMode}
-              label="File preview mode"
+              label={translateInstant("File preview mode", { defaultValue: "File preview mode" })}
               rawDisabled={rawDisabled}
               rawDisabledTitle={RAW_SOURCE_DISABLED_TITLE}
             />
           ) : null}
           {downloadUrl ? (
             <Button asChild variant="ghost" size="icon-sm">
-              <a href={downloadUrl} download={resource?.title} aria-label="Download file" title="Download file">
+              <a href={downloadUrl} download={resource?.title} aria-label={translateInstant("artifacts.downloadFile")} title={translateInstant("artifacts.downloadFile")}>
                 <Download aria-hidden />
               </a>
             </Button>

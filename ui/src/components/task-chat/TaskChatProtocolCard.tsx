@@ -1,4 +1,6 @@
+import { translateInstant } from "@/i18n";
 import { useContext, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { TaskChatImageGrid } from "./TaskChatImageGrid";
 import { imageResourceSource } from "./image-resources";
 import { TaskChatStatusNotice } from "./TaskChatStatusNotice";
@@ -245,9 +247,13 @@ function CardShell({
 }
 
 function PlanSteps({ steps }: { steps: TaskChatProtocolStep[] }) {
+  useTranslation();
   if (steps.length === 0) return null;
   return (
-    <ol className="flex flex-col gap-1.5" aria-label="Plan steps">
+    <ol
+      className="flex flex-col gap-1.5"
+      aria-label={translateInstant("Plan steps")}
+    >
       {steps.map((step) => (
         <li key={step.id} className="flex items-start gap-2 text-sm">
           <StatusIcon status={step.status} className="mt-0.5 shrink-0" />
@@ -315,7 +321,10 @@ function ProviderActivityCard({
     >
       {item.steps.length > 0 ? <PlanSteps steps={item.steps} /> : null}
       {item.children.length > 0 ? (
-        <ul className="flex flex-col gap-2" aria-label="Delegated agents">
+        <ul
+          className="flex flex-col gap-2"
+          aria-label={translateInstant("Delegated agents")}
+        >
           {item.children.map((child) => (
             <li
               key={child.id}
@@ -348,7 +357,10 @@ function ProviderActivityCard({
         </ul>
       ) : null}
       {item.links.length > 0 ? (
-        <ul className="flex flex-col gap-2" aria-label="Research sources">
+        <ul
+          className="flex flex-col gap-2"
+          aria-label={translateInstant("Research sources")}
+        >
           {item.links.map((link) => (
             <li key={link.href}>
               <a
@@ -379,7 +391,8 @@ function ProviderActivityCard({
           )}
         >
           <summary className="flex cursor-pointer list-none items-center gap-1 text-xs font-medium text-muted-foreground">
-            <ChevronDown aria-hidden className="h-3.5 w-3.5" /> Details
+            <ChevronDown aria-hidden className="h-3.5 w-3.5" />{" "}
+            {translateInstant("Details")}
           </summary>
           {item.details.length > 0 ? (
             <dl className="mt-2 flex min-w-0 flex-col gap-1.5 text-xs">
@@ -408,7 +421,7 @@ function ProviderActivityCard({
           ) : null}
           {item.outputTruncated ? (
             <p className="mt-1 text-xs text-muted-foreground">
-              Output truncated to 8 KiB.
+              {translateInstant("Output truncated to 8 KiB.")}
             </p>
           ) : null}
         </details>
@@ -466,7 +479,9 @@ function WorkspaceChangeFileRow({
       </button>
       {open ? (
         file.binary ? (
-          <p className="ml-7 mt-1 text-xs text-muted-foreground">Binary file; text diff is unavailable.</p>
+          <p className="ml-7 mt-1 text-xs text-muted-foreground">
+            {translateInstant("Binary file; text diff is unavailable.", { defaultValue: "Binary file; text diff is unavailable." })}
+          </p>
         ) : parsed?.lines.length ? (
           <TaskChatDiffView
             className="ml-7 mt-1"
@@ -522,7 +537,7 @@ function WorkspaceChangeCard({ item }: { item: TaskChatWorkspaceChangeItem }) {
               )
             }
           >
-            {openPaths.size > 0 ? "Collapse all" : "Expand all"}
+            {openPaths.size > 0 ? translateInstant("Collapse all", { defaultValue: "Collapse all" }) : translateInstant("Expand all", { defaultValue: "Expand all" })}
           </button>
         ) : null}
       </div>
@@ -549,7 +564,7 @@ function WorkspaceChangeCard({ item }: { item: TaskChatWorkspaceChangeItem }) {
       ) : null}
       {fileCount > item.files.length ? (
         <p className="mt-1 px-2 text-xs text-muted-foreground" data-testid="task-chat-workspace-change-omitted">
-          {fileCount - item.files.length} more {fileCount - item.files.length === 1 ? "file" : "files"} changed.
+          {fileCount - item.files.length} more {fileCount - item.files.length === 1 ? translateInstant("companyImport.file", { defaultValue: "file" }) : "files"} changed.
           This change set is too large to list them here.
         </p>
       ) : null}
@@ -558,6 +573,7 @@ function WorkspaceChangeCard({ item }: { item: TaskChatWorkspaceChangeItem }) {
 }
 
 function WorkspaceFileCard({ item }: { item: TaskChatWorkspaceFileItem }) {
+  useTranslation();
   const [open, setOpen] = useState(false);
   const extension = item.displayName.includes(".")
     ? item.displayName.split(".").at(-1)?.toUpperCase()
@@ -597,7 +613,7 @@ function WorkspaceFileCard({ item }: { item: TaskChatWorkspaceFileItem }) {
             variant="outline"
             onClick={() => setOpen(true)}
           >
-            Preview
+            {translateInstant("Preview")}
           </Button>
         </div>
       </CardShell>
@@ -609,8 +625,9 @@ function WorkspaceFileCard({ item }: { item: TaskChatWorkspaceFileItem }) {
           <p className="font-mono text-xs text-muted-foreground">{item.path}</p>
           {item.preview == null ? (
             <p className="rounded-sm bg-muted/50 p-3 text-sm text-muted-foreground">
-              Preview unavailable. The verified workspace reference is still
-              available above.
+              {translateInstant(
+                "Preview unavailable. The verified workspace reference is still available above.",
+              )}
             </p>
           ) : item.presentation === "document" ? (
             <div className="max-h-(--sz-70vh) overflow-auto rounded-sm bg-muted/30 p-3">
@@ -631,7 +648,7 @@ function WorkspaceFileCard({ item }: { item: TaskChatWorkspaceFileItem }) {
           )}
           {item.previewTruncated ? (
             <p className="text-xs text-muted-foreground">
-              Preview truncated by the runner.
+              {translateInstant("Preview truncated by the runner.")}
             </p>
           ) : null}
         </DialogContent>
@@ -763,7 +780,13 @@ function RuntimeRequestCard({
   const fields =
     item.fields.length > 0
       ? item.fields
-      : [{ name: "answer", label: "Response", placeholder: null }];
+      : [
+          {
+            name: "answer",
+            label: translateInstant("Response"),
+            placeholder: null,
+          },
+        ];
   const [values, setValues] = useState<Record<string, string>>(() =>
     draftKey ? loadStructuredDraft(draftKey, {}) : {},
   );
@@ -903,7 +926,7 @@ function RuntimeRequestCard({
               size="sm"
               disabled={!onDecision || submitting || !canSubmitInput}
             >
-              {submitting ? "Submitting…" : "Submit response"}
+              {submitting ? translateInstant("issueThreadInteraction.submitting", { defaultValue: "Submitting…" }) : "Submit response"}
             </Button>
             {item.choices.some((choice) => choice.key === "decline") ? (
               <Button
@@ -913,7 +936,7 @@ function RuntimeRequestCard({
                 disabled={!onDecision || submitting}
                 onClick={() => void submit({ action: "decline" })}
               >
-                Deny
+                {translateInstant("agentConfig.deny")}
               </Button>
             ) : null}
             {presentation === "timeline" ? (
@@ -924,7 +947,7 @@ function RuntimeRequestCard({
                 disabled={!onDecision || submitting}
                 onClick={() => void submit({ action: "cancel" })}
               >
-                Cancel
+                {translateInstant("Cancel")}
               </Button>
             ) : null}
           </div>
@@ -956,14 +979,16 @@ function RuntimeRequestCard({
                   }
                 }}
               >
-                {submitting ? "Submitting…" : choice.label}
+                {submitting ? translateInstant("issueThreadInteraction.submitting", { defaultValue: "Submitting…" }) : choice.label}
               </Button>
             ))}
         </div>
       ) : null}
       {item.status === "pending" && !onDecision ? (
         <p className="mt-2 text-xs text-muted-foreground">
-          Resolve this request in the active runtime session.
+          {translateInstant(
+            "Resolve this request in the active runtime session.",
+          )}
         </p>
       ) : null}
       {error ? (
@@ -997,6 +1022,7 @@ function ResultCard({
 }: {
   item: Extract<TaskChatProtocolItem, { surface: "run_result" }>;
 }) {
+  useTranslation();
   const hasDetails =
     item.verification.length > 0 ||
     item.remainingWork.length > 0 ||
@@ -1005,7 +1031,7 @@ function ResultCard({
   return (
     <CardShell
       icon={PackageCheck}
-      title="Run result"
+      title={translateInstant("Run result")}
       status={item.disposition}
       summary={item.summary}
       testId="task-chat-run-result"
@@ -1014,7 +1040,9 @@ function ResultCard({
         <div className="flex flex-col gap-3 text-sm">
           {item.blocker ? (
             <div className="rounded-sm bg-muted/50 p-2">
-              <strong>Blocked: {item.blocker.reasonCode}</strong>
+              <strong>
+                {translateInstant("Blocked:")} {item.blocker.reasonCode}
+              </strong>
               <p className="mt-1 text-muted-foreground">
                 {item.blocker.unblockAction}
               </p>
@@ -1023,7 +1051,7 @@ function ResultCard({
           {item.verification.length > 0 ? (
             <ul
               className="flex flex-col gap-1"
-              aria-label="Verification results"
+              aria-label={translateInstant("Verification results")}
             >
               {item.verification.map((check, index) => (
                 <li
@@ -1081,10 +1109,11 @@ function TerminalCard({
 }: {
   item: Extract<TaskChatProtocolItem, { surface: "run_terminal" }>;
 }) {
+  useTranslation();
   return (
     <CardShell
       icon={TerminalSquare}
-      title="Run ended"
+      title={translateInstant("Run ended")}
       status={item.runState}
       summary={[item.disposition.replaceAll("_", " "), item.stopReason]
         .filter(Boolean)

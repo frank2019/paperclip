@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision, useUiLocale } from "@/i18n";
 import { uiRefresh } from "@/lib/ui-refresh";
 import { CoordinatorConversationTasksPanel } from "@/components/coordinator/CoordinatorConversationTasksPanel";
 import { useCoordinatorWorkspaceEnabled } from "@/hooks/useCoordinatorWorkspaceEnabled";
@@ -359,6 +360,7 @@ function TaskSidePanelForScope({
   onTaskOpened,
   taskPeekEnabled = false,
 }: TaskSidePanelProps) {
+  useUiLocale();
   const location = useLocation();
   const handleScroll = useScrollbarWhileScrolling();
   // Agent Chat: agent chats swap the conversation issue's own panels for
@@ -379,7 +381,7 @@ function TaskSidePanelForScope({
       : saved;
   })());
   const taskCount = tasksTab?.count ?? childIssues.length;
-  const taskLabel = tasksTab ? "Tasks" : "Subtasks";
+  const taskLabel = translateInstant(tasksTab ? "Tasks" : "Subtasks", { defaultValue: tasksTab ? "Tasks" : "Subtasks" });
   const tasksBrowsable = showRelatedTasks && tasksTab?.browsable === true;
   const initialSubtasksAvailableRef = useRef(showRelatedTasks && (taskCount > 0 || tasksTab?.hasError === true));
   const subtasksDismissedRef = useRef(
@@ -750,7 +752,7 @@ function TaskSidePanelForScope({
   useEffect(() => {
     if (activeTab) return;
     window.requestAnimationFrame(() => {
-      bodyRef.current?.querySelector<HTMLInputElement>('input[aria-label="Search tabs and resources…"]')?.focus();
+      bodyRef.current?.querySelector<HTMLInputElement>('[data-side-panel-launcher] input')?.focus();
     });
   }, [activeTab]);
 
@@ -820,40 +822,46 @@ function TaskSidePanelForScope({
   const visualTabs = useMemo<SidePanelTabItem[]>(() => controller.tabs.map((tab) => {
     const document = tab.payload.kind === "issue-document" && (!tab.payload.documentIssueId || tab.payload.documentIssueId === issue.id) ? documentByKey.get(tab.payload.documentKey) : null;
     const browserIndex = browsersQuery.data?.findIndex((browser) => tab.payload.kind === "browser" && (browser.id === tab.payload.browserId || browser.sessionId === tab.payload.browserId)) ?? -1;
-    const browserLabel = browserIndex >= 0 && (browsersQuery.data?.length ?? 0) > 1 ? `Browser ${browserIndex + 1}` : null;
+    const browserLabel = browserIndex >= 0 && (browsersQuery.data?.length ?? 0) > 1 ? translateInstant("taskChat.browserLabel", { index: browserIndex + 1, defaultValue: `Browser ${browserIndex + 1}` }) : null;
     return {
       id: tab.id,
       type: tab.type,
-      label: browserLabel ?? (tab.payload.kind === "subtasks" && tasksTab ? "Tasks" : document ? documentDisplayTitle(document) : tab.label),
+      label: browserLabel ?? (tab.payload.kind === "subtasks" && tasksTab ? translateInstant("Tasks", { defaultValue: "Tasks" }) : document ? documentDisplayTitle(document) : tab.label),
       ariaLabel: tab.payload.kind === "subtasks" ? taskLabel : tab.ariaLabel,
       closable: true,
       contentMode: tab.contentMode,
       icon: tabIcon(tab),
     };
-  }), [controller.tabs, documentByKey, taskCount, taskLabel, tasksTab, browsersQuery.data, issue.id]);
+  }), [controller.tabs, documentByKey, taskCount, taskLabel, tasksTab, browsersQuery.data, issue.id, getLocaleRevision()]);
 
   const launcherSections = useMemo<SidePanelLauncherSection[]>(() => {
     const primary: SidePanelLauncherItem[] = conversationAgentId ? [
-      { id: "agent-tasks", label: "Tasks", description: "Tasks this agent worked on", icon: <ListChecks />, alreadyOpen: controller.tabs.some((tab) => tab.id === "agent-tasks") },
-      { id: "artifacts", label: "Artifacts", description: "Files this agent produced", icon: <Box />, alreadyOpen: controller.tabs.some((tab) => tab.id === "artifacts") },
-      { id: "properties", label: "Properties", icon: <SlidersHorizontal />, alreadyOpen: controller.tabs.some((tab) => tab.id === "properties") },
+      { id: "agent-tasks", label: translateInstant("Tasks", { defaultValue: "Tasks" }), description: translateInstant("Tasks this agent worked on", { defaultValue: "Tasks this agent worked on" }), icon: <ListChecks />, alreadyOpen: controller.tabs.some((tab) => tab.id === "agent-tasks") },
+      { id: "artifacts", label: translateInstant("Artifacts", { defaultValue: "Artifacts" }), description: translateInstant("Files this agent produced", { defaultValue: "Files this agent produced" }), icon: <Box />, alreadyOpen: controller.tabs.some((tab) => tab.id === "artifacts") },
+      { id: "properties", label: translateInstant("Properties", { defaultValue: "Properties" }), icon: <SlidersHorizontal />, alreadyOpen: controller.tabs.some((tab) => tab.id === "properties") },
     ] : [
-      { id: "properties", label: "Properties", icon: <SlidersHorizontal />, alreadyOpen: controller.tabs.some((tab) => tab.id === "properties") },
-      ...(subtasksAvailable ? [{ id: "subtasks", label: taskLabel, description: tasksTab?.hasError ? "Could not load all tasks" : tasksBrowsable ? (taskCount > 0 ? `${taskCount} related, or browse all tasks` : "Browse all tasks") : `${taskCount} total`, icon: <ListTree />, alreadyOpen: controller.tabs.some((tab) => tab.id === "subtasks") }] : []),
-      { id: "artifacts", label: "Artifacts", icon: <Box />, alreadyOpen: controller.tabs.some((tab) => tab.id === "artifacts") },
+      { id: "properties", label: translateInstant("Properties", { defaultValue: "Properties" }), icon: <SlidersHorizontal />, alreadyOpen: controller.tabs.some((tab) => tab.id === "properties") },
+      ...(subtasksAvailable ? [{ id: "subtasks", label: taskLabel, description: tasksTab?.hasError
+        ? translateInstant("taskSidePanel.couldNotLoadAllTasks", { defaultValue: "Could not load all tasks" })
+        : tasksBrowsable
+          ? (taskCount > 0
+              ? translateInstant("taskSidePanel.relatedOrBrowseAll", { count: taskCount, defaultValue: `${taskCount} related, or browse all tasks` })
+              : translateInstant("taskSidePanel.browseAllTasks", { defaultValue: "Browse all tasks" }))
+          : translateInstant("taskSidePanel.total", { count: taskCount, defaultValue: `${taskCount} total` }), icon: <ListTree />, alreadyOpen: controller.tabs.some((tab) => tab.id === "subtasks") }] : []),
+      { id: "artifacts", label: translateInstant("Artifacts", { defaultValue: "Artifacts" }), icon: <Box />, alreadyOpen: controller.tabs.some((tab) => tab.id === "artifacts") },
     ];
     for (const [index, browser] of (browsersQuery.data ?? []).entries()) {
-      primary.push({ id: `browser:${browser.id}`, label: (browsersQuery.data?.length ?? 0) > 1 ? `Browser ${index + 1}` : "Browser", description: browser.status, icon: <Globe />, alreadyOpen: controller.tabs.some(tab => tab.id === `browser:${browser.id}`) });
+      primary.push({ id: `browser:${browser.id}`, label: (browsersQuery.data?.length ?? 0) > 1 ? translateInstant("taskChat.browserLabel", { index: index + 1, defaultValue: `Browser ${index + 1}` }) : translateInstant("taskSidePanel.browser", { defaultValue: "Browser" }), description: translateInstant(`taskSidePanel.browserStatus.${browser.status}`, { defaultValue: browser.status }), icon: <Globe />, alreadyOpen: controller.tabs.some(tab => tab.id === `browser:${browser.id}`) });
     }
     for (const panel of pluginPanels) primary.push({ id: taskPluginPanelId(panel), label: panel.slot.displayName, icon: <AppWindow />, alreadyOpen: controller.tabs.some(tab => tab.id === taskPluginPanelId(panel)) });
     if (fileTabsEnabled) {
-      primary.push({ id: "files", label: "Files", icon: <FolderOpen />, shortcut: "G F", alreadyOpen: controller.tabs.some((tab) => tab.id === "files") });
+      primary.push({ id: "files", label: translateInstant("Files", { defaultValue: "Files" }), icon: <FolderOpen />, shortcut: "G F", alreadyOpen: controller.tabs.some((tab) => tab.id === "files") });
     }
     const documentItems: SidePanelLauncherItem[] = [
       ...(planDocument ? [{
         id: "document:plan",
         label: documentDisplayTitle(planDocument),
-        description: `Revision ${planDocument.latestRevisionNumber ?? 1}`,
+        description: translateInstant("taskSidePanel.revision", { revision: planDocument.latestRevisionNumber ?? 1, defaultValue: `Revision ${planDocument.latestRevisionNumber ?? 1}` }),
         icon: <Lightbulb />,
         alreadyOpen: controller.tabs.some((tab) => tab.id === "document:plan"),
       }] : []),
@@ -863,23 +871,23 @@ function TaskSidePanelForScope({
         .map((document) => ({
           id: `document:${document.key}`,
           label: documentDisplayTitle(document),
-          description: `Revision ${document.latestRevisionNumber ?? 1}`,
+          description: translateInstant("taskSidePanel.revision", { revision: document.latestRevisionNumber ?? 1, defaultValue: `Revision ${document.latestRevisionNumber ?? 1}` }),
           icon: <FileText />,
           alreadyOpen: controller.tabs.some((tab) => tab.id === `document:${document.key}`),
         })),
     ];
     const sections: SidePanelLauncherSection[] = [
-      { id: "open", label: uiRefresh ? undefined : "Open", items: primary },
+      { id: "open", label: uiRefresh ? undefined : translateInstant("Open", { defaultValue: "Open" }), items: primary },
     ];
     if (documentItems.length > 0) {
-      sections.push({ id: "documents", label: "Task documents", items: documentItems });
+      sections.push({ id: "documents", label: translateInstant("Task documents", { defaultValue: "Task documents" }), items: documentItems });
     }
     if (tasksBrowsable) {
       const recentTasks = (launcherTasksQuery.data ?? []).filter((task) => task.id !== issue.id).slice(0, RECENT_TASK_COUNT);
       if (recentTasks.length > 0 || launcherTasksQuery.isLoading) {
         sections.push({
           id: "recent-tasks",
-          label: "Recently updated tasks",
+          label: translateInstant("taskSidePanel.recentlyUpdatedTasks", { defaultValue: "Recently updated tasks" }),
           items: recentTasks.map((task) => {
             const taskRef = taskPanelPathId(task);
             return {
@@ -907,14 +915,14 @@ function TaskSidePanelForScope({
         : [];
       sections.push({
         id: "recent-files",
-        label: "Recent workspace files",
+        label: translateInstant("Recent workspace files", { defaultValue: "Recent workspace files" }),
         items: recentItems,
         loading: recentFilesQuery.isLoading,
-        error: recentFilesView.kind === "error" ? "Recent files are temporarily unavailable." : null,
+        error: recentFilesView.kind === "error" ? translateInstant("taskSidePanel.recentFilesUnavailable", { defaultValue: "Recent files are temporarily unavailable." }) : null,
       });
     }
     return sections;
-  }, [pluginPanels, browsersQuery.data, conversationAgentId, taskCount, taskLabel, tasksTab?.hasError, controller.tabs, documents, fileTabsEnabled, planDocument, recentFilesQuery.data, recentFilesView.kind, recentFilesQuery.isLoading, subtasksAvailable, tasksBrowsable, launcherTasksQuery.data, launcherTasksQuery.isLoading, assigneeName, issue.id]);
+  }, [pluginPanels, browsersQuery.data, conversationAgentId, taskCount, taskLabel, tasksTab?.hasError, controller.tabs, documents, fileTabsEnabled, planDocument, recentFilesQuery.data, recentFilesView.kind, recentFilesQuery.isLoading, subtasksAvailable, tasksBrowsable, launcherTasksQuery.data, launcherTasksQuery.isLoading, assigneeName, issue.id, getLocaleRevision()]);
 
   function selectLauncherItem(item: SidePanelLauncherItem) {
     markInteracted();
@@ -979,7 +987,7 @@ function TaskSidePanelForScope({
               ? "h-(--side-panel-tab-height) w-(--side-panel-tab-height) rounded-md"
               : "h-(--side-panel-tab-height) w-(--side-panel-tab-height) rounded-(--side-panel-control-radius)",
           )}
-          aria-label="Open a new tab"
+          aria-label={translateInstant("Open a new tab", { defaultValue: "Open a new tab" })}
         >
           <Plus aria-hidden />
         </Button>
@@ -1056,7 +1064,7 @@ function TaskSidePanelForScope({
   } else if (activeTab.payload.kind === "artifacts" && conversationAgentId) {
     content = (
       <div className="space-y-4">
-        <section aria-label="Conversation documents">
+        <section aria-label={translateInstant("taskSidePanel.conversationDocuments", { defaultValue: "Conversation documents" })}>
           <TaskGeneralDocuments issue={issue} documentEditor={documentEditor ?? {}} />
         </section>
         <AgentArtifactsPanel companyId={issue.companyId} agentId={conversationAgentId} />
@@ -1168,7 +1176,7 @@ function TaskSidePanelForScope({
           {header}
           {onRequestClose ? (
             mobile ? (
-              <Button variant="ghost" size="icon" className="size-(--sz-44px) shrink-0" aria-label="Close side panel" onClick={onRequestClose}>
+              <Button variant="ghost" size="icon" className="size-(--sz-44px) shrink-0" aria-label={translateInstant("Close side panel", { defaultValue: "Close side panel" })} onClick={onRequestClose}>
                 <X aria-hidden />
               </Button>
             ) : <SidePanelToggleButton open onToggle={onRequestClose} />

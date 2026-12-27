@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import type { ComponentProps } from "react";
 import { onboardingWelcomeQuestionPayload, type IssueDocument } from "@paperclipai/shared";
 import type { MentionOption } from "@/components/MarkdownEditor";
@@ -56,6 +58,7 @@ export function TaskChatInteractionCard({
   draftKey,
   ...cardProps
 }: TaskChatInteractionCardProps) {
+  useTranslation();
   const { enabled: coordinatorEnabled } = useCoordinatorWorkspaceEnabled();
   const source = item.interaction;
   const interaction = source.status === "pending" && source.kind === "ask_user_questions" && isOnboardingWelcomeChoice(source)
@@ -110,7 +113,7 @@ export function TaskChatInteractionCard({
         className="group flex w-full items-center gap-2 rounded-sm px-1 py-1.5 text-left text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <CircleHelp aria-hidden className="tc-question-icon h-3.5 w-3.5 shrink-0" />
-        <span className="min-w-0 flex-1"><span className="block text-xs">Unanswered question</span><span className="block truncate">{markdownToPlainText(prompt)}</span></span>
+        <span className="min-w-0 flex-1"><span className="block text-xs">{translateInstant("Unanswered question", { defaultValue: "Unanswered question" })}</span><span className="block truncate">{markdownToPlainText(prompt)}</span></span>
         <ChevronRight aria-hidden className="h-3 w-3 shrink-0" />
       </button>
     );
@@ -147,7 +150,7 @@ export function TaskChatInteractionCard({
                 <p className="mt-0.5 truncate text-xs text-muted-foreground">{bodyExcerpt}</p>
               ) : null}
             </div>
-            <Button className="ml-auto" size="sm" variant="outline" disabled={!onReviewRequest} onClick={() => onReviewRequest?.(interaction.id)}>Review request</Button>
+            <Button className="ml-auto" size="sm" variant="outline" disabled={!onReviewRequest} onClick={() => onReviewRequest?.(interaction.id)}>{translateInstant("Review request", { defaultValue: "Review request" })}</Button>
           </div>
         ) : (
           <IssueThreadInteractionCard interaction={interaction} {...cardProps} />

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -58,13 +59,13 @@ export function RecordReviewCard({
           <div className="flex flex-wrap items-center gap-2">
             {decision === "approved" ? (
               <ChatRecordSemanticChip
-                label="Approved"
+                label={translateInstant("Approved", { defaultValue: "Approved" })}
                 cssVar="--status-task-done"
                 icon={<Check className="size-3" aria-hidden="true" />}
               />
             ) : decision === "changes_requested" ? (
               <ChatRecordSemanticChip
-                label="Changes requested"
+                label={translateInstant("issueThreadInteraction.changesRequested", { defaultValue: "Changes requested" })}
                 cssVar="--status-task-blocked"
                 icon={<AlertTriangle className="size-3" aria-hidden="true" />}
               />
@@ -186,7 +187,7 @@ export function RecordReviewCard({
               size="sm"
               onClick={() => setDecision("changes_requested")}
             >
-              Request changes
+              {translateInstant("issueThreadInteraction.requestChanges", { defaultValue: "Request changes" })}
             </Button>
             <Button
               type="button"
@@ -210,7 +211,7 @@ export function RecordReviewCard({
               size="sm"
               onClick={() => setDecision("pending")}
             >
-              Undo
+              {translateInstant("common.undo", { defaultValue: "Undo" })}
             </Button>
           </>
         )}
@@ -316,7 +317,7 @@ export function AssetGalleryRecordCard({
           asChild
         >
           <Link to={database.href}>
-            Open gallery
+            {translateInstant("Open gallery", { defaultValue: "Open gallery" })}
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
         </Button>
@@ -339,7 +340,7 @@ export function AssetGalleryRecordCard({
                 {asset.mediaKind === "video" ? (
                   <>
                     <Play className="size-3 fill-current" aria-hidden="true" />
-                    <span>{asset.durationLabel ?? "Video"}</span>
+                    <span>{asset.durationLabel ?? translateInstant("Video", { defaultValue: "Video" })}</span>
                   </>
                 ) : (
                   <>

@@ -1,3 +1,4 @@
+import { translateInstant, useUiLocale } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AgentQueueWait } from "./AgentQueueWait";
@@ -28,6 +29,7 @@ import { cn, relativeTime } from "../lib/utils";
 import { queryKeys } from "../lib/queryKeys";
 import { keepPreviousDataForSameQueryTail } from "../lib/query-placeholder-data";
 import { describeRunRetryState } from "../lib/runRetryState";
+import { localizeExecutionCopy, localizeLivenessReason, localizeStatusLabel } from "../lib/execution-label";
 import { ProviderLimitMessage } from "./ProviderLimitMessage";
 import { readSourceResolvedWatchdogFold } from "../lib/source-resolved-watchdog-fold";
 import { indexRecoveredRetryRuns } from "../lib/recovered-retry-runs";
@@ -99,61 +101,34 @@ type LivenessCopy = {
   description: string;
 };
 
-const LIVENESS_COPY: Record<RunLivenessState, LivenessCopy> = {
-  completed: {
-    label: "Completed",
-    tone: uiStyle("border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300", "border-success/30 bg-success-surface text-success"),
-    description: "Task reached a terminal state.",
-  },
-  advanced: {
-    label: "Advanced",
-    tone: "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-    description: "Run produced concrete evidence of progress.",
-  },
-  plan_only: {
-    label: "Plan only",
-    tone: uiStyle("border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300", "border-warning/30 bg-warning-surface text-warning"),
-    description: "Run described future work without concrete action evidence.",
-  },
-  empty_response: {
-    label: "Empty response",
-    tone: uiStyle("border-orange-500/30 bg-orange-500/10 text-orange-700 dark:text-orange-300", "border-warning/30 bg-warning-surface text-warning"),
-    description: "Run finished without useful output.",
-  },
-  blocked: {
-    label: "Blocked",
-    tone: uiStyle("border-yellow-500/30 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300", "border-warning/30 bg-warning-surface text-warning"),
-    description: "Run or task declared a blocker.",
-  },
-  failed: {
-    label: "Failed",
-    tone: uiStyle("border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300", "border-destructive/30 bg-danger-surface text-destructive"),
-    description: "Run ended unsuccessfully.",
-  },
-  needs_followup: {
-    label: "Needs follow-up",
-    tone: uiStyle("border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300", "border-info/30 bg-info-surface text-info"),
-    description:
-      "Run produced useful output but did not prove concrete progress.",
-  },
+const LIVENESS_LABEL_KEYS: Record<RunLivenessState, string> = {
+  completed: "issueRunLedger.liveness.completed",
+  advanced: "issueRunLedger.liveness.advanced",
+  plan_only: "issueRunLedger.liveness.planOnly",
+  empty_response: "issueRunLedger.liveness.emptyResponse",
+  blocked: "issueRunLedger.liveness.blocked",
+  failed: "issueRunLedger.liveness.failed",
+  needs_followup: "issueRunLedger.liveness.needsFollowup",
 };
 
-const PENDING_LIVENESS_COPY: LivenessCopy = {
-  label: "Checks after finish",
-  tone: "border-border bg-background text-muted-foreground",
-  description: "Liveness is evaluated after the run finishes.",
+const LIVENESS_DESCRIPTION_KEYS: Record<RunLivenessState, string> = {
+  completed: "issueRunLedger.liveness.completedDescription",
+  advanced: "issueRunLedger.liveness.advancedDescription",
+  plan_only: "issueRunLedger.liveness.planOnlyDescription",
+  empty_response: "issueRunLedger.liveness.emptyResponseDescription",
+  blocked: "issueRunLedger.liveness.blockedDescription",
+  failed: "issueRunLedger.liveness.failedDescription",
+  needs_followup: "issueRunLedger.liveness.needsFollowupDescription",
 };
 
-const RETRY_PENDING_LIVENESS_COPY: LivenessCopy = {
-  label: "Retry pending",
-  tone: uiStyle("border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300", "border-info/30 bg-info-surface text-info"),
-  description: "Paperclip queued an automatic retry that has not started yet.",
-};
-
-const MISSING_LIVENESS_COPY: LivenessCopy = {
-  label: "No liveness data",
-  tone: "border-border bg-background text-muted-foreground",
-  description: "This run has no persisted liveness classification.",
+const LIVENESS_TONES: Record<RunLivenessState, string> = {
+  completed: uiStyle("border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300", "border-success/30 bg-success-surface text-success"),
+  advanced: "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+  plan_only: uiStyle("border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300", "border-warning/30 bg-warning-surface text-warning"),
+  empty_response: uiStyle("border-orange-500/30 bg-orange-500/10 text-orange-700 dark:text-orange-300", "border-warning/30 bg-warning-surface text-warning"),
+  blocked: uiStyle("border-yellow-500/30 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300", "border-warning/30 bg-warning-surface text-warning"),
+  failed: uiStyle("border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300", "border-destructive/30 bg-danger-surface text-destructive"),
+  needs_followup: uiStyle("border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300", "border-info/30 bg-info-surface text-info"),
 };
 
 const TERMINAL_CHILD_STATUSES = new Set<Issue["status"]>(["done", "cancelled"]);
@@ -168,21 +143,16 @@ type RunOutputSilenceCopy = {
   tone: string;
 };
 
-const RUN_OUTPUT_SILENCE_COPY: Partial<
-  Record<RunOutputSilenceLevel, RunOutputSilenceCopy>
-> = {
-  suspicious: {
-    label: "Output silence",
-    tone: uiStyle("border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300", "border-warning/30 bg-warning-surface text-warning"),
-  },
-  critical: {
-    label: "Critical silence",
-    tone: uiStyle("border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300", "border-destructive/30 bg-danger-surface text-destructive"),
-  },
-  snoozed: {
-    label: "Silence snoozed",
-    tone: "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-  },
+const RUN_OUTPUT_SILENCE_TONES: Partial<Record<RunOutputSilenceLevel, string>> = {
+  suspicious: uiStyle("border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300", "border-warning/30 bg-warning-surface text-warning"),
+  critical: uiStyle("border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300", "border-destructive/30 bg-danger-surface text-destructive"),
+  snoozed: "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+};
+
+const RUN_OUTPUT_SILENCE_LABEL_KEYS: Partial<Record<RunOutputSilenceLevel, string>> = {
+  suspicious: "issueRunLedger.outputSilence.outputSilence",
+  critical: "issueRunLedger.outputSilence.criticalSilence",
+  snoozed: "issueRunLedger.outputSilence.silenceSnoozed",
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -289,7 +259,7 @@ function mergeRuns(
 }
 
 function statusLabel(status: string) {
-  return status.replace(/_/g, " ");
+  return localizeStatusLabel(status);
 }
 
 function isActiveRun(run: Pick<LedgerRun, "status" | "isLive">) {
@@ -301,17 +271,59 @@ function runSummary(
   agentMap: ReadonlyMap<string, Pick<Agent, "name">>,
 ) {
   const agentName = compactAgentName(run, agentMap);
-  if (run.status === "running") return `Running now by ${agentName}`;
-  if (run.status === "queued") return `Queued for ${agentName}`;
-  if (run.status === "scheduled_retry")
-    return `Automatic retry scheduled for ${agentName}`;
-  return `${statusLabel(run.status)} by ${agentName}`;
+  if (run.status === "running") {
+    return translateInstant("issueRunLedger.summary.runningNowBy", {
+      agentName,
+      defaultValue: `Running now by ${agentName}`,
+    });
+  }
+  if (run.status === "queued") {
+    return translateInstant("issueRunLedger.summary.queuedFor", {
+      agentName,
+      defaultValue: `Queued for ${agentName}`,
+    });
+  }
+  if (run.status === "scheduled_retry") {
+    return translateInstant("issueRunLedger.summary.automaticRetryScheduledFor", {
+      agentName,
+      defaultValue: `Automatic retry scheduled for ${agentName}`,
+    });
+  }
+  const status = statusLabel(run.status);
+  return translateInstant("issueRunLedger.summary.statusBy", {
+    status,
+    agentName,
+    defaultValue: `${status} by ${agentName}`,
+  });
 }
 
-function livenessCopyForRun(run: LedgerRun, hasActiveRetry = false) {
-  if (run.status === "scheduled_retry" || hasActiveRetry) return RETRY_PENDING_LIVENESS_COPY;
-  if (run.livenessState) return LIVENESS_COPY[run.livenessState];
-  return isActiveRun(run) ? PENDING_LIVENESS_COPY : MISSING_LIVENESS_COPY;
+function livenessCopyForRun(run: LedgerRun, hasActiveRetry = false): LivenessCopy {
+  if (run.status === "scheduled_retry" || hasActiveRetry) {
+    return {
+      label: translateInstant("issueRunLedger.liveness.retryPending", { defaultValue: "Retry pending" }),
+      tone: uiStyle("border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300", "border-info/30 bg-info-surface text-info"),
+      description: translateInstant("issueRunLedger.liveness.retryPendingDescription", { defaultValue: "Paperclip queued an automatic retry that has not started yet." }),
+    };
+  }
+  if (run.livenessState) {
+    return {
+      label: translateInstant(LIVENESS_LABEL_KEYS[run.livenessState]),
+      tone: LIVENESS_TONES[run.livenessState],
+      description: translateInstant(LIVENESS_DESCRIPTION_KEYS[run.livenessState]),
+    };
+  }
+  if (isActiveRun(run)) {
+    return {
+      label: translateInstant("issueRunLedger.liveness.checksAfterFinish", { defaultValue: "Checks after finish" }),
+      tone: "border-border bg-background text-muted-foreground",
+      description: translateInstant("issueRunLedger.liveness.checksAfterFinishDescription", { defaultValue: "Liveness is evaluated after the run finishes." }),
+    };
+  }
+  return {
+    label: translateInstant("issueRunLedger.liveness.noLivenessData", { defaultValue: "No liveness data" }),
+    tone: "border-border bg-background text-muted-foreground",
+    description: translateInstant("issueRunLedger.liveness.noLivenessDataDescription", { defaultValue: "This run has no persisted liveness classification." }),
+  };
 }
 
 function stopReasonLabel(run: RunForIssue) {
@@ -321,60 +333,100 @@ function stopReasonLabel(run: RunForIssue) {
   const effectiveTimeoutSec = readNumber(result?.effectiveTimeoutSec);
   const timeoutText =
     effectiveTimeoutSec && effectiveTimeoutSec > 0
-      ? `${effectiveTimeoutSec}s timeout`
+      ? translateInstant("issueRunLedger.stopReason.effectiveTimeout", {
+          seconds: effectiveTimeoutSec,
+          defaultValue: `${effectiveTimeoutSec}s timeout`,
+        })
       : null;
 
   if (timeoutFired || stopReason === "timeout") {
-    return timeoutText ? `timeout (${timeoutText})` : "timeout";
+    return timeoutText
+      ? translateInstant("issueRunLedger.stopReason.timeoutWithDuration", {
+          duration: timeoutText,
+          defaultValue: `timeout (${timeoutText})`,
+        })
+      : translateInstant("issueRunLedger.stopReason.timeout", { defaultValue: "timeout" });
   }
   if (
     stopReason === "max_turns_exhausted" ||
     stopReason === "turn_limit_exhausted"
-  )
-    return "max turns exhausted";
-  if (stopReason === "budget_paused") return "budget paused";
-  if (stopReason === "cancelled") return "cancelled";
-  if (stopReason === "paused") return "paused by a user";
-  if (stopReason === "process_lost") return "process lost";
-  if (stopReason === "unmanaged_background_task_stopped")
-    return "unmanaged background task stopped";
+  ) {
+    return translateInstant("issueRunLedger.stopReason.maxTurnsExhausted", { defaultValue: "max turns exhausted" });
+  }
+  if (stopReason === "budget_paused") {
+    return translateInstant("issueRunLedger.stopReason.budgetPaused", { defaultValue: "budget paused" });
+  }
+  if (stopReason === "cancelled") {
+    return translateInstant("issueRunLedger.stopReason.cancelled", { defaultValue: "cancelled" });
+  }
+  if (stopReason === "paused") {
+    return translateInstant("issueRunLedger.stopReason.pausedByUser", { defaultValue: "paused by a user" });
+  }
+  if (stopReason === "process_lost") {
+    return translateInstant("issueRunLedger.stopReason.processLost", { defaultValue: "process lost" });
+  }
+  if (stopReason === "unmanaged_background_task_stopped") {
+    return translateInstant("issueRunLedger.stopReason.unmanagedBackgroundTaskStopped", { defaultValue: "unmanaged background task stopped" });
+  }
   if (stopReason === "adapter_failed") {
     // Older runs have no recorded cause and keep the plain label.
     const failureCause = normalizeRunFailureCause(run.failureCause);
-    return failureCause ? `adapter failed (${failureCause})` : "adapter failed";
+    return failureCause
+      ? translateInstant("issueRunLedger.stopReason.adapterFailedWithCause", {
+          cause: failureCause,
+          defaultValue: `adapter failed (${failureCause})`,
+        })
+      : translateInstant("issueRunLedger.stopReason.adapterFailed", { defaultValue: "adapter failed" });
   }
-  if (stopReason === "completed")
-    return timeoutText ? `completed (${timeoutText})` : "completed";
+  if (stopReason === "completed") {
+    return timeoutText
+      ? translateInstant("issueRunLedger.stopReason.completedWithDuration", {
+          duration: timeoutText,
+          defaultValue: `completed (${timeoutText})`,
+        })
+      : translateInstant("issueRunLedger.stopReason.completed", { defaultValue: "completed" });
+  }
   return timeoutText;
 }
 
 function stopStatusLabel(run: LedgerRun, stopReason: string | null) {
   if (stopReason) return stopReason;
-  if (run.status === "scheduled_retry") return "Retry pending";
-  if (run.status === "queued") return "Waiting to start";
-  if (run.status === "running") return "Still running";
-  if (!run.livenessState) return "Unavailable";
-  return "No stop reason";
+  if (run.status === "scheduled_retry") return translateInstant("issueRunLedger.stopStatus.retryPending", { defaultValue: "Retry pending" });
+  if (run.status === "queued") return translateInstant("issueRunLedger.stopStatus.waitingToStart", { defaultValue: "Waiting to start" });
+  if (run.status === "running") return translateInstant("issueRunLedger.stopStatus.stillRunning", { defaultValue: "Still running" });
+  if (!run.livenessState) return translateInstant("issueRunLedger.stopStatus.unavailable", { defaultValue: "Unavailable" });
+  return translateInstant("issueRunLedger.stopStatus.noStopReason", { defaultValue: "No stop reason" });
 }
 
 function lastUsefulActionLabel(run: LedgerRun) {
-  if (run.status === "scheduled_retry") return "Waiting for next attempt";
+  if (run.status === "scheduled_retry") {
+    return translateInstant("issueRunLedger.lastUsefulAction.waitingForNextAttempt", { defaultValue: "Waiting for next attempt" });
+  }
   if (run.lastUsefulActionAt) return relativeTime(run.lastUsefulActionAt);
-  if (isActiveRun(run)) return "No action recorded yet";
+  if (isActiveRun(run)) {
+    return translateInstant("issueRunLedger.lastUsefulAction.noActionRecordedYet", { defaultValue: "No action recorded yet" });
+  }
   if (
     run.livenessState === "plan_only" ||
     run.livenessState === "needs_followup"
   ) {
-    return "No concrete action";
+    return translateInstant("issueRunLedger.lastUsefulAction.noConcreteAction", { defaultValue: "No concrete action" });
   }
-  if (run.livenessState === "empty_response") return "No useful output";
-  if (!run.livenessState) return "Unavailable";
-  return "None recorded";
+  if (run.livenessState === "empty_response") {
+    return translateInstant("issueRunLedger.lastUsefulAction.noUsefulOutput", { defaultValue: "No useful output" });
+  }
+  if (!run.livenessState) {
+    return translateInstant("issueRunLedger.lastUsefulAction.unavailable", { defaultValue: "Unavailable" });
+  }
+  return translateInstant("issueRunLedger.lastUsefulAction.noneRecorded", { defaultValue: "None recorded" });
 }
 
 function continuationLabel(run: LedgerRun) {
   if (!run.continuationAttempt || run.continuationAttempt <= 0) return null;
-  return `Continuation attempt ${run.continuationAttempt}`;
+  return translateInstant("issueRunLedger.continuationAttempt", {
+    count: run.continuationAttempt,
+    defaultValue: `Continuation attempt ${run.continuationAttempt}`,
+  });
 }
 
 function hasExhaustedContinuation(run: RunForIssue) {
@@ -404,13 +456,34 @@ function compactAgentName(
 function formatSilenceAge(ms: number | null | undefined) {
   if (!ms || ms <= 0) return null;
   const totalMinutes = Math.floor(ms / 60_000);
-  if (totalMinutes < 1) return "under 1 minute";
-  if (totalMinutes < 60)
-    return `${totalMinutes} minute${totalMinutes === 1 ? "" : "s"}`;
+  if (totalMinutes < 1) {
+    return translateInstant("issueRunLedger.silenceAge.underOneMinute", { defaultValue: "under 1 minute" });
+  }
+  if (totalMinutes < 60) {
+    if (totalMinutes === 1) {
+      return translateInstant("issueRunLedger.silenceAge.oneMinute", { defaultValue: "1 minute" });
+    }
+    return translateInstant("issueRunLedger.silenceAge.minutes", {
+      count: totalMinutes,
+      defaultValue: `${totalMinutes} minutes`,
+    });
+  }
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  if (minutes === 0) return `${hours} hour${hours === 1 ? "" : "s"}`;
-  return `${hours}h ${minutes}m`;
+  if (minutes === 0) {
+    if (hours === 1) {
+      return translateInstant("issueRunLedger.silenceAge.oneHour", { defaultValue: "1 hour" });
+    }
+    return translateInstant("issueRunLedger.silenceAge.hours", {
+      count: hours,
+      defaultValue: `${hours} hours`,
+    });
+  }
+  return translateInstant("issueRunLedger.silenceAge.hoursMinutes", {
+    hours,
+    minutes,
+    defaultValue: `${hours}h ${minutes}m`,
+  });
 }
 
 function canBoardRecordWatchdogDecision(
@@ -435,11 +508,15 @@ function canBoardRecordWatchdogDecision(
 
 function watchdogDecisionErrorMessage(error: unknown) {
   if (error instanceof ApiError && error.status === 403) {
-    return "Only a user or the assigned recovery owner can record watchdog decisions";
+    return translateInstant("issueRunLedger.watchdog.onlyUserOrOwner", {
+      defaultValue: "Only a user or the assigned recovery owner can record watchdog decisions",
+    });
   }
   return error instanceof Error && error.message.trim().length > 0
     ? error.message
-    : "Paperclip could not record the watchdog decision.";
+    : translateInstant("issueRunLedger.watchdog.recordFailed", {
+        defaultValue: "Paperclip could not record the watchdog decision.",
+      });
 }
 
 export function IssueRunLedger({
@@ -536,7 +613,7 @@ export function IssueRunLedger({
         error instanceof ApiError ? String(error.status) : "error";
       setWatchdogDecisionError(message);
       pushToast({
-        title: "Watchdog decision not recorded",
+        title: translateInstant("issueRunLedger.watchdog.decisionNotRecorded", { defaultValue: "Watchdog decision not recorded" }),
         body: message,
         tone: "error",
         dedupeKey: `watchdog-decision:${issueId}:${dedupeSuffix}`,
@@ -563,7 +640,9 @@ export function IssueRunLedger({
         companyId,
       );
       if (!("id" in result))
-        throw new Error(result.message ?? "Trace re-run was skipped.");
+        throw new Error(result.message ?? translateInstant("issueRunLedger.watchdog.traceRerunSkipped", {
+          defaultValue: "Trace re-run was skipped.",
+        }));
       return result;
     },
     onSuccess: () => {
@@ -576,11 +655,13 @@ export function IssueRunLedger({
     },
     onError: (error) =>
       pushToast({
-        title: "Trace re-run not started",
+        title: translateInstant("Trace re-run not started", { defaultValue: "Trace re-run not started" }),
         body:
           error instanceof Error
             ? error.message
-            : "Paperclip could not start the trace re-run.",
+            : translateInstant("issueRunLedger.watchdog.traceRerunFailed", {
+                defaultValue: "Paperclip could not start the trace re-run.",
+              }),
         tone: "error",
         dedupeKey: `provider-trace-rerun:${issueId}`,
       }),
@@ -631,6 +712,7 @@ export function IssueRunLedgerContent({
   onRerunWithTrace,
   providerTraceMetadata = new Map(),
 }: IssueRunLedgerContentProps) {
+  useUiLocale();
   const [inspectedRun, setInspectedRun] = useState<LedgerRun | null>(null);
   const [expandedWinnerIds, setExpandedWinnerIds] = useState<Record<string, boolean>>({});
   const ledgerRuns = useMemo(
@@ -695,18 +777,18 @@ export function IssueRunLedgerContent({
   }, [activityEvents, canRenderActivityEvents, ledgerRuns, recoveryIndex.recoveredByRunId]);
 
   return (
-    <section className="space-y-3" aria-label="Task run ledger">
+    <section className="space-y-3" aria-label={translateInstant("Task run ledger", { defaultValue: "Task run ledger" })}>
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <h3 className="text-sm font-medium text-muted-foreground">
-            Run ledger
+            {translateInstant("issueRunLedger.title", { defaultValue: "Run ledger" })}
           </h3>
           <p className="text-xs text-muted-foreground">
             {latestRun
               ? runSummary(latestRun, agentMap)
               : issueStatus === "in_progress"
-                ? "Waiting for the first run record."
-                : "No runs linked yet."}
+                ? translateInstant("issueRunLedger.waitingForFirstRunRecord", { defaultValue: "Waiting for the first run record." })
+                : translateInstant("issueRunLedger.noRunsLinkedYet", { defaultValue: "No runs linked yet." })}
           </p>
         </div>
         {latestRun ? (
@@ -714,7 +796,7 @@ export function IssueRunLedgerContent({
             to={`/agents/${latestRun.agentId}/runs/${latestRun.runId}`}
             className="shrink-0 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground hover:text-foreground"
           >
-            Latest run
+            {translateInstant("issueRunLedger.latestRun", { defaultValue: "Latest run" })}
           </Link>
         ) : null}
       </div>
@@ -722,11 +804,21 @@ export function IssueRunLedgerContent({
       {children.total > 0 ? (
         <div className="rounded-md border border-border/70 px-3 py-2">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-medium text-foreground">Child work</span>
+            <span className="font-medium text-foreground">{translateInstant("issueRunLedger.childWork", { defaultValue: "Child work" })}</span>
             <span className="text-muted-foreground">
               {children.active.length > 0
-                ? `${children.active.length} active, ${children.done} done, ${children.cancelled} cancelled`
-                : `all ${children.total} terminal (${children.done} done, ${children.cancelled} cancelled)`}
+                ? translateInstant("issueRunLedger.childWorkSummary", {
+                    active: children.active.length,
+                    done: children.done,
+                    cancelled: children.cancelled,
+                    defaultValue: `${children.active.length} active, ${children.done} done, ${children.cancelled} cancelled`,
+                  })
+                : translateInstant("issueRunLedger.childWorkAllTerminal", {
+                    total: children.total,
+                    done: children.done,
+                    cancelled: children.cancelled,
+                    defaultValue: `all ${children.total} terminal (${children.done} done, ${children.cancelled} cancelled)`,
+                  })}
             </span>
           </div>
           {children.active.length > 0 ? (
@@ -748,7 +840,10 @@ export function IssueRunLedgerContent({
               ))}
               {children.active.length > 4 ? (
                 <span className="rounded-md border border-border px-2 py-1 text-(length:--text-micro) text-muted-foreground">
-                  +{children.active.length - 4} more
+                  {translateInstant("issueRunLedger.moreCount", {
+                    count: children.active.length - 4,
+                    defaultValue: `+${children.active.length - 4} more`,
+                  })}
                 </span>
               ) : null}
             </div>
@@ -767,32 +862,33 @@ export function IssueRunLedgerContent({
         >
           <p className="font-medium">
             {latestSilentRun.outputSilence.level === "critical"
-              ? "Critical output silence"
-              : "Output silence watchdog warning"}
+              ? translateInstant("issueRunLedger.watchdog.criticalOutputSilence", { defaultValue: "Critical output silence" })
+              : translateInstant("issueRunLedger.watchdog.outputSilenceWarning", { defaultValue: "Output silence watchdog warning" })}
           </p>
           <p className="mt-1">
-            Latest active run has been silent for{" "}
-            {formatSilenceAge(latestSilentRun.outputSilence.silenceAgeMs) ??
-              "an extended period"}
-            .
+            {translateInstant("issueRunLedger.watchdog.latestRunSilentFor", {
+              duration: formatSilenceAge(latestSilentRun.outputSilence.silenceAgeMs) ??
+                translateInstant("issueRunLedger.watchdog.extendedPeriod", { defaultValue: "an extended period" }),
+              defaultValue: "Latest active run has been silent for {{duration}}.",
+            })}
             {latestSilentRun.outputSilence.evaluationIssueIdentifier ? (
               <>
                 {" "}
-                Review{" "}
+                {translateInstant("issueRunLedger.watchdog.review", { defaultValue: "Review" })}{" "}
                 <Link
                   to={`/issues/${latestSilentRun.outputSilence.evaluationIssueIdentifier}`}
                   className="font-medium underline underline-offset-2"
                 >
                   {latestSilentRun.outputSilence.evaluationIssueIdentifier}
                 </Link>{" "}
-                for recovery context.
+                {translateInstant("issueRunLedger.watchdog.forRecoveryContext", { defaultValue: "for recovery context." })}
               </>
             ) : null}
           </p>
           <p className="mt-1">
             {latestSilentRun.outputSilence.evaluationIssueIdentifier
-              ? "This signal is informational. Paperclip did not create new delegated recovery work."
-              : "This signal is informational. Paperclip did not create or assign a recovery task."}
+              ? translateInstant("issueRunLedger.watchdog.informationalDelegated", { defaultValue: "This signal is informational. Paperclip did not create new delegated recovery work." })
+              : translateInstant("issueRunLedger.watchdog.informationalRecovery", { defaultValue: "This signal is informational. Paperclip did not create or assign a recovery task." })}
           </p>
           {onWatchdogDecision && canRecordWatchdogDecisions ? (
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -809,7 +905,7 @@ export function IssueRunLedgerContent({
                 }
                 disabled={pendingWatchdogDecision != null}
               >
-                Continue monitoring
+                {translateInstant("issueRunLedger.watchdog.continueMonitoring", { defaultValue: "Continue monitoring" })}
               </button>
               <button
                 type="button"
@@ -828,7 +924,7 @@ export function IssueRunLedgerContent({
                 }
                 disabled={pendingWatchdogDecision != null}
               >
-                Snooze 1h
+                {translateInstant("issueRunLedger.watchdog.snoozeOneHour", { defaultValue: "Snooze 1h" })}
               </button>
               <button
                 type="button"
@@ -844,7 +940,7 @@ export function IssueRunLedgerContent({
                 }
                 disabled={pendingWatchdogDecision != null}
               >
-                Mark false positive
+                {translateInstant("issueRunLedger.watchdog.markFalsePositive", { defaultValue: "Mark false positive" })}
               </button>
             </div>
           ) : null}
@@ -859,8 +955,8 @@ export function IssueRunLedgerContent({
       {feedItems.length === 0 ? (
         <div className="rounded-md border border-dashed border-border px-3 py-3 text-sm text-muted-foreground">
           {renderActivityEvent
-            ? "Runs and activity will appear here once this task has history."
-            : "Historical runs without liveness metadata will appear here once linked to this task."}
+            ? translateInstant("issueRunLedger.emptyRunsAndActivity", { defaultValue: "Runs and activity will appear here once this task has history." })
+            : translateInstant("issueRunLedger.emptyHistoricalRuns", { defaultValue: "Historical runs without liveness metadata will appear here once linked to this task." })}
         </div>
       ) : (
         <div className="space-y-1.5">
@@ -876,6 +972,7 @@ export function IssueRunLedgerContent({
             const healedAttempts = recoveryIndex.healedAttemptsByWinnerId.get(run.runId) ?? [];
             const hasActiveRetry = recoveryIndex.activeRetryByRunId.has(run.runId);
             const nextAction = run.execution ? run.execution.nextAction : run.nextAction;
+            const nextActionCopy = localizeExecutionCopy(nextAction);
             const agentQueue = isWaitingToStart(run) ? agentQueueWaitOf(run.execution) : null;
             const liveness = livenessCopyForRun(run, hasActiveRetry);
             const stopReason = stopReasonLabel(run);
@@ -901,21 +998,24 @@ export function IssueRunLedgerContent({
                 className="space-y-1.5 rounded-lg border border-border/60 px-3 py-2 text-xs text-muted-foreground"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-medium text-foreground">Run</span>
+                  <span className="font-medium text-foreground">{translateInstant("Run", { defaultValue: "Run" })}</span>
                   <Link
                     to={`/agents/${run.agentId}/runs/${run.runId}`}
                     className="min-w-0 max-w-full truncate font-mono text-foreground hover:underline"
                   >
                     {run.runId.slice(0, 8)}
                   </Link>
-                  <span>by {agentName}</span>
+                  <span>{translateInstant("issueRunLedger.byAgent", { agentName, defaultValue: `by ${agentName}` })}</span>
                   {onBehalfOfLabel ? (
                     <span
                       data-testid="run-on-behalf-of"
                       className="min-w-0 max-w-full truncate text-muted-foreground"
-                      title={`Acting on behalf of ${onBehalfOfLabel}`}
+                      title={translateInstant("issueRunLedger.actingOnBehalfOfTitle", {
+                        user: onBehalfOfLabel,
+                        defaultValue: `Acting on behalf of ${onBehalfOfLabel}`,
+                      })}
                     >
-                      on behalf of{" "}
+                      {translateInstant("issueRunLedger.onBehalfOf", { defaultValue: "on behalf of" })}{" "}
                       <span className="text-foreground">{onBehalfOfLabel}</span>
                     </span>
                   ) : null}
@@ -925,7 +1025,7 @@ export function IssueRunLedgerContent({
                   {run.isLive && !isWaitingToStart(run) ? (
                     <span className={`inline-flex items-center gap-1 rounded-md border ${uiStyle("border-blue-500/30 bg-blue-500/10 px-1.5 py-0.5 text-(length:--text-micro) text-blue-700 dark:text-blue-300", "border-info/30 bg-info-surface px-1.5 py-0.5 text-(length:--text-micro) text-info")}`}>
                       <span className={uiStyle("h-1.5 w-1.5 rounded-full bg-blue-500", "h-1.5 w-1.5 rounded-full bg-interactive")} />
-                      live
+                      {translateInstant("issueRunLedger.live", { defaultValue: "live" })}
                     </span>
                   ) : null}
                   <ProviderTraceStatusBadge
@@ -944,7 +1044,7 @@ export function IssueRunLedgerContent({
                   </span>
                   {exhausted ? (
                     <span className={uiStyle("rounded-md border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 text-(length:--text-micro) font-medium text-red-700 dark:text-red-300", "rounded-md border border-destructive/30 bg-danger-surface px-1.5 py-0.5 text-(length:--text-micro) font-medium text-destructive")}>
-                      Exhausted
+                      {translateInstant("issueRunLedger.exhausted", { defaultValue: "Exhausted" })}
                     </span>
                   ) : null}
                   {continuation ? (
@@ -962,15 +1062,14 @@ export function IssueRunLedgerContent({
                       {retryState.badgeLabel}
                     </span>
                   ) : null}
-                  {run.outputSilence &&
-                  RUN_OUTPUT_SILENCE_COPY[run.outputSilence.level] ? (
+                  {run.outputSilence && RUN_OUTPUT_SILENCE_TONES[run.outputSilence.level] ? (
                     <span
                       className={cn(
                         "rounded-md border px-1.5 py-0.5 text-(length:--text-micro) font-medium",
-                        RUN_OUTPUT_SILENCE_COPY[run.outputSilence.level]?.tone,
+                        RUN_OUTPUT_SILENCE_TONES[run.outputSilence.level],
                       )}
                     >
-                      {RUN_OUTPUT_SILENCE_COPY[run.outputSilence.level]?.label}
+                      {translateInstant(RUN_OUTPUT_SILENCE_LABEL_KEYS[run.outputSilence.level] ?? "")}
                     </span>
                   ) : null}
                   {sourceResolvedFold ? <SourceResolvedFoldBadge /> : null}
@@ -982,21 +1081,21 @@ export function IssueRunLedgerContent({
                     className="rounded-md border border-border px-1.5 py-0.5 text-(length:--text-micro) text-foreground hover:bg-accent/40"
                     onClick={() => setInspectedRun(run)}
                   >
-                    Inspect run
+                    {translateInstant("Inspect run", { defaultValue: "Inspect run" })}
                   </button>
                 </div>
 
                 <div className="grid gap-2 text-xs text-muted-foreground sm:grid-cols-3">
                   <div className="min-w-0">
-                    <span className="text-foreground">Elapsed</span>{" "}
-                    {duration ?? "unknown"}
+                    <span className="text-foreground">{translateInstant("issueRunLedger.elapsed", { defaultValue: "Elapsed" })}</span>{" "}
+                    {duration ?? translateInstant("unknown", { defaultValue: "unknown" })}
                   </div>
                   <div className="min-w-0">
-                    <span className="text-foreground">Last useful action</span>{" "}
+                    <span className="text-foreground">{translateInstant("issueRunLedger.lastUsefulAction", { defaultValue: "Last useful action" })}</span>{" "}
                     {lastUsefulActionLabel(run)}
                   </div>
                   <div className="min-w-0">
-                    <span className="text-foreground">Stop</span>{" "}
+                    <span className="text-foreground">{translateInstant("Stop", { defaultValue: "Stop" })}</span>{" "}
                     {stopStatusLabel(run, stopReason)}
                   </div>
                 </div>
@@ -1009,7 +1108,7 @@ export function IssueRunLedgerContent({
                     ) : null}
                     {retryState.retryOfRunId ? (
                       <p>
-                        Retry of{" "}
+                        {translateInstant("issueRunLedger.retryOf", { defaultValue: "Retry of" })}{" "}
                         <Link
                           to={`/agents/${run.agentId}/runs/${retryState.retryOfRunId}`}
                           className="font-mono text-foreground hover:underline"
@@ -1039,7 +1138,7 @@ export function IssueRunLedgerContent({
                           key={`healed:${attempt.runId}`}
                           className="flex flex-wrap items-center gap-1.5 rounded-md border border-border/50 bg-muted/15 px-2.5 py-1.5 text-(length:--text-micro) text-muted-foreground"
                         >
-                          <span>Attempt</span>
+                          <span>{translateInstant("issueProperties.attempt", { defaultValue: "Attempt" })}</span>
                           <Link
                             to={`/agents/${attempt.agentId}/runs/${attempt.runId}`}
                             className="font-mono text-foreground hover:underline"
@@ -1056,7 +1155,7 @@ export function IssueRunLedgerContent({
                             className="rounded-md border border-border px-1.5 py-0.5 text-(length:--text-micro) text-foreground hover:bg-accent/40"
                             onClick={() => setInspectedRun(attempt)}
                           >
-                            Inspect run
+                            {translateInstant("Inspect run", { defaultValue: "Inspect run" })}
                           </button>
                         </div>
                       );
@@ -1066,7 +1165,7 @@ export function IssueRunLedgerContent({
 
                 {run.livenessReason ? (
                   <p className="min-w-0 break-words text-xs leading-5 text-muted-foreground">
-                    {run.livenessReason}
+                    {localizeLivenessReason(run.livenessReason)}
                   </p>
                 ) : null}
 
@@ -1083,13 +1182,13 @@ export function IssueRunLedgerContent({
 
                 {agentQueue ? (
                   <AgentQueueWait queue={agentQueue} className="text-xs" />
-                ) : nextAction ? (
+                ) : nextActionCopy ? (
                   <div className="min-w-0 rounded-md bg-accent/40 px-2 py-1.5 text-xs leading-5">
                     <span className="font-medium text-foreground">
-                      Next action:{" "}
+                      {translateInstant("issueRunLedger.nextActionPrefix", { defaultValue: "Next action: " })}
                     </span>
                     <span className="break-words text-muted-foreground">
-                      <ProviderLimitMessage>{nextAction}</ProviderLimitMessage>
+                      <ProviderLimitMessage>{nextActionCopy}</ProviderLimitMessage>
                     </span>
                   </div>
                 ) : null}
@@ -1098,7 +1197,10 @@ export function IssueRunLedgerContent({
           })}
           {feedItems.length > 20 ? (
             <div className="px-3 py-2 text-xs text-muted-foreground">
-              {feedItems.length - 20} older items not shown
+              {translateInstant("issueRunLedger.olderItemsNotShown", {
+                count: feedItems.length - 20,
+                defaultValue: `${feedItems.length - 20} older items not shown`,
+              })}
             </div>
           ) : null}
         </div>

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useId, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AGENT_SETUP_PROGRESS_LIMITS } from "@paperclipai/shared";
@@ -274,7 +275,7 @@ export function AgentSetupProgressPanel({
       {refreshError ? (
         <p className="flex flex-wrap items-center gap-2 text-xs text-destructive" role="alert">
           Couldn’t refresh your agent’s progress: {refreshError}
-          {onRetryRefresh ? <Button type="button" variant="outline" size="sm" onClick={onRetryRefresh}>Retry</Button> : null}
+          {onRetryRefresh ? <Button type="button" variant="outline" size="sm" onClick={onRetryRefresh}>{translateInstant("Retry", { defaultValue: "Retry" })}</Button> : null}
         </p>
       ) : null}
       {(expired || status === "failed") && onRenew ? (

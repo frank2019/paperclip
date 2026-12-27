@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import {
@@ -455,7 +456,7 @@ export function IssueKvLabelsRow({
                 className="inline-flex items-center gap-0.5 rounded-sm border border-dashed border-border px-1.5 py-0.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
               >
                 <Plus className="h-3 w-3 shrink-0" aria-hidden="true" />
-                Add
+                {translateInstant("Add", { defaultValue: "Add" })}
               </button>
             ) : null}
           </div>
@@ -466,8 +467,8 @@ export function IssueKvLabelsRow({
             <div className="flex items-center gap-1">
               <input
                 type="text"
-                aria-label="Key"
-                placeholder="key"
+                aria-label={translateInstant("Key", { defaultValue: "Key" })}
+                placeholder={translateInstant("frontmatter.keyPlaceholder", { defaultValue: "key" })}
                 value={newKey}
                 onChange={(e) => handleKeyInputChange(e.target.value)}
                 onKeyDown={(e) => {
@@ -487,8 +488,8 @@ export function IssueKvLabelsRow({
               <span className="font-mono text-xs text-muted-foreground">=</span>
               <input
                 type="text"
-                aria-label="Value"
-                placeholder="value"
+                aria-label={translateInstant("agentConfig.value", { defaultValue: "Value" })}
+                placeholder={translateInstant("frontmatter.valuePlaceholder", { defaultValue: "value" })}
                 value={newValue}
                 onChange={(e) => setNewValue(e.target.value)}
                 onKeyDown={(e) => {
@@ -516,7 +517,7 @@ export function IssueKvLabelsRow({
                 }}
                 className="rounded-sm px-2 py-0.5 text-xs text-muted-foreground hover:bg-accent/50 hover:text-foreground"
               >
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </button>
               <button
                 type="button"
@@ -524,7 +525,7 @@ export function IssueKvLabelsRow({
                 onClick={() => void handleAddSubmit()}
                 className="rounded-sm border border-border bg-background px-2 py-0.5 text-xs font-medium text-foreground hover:bg-accent/50 disabled:opacity-50"
               >
-                Save
+                {translateInstant("Save", { defaultValue: "Save" })}
               </button>
             </div>
           </div>
@@ -639,7 +640,7 @@ export function IssueClaimLeaseRow({
     const summary = summaryParts.join(" · ");
 
     return (
-      <PropertyRow label="Lease" wrap>
+      <PropertyRow label={translateInstant("commentThread.lease", { defaultValue: "Lease" })} wrap>
         <span
           data-testid="issue-claim-lease"
           data-lease-state="active"
@@ -664,7 +665,7 @@ export function IssueClaimLeaseRow({
       ...(epoch > 0 ? [`epoch ${epoch}`] : []),
     ].join(" · ");
     return (
-      <PropertyRow label="Lease">
+      <PropertyRow label={translateInstant("commentThread.lease", { defaultValue: "Lease" })}>
         <span
           data-testid="issue-claim-lease"
           data-lease-state="released"
@@ -685,7 +686,7 @@ export function IssueClaimLeaseRow({
   ].join(" · ");
 
   return (
-    <PropertyRow label="Lease" wrap>
+    <PropertyRow label={translateInstant("commentThread.lease", { defaultValue: "Lease" })} wrap>
       <span
         data-testid="issue-claim-lease"
         data-lease-state="expired"
@@ -841,7 +842,7 @@ export function IssueProfileAttributionRow({
     : null;
 
   return (
-    <PropertyRow label="Originating" wrap>
+    <PropertyRow label={translateInstant("issueDetail.attribution.originating", { defaultValue: "Originating" })} wrap>
       <span
         data-testid="issue-created-by-profile"
         className="inline-flex min-w-0 flex-wrap items-center gap-1.5"

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { Skeleton } from "@/components/ui/skeleton";
 import { detailTitleClassName } from "@/lib/detailTypography";
 import { cn } from "@/lib/utils";
@@ -12,7 +13,7 @@ export function TaskChatLoadingShell({ mobile, streamlined, coordinator }: {
   return <div
     data-testid="task-chat-loading-frame"
     role="status"
-    aria-label="Loading conversation"
+    aria-label={translateInstant("Loading conversation", { defaultValue: "Loading conversation" })}
     className="task-chat-loading-shell relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden bg-background"
   >
     <div aria-hidden="true" className={cn(

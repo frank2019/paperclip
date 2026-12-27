@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { DocumentRevision, ExactDocumentRevision, IssueDocument } from "@paperclipai/shared";
@@ -63,7 +64,7 @@ export function TaskDocumentSourceLink({ taskRef }: { taskRef: string }) {
   return (
     <Link to={createIssueDetailPath(encodeURIComponent(taskRef))} disableIssueQuicklook
       className="inline-flex w-fit items-center gap-1.5 rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      Open source task <ArrowUpRight className="size-4" aria-hidden />
+      {translateInstant("taskSidePanel.openSourceTask", { defaultValue: "Open source task" })} <ArrowUpRight className="size-4" aria-hidden />
     </Link>
   );
 }
@@ -260,7 +261,7 @@ export function TaskDocumentPanel({
     return (
       <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground" role="status">
         <Loader2 className="size-4 animate-spin" aria-hidden />
-        Loading document…
+        {translateInstant("Loading document…", { defaultValue: "Loading document…" })}
       </div>
     );
   }
@@ -290,9 +291,9 @@ export function TaskDocumentPanel({
       <div className="flex items-start gap-3 py-8 text-sm" role="status">
         <FileQuestion className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden />
         <div className="space-y-1">
-          <p className="font-medium">{revisionId ? "Reviewed revision unavailable" : "Document no longer available"}</p>
+          <p className="font-medium">{revisionId ? translateInstant("taskSidePanel.reviewedRevisionUnavailable", { defaultValue: "Reviewed revision unavailable" }) : translateInstant("Document no longer available", { defaultValue: "Document no longer available" })}</p>
           <p className="text-muted-foreground">
-            {revisionId ? "The exact reviewed revision could not be found. The current version has not been substituted." : "Close this tab or choose another document."}
+            {revisionId ? translateInstant("taskSidePanel.reviewedRevisionUnavailableDescription", { defaultValue: "The exact reviewed revision could not be found. The current version has not been substituted." }) : translateInstant("taskSidePanel.closeOrChooseAnotherDocument", { defaultValue: "Close this tab or choose another document." })}
           </p>
         </div>
       </div>
@@ -303,9 +304,9 @@ export function TaskDocumentPanel({
       <div className="flex items-start gap-3 py-8 text-sm" role="status">
         <FileQuestion className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden />
         <div className="space-y-1">
-          <p className="font-medium">Reviewed revision unavailable</p>
+          <p className="font-medium">{translateInstant("taskSidePanel.reviewedRevisionUnavailable", { defaultValue: "Reviewed revision unavailable" })}</p>
           <p className="text-muted-foreground">
-            The exact reviewed revision could not be found. The current version has not been substituted.
+            {translateInstant("taskSidePanel.reviewedRevisionUnavailableDescription", { defaultValue: "The exact reviewed revision could not be found. The current version has not been substituted." })}
           </p>
           <div className="pt-2">
             <Button type="button" variant="outline" size="sm" onClick={() => setSelection({ mode: "latest" })}>
@@ -430,7 +431,7 @@ export function TaskDocumentPanel({
           </DocumentMarkdownBody>
         </IssueDocumentAnnotations>
       ) : (
-        <p className="text-sm text-muted-foreground">Document is empty.</p>
+        <p className="text-sm text-muted-foreground">{translateInstant("artifactsPanel.documentEmpty", { defaultValue: "Document is empty." })}</p>
       )}
       <DocumentDiffModal
         issueId={issueId}

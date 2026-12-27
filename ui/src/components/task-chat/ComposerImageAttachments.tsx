@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useState } from "react";
 import { ImageIcon, Loader2, RotateCw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -66,7 +67,7 @@ function ImageAttachment({ image, disabled, onRemove, onRetry }: {
         ) : null}
       </div>
       {image.status === "error" ? (
-        <p className="mt-1 text-xs text-destructive" role="alert">{image.error ?? "Upload failed"}</p>
+        <p className="mt-1 text-xs text-destructive" role="alert">{image.error ?? translateInstant("Upload failed", { defaultValue: "Upload failed" })}</p>
       ) : null}
     </div>
   );

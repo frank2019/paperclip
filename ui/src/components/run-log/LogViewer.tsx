@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useResilientFetch } from "@/hooks/useResilientFetch";
 import { QueryErrorState } from "@/components/QueryView";
@@ -560,11 +561,11 @@ export function LogViewer({ run, adapterType }: { run: HeartbeatRun; adapterType
   }, [run.id]);
 
   if (loading && logLoading && !eventsError && !logError) {
-    return <p className="text-xs text-muted-foreground">Loading run logs...</p>;
+    return <p className="text-xs text-muted-foreground">{translateInstant("Loading run logs...", { defaultValue: "Loading run logs..." })}</p>;
   }
 
   if (events.length === 0 && logLines.length === 0 && !logError && !eventsError) {
-    return <p className="text-xs text-muted-foreground">{loading || logLoading ? "Loading run logs..." : "No log events."}</p>;
+    return <p className="text-xs text-muted-foreground">{loading || logLoading ? translateInstant("Loading run logs...", { defaultValue: "Loading run logs..." }) : translateInstant("No log events.", { defaultValue: "No log events." })}</p>;
   }
 
   const levelColors: Record<string, string> = {
@@ -623,7 +624,7 @@ export function LogViewer({ run, adapterType }: { run: HeartbeatRun; adapterType
                 lastMetricsRef.current = readScrollMetrics(container);
               }}
             >
-              Jump to live
+              {translateInstant("Jump to live", { defaultValue: "Jump to live" })}
             </Button>
           )}
           {isLive && (
@@ -632,7 +633,7 @@ export function LogViewer({ run, adapterType }: { run: HeartbeatRun; adapterType
                 <span className={`animate-pulse absolute inline-flex h-full w-full rounded-full ${uiStyle("bg-blue-400", "bg-interactive")} opacity-75`} />
                 <span className={uiStyle("relative inline-flex rounded-full h-2 w-2 bg-blue-500", "relative inline-flex rounded-full h-2 w-2 bg-interactive")} />
               </span>
-              Live
+              {translateInstant("Live", { defaultValue: "Live" })}
             </span>
           )}
         </div>
@@ -644,7 +645,7 @@ export function LogViewer({ run, adapterType }: { run: HeartbeatRun; adapterType
           mode={transcriptMode}
           streaming={isLive}
           limit={isLive ? LIVE_TRANSCRIPT_RENDER_LIMIT : undefined}
-          emptyMessage={run.logRef ? "Waiting for transcript..." : "No persisted transcript for this run."}
+          emptyMessage={run.logRef ? translateInstant("Waiting for transcript...", { defaultValue: "Waiting for transcript..." }) : translateInstant("No persisted transcript for this run.", { defaultValue: "No persisted transcript for this run." })}
         />
         {hasMoreLog && (
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
@@ -655,7 +656,7 @@ export function LogViewer({ run, adapterType }: { run: HeartbeatRun; adapterType
               onClick={persistedLog.view.retry}
               disabled={loadingMoreLog}
             >
-              {loadingMoreLog ? "Loading..." : "Load more log"}
+              {loadingMoreLog ? translateInstant("Loading...", { defaultValue: "Loading..." }) : translateInstant("Load more log", { defaultValue: "Load more log" })}
             </Button>
             <span className="text-xs text-muted-foreground">
               Showing the first {Math.round(logOffset / 1024).toLocaleString("en-US")} KB
@@ -671,16 +672,16 @@ export function LogViewer({ run, adapterType }: { run: HeartbeatRun; adapterType
 
       {(run.status === "failed" || run.status === "timed_out") && (
         <div className={cn(`rounded-lg border ${uiStyle("border-red-300 dark:border-red-500/30 bg-red-50 dark:bg-red-950/20", "border-destructive/30 bg-danger-surface")} p-3 space-y-2`, ANALYTICS_MASK_CLASS)}>
-          <div className={uiStyle("text-xs font-medium text-red-700 dark:text-red-300", "text-xs font-medium text-destructive")}>Failure details</div>
+          <div className={uiStyle("text-xs font-medium text-red-700 dark:text-red-300", "text-xs font-medium text-destructive")}>{translateInstant("Failure details", { defaultValue: "Failure details" })}</div>
           {run.error && (
             <div className={uiStyle("text-xs text-red-600 dark:text-red-200", "text-xs text-destructive")}>
-              <span className={uiStyle("text-red-700 dark:text-red-300", "text-destructive")}>Error: </span>
+              <span className={uiStyle("text-red-700 dark:text-red-300", "text-destructive")}>{translateInstant("Error:", { defaultValue: "Error:" })} </span>
               <ProviderLimitMessage>{redactPathText(run.error, censorUsernameInLogs)}</ProviderLimitMessage>
             </div>
           )}
           {run.stderrExcerpt && run.stderrExcerpt.trim() && (
             <div>
-              <div className={uiStyle("text-xs text-red-700 dark:text-red-300 mb-1", "text-xs text-destructive mb-1")}>stderr excerpt</div>
+              <div className={uiStyle("text-xs text-red-700 dark:text-red-300 mb-1", "text-xs text-destructive mb-1")}>{translateInstant("stderr excerpt", { defaultValue: "stderr excerpt" })}</div>
               <pre className={cn(uiStyle("bg-red-50 dark:bg-neutral-950 rounded-md p-2 text-xs overflow-x-auto whitespace-pre-wrap text-red-800 dark:text-red-100", "bg-danger-surface rounded-md p-2 text-xs overflow-x-auto whitespace-pre-wrap text-destructive"), ANALYTICS_MASK_CLASS)}>
                 {redactPathText(run.stderrExcerpt, censorUsernameInLogs)}
               </pre>
@@ -688,7 +689,7 @@ export function LogViewer({ run, adapterType }: { run: HeartbeatRun; adapterType
           )}
           {run.resultJson && (
             <div>
-              <div className={uiStyle("text-xs text-red-700 dark:text-red-300 mb-1", "text-xs text-destructive mb-1")}>adapter result JSON</div>
+              <div className={uiStyle("text-xs text-red-700 dark:text-red-300 mb-1", "text-xs text-destructive mb-1")}>{translateInstant("adapter result JSON", { defaultValue: "adapter result JSON" })}</div>
               <pre className={cn(uiStyle("bg-red-50 dark:bg-neutral-950 rounded-md p-2 text-xs overflow-x-auto whitespace-pre-wrap text-red-800 dark:text-red-100", "bg-danger-surface rounded-md p-2 text-xs overflow-x-auto whitespace-pre-wrap text-destructive"), ANALYTICS_MASK_CLASS)}>
                 {JSON.stringify(redactPathValue(run.resultJson, censorUsernameInLogs), null, 2)}
               </pre>
@@ -696,7 +697,7 @@ export function LogViewer({ run, adapterType }: { run: HeartbeatRun; adapterType
           )}
           {run.stdoutExcerpt && run.stdoutExcerpt.trim() && !run.resultJson && (
             <div>
-              <div className={uiStyle("text-xs text-red-700 dark:text-red-300 mb-1", "text-xs text-destructive mb-1")}>stdout excerpt</div>
+              <div className={uiStyle("text-xs text-red-700 dark:text-red-300 mb-1", "text-xs text-destructive mb-1")}>{translateInstant("stdout excerpt", { defaultValue: "stdout excerpt" })}</div>
               <pre className={cn(uiStyle("bg-red-50 dark:bg-neutral-950 rounded-md p-2 text-xs overflow-x-auto whitespace-pre-wrap text-red-800 dark:text-red-100", "bg-danger-surface rounded-md p-2 text-xs overflow-x-auto whitespace-pre-wrap text-destructive"), ANALYTICS_MASK_CLASS)}>
                 {redactPathText(run.stdoutExcerpt, censorUsernameInLogs)}
               </pre>
@@ -711,7 +712,7 @@ export function LogViewer({ run, adapterType }: { run: HeartbeatRun; adapterType
           {eventsError && <p className="text-sm text-destructive">{eventsError}</p>}
           {(hasMoreEvents || eventsError) && (
             <Button variant="outline" size="sm" disabled={loadingMoreEvents} onClick={() => loadMoreEventsRef.current?.()}>
-              {loadingMoreEvents ? "Loading..." : eventsError ? "Retry events" : "Load more events"}
+              {loadingMoreEvents ? translateInstant("Loading...", { defaultValue: "Loading..." }) : eventsError ? translateInstant("runLogViewer.retryEvents", { defaultValue: "Retry events" }) : translateInstant("runLogViewer.loadMoreEvents", { defaultValue: "Load more events" })}
             </Button>
           )}
           <div className={cn(`${uiStyle("bg-neutral-100 dark:bg-neutral-950", "bg-muted")} rounded-lg p-3 font-mono text-xs space-y-0.5`, ANALYTICS_MASK_CLASS)}>

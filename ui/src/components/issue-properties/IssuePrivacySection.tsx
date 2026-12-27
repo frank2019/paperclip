@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { lazy, Suspense, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Globe, Lock, Users } from "lucide-react";
@@ -124,7 +125,7 @@ export function IssuePrivacySection({
     },
     onError: (error) => {
       toastActions?.pushToast({
-        title: "Couldn't change visibility",
+        title: translateInstant("Couldn't change visibility", { defaultValue: "Couldn't change visibility" }),
         body: describeError(error).body,
         tone: "error",
       });
@@ -199,18 +200,18 @@ export function IssuePrivacySection({
   return (
     <TooltipProvider>
       <PropertySection title="Privacy" streamlined={streamlined}>
-        <PropertyRow label="Visibility" wrap>
+        <PropertyRow label={translateInstant("projectWorkspace.visibility", { defaultValue: "Visibility" })} wrap>
           <div className="flex w-full min-w-0 flex-col gap-1.5" data-testid="issue-privacy-section">
             <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
               {isPrivate ? (
                 <>
                   <Lock className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  <span>Private</span>
+                  <span>{translateInstant("Private", { defaultValue: "Private" })}</span>
                 </>
               ) : (
                 <>
                   <Globe className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  <span>Public</span>
+                  <span>{translateInstant("skillStudio.create.scopePublic", { defaultValue: "Public" })}</span>
                 </>
               )}
             </div>
@@ -229,7 +230,7 @@ export function IssuePrivacySection({
                         className="shrink-0 underline underline-offset-2 hover:text-foreground"
                         onClick={() => grantsView.retry()}
                       >
-                        Retry
+                        {translateInstant("Retry", { defaultValue: "Retry" })}
                       </button>
                     </div>
                   ) : grantsView.kind === "loading" || grantsView.kind === "reconnecting" ? (
@@ -237,7 +238,7 @@ export function IssuePrivacySection({
                       className="text-xs text-muted-foreground"
                       data-testid="issue-privacy-access-loading"
                     >
-                      Loading access…
+                      {translateInstant("Loading access…", { defaultValue: "Loading access…" })}
                     </div>
                   ) : (
                     <div
@@ -284,7 +285,7 @@ export function IssuePrivacySection({
                       onClick={() => setShareOpen(true)}
                     >
                       <Users className="h-3 w-3" aria-hidden="true" />
-                      Share…
+                      {translateInstant("Share…", { defaultValue: "Share…" })}
                     </Button>,
                   )}
                   {withTooltip(
@@ -297,7 +298,7 @@ export function IssuePrivacySection({
                       onClick={() => setMakePublicOpen(true)}
                     >
                       <Globe className="h-3 w-3" aria-hidden="true" />
-                      Make public
+                      {translateInstant("Make public", { defaultValue: "Make public" })}
                     </Button>,
                     publicBlockedReason,
                   )}
@@ -313,7 +314,7 @@ export function IssuePrivacySection({
                   onClick={() => visibilityMutation.mutate({ visibility: "private" })}
                 >
                   <Lock className="h-3 w-3" aria-hidden="true" />
-                  Make private
+                  {translateInstant("Make private", { defaultValue: "Make private" })}
                 </Button>
               </div>
             ) : null}

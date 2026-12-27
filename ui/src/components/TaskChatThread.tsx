@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { compactWorkLabel } from "./task-chat/TaskChatRunnerTimeline";
 import {
   hasIndexedVisibleRunAnswer,
@@ -750,7 +751,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
     showComposer = true,
     composerPause,
     composerDisabledReason,
-    emptyMessage = "No messages yet.",
+    emptyMessage = translateInstant("taskChat.noMessagesYet", { defaultValue: "No messages yet." }),
     companyId,
     linkedRuns,
     liveRuns,
@@ -1773,7 +1774,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
           kind: "protocol",
           surface: "resource",
           resourceKind: "attachment",
-          title: attachment.originalFilename ?? "Agent attachment",
+          title: attachment.originalFilename ?? translateInstant("Agent attachment", { defaultValue: "Agent attachment" }),
           subtitle: `${attachment.contentType} · ${formatResourceBytes(attachment.byteSize)}`,
           href: safeNavigableUrl(attachment.openPath ?? attachment.contentPath),
           timestamp: new Date(attachment.createdAt).toISOString(),
@@ -1825,7 +1826,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
           id,
           kind: "browser",
           browser,
-          label: browsers.length > 1 ? `Browser ${index + 1}` : "Browser",
+          label: browsers.length > 1 ? translateInstant("taskChat.browserLabel", { index: index + 1, defaultValue: `Browser ${index + 1}` }) : translateInstant("taskSidePanel.browser", { defaultValue: "Browser" }),
           timestamp: browser.createdAt,
         },
       });
@@ -1859,7 +1860,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
     tailOwnerStartedAtMs,
     finalTextForCommentDedup,
     queuedCommentIds,
-  ]);
+  , getLocaleRevision()]);
 
   const legacyTimelineAnchorsByRun = useMemo(() => {
     const windows = new Map<
@@ -2033,8 +2034,8 @@ export function TaskChatThread(props: TaskChatThreadProps) {
             id,
             item: {
               id, kind: "marker", variant: "interrupted", tone: "neutral",
-              label: "Waiting to resume",
-              detail: "The previous execution needs to be checked before work can continue. See the task’s execution hold for the next action. Individual checks remain in the run history.",
+              label: translateInstant("Waiting to resume", { defaultValue: "Waiting to resume" }),
+              detail: translateInstant("taskChat.marker.executionWaitDetail", { defaultValue: "The previous execution needs to be checked before work can continue. See the task’s execution hold for the next action. Individual checks remain in the run history." }),
             },
           });
         }
@@ -2255,7 +2256,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
             id,
             kind: "marker",
             variant: "interrupted",
-            label: branchUnavailable ? "Starting branch unavailable" : restoreFailed ? "Workspace restore failed" : aiRequest?.status === "pending" ? "AI connection needed" : source.status === "cancelled" ? (meta?.startedAt ? "Stopped" : "Couldn't start") : "Run failed",
+            label: branchUnavailable ? translateInstant("Starting branch unavailable", { defaultValue: "Starting branch unavailable" }) : restoreFailed ? translateInstant("Workspace restore failed", { defaultValue: "Workspace restore failed" }) : aiRequest?.status === "pending" ? translateInstant("AI connection needed", { defaultValue: "AI connection needed" }) : source.status === "cancelled" ? (meta?.startedAt ? translateInstant("taskChat.stopped", { defaultValue: "Stopped" }) : translateInstant("Couldn't start", { defaultValue: "Couldn't start" })) : translateInstant("Run failed", { defaultValue: "Run failed" }),
             runId: source.status === "cancelled" ? undefined : source.id,
             ...(branchUnavailable || aiRequest?.status === "pending" ? { retryable: false } : {}),
             ...(restoreFailed ? {
@@ -2289,7 +2290,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
           if (nativeTranscriptErrorsByRun.has(source.id)) retryNativeEvents();
           if (logErrorsByRun?.has(source.id)) retryLogs();
         },
-        message: historyReadFailed ? "Couldn’t load activity." : historyLoaded ? undefined : "Loading activity…",
+        message: historyReadFailed ? translateInstant("Couldn’t load activity.", { defaultValue: "Couldn’t load activity." }) : historyLoaded ? undefined : translateInstant("Loading activity…", { defaultValue: "Loading activity…" }),
       } : undefined;
       const deferredAnswer = sourceHasPresentationComment && Boolean(workHistory) && entries.length === 0;
       if (entries.length === 0 && !deferredAnswer) {
@@ -2359,8 +2360,10 @@ export function TaskChatThread(props: TaskChatThreadProps) {
               id,
               kind: "marker",
               variant: "turn_boundary",
-              label: source.status === "cancelled" ? "Stopped" : "Run completed",
-              detail: source.status === "cancelled" ? "This turn was cancelled before it returned a response." : "The runner returned no user-facing response.",
+              label: source.status === "cancelled" ? translateInstant("taskChat.stopped", { defaultValue: "Stopped" }) : translateInstant("Run completed", { defaultValue: "Run completed" }),
+              detail: source.status === "cancelled"
+                ? translateInstant("taskChat.marker.turnCancelledDetail", { defaultValue: "This turn was cancelled before it returned a response." })
+                : translateInstant("taskChat.marker.noResponseDetail", { defaultValue: "The runner returned no user-facing response." }),
             },
           });
         }
@@ -2392,8 +2395,8 @@ export function TaskChatThread(props: TaskChatThreadProps) {
             id,
             kind: "marker",
             variant: "turn_boundary",
-            label: "Run completed",
-            detail: "The runner returned no user-facing response.",
+            label: translateInstant("Run completed", { defaultValue: "Run completed" }),
+            detail: translateInstant("taskChat.marker.noResponseDetail", { defaultValue: "The runner returned no user-facing response." }),
           },
         });
       }
@@ -2766,7 +2769,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
     agentMap,
     currentUserId,
     userLabelMap,
-  ]);
+  , getLocaleRevision()]);
 
   // Hand off once the settled turn or its reply comment is in the thread; a
   // stopped run that yields neither is released by the backstop timeout so the
@@ -2992,19 +2995,21 @@ export function TaskChatThread(props: TaskChatThreadProps) {
     && !aiConnectionRouterBindingSchema.safeParse(tailAgent.runtimeConfig?.aiConnection).success
     ? <>
         {externalProvider === "muse" && queuedExternalChat && (
-          <span className="text-xs text-muted-foreground">Paperclip queued your message. No need to resend it.</span>
+          <span className="text-xs text-muted-foreground">{translateInstant("Paperclip queued your message. No need to resend it.", { defaultValue: "Paperclip queued your message. No need to resend it." })}</span>
         )}
         {externalProvider === "muse" && delayedExternalPickup && (
           <span className="text-xs text-muted-foreground">
-            Muse has not accepted this assignment yet. Check{" "}
+            {translateInstant("Muse has not accepted this assignment yet. Check", { defaultValue: "Muse has not accepted this assignment yet. Check" })}{" "}
             <a href="https://muse.ai" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
-              Muse’s main chat
+              {translateInstant("Muse’s main chat", { defaultValue: "Muse’s main chat" })}
             </a>{" "}
-            for a request or safety notice.
+            {translateInstant("for a request or safety notice.", { defaultValue: "for a request or safety notice." })}
           </span>
         )}
         <Link to={agentDetailHref(agentRouteRef(tailAgent), "runtime")} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
-          {delayedExternalPickup || externalProvider === "muse" ? `View ${providerLabel} connection` : `Check ${providerLabel} connection`}
+          {delayedExternalPickup || externalProvider === "muse"
+            ? translateInstant("taskChat.viewProviderConnection", { provider: providerLabel, defaultValue: `View ${providerLabel} connection` })
+            : translateInstant("taskChat.checkProviderConnection", { provider: providerLabel, defaultValue: `Check ${providerLabel} connection` })}
         </Link>
       </>
     : null;
@@ -3133,8 +3138,8 @@ export function TaskChatThread(props: TaskChatThreadProps) {
         label:
           pendingRuntimeRequest.questionSet?.title ??
           (pendingRuntimeRequest.requestType === "permission"
-            ? "Runtime permission"
-            : "Runtime input"),
+            ? translateInstant("Runtime permission", { defaultValue: "Runtime permission" })
+            : translateInstant("Runtime input", { defaultValue: "Runtime input" })),
       });
     }
     const durable = (interactions ?? [])
@@ -3172,7 +3177,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
       });
     }
     return result;
-  }, [interactions, pendingRuntimeRequest, coordinatorEnabled]);
+  }, [interactions, pendingRuntimeRequest, coordinatorEnabled, getLocaleRevision()]);
   const { dismissedQuestionIds: dismissedInputIds, dismissQuestion: dismissInput } = useDismissedTaskQuestions(issueId, currentUserId);
   const isInputDismissed = useCallback((input: PendingComposerInput) =>
     input.kind === "durable"
@@ -3431,11 +3436,11 @@ export function TaskChatThread(props: TaskChatThreadProps) {
           disabled={isInterrupting}
           onClick={() => void onInterruptQueued(runId)}
         >
-          {isInterrupting ? "Interrupting…" : "Interrupt"}
+          {isInterrupting ? translateInstant("Interrupting…", { defaultValue: "Interrupting…" }) : translateInstant("Interrupt", { defaultValue: "Interrupt" })}
         </Button>
       );
     },
-    [composerPause, interruptingQueuedRunId, onInterruptQueued],
+    [composerPause, interruptingQueuedRunId, onInterruptQueued, getLocaleRevision()],
   );
 
   const reopenToolReview = useCallback((interactionId: string) => {
@@ -3537,7 +3542,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
   const historyControl = props.historyControl ?? (
     props.compactHistory && props.onExpandHistory
     && (deferredTranscriptRunIds.size > 0 || hasTruncatedTranscriptRuns)
-      ? <Button type="button" variant="ghost" size="sm" onClick={props.onExpandHistory}>More run output</Button>
+      ? <Button type="button" variant="ghost" size="sm" onClick={props.onExpandHistory}>{translateInstant("More run output", { defaultValue: "More run output" })}</Button>
       : null
   );
   const renderBrief = useCallback(
@@ -4094,10 +4099,10 @@ export function TaskChatThread(props: TaskChatThreadProps) {
                   role="status"
                   className={cn("absolute inset-x-0 top-0 z-20 mx-auto flex w-full max-w-(--tc-shell-max-w) items-center gap-2 border border-border bg-background px-4 py-2 text-sm text-muted-foreground", ANALYTICS_MASK_CLASS)}
                 >
-                  {historyError ? "Some task history could not be loaded." : "Some task history is still loading."}
+                  {historyError ? translateInstant("Some task history could not be loaded.", { defaultValue: "Some task history could not be loaded." }) : translateInstant("Some task history is still loading.", { defaultValue: "Some task history is still loading." })}
                   {historyError ? (
                     <Button variant="ghost" size="sm" onClick={retryHistory}>
-                      Retry
+                      {translateInstant("Retry", { defaultValue: "Retry" })}
                     </Button>
                   ) : null}
                 </div>
@@ -4132,7 +4137,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
                           </div>
                         ) : null}
                         <div role={historyPending ? "status" : undefined} className="px-3 py-10 text-center text-sm text-muted-foreground">
-                          {historyPending ? "Loading task history…" : emptyMessage}
+                          {historyPending ? translateInstant("Loading task history…", { defaultValue: "Loading task history…" }) : emptyMessage}
                         </div>
                         {bottomBlockerLinks ? (
                           <div
@@ -4196,7 +4201,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
                                     agent={tailAgent ?? (tailAgentId ? { id: tailAgentId } : undefined)}
                                     status={optimisticRunnerStartup ? "queued" : tailStatus}
                                     execution={liveRun?.id === tailRunId ? liveRun.execution : null}
-                                    preparationLabel={optimisticRunnerStartup && submissionTakingLonger ? "Taking longer than usual…" : undefined}
+                                    preparationLabel={optimisticRunnerStartup && submissionTakingLonger ? translateInstant("projectAccess.takingLonger", { defaultValue: "Taking longer than usual…" }) : undefined}
                                     waitAction={waitAction}
                                     startedAtMs={tailStartedAtMs}
                                     finishedAtMs={tailFinishedAtMs}
@@ -4225,7 +4230,7 @@ export function TaskChatThread(props: TaskChatThreadProps) {
                                         inspect: () => inspectRun(tailRunId),
                                       } : undefined}
                                       items={tailItems}
-                                      preparationLabel={optimisticRunnerStartup && submissionTakingLonger ? "Taking longer than usual…" : undefined}
+                                      preparationLabel={optimisticRunnerStartup && submissionTakingLonger ? translateInstant("projectAccess.takingLonger", { defaultValue: "Taking longer than usual…" }) : undefined}
                                       waitAction={waitAction}
                                       startupStage={liveRun?.id === tailRunId ? liveRun.startupStage : null}
                                       startupSessionResumed={liveRun?.id === tailRunId && liveRun.startupSessionResumed === true}
@@ -4263,9 +4268,9 @@ export function TaskChatThread(props: TaskChatThreadProps) {
                                                 : null) ||
                                               (tailStatus === "failed"
                                                 ? linkedRunMetaById.get(tailRunId ?? "")?.errorCode?.startsWith("workspace_git_scan_")
-                                                  ? "Workspace setup failed before the agent started."
-                                                  : "This run stopped before a response was available. Review the task’s connection or recovery action below."
-                                                : "Waiting for transcript...")
+                                                  ? translateInstant("Workspace setup failed before the agent started.", { defaultValue: "Workspace setup failed before the agent started." })
+                                                  : translateInstant("This run stopped before a response was available. Review the task’s connection or recovery action below.", { defaultValue: "This run stopped before a response was available. Review the task’s connection or recovery action below." })
+                                                : translateInstant("Waiting for transcript...", { defaultValue: "Waiting for transcript..." }))
                                         }
                                       />
                                       <Suspense fallback={null}>
@@ -4369,7 +4374,9 @@ export function TaskChatThread(props: TaskChatThreadProps) {
                             pendingReminderInputs.length > 0
                               ? {
                                   count: pendingReminderInputs.length,
-                                  label: `${pendingReminderInputs.length} pending input${pendingReminderInputs.length === 1 ? "" : "s"}`,
+                                  label: pendingReminderInputs.length === 1
+                                    ? translateInstant("taskChat.pendingInputs_one", { count: pendingReminderInputs.length, defaultValue: `${pendingReminderInputs.length} pending input` })
+                                    : translateInstant("taskChat.pendingInputs_other", { count: pendingReminderInputs.length, defaultValue: `${pendingReminderInputs.length} pending inputs` }),
                                   onOpen: openPendingTakeover,
                                 }
                               : null

@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useId, useState } from "react";
 import {
   CheckCircle2,
@@ -359,7 +361,7 @@ export function TaskChatTurnPlan({ plan, workspace = null, defaultCollapsed = fa
       {expanded ? (
         <ol
           id={listId}
-          aria-label="Within-turn checklist"
+          aria-label={translateInstant("Within-turn checklist")}
           className="flex max-h-(--sz-turn-plan-list-max-h) flex-col gap-0.5 overflow-y-auto p-1.5"
         >
           {rows.map((row) => (
@@ -373,7 +375,7 @@ export function TaskChatTurnPlan({ plan, workspace = null, defaultCollapsed = fa
             <li>
               <button type="button" className={ROW_BUTTON_CLASS_NAME} onClick={() => setShowAll(false)}>
                 <Circle className="size-4 shrink-0 opacity-0" aria-hidden />
-                <span>Show fewer</span>
+                <span>{translateInstant("taskChat.showFewer")}</span>
               </button>
             </li>
           ) : null}
@@ -389,9 +391,20 @@ export interface TaskChatTurnStatusIslandProps {
   compact?: boolean;
 }
 
-export function TaskChatTurnStatusIsland({ model, defaultCollapsed, compact }: TaskChatTurnStatusIslandProps) {
-  const plan = model.segments.find((segment): segment is TaskChatTurnPlanSegment => segment.kind === "plan");
-  const workspace = model.segments.find((segment): segment is WorkspaceSegment => segment.kind === "workspace_diff") ?? null;
+export function TaskChatTurnStatusIsland({
+  model,
+  defaultCollapsed,
+  compact,
+}: TaskChatTurnStatusIslandProps) {
+  useTranslation();
+  const plan = model.segments.find(
+    (segment): segment is TaskChatTurnPlanSegment => segment.kind === "plan",
+  );
+  const workspace =
+    model.segments.find(
+      (segment): segment is WorkspaceSegment =>
+        segment.kind === "workspace_diff",
+    ) ?? null;
   if (plan) {
     return <TaskChatTurnPlan plan={plan} workspace={workspace} defaultCollapsed={defaultCollapsed} compact={compact} />;
   }

@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { isLockedIssueStub, LockedIssueChip } from "@/components/LockedIssueChip";
 import type { Issue, IssueStatus, IssueLockedStub } from "@paperclipai/shared";
 import { Plus } from "lucide-react";
@@ -128,22 +130,23 @@ export function TaskDetailSubtasksPanel({
   onAddSubtask?: () => void;
   issueLinkState?: unknown;
 }) {
+  useTranslation();
   const completed = items.filter((item) => item.status === "done").length;
   const progress = items.length > 0 ? Math.round((completed / items.length) * 100) : 0;
   const { nextAction, rootBlocker, remainingItems } = resolveTaskDetailSubtaskState(items);
   const allCompleted = items.length > 0 && completed === items.length;
 
   return (
-    <section className="flex flex-col gap-4" aria-label="Subtasks">
+    <section className="flex flex-col gap-4" aria-label={translateInstant("Subtasks")}>
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
-          <span>Progress</span>
-          <span className="font-mono">{completed} of {items.length} complete</span>
+          <span>{translateInstant("Progress")}</span>
+          <span className="font-mono">{completed} {translateInstant("issueCommon.of")}{" "}{items.length} {translateInstant("complete")}</span>
         </div>
         <div
           className="h-1.5 overflow-hidden rounded-full bg-muted"
           role="progressbar"
-          aria-label="Subtask completion"
+          aria-label={translateInstant("Subtask completion")}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress}
@@ -158,8 +161,7 @@ export function TaskDetailSubtasksPanel({
       {rootBlocker ? (
         <section className="flex flex-col gap-1.5" aria-labelledby="task-root-blocker-heading">
           <h3 id="task-root-blocker-heading" className="text-xs font-medium text-muted-foreground">
-            Root blocker
-          </h3>
+            {translateInstant("Root blocker")}</h3>
           <RelationNavigationList
             items={[rootBlocker]}
             emptyMessage=""
@@ -172,7 +174,7 @@ export function TaskDetailSubtasksPanel({
       {nextAction ? (
         <section className="flex flex-col gap-1.5" aria-labelledby="task-next-action-heading">
           <h3 id="task-next-action-heading" className="text-xs font-medium text-muted-foreground">
-            {nextAction.status === "blocked" ? "Blocked subtask" : "Next action"}
+            {nextAction.status === "blocked" ? "Blocked subtask" : translateInstant("issueRecoveryAction.metadata.nextAction", { defaultValue: "Next action" })}
           </h3>
           <TaskDetailTaskList
             items={[nextAction]}
@@ -185,13 +187,13 @@ export function TaskDetailSubtasksPanel({
           {allCompleted ? "All subtasks are complete." : "No remaining subtask actions."}
         </p>
       ) : (
-        <p className="py-6 text-center text-sm text-muted-foreground">No subtasks yet.</p>
+        <p className="py-6 text-center text-sm text-muted-foreground">{translateInstant("No subtasks yet.")}</p>
       )}
 
       {remainingItems.length > 0 ? (
         <section className="flex flex-col gap-1.5" aria-labelledby="task-other-subtasks-heading">
           <h3 id="task-other-subtasks-heading" className="text-xs font-medium text-muted-foreground">
-            {nextAction ? "Other subtasks" : "Subtasks"}
+            {nextAction ? "Other subtasks" : translateInstant("Subtasks", { defaultValue: "Subtasks" })}
           </h3>
           <TaskDetailTaskList
             items={remainingItems}
@@ -204,8 +206,7 @@ export function TaskDetailSubtasksPanel({
       {onAddSubtask ? (
         <Button type="button" variant="outline" size="sm" className="self-start" onClick={onAddSubtask}>
           <Plus className="h-3.5 w-3.5" />
-          Add subtask
-        </Button>
+          {translateInstant("Add subtask")}</Button>
       ) : null}
     </section>
   );
@@ -220,26 +221,25 @@ export function TaskDetailReferencesPanel({
   mentionedIn: TaskDetailRelationItem[];
   issueLinkState?: unknown;
 }) {
+  useTranslation();
   return (
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-2" aria-labelledby="task-referenced-heading">
         <h3 id="task-referenced-heading" className="text-xs font-medium text-muted-foreground">
-          Referenced
-        </h3>
+          {translateInstant("Referenced")}</h3>
         <RelationNavigationList
           items={referenced}
-          emptyMessage="This task does not reference another task."
+          emptyMessage={translateInstant("This task does not reference another task.")}
           ariaLabel="Referenced tasks"
           issueLinkState={issueLinkState}
         />
       </section>
       <section className="flex flex-col gap-2" aria-labelledby="task-mentioned-in-heading">
         <h3 id="task-mentioned-in-heading" className="text-xs font-medium text-muted-foreground">
-          Mentioned in
-        </h3>
+          {translateInstant("Mentioned in")}</h3>
         <RelationNavigationList
           items={mentionedIn}
-          emptyMessage="No other task mentions this task."
+          emptyMessage={translateInstant("No other task mentions this task.")}
           ariaLabel="Tasks that mention this task"
           issueLinkState={issueLinkState}
         />

@@ -1,3 +1,4 @@
+import { translateInstant, useUiLocale } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import type { ExecutionProjection } from "@paperclipai/shared";
 import { Hourglass, Loader2 } from "lucide-react";
@@ -6,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { useSecondTick } from "@/hooks/useSecondTick";
 import { formatDurationWords } from "@/lib/issue-chat-messages";
 import { isCommandTool } from "@/lib/transcriptPresentation";
+import { localizeExecutionLabel } from "@/lib/execution-label";
 import { isTerminalRunStatus } from "@/components/task-chat/transcript-adapter";
 import { useTaskChatShimmer } from "./TaskChatShimmer";
 import { AgentQueueWait } from "@/components/AgentQueueWait";
@@ -34,9 +36,21 @@ export function toolCountSummaryFromEntries(entries: readonly TranscriptEntry[])
     else other += 1;
   }
   const parts: string[] = [];
-  if (commands > 0) parts.push(`ran ${commands} command${commands === 1 ? "" : "s"}`);
-  if (other > 0) parts.push(`called ${other} tool${other === 1 ? "" : "s"}`);
-  return parts.length > 0 ? parts.join(", ") : null;
+  if (commands > 0) {
+    parts.push(translateInstant("taskChat.live.ranCommands", {
+      count: commands,
+      defaultValue: `ran ${commands} command${commands === 1 ? "" : "s"}`,
+    }));
+  }
+  if (other > 0) {
+    parts.push(translateInstant("taskChat.live.calledTools", {
+      count: other,
+      defaultValue: `called ${other} tool${other === 1 ? "" : "s"}`,
+    }));
+  }
+  return parts.length > 0
+    ? parts.join(translateInstant("taskChat.activity.separator", { defaultValue: ", " }))
+    : null;
 }
 
 /**
@@ -63,6 +77,7 @@ export function TaskChatLiveRunPill({
   finishedAtMs?: number | null;
   toolSummary: string | null;
 }) {
+  useUiLocale();
   const active = !isTerminalRunStatus(status);
   const shimmer = useTaskChatShimmer("working");
   const agentQueue = status === "queued" ? agentQueueWaitOf(execution) : null;
@@ -80,8 +95,17 @@ export function TaskChatLiveRunPill({
     ? formatDurationWords(elapsedMs)
     : null;
   const failed = ["failed", "timed_out", "cancelled", "interrupted"].includes(status);
-  const verb = active ? holdLabel ?? (waitingToStart ? WAITING_TO_START_LABEL : "Working") : failed ? "Stopped" : "Worked";
-  const suffix = elapsed ? `for ${elapsed}` : null;
+  const displayHoldLabel = holdLabel ? localizeExecutionLabel(holdLabel) : null;
+  const verb = active
+    ? displayHoldLabel ?? (waitingToStart
+        ? translateInstant("taskChat.waitingToStart", { defaultValue: WAITING_TO_START_LABEL })
+        : translateInstant("taskChat.working", { defaultValue: "Working" }))
+    : translateInstant(failed ? "taskChat.stopped" : "taskChat.worked", {
+        defaultValue: failed ? "Stopped" : "Worked",
+      });
+  const suffix = elapsed
+    ? translateInstant("taskChat.forDuration", { duration: elapsed, defaultValue: `for ${elapsed}` })
+    : null;
 
   if (agentQueue) {
     return (

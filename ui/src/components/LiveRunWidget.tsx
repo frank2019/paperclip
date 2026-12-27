@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { AgentIdentity } from "@/components/AgentIdentity";
 import { useMemo, useState } from "react";
@@ -116,10 +117,10 @@ export function LiveRunWidget({ issueId, companyId }: LiveRunWidgetProps) {
     <div className={`overflow-hidden rounded-xl border ${uiStyle("border-blue-500/25", "border-info/30")} bg-background/80 shadow-(--shadow-extract-11)`}>
       <div className={uiStyle("border-b border-border/60 bg-blue-500/[0.04] px-4 py-3", "border-b border-border/60 bg-info-surface px-4 py-3")}>
         <div className={`text-xs font-semibold uppercase tracking-(--tracking-caps) ${uiStyle("text-blue-700 dark:text-blue-300", "text-info")}`}>
-          Live Runs
+          {translateInstant("Live Runs", { defaultValue: "Live Runs" })}
         </div>
         <div className="mt-1 text-xs text-muted-foreground">
-          Uses the shared chat-style run surface from task activity.
+          {translateInstant("Uses the shared chat-style run surface from task activity.", { defaultValue: "Uses the shared chat-style run surface from task activity." })}
         </div>
       </div>
 
@@ -154,14 +155,14 @@ export function LiveRunWidget({ issueId, companyId }: LiveRunWidgetProps) {
                       className={`inline-flex items-center gap-1 rounded-full border ${uiStyle("border-red-500/20 bg-red-500/[0.06] px-2.5 py-1 text-(length:--text-micro) font-medium text-red-700 transition-colors hover:bg-red-500/[0.12] dark:text-red-300", "border-destructive/30 bg-danger-surface px-2.5 py-1 text-(length:--text-micro) font-medium text-destructive transition-colors hover:bg-destructive/15")} disabled:opacity-50`}
                     >
                       <Square className="h-2.5 w-2.5" fill="currentColor" />
-                      {cancellingRunIds.has(run.id) ? "Stopping…" : "Stop"}
+                      {cancellingRunIds.has(run.id) ? translateInstant("Stopping…", { defaultValue: "Stopping…" }) : translateInstant("Stop", { defaultValue: "Stop" })}
                     </button>
                   )}
                   <Link
                     to={`/agents/${run.agentId}/runs/${run.id}`}
                     className={`inline-flex items-center gap-1 rounded-full border border-border/70 bg-background/70 px-2.5 py-1 text-(length:--text-micro) font-medium ${uiStyle("text-blue-700 transition-colors hover:border-blue-500/30 hover:text-blue-600 dark:text-blue-300", "text-info transition-colors hover:border-info/50 hover:text-foreground")}`}
                   >
-                    Open run
+                    {translateInstant("Open run", { defaultValue: "Open run" })}
                     <ExternalLink className="h-3 w-3" />
                   </Link>
                 </div>

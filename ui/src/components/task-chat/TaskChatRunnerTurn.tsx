@@ -1,3 +1,4 @@
+import { translateInstant, useUiLocale } from "@/i18n";
 import { TaskChatRunnerTimeline } from "./TaskChatRunnerTimeline";
 import { motionTokenMs } from "./motion-tokens";
 import { AgentQueueWait } from "@/components/AgentQueueWait";
@@ -7,7 +8,8 @@ import { McpAppTurnViews, mcpAppRunRefreshKey } from "@/components/mcp-app/McpAp
 import { ToolCallProgressRunProvider } from "./tool-call-progress";
 import { lazy, Suspense, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { ExecutionProjection, RunStartupStage } from "@paperclipai/shared";
-import { RUN_STARTUP_STAGE_LABELS, runStartupStageLabel, useHeldLabel } from "./run-startup-stage";
+import { runStartupStageLabel, useHeldLabel } from "./run-startup-stage";
+import { localizeExecutionLabel } from "@/lib/execution-label";
 import { useSecondTick } from "@/hooks/useSecondTick";
 import { cn } from "@/lib/utils";
 import type {
@@ -99,6 +101,7 @@ function RunnerTurnStatus({
   waitingLabel?: string | null;
   waitingForProvider: boolean;
 }) {
+  useUiLocale();
   const terminal = isTerminalRunStatus(status);
   useSecondTick(!terminal && startedAtMs != null);
   const elapsedMs =
@@ -111,10 +114,22 @@ function RunnerTurnStatus({
   const elapsed = formatCompactDuration(elapsedMs);
 
   const failed = terminalStatusFailed(status);
-  const label = terminal ? (failed ? "Stopped" : "Worked") : waitingLabel ?? "Working";
+  const label = terminal
+    ? translateInstant(failed ? "taskChat.stopped" : "taskChat.worked", {
+        defaultValue: failed ? "Stopped" : "Worked",
+      })
+    : waitingLabel ?? translateInstant("taskChat.working", { defaultValue: "Working" });
   const suffix = terminal
-    ? elapsed ? ` ${failed ? "after" : "for"} ${elapsed}` : ""
-    : elapsed ? `${waitingLabel ? " · " : " for "}${elapsed}` : "";
+    ? elapsed
+      ? ` ${failed
+          ? translateInstant("taskChat.afterDuration", { duration: elapsed, defaultValue: `after ${elapsed}` })
+          : translateInstant("taskChat.forDuration", { duration: elapsed, defaultValue: `for ${elapsed}` })}`
+      : ""
+    : elapsed
+      ? waitingLabel
+        ? ` · ${elapsed}`
+        : ` ${translateInstant("taskChat.forDuration", { duration: elapsed, defaultValue: `for ${elapsed}` })}`
+      : "";
   const statusVisibility = waitingForProvider ? undefined : "group-has-[[data-work-disclosure]]/runner:hidden";
 
   return (
@@ -125,7 +140,7 @@ function RunnerTurnStatus({
       aria-live="polite"
       aria-atomic="true"
     >
-      {continuedAfterSteering ? <span data-conversation-meta="">Continued after steering<span className={statusVisibility}> · </span></span> : null}
+      {continuedAfterSteering ? <span data-conversation-meta="">{translateInstant("Continued after steering", { defaultValue: "Continued after steering" })}<span className={statusVisibility}> · </span></span> : null}
       <span className={statusVisibility}>{label}<span data-conversation-meta="">{suffix}</span></span>
     </span>
   );
@@ -137,11 +152,12 @@ function RunnerCurrentActivityTail({ status, waitingLabel, startupLabel }: {
   /** The claimed run's startup step; work in progress, so it shimmers like Thinking. */
   startupLabel?: string | null;
 }) {
+  useUiLocale();
   const shimmer = useTaskChatShimmer("working");
   const heldStartupLabel = useHeldLabel(waitingLabel ? null : startupLabel ?? null);
   if (isTerminalRunStatus(status)) return null;
   return <div className="mt-1 flex min-h-7 min-w-0 items-center gap-2 px-1 py-1 text-xs text-muted-foreground" data-testid="task-chat-current-activity" data-turn-position="tail">
-    <span className={cn(!waitingLabel && shimmer && "shimmer-text shimmer-text-muted")} aria-live="polite" data-testid="task-chat-current-activity-label">{waitingLabel ?? heldStartupLabel ?? "Thinking"}</span>
+    <span className={cn(!waitingLabel && shimmer && "shimmer-text shimmer-text-muted")} aria-live="polite" data-testid="task-chat-current-activity-label">{waitingLabel ?? heldStartupLabel ?? translateInstant("taskChat.thinking", { defaultValue: "Thinking" })}</span>
   </div>;
 }
 
@@ -151,7 +167,7 @@ function RunnerCurrentActivityTail({ status, waitingLabel, startupLabel }: {
  * at the claim. A claimed run names its current stage until the agent works.
  */
 function runnerStartupLabel(status: string, stage: RunStartupStage | null, sessionResumed: boolean): string | null {
-  if (status === "queued") return RUN_STARTUP_STAGE_LABELS.getting_ready;
+  if (status === "queued") return runStartupStageLabel("getting_ready");
   return status === "running" ? runStartupStageLabel(stage, sessionResumed) : null;
 }
 
@@ -176,6 +192,14 @@ function runnerWaitingLabel({ runId, status, execution, preparationLabel }: Runn
   return waitingToStart ? WAITING_TO_START_LABEL : null;
 }
 
+function displayRunnerWaitingLabel(label: string | null): string | null {
+  if (!label) return null;
+  if (label === WAITING_TO_START_LABEL) {
+    return translateInstant("taskChat.waitingToStart", { defaultValue: WAITING_TO_START_LABEL });
+  }
+  return localizeExecutionLabel(label);
+}
+
 /** A run's queued turn with no named hold, past the startup grace period. */
 function useRunnerWaitingToStart({ runId, status, execution, startedAtMs }: Pick<RunnerHeaderProps, "runId" | "status" | "execution" | "startedAtMs">) {
   return useWaitingToStart(status === "queued" && !!runId && !execution?.cause, startedAtMs);
@@ -190,8 +214,10 @@ export function TaskChatRunnerHeader({ statusContent, waitAction, ...props }: Ru
   statusContent?: ReactNode;
   waitAction?: ReactNode;
 }) {
+  useUiLocale();
   const waitingToStart = useRunnerWaitingToStart(props);
-  const waitingLabel = runnerWaitingLabel(props, waitingToStart);
+  const rawWaitingLabel = runnerWaitingLabel(props, waitingToStart);
+  const waitingLabel = displayRunnerWaitingLabel(rawWaitingLabel);
   const agentQueue = agentQueueWaitFor(props);
   const waitingForProvider = props.status === "running" && props.execution?.phase === "waiting_for_provider";
   const grokPickupWait = waitingForProvider && Boolean(waitAction);
@@ -199,7 +225,7 @@ export function TaskChatRunnerHeader({ statusContent, waitAction, ...props }: Ru
   const pickupStartedAtMs = Number.isFinite(offeredAtMs) ? offeredAtMs : null;
   const providerPickupDelayed = useWaitingToStart(pickupStartedAtMs !== null, pickupStartedAtMs);
   const showWaitAction = !statusContent && !agentQueue &&
-    (providerPickupDelayed || (waitingToStart && waitingLabel === WAITING_TO_START_LABEL));
+    (providerPickupDelayed || (waitingToStart && rawWaitingLabel === WAITING_TO_START_LABEL));
   const waitingAction = showWaitAction ? waitAction : null;
   return <div className={cn("flex min-h-6 min-w-0 items-center gap-2 pb-1", !props.agentName && "px-1", waitingAction && "flex-wrap")} data-testid="task-chat-runner-identity-row">
     {props.agentName ? <TaskChatAgentIdentity agentName={props.agentName} agentIcon={props.agentIcon} agent={props.agent} /> : null}
@@ -315,10 +341,12 @@ export function TaskChatRunnerTurn({
     decision: TaskChatRuntimeRequestDecision,
   ) => void | Promise<void>;
 }) {
+  useUiLocale();
   const { failures: mcpStartupFailures, rest: turnItems } = partitionRunHealthItems(items);
   const terminal = isTerminalRunStatus(status);
   const waitingToStart = useRunnerWaitingToStart({ runId, status, execution, startedAtMs });
-  const waitingLabel = runnerWaitingLabel({ runId, status, execution, preparationLabel, startedAtMs }, waitingToStart);
+  const rawWaitingLabel = runnerWaitingLabel({ runId, status, execution, preparationLabel, startedAtMs }, waitingToStart);
+  const waitingLabel = displayRunnerWaitingLabel(rawWaitingLabel);
   const yielded = turnItems.some(
     (item) =>
       item.kind === "protocol" &&
@@ -413,7 +441,9 @@ export function TaskChatRunnerTurn({
           role="status"
           data-testid="task-chat-activity-unavailable"
         >
-          Live runner activity is temporarily unavailable. Retrying…
+          {translateInstant(
+            "Live runner activity is temporarily unavailable. Retrying…",
+          )}
         </div>
       ) : null}
       {!appendToFastReply && timeline}
@@ -428,7 +458,7 @@ export function TaskChatRunnerTurn({
         <LazyPluginChatTurnEmbeds runId={runId} />
       </Suspense>
       {!final && currentActivityItems.length === 0 && execution?.phase !== "waiting_for_provider"
-        && !(status === "queued" && (waitingLabel || agentQueueWaitFor({ status, execution })))
+        && !(status === "queued" && (rawWaitingLabel || agentQueueWaitFor({ status, execution })))
         ? <RunnerCurrentActivityTail status={status} waitingLabel={waitingLabel}
           startupLabel={runnerStartupLabel(status, startupStage, startupSessionResumed)} /> : null}
     </div></ToolCallProgressRunProvider></TaskChatShimmerScope>

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useState } from "react";
 import { Clock, RotateCcw, AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
@@ -136,7 +137,7 @@ export function IssueScheduledRetryCard({
           ) : null}
           {scheduledRetry.error ? (
             <div className="mt-1 text-xs text-muted-foreground">
-              <span>Paperclip will retry automatically.</span>
+              <span>{translateInstant("Paperclip will retry automatically.", { defaultValue: "Paperclip will retry automatically." })}</span>
               {" "}
               <button
                 type="button"
@@ -176,23 +177,23 @@ export function IssueScheduledRetryCard({
             {retryNow.isPending ? (
               <span className="inline-flex items-center gap-1.5">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                Retrying…
+                {translateInstant("Retrying…", { defaultValue: "Retrying…" })}
               </span>
             ) : isSuccessTransient ? (
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                {retryNow.data?.outcome === "already_promoted" ? "Already promoted" : "Promoted"}
+                {retryNow.data?.outcome === "already_promoted" ? translateInstant("issueScheduledRetry.alreadyPromoted", { defaultValue: "Already promoted" }) : translateInstant("issueScheduledRetry.promoted", { defaultValue: "Promoted" })}
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5">
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                Retry now
+                {translateInstant("issueScheduledRetry.retryNow", { defaultValue: "Retry now" })}
               </span>
             )}
           </Button>
           <span className="text-right text-xs text-muted-foreground sm:max-w-(--sz-12rem)">
             {retryNow.isPending
-              ? "Promoting scheduled retry"
+              ? translateInstant("issueScheduledRetry.helper.promotingScheduledRetry", { defaultValue: "Promoting scheduled retry" })
               : isSuccessTransient
                 ? retryNow.data?.outcome === "already_promoted"
                   ? "Already promoted — run starting"
@@ -227,7 +228,7 @@ export function RetryErrorBand({ error, onRetry, className }: RetryErrorBandProp
     >
       <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <div className="min-w-0 flex-1">
-        <div className="font-medium">Couldn't retry now</div>
+        <div className="font-medium">{translateInstant("issueScheduledRetry.couldNotRetryNow", { defaultValue: "Couldn't retry now" })}</div>
         <div className="mt-0.5 text-muted-foreground">{describeError({ status: error.status, body: { message: error.message } }).body}</div>
       </div>
       <button
@@ -235,7 +236,7 @@ export function RetryErrorBand({ error, onRetry, className }: RetryErrorBandProp
         onClick={onRetry}
         className="shrink-0 font-medium text-rose-700 hover:underline dark:text-rose-300"
       >
-        Try again
+        {translateInstant("Try again", { defaultValue: "Try again" })}
       </button>
     </div>
   );

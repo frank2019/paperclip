@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useId, useState, type ReactNode } from "react";
 import { completedActivitySummary } from "./completed-activity-summary";
 import {
@@ -138,7 +140,7 @@ function presentation(item: Activity, active: boolean, taskLabel?: string): Acti
     if (item.blockedReason) {
       return {
         icon: ShieldX,
-        label: "Blocked",
+        label: translateInstant("Blocked", { defaultValue: "Blocked" }),
         target: subject ? (terminal ? `$ ${subject}` : subject) : undefined,
         mono: true,
         running: false,
@@ -160,7 +162,7 @@ function presentation(item: Activity, active: boolean, taskLabel?: string): Acti
     const running = active && Boolean(item.streaming);
     return {
       icon: Brain,
-      label: running ? "Thinking" : "Thought",
+      label: running ? translateInstant("Thinking") : translateInstant("taskChat.thought", { defaultValue: "Thought" }),
       target:
         latestReasoningHeadline(item.lines.join("\n")) ??
         item.lines
@@ -207,7 +209,7 @@ function presentation(item: Activity, active: boolean, taskLabel?: string): Acti
     .join(" · ");
   return {
     icon: Gauge,
-    label: item.label ?? "Token usage",
+    label: item.label ?? translateInstant("Token usage"),
     target: usage || item.detail,
     mono: false,
     running: false,
@@ -429,13 +431,19 @@ function ActivityDetailsBody({ item }: { item: Activity }) {
       {item.target ? (
         <p className="break-all font-mono">{item.target}</p>
       ) : null}
-      {item.blockedReason ? <p className="text-destructive">Blocked: {item.blockedReason}</p> : null}
+      {item.blockedReason ? (
+        <p className="text-destructive">{translateInstant("taskChat.blockedWithReason", { reason: item.blockedReason, defaultValue: `Blocked: ${item.blockedReason}` })}</p>
+      ) : null}
       {item.detail ? (
         <pre className={cn("whitespace-pre-wrap break-words font-mono", ANALYTICS_MASK_CLASS)}>
           {item.detail}
         </pre>
       ) : null}
-      {item.decision ? <p>Permission {item.decision}</p> : null}
+      {item.decision ? (
+        <p>
+          {translateInstant("Permission")} {item.decision}
+        </p>
+      ) : null}
       {item.diff ? (
         <p className="break-all font-mono">
           {item.diff.path} · +{item.diff.added} −{item.diff.removed}
@@ -573,8 +581,10 @@ function ReadRunActivity({ items }: { items: ToolActivity[] }) {
             <BookOpen className="size-3.5" aria-hidden="true" />
           </span>
           <span className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap">
-            <span className="shrink-0 text-xs">Read {items.length} files</span>
-            <span className="truncate font-mono text-xs text-muted-foreground">{readRunPreview(items)}</span>
+            <span className="shrink-0 text-xs">{translateInstant("taskChat.readFilesCount", { count: items.length, defaultValue: `Read ${items.length} files` })}</span>
+            <span className="truncate font-mono text-xs text-muted-foreground">
+              {readRunPreview(items)}
+            </span>
           </span>
         </span>
         <ChevronRight
@@ -588,7 +598,11 @@ function ReadRunActivity({ items }: { items: ToolActivity[] }) {
         />
       </button>
       {open ? (
-        <ol id={listId} className="ml-2.5 flex min-w-0 flex-col border-l border-border pl-2" aria-label="Files read">
+        <ol
+          id={listId}
+          className="ml-2.5 flex min-w-0 flex-col border-l border-border pl-2"
+          aria-label={translateInstant("taskChat.filesReadAria", { defaultValue: "Files read" })}
+        >
           {items.map((item) => (
             <ExpandedActivity key={item.id} item={item} active={false} />
           ))}
@@ -658,6 +672,7 @@ export function TaskChatRunnerActivityGroup({
   item: TaskChatActivityPhaseItem;
   defaultExpanded?: boolean;
 }) {
+  useTranslation();
   const [expanded, setExpanded] = useTaskChatExpansion(
     item.id,
     defaultExpanded,
@@ -725,7 +740,7 @@ export function TaskChatRunnerActivityGroup({
             <ol
               id={historyId}
               className="flex min-w-0 flex-col gap-1"
-              aria-label="Activity history"
+              aria-label={translateInstant("Activity history")}
               data-testid="task-chat-runner-activity-list"
             >
               {foldReadRuns(activities).map((row) =>

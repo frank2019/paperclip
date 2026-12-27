@@ -1,3 +1,4 @@
+import { translateInstant, useUiLocale, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { createUuid } from "@/lib/uuid";
 import { ANALYTICS_MASK_CLASS, chatReplayContent } from "@/lib/analytics/privacy";
@@ -487,6 +488,7 @@ function IssueChatLiveRunStatusLine({
   active: boolean;
   className?: string;
 }) {
+  useUiLocale();
   const currentStatusMessage = readCustomString(custom, "currentStatusMessage");
   const currentToolName = readCustomString(custom, "currentToolName");
   const lastAssistantSnippet = readCustomString(custom, "lastAssistantSnippet");
@@ -498,14 +500,14 @@ function IssueChatLiveRunStatusLine({
   if (!active) return null;
 
   const primary = currentToolName
-    ? `Using ${currentToolName}`
+    ? translateInstant("issueChat.usingTool", { toolName: currentToolName, defaultValue: `Using ${currentToolName}` })
     : lastAssistantSnippet
       ? lastAssistantSnippet
       : currentStatusMessage;
   const activityText = lastActivityElapsed
     ? lastActivityAgeMs !== null && lastActivityAgeMs >= 15_000
-      ? `no output for ${lastActivityElapsed} - still running`
-      : `${lastActivityElapsed} ago`
+      ? translateInstant("issueChat.noOutputStillRunning", { duration: lastActivityElapsed, defaultValue: `no output for ${lastActivityElapsed} - still running` })
+      : translateInstant("issueChat.ago", { duration: lastActivityElapsed, defaultValue: `${lastActivityElapsed} ago` })
     : "";
   const text = [primary, activityText].filter(Boolean).join(" · ");
   if (!text) return null;
@@ -868,9 +870,9 @@ function fallbackAuthorLabel(message: ThreadMessage) {
   if (typeof custom?.["authorName"] === "string") return custom["authorName"];
   if (typeof custom?.["runAgentName"] === "string")
     return custom["runAgentName"];
-  if (message.role === "assistant") return "Agent";
-  if (message.role === "user") return "You";
-  return "System";
+  if (message.role === "assistant") return translateInstant("Agent", { defaultValue: "Agent" });
+  if (message.role === "user") return translateInstant("You", { defaultValue: "You" });
+  return translateInstant("System", { defaultValue: "System" });
 }
 
 function fallbackTextParts(message: ThreadMessage) {
@@ -881,10 +883,10 @@ function fallbackTextParts(message: ThreadMessage) {
       continue;
     }
     if (part.type === "tool-call") {
-      const lines = [`Tool: ${part.toolName}`];
-      if (part.argsText?.trim()) lines.push(`Args:\n${part.argsText}`);
+      const lines = [translateInstant("Tool: {{toolName}}", { toolName: part.toolName, defaultValue: `Tool: ${part.toolName}` })];
+      if (part.argsText?.trim()) lines.push(translateInstant("Args:\n{{args}}", { args: part.argsText, defaultValue: `Args:\n${part.argsText}` }));
       if (typeof part.result === "string" && part.result.trim())
-        lines.push(`Result:\n${part.result}`);
+        lines.push(translateInstant("Result:\n{{result}}", { result: part.result, defaultValue: `Result:\n${part.result}` }));
       contentLines.push(lines.join("\n\n"));
     }
   }
@@ -912,6 +914,7 @@ function IssueChatFallbackThread({
   variant: "full" | "embedded";
   externalReferences?: MarkdownExternalReferenceMap;
 }) {
+  useUiLocale();
   return (
     <div className={cn(variant === "embedded" ? "space-y-3" : "space-y-4")}>
       <div className={uiStyle("rounded-xl border border-amber-300/60 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/20 dark:text-amber-200", "rounded-xl border border-warning/30 bg-warning-surface px-4 py-3 text-sm text-warning")}>
@@ -919,11 +922,10 @@ function IssueChatFallbackThread({
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="space-y-1">
             <p className="font-medium">
-              Chat renderer hit an internal state error.
+              {translateInstant("issueChat.fallbackErrorTitle", { defaultValue: "Chat renderer hit an internal state error." })}
             </p>
             <p className="text-xs opacity-80">
-              Showing a safe fallback transcript instead of crashing the tasks
-              page.
+              {translateInstant("issueChat.fallbackTranscript", { defaultValue: "Showing a safe fallback transcript instead of crashing the tasks page." })}
             </p>
           </div>
         </div>
@@ -971,7 +973,7 @@ function IssueChatFallbackThread({
                     ))
                   ) : (
                     <p className="text-sm text-muted-foreground">
-                      No message content.
+                      {translateInstant("No message content.", { defaultValue: "No message content." })}
                     </p>
                   )}
                 </div>
@@ -1096,6 +1098,7 @@ const IssueChatTextPart = memo(function IssueChatTextPart({
   onAccent?: boolean;
   replayContent: "customer" | "work";
 }) {
+  useUiLocale();
   const { onImageClick, externalReferences } =
     useContext(IssueChatCtx);
   if (isSuccessfulRunHandoffComment(text)) {
@@ -1191,10 +1194,10 @@ function formatInteractionActorLabel(args: {
     return (
       userLabelMap?.get(userId) ??
       formatAssigneeUserLabel(userId, currentUserId, userLabelMap) ??
-      "User"
+      translateInstant("User", { defaultValue: "User" })
     );
   }
-  return "System";
+  return translateInstant("System", { defaultValue: "System" });
 }
 
 export { resolveIssueChatHumanAuthor } from "@/lib/issue-chat-human-author";
@@ -1209,9 +1212,10 @@ function toolCountSummary(toolParts: ToolCallMessagePart[]): string | null {
   }
   const parts: string[] = [];
   if (commands > 0)
-    parts.push(`ran ${commands} command${commands === 1 ? "" : "s"}`);
-  if (other > 0) parts.push(`called ${other} tool${other === 1 ? "" : "s"}`);
-  return parts.join(", ");
+    parts.push(translateInstant("taskChat.live.ranCommands", { count: commands, defaultValue: `ran ${commands} command${commands === 1 ? "" : "s"}` }));
+  if (other > 0)
+    parts.push(translateInstant("taskChat.live.calledTools", { count: other, defaultValue: `called ${other} tool${other === 1 ? "" : "s"}` }));
+  return parts.join(translateInstant("taskChat.activity.separator", { defaultValue: ", " }));
 }
 
 function cleanToolDisplayText(tool: ToolCallMessagePart): string {
@@ -1234,6 +1238,7 @@ function IssueChatChainOfThought({
   cotParts: readonly IssueChatCoTPart[];
 }) {
   const { agentMap } = useContext(IssueChatCtx);
+  useUiLocale();
   const custom = message.metadata.custom as Record<string, unknown>;
   const runAgentId =
     typeof custom.runAgentId === "string" ? custom.runAgentId : null;
@@ -1290,15 +1295,15 @@ function IssueChatChainOfThought({
   let headerVerb: string;
   let headerSuffix: string | null = null;
   if (isActive) {
-    headerVerb = "Working";
-    if (liveElapsed) headerSuffix = `for ${liveElapsed}`;
+    headerVerb = translateInstant("issueChat.working", { defaultValue: "Working" });
+    if (liveElapsed) headerSuffix = translateInstant("issueChat.forDuration", { duration: liveElapsed, defaultValue: `for ${liveElapsed}` });
   } else if (segmentTiming) {
     const durationMs = segmentTiming.endMs - segmentTiming.startMs;
     const durationText = formatDurationWords(durationMs);
-    headerVerb = "Worked";
-    if (durationText) headerSuffix = `for ${durationText}`;
+    headerVerb = translateInstant("issueChat.worked", { defaultValue: "Worked" });
+    if (durationText) headerSuffix = translateInstant("issueChat.forDuration", { duration: durationText, defaultValue: `for ${durationText}` });
   } else {
-    headerVerb = "Worked";
+    headerVerb = translateInstant("issueChat.worked", { defaultValue: "Worked" });
   }
 
   const toolSummary = toolCountSummary(toolParts);
@@ -1580,8 +1585,8 @@ function CopyablePreBlock({
           "absolute right-1.5 top-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground opacity-0 backdrop-blur-sm transition-opacity hover:text-foreground group-hover/pre:opacity-100",
           copied && "opacity-100",
         )}
-        title="Copy"
-        aria-label="Copy"
+        title={translateInstant("Copy", { defaultValue: "Copy" })}
+        aria-label={translateInstant("Copy", { defaultValue: "Copy" })}
         onClick={() => {
           void copyTextToClipboard(children)
             .then(() => {
@@ -1590,11 +1595,11 @@ function CopyablePreBlock({
             })
             .catch((error) => {
               toastActions?.pushToast({
-                title: "Copy failed",
+                title: translateInstant("Copy failed", { defaultValue: "Copy failed" }),
                 body:
                   error instanceof Error
                     ? error.message
-                    : "Unable to copy text",
+                    : translateInstant("issueChat.unableToCopyText", { defaultValue: "Unable to copy text" }),
                 tone: "error",
               });
             });
@@ -1700,7 +1705,7 @@ function IssueChatToolPart({
             {nonIntentDetails.length > 0 ? (
               <div>
                 <div className="mb-1 text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-eyebrow) text-muted-foreground/60">
-                  Input
+                  {translateInstant("Input", { defaultValue: "Input" })}
                 </div>
                 <dl className="space-y-1.5">
                   {nonIntentDetails.map((detail) => (
@@ -1724,7 +1729,7 @@ function IssueChatToolPart({
             ) : rawArgsText ? (
               <div>
                 <div className="mb-1 text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-eyebrow) text-muted-foreground/60">
-                  Input
+                  {translateInstant("Input", { defaultValue: "Input" })}
                 </div>
                 <CopyablePreBlock className="overflow-x-auto rounded-md bg-accent/30 p-2 text-(length:--text-micro) leading-4 text-foreground/70">
                   {rawArgsText}
@@ -1734,7 +1739,7 @@ function IssueChatToolPart({
             {result !== undefined ? (
               <div>
                 <div className="mb-1 text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-eyebrow) text-muted-foreground/60">
-                  Result
+                  {translateInstant("Result", { defaultValue: "Result" })}
                 </div>
                 <CopyablePreBlock className="overflow-x-auto rounded-md bg-accent/30 p-2 text-(length:--text-micro) leading-4 text-foreground/70">
                   {resultText}
@@ -1759,6 +1764,7 @@ function IssueChatProviderActivity({
   open: boolean;
   onToggle: () => void;
 }) {
+  useUiLocale();
   const value =
     typeof args === "object" && args !== null && !Array.isArray(args)
       ? (args as Record<string, unknown>)
@@ -1770,7 +1776,9 @@ function IssueChatProviderActivity({
       ? (value.payload as Record<string, unknown>)
       : {};
   const title =
-    typeof value.title === "string" ? value.title : "Provider activity";
+    typeof value.title === "string"
+      ? value.title
+      : translateInstant("Provider activity", { defaultValue: "Provider activity" });
   const summary = typeof value.summary === "string" ? value.summary : "";
   const steps = Array.isArray(payload.steps) ? payload.steps.slice(0, 256) : [];
   const children = Array.isArray(payload.children)
@@ -1852,9 +1860,13 @@ function IssueChatProviderActivity({
               return (
                 <div key={String(child.childId ?? index)}>
                   <span className="font-medium">
-                    {String(child.role ?? "Child agent")}
+                    {typeof child.role === "string" && child.role.trim()
+                      ? child.role
+                      : translateInstant("Child agent", { defaultValue: "Child agent" })}
                   </span>{" "}
-                  · {String(child.status ?? "unknown")}
+                  · {typeof child.status === "string" && child.status.trim()
+                    ? child.status
+                    : translateInstant("unknown", { defaultValue: "unknown" })}
                   {child.summary ? ` — ${String(child.summary)}` : ""}
                 </div>
               );
@@ -1877,17 +1889,21 @@ function IssueChatProviderActivity({
                       {String(source.title ?? href)}
                     </a>
                   ) : (
-                    <span>{String(source.title ?? "Unavailable source")}</span>
+                    <span>
+                      {typeof source.title === "string" && source.title.trim()
+                        ? source.title
+                        : translateInstant("Unavailable source", { defaultValue: "Unavailable source" })}
+                    </span>
                   )}{" "}
                   <span className="text-muted-foreground">
-                    (provider-reported)
+                    {translateInstant("(provider-reported)", { defaultValue: "(provider-reported)" })}
                   </span>
                 </div>
               );
             })}
             {effectiveModel ? (
               <div>
-                <span className="text-muted-foreground">Model</span>{" "}
+                <span className="text-muted-foreground">{translateInstant("Model", { defaultValue: "Model" })}</span>{" "}
                 {requestedModel && requestedModel !== effectiveModel
                   ? `${requestedModel} → `
                   : ""}
@@ -1922,6 +1938,7 @@ const IssueChatTextParts = memo(function IssueChatTextParts({
   recessed?: boolean;
   onAccent?: boolean;
 }) {
+  useUiLocale();
   const replayContent = messageReplayContent(message);
   return (
     <>
@@ -1987,6 +2004,7 @@ const IssueChatAssistantParts = memo(function IssueChatAssistantParts({
   message: ThreadMessage;
   hasCoT: boolean;
 }) {
+  useUiLocale();
   const groupedParts = useMemo(
     () => groupAssistantParts(message.content),
     [message.content],
@@ -2047,6 +2065,7 @@ function IssueChatUserMessage({
     custom.kvLabels && typeof custom.kvLabels === "object" && !Array.isArray(custom.kvLabels)
       ? (custom.kvLabels as Record<string, string>)
       : null;
+  useUiLocale();
   const commentSchemaBlocks = Array.isArray(custom.schemaBlocks)
     ? (custom.schemaBlocks as SchemaBlock[])
     : null;
@@ -2058,7 +2077,9 @@ function IssueChatUserMessage({
   const queueReason =
     typeof custom.queueReason === "string" ? custom.queueReason : null;
   const queueBadgeLabel =
-    queueReason === "hold" ? "\u23f8 Deferred wake" : "Queued";
+    queueReason === "hold"
+      ? translateInstant("issueChat.deferredWake", { defaultValue: "\u23f8 Deferred wake" })
+      : translateInstant("issueChat.queued", { defaultValue: "Queued" });
   const pending = custom.clientStatus === "pending";
   const deleted = Boolean(custom.deletedAt);
   const queueTargetRunId =
@@ -2130,7 +2151,7 @@ function IssueChatUserMessage({
             variant="outline"
             className="text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow)"
           >
-            Follow-up
+            {translateInstant("Follow-up", { defaultValue: "Follow-up" })}
           </Badge>
         ) : null}
       </div>
@@ -2168,7 +2189,7 @@ function IssueChatUserMessage({
                 disabled={isInterruptingQueuedRun}
                 onClick={() => void onInterruptQueued(queueTargetRunId)}
               >
-                {isInterruptingQueuedRun ? "Interrupting..." : "Interrupt"}
+                {isInterruptingQueuedRun ? translateInstant("Interrupting...", { defaultValue: "Interrupting..." }) : translateInstant("Interrupt", { defaultValue: "Interrupt" })}
               </Button>
             ) : null}
             {onCancelQueued ? (
@@ -2178,14 +2199,14 @@ function IssueChatUserMessage({
                 className={uiStyle("h-6 border-amber-300 px-2 text-(length:--text-micro) text-amber-900 hover:bg-amber-100/80 hover:text-amber-950 dark:border-amber-500/40 dark:text-amber-100 dark:hover:bg-amber-500/10", "h-6 border-warning/30 px-2 text-(length:--text-micro) text-warning hover:bg-warning/15 hover:text-foreground")}
                 onClick={() => onCancelQueued(commentId)}
               >
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </Button>
             ) : null}
           </div>
         ) : null}
         {deleted ? (
           <div className="text-sm italic text-muted-foreground">
-            Comment deleted
+            {translateInstant("Comment deleted", { defaultValue: "Comment deleted" })}
           </div>
         ) : (
           <div className="min-w-0 max-w-full space-y-3">
@@ -2204,7 +2225,7 @@ function IssueChatUserMessage({
 
       {sentFromIMessage && !deleted ? (
         <div className="mt-1 px-1 text-xs text-muted-foreground">
-          Sent from iMessage
+          {translateInstant("Sent from iMessage", { defaultValue: "Sent from iMessage" })}
         </div>
       ) : null}
       {pending ? (
@@ -2214,7 +2235,7 @@ function IssueChatUserMessage({
             isCurrentUser ? "justify-end" : "justify-start",
           )}
         >
-          Sending...
+          {translateInstant("Sending...", { defaultValue: "Sending..." })}
         </div>
       ) : (
         <div
@@ -2240,8 +2261,8 @@ function IssueChatUserMessage({
             <button
               type="button"
               className="inline-flex h-6 w-6 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
-              title="Copy message"
-              aria-label="Copy message"
+              title={translateInstant("Copy message", { defaultValue: "Copy message" })}
+              aria-label={translateInstant("Copy message", { defaultValue: "Copy message" })}
               onClick={() => {
                 const text = message.content
                   .filter(
@@ -2257,11 +2278,11 @@ function IssueChatUserMessage({
                   })
                   .catch((error) => {
                     toastActions?.pushToast({
-                      title: "Copy failed",
+                      title: translateInstant("Copy failed", { defaultValue: "Copy failed" }),
                       body:
                         error instanceof Error
                           ? error.message
-                          : "Unable to copy message",
+                          : translateInstant("issueChat.unableToCopyMessage", { defaultValue: "Unable to copy message" }),
                       tone: "error",
                     });
                   });
@@ -2278,8 +2299,8 @@ function IssueChatUserMessage({
             <button
               type="button"
               className="inline-flex h-6 w-6 items-center justify-center text-muted-foreground transition-colors hover:text-destructive"
-              title="Delete comment"
-              aria-label="Delete comment"
+              title={translateInstant("Delete comment", { defaultValue: "Delete comment" })}
+              aria-label={translateInstant("Delete comment", { defaultValue: "Delete comment" })}
               onClick={handleDeleteComment}
             >
               <Trash2 className="h-3.5 w-3.5" />
@@ -2315,9 +2336,9 @@ function IssueChatUserMessage({
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete comment?</DialogTitle>
+            <DialogTitle>{translateInstant("Delete comment?", { defaultValue: "Delete comment?" })}</DialogTitle>
             <DialogDescription>
-              This will replace the comment with a deleted-comment marker.
+              {translateInstant("This will replace the comment with a deleted-comment marker.", { defaultValue: "This will replace the comment with a deleted-comment marker." })}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -2325,10 +2346,10 @@ function IssueChatUserMessage({
               variant="outline"
               onClick={() => setDeleteDialogOpen(false)}
             >
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button variant="destructive" onClick={confirmDeleteComment}>
-              Delete comment
+              {translateInstant("Delete comment", { defaultValue: "Delete comment" })}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -2348,14 +2369,15 @@ function IssueChatAssistantMessage({
   isRunActive: boolean;
   isStoppingRun: boolean;
 }) {
+  useUiLocale();
   const {
     feedbackDataSharingPreference,
     feedbackTermsUrl,
     onVote,
     agentMap,
     onStopRun,
-    stopRunLabel = "Stop run",
-    stoppingRunLabel = "Stopping...",
+    stopRunLabel = translateInstant("Stop run", { defaultValue: "Stop run" }),
+    stoppingRunLabel = translateInstant("Stopping...", { defaultValue: "Stopping..." }),
     stopRunVariant = "stop",
     runFinalizationActions = [],
     userLabelMap,
@@ -2484,8 +2506,8 @@ function IssueChatAssistantMessage({
       <button
         type="button"
         className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-        title="Copy message"
-        aria-label="Copy message"
+        title={translateInstant("Copy message", { defaultValue: "Copy message" })}
+        aria-label={translateInstant("Copy message", { defaultValue: "Copy message" })}
         onClick={() => {
           void copyTextToClipboard(copyText)
             .then(() => {
@@ -2494,11 +2516,11 @@ function IssueChatAssistantMessage({
             })
             .catch((error) => {
               toastActions?.pushToast({
-                title: "Copy failed",
+                title: translateInstant("Copy failed", { defaultValue: "Copy failed" }),
                 body:
                   error instanceof Error
                     ? error.message
-                    : "Unable to copy message",
+                    : translateInstant("issueChat.unableToCopyMessage", { defaultValue: "Unable to copy message" }),
                 tone: "error",
               });
             });
@@ -2537,30 +2559,30 @@ function IssueChatAssistantMessage({
             variant="ghost"
             size="icon-xs"
             className="text-muted-foreground hover:text-foreground"
-            title="More actions"
-            aria-label="More actions"
+            title={translateInstant("More actions", { defaultValue: "More actions" })}
+            aria-label={translateInstant("More actions", { defaultValue: "More actions" })}
           >
             <MoreHorizontal className="h-3.5 w-3.5" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          {custom.origin === "fast_response" && <div className="max-w-xs px-2 py-2 text-xs text-muted-foreground">Platform-generated acknowledgement. The agent’s substantive response follows separately.</div>}
+          {custom.origin === "fast_response" && <div className="max-w-xs px-2 py-2 text-xs text-muted-foreground">{translateInstant("Platform-generated acknowledgement. The agent’s substantive response follows separately.", { defaultValue: "Platform-generated acknowledgement. The agent’s substantive response follows separately." })}</div>}
           <DropdownMenuItem
             onClick={() => {
               void copyTextToClipboard(copyText).catch((error) => {
                 toastActions?.pushToast({
-                  title: "Copy failed",
+                  title: translateInstant("Copy failed", { defaultValue: "Copy failed" }),
                   body:
                     error instanceof Error
                       ? error.message
-                      : "Unable to copy message",
+                      : translateInstant("issueChat.unableToCopyMessage", { defaultValue: "Unable to copy message" }),
                   tone: "error",
                 });
               });
             }}
           >
             <Copy className="mr-2 h-3.5 w-3.5" />
-            Copy message
+            {translateInstant("Copy message", { defaultValue: "Copy message" })}
           </DropdownMenuItem>
           {canStopRun && onStopRun && runId ? (
             <DropdownMenuItem
@@ -2586,7 +2608,7 @@ function IssueChatAssistantMessage({
             <DropdownMenuItem asChild>
               <Link to={runHref} target="_blank" rel="noreferrer noopener">
                 <Search className="mr-2 h-3.5 w-3.5" />
-                View run
+                {translateInstant("View run", { defaultValue: "View run" })}
               </Link>
             </DropdownMenuItem>
           ) : null}
@@ -2629,7 +2651,7 @@ function IssueChatAssistantMessage({
                 variant="outline"
                 className="text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow)"
               >
-                Follow-up
+                {translateInstant("Follow-up", { defaultValue: "Follow-up" })}
               </Badge>
             ) : null}
           </div>
@@ -2645,7 +2667,7 @@ function IssueChatAssistantMessage({
           >
             {deleted ? (
               <div className="text-sm italic text-muted-foreground">
-                Comment deleted
+                {translateInstant("Comment deleted", { defaultValue: "Comment deleted" })}
               </div>
             ) : (
               <div className="min-w-0 max-w-full space-y-3">
@@ -2717,7 +2739,7 @@ function IssueChatAssistantMessage({
                   variant="outline"
                   className="text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow)"
                 >
-                  Follow-up
+                  {translateInstant("Follow-up", { defaultValue: "Follow-up" })}
                 </Badge>
               ) : null}
               {isRunning ? (
@@ -2731,7 +2753,7 @@ function IssueChatAssistantMessage({
                   )}
                 >
                   <Loader2 className="h-3 w-3 animate-spin" />
-                  Running
+                  {translateInstant("Running", { defaultValue: "Running" })}
                 </Badge>
               ) : null}
             </div>
@@ -2739,7 +2761,7 @@ function IssueChatAssistantMessage({
 
           {deleted ? (
             <div className="rounded-sm bg-muted/40 px-3 py-2 text-sm italic text-muted-foreground">
-              Comment deleted
+              {translateInstant("Comment deleted", { defaultValue: "Comment deleted" })}
             </div>
           ) : !folded ? (
             <>
@@ -2882,8 +2904,8 @@ function IssueChatFeedbackButtons({
             ? uiStyle("text-green-600 dark:text-green-400", "text-success")
             : "text-muted-foreground hover:bg-accent hover:text-foreground",
         )}
-        title="Helpful"
-        aria-label="Helpful"
+        title={translateInstant("Helpful", { defaultValue: "Helpful" })}
+        aria-label={translateInstant("Helpful", { defaultValue: "Helpful" })}
         onClick={handleThumbsUp}
       >
         <ThumbsUp className="h-3.5 w-3.5" />
@@ -2899,8 +2921,8 @@ function IssueChatFeedbackButtons({
                 ? uiStyle("text-amber-600 dark:text-amber-400", "text-warning")
                 : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
-            title="Needs work"
-            aria-label="Needs work"
+            title={translateInstant("agentFeedback.needsWork", { defaultValue: "Needs work" })}
+            aria-label={translateInstant("agentFeedback.needsWork", { defaultValue: "Needs work" })}
             onClick={handleThumbsDown}
           >
             <ThumbsDown className="h-3.5 w-3.5" />
@@ -2908,12 +2930,12 @@ function IssueChatFeedbackButtons({
         </PopoverTrigger>
         <PopoverContent side="top" align="start" className="w-80 p-3">
           <div className="mb-2 text-sm font-medium">
-            What could have been better?
+            {translateInstant("agentFeedback.improvePrompt", { defaultValue: "What could have been better?" })}
           </div>
           <Textarea
             value={downvoteReason}
             onChange={(event) => setDownvoteReason(event.target.value)}
-            placeholder="Add a short note"
+            placeholder={translateInstant("agentFeedback.notePlaceholder", { defaultValue: "Add a short note" })}
             className="min-h-20 resize-y bg-background text-sm"
             disabled={isSaving}
           />
@@ -2928,7 +2950,7 @@ function IssueChatFeedbackButtons({
                 setDownvoteReason("");
               }}
             >
-              Dismiss
+              {translateInstant("Dismiss", { defaultValue: "Dismiss" })}
             </Button>
             <Button
               type="button"
@@ -2936,7 +2958,7 @@ function IssueChatFeedbackButtons({
               disabled={isSaving || !downvoteReason.trim()}
               onClick={handleSubmitReason}
             >
-              {isSaving ? "Saving..." : "Save note"}
+              {isSaving ? translateInstant("Saving...", { defaultValue: "Saving..." }) : translateInstant("agentFeedback.saveNote", { defaultValue: "Save note" })}
             </Button>
           </div>
         </PopoverContent>
@@ -2953,7 +2975,7 @@ function IssueChatFeedbackButtons({
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Save your feedback sharing preference</DialogTitle>
+            <DialogTitle>{translateInstant("issueChat.feedback.preferenceTitle", { defaultValue: "Save your feedback sharing preference" })}</DialogTitle>
             <DialogDescription>
               Choose whether voted AI outputs can be shared with Paperclip Labs.
               This answer becomes the default for future thumbs up and thumbs
@@ -2961,12 +2983,12 @@ function IssueChatFeedbackButtons({
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 text-sm text-muted-foreground">
-            <p>This vote is always saved locally.</p>
+            <p>{translateInstant("issueChat.feedback.localVote", { defaultValue: "This vote is always saved locally." })}</p>
             <p>
               Choose{" "}
-              <span className="font-medium text-foreground">Always allow</span>{" "}
+              <span className="font-medium text-foreground">{translateInstant("apps.review.alwaysAllow", { defaultValue: "Always allow" })}</span>{" "}
               to share this vote and future voted AI outputs. Choose{" "}
-              <span className="font-medium text-foreground">Don't allow</span>{" "}
+              <span className="font-medium text-foreground">{translateInstant("issueChat.feedback.dontAllow", { defaultValue: "Don't allow" })}</span>{" "}
               to keep this vote and future votes local.
             </p>
             <p>You can change this later in Settings &gt; General.</p>
@@ -2977,7 +2999,7 @@ function IssueChatFeedbackButtons({
                 rel="noreferrer"
                 className="inline-flex text-sm text-foreground underline underline-offset-4"
               >
-                Read our terms of service
+                {translateInstant("instanceGeneralSettings.feedbackSharingTerms", { defaultValue: "Read our terms of service" })}
               </a>
             ) : null}
           </div>
@@ -2996,7 +3018,7 @@ function IssueChatFeedbackButtons({
                 ).then(() => setPendingSharingDialog(null));
               }}
             >
-              {isSaving ? "Saving..." : "Don't allow"}
+              {isSaving ? translateInstant("Saving...", { defaultValue: "Saving..." }) : translateInstant("issueChat.feedback.dontAllow", { defaultValue: "Don't allow" })}
             </Button>
             <Button
               type="button"
@@ -3011,7 +3033,7 @@ function IssueChatFeedbackButtons({
                 }).then(() => setPendingSharingDialog(null));
               }}
             >
-              {isSaving ? "Saving..." : "Always allow"}
+              {isSaving ? translateInstant("Saving...", { defaultValue: "Saving..." }) : translateInstant("apps.review.alwaysAllow", { defaultValue: "Always allow" })}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -3029,6 +3051,7 @@ function ExpiredRequestConfirmationActivity({
   anchorId?: string;
   interaction: RequestConfirmationInteraction;
 }) {
+  useUiLocale();
   const {
     agentMap,
     currentUserId,
@@ -3076,7 +3099,7 @@ function ExpiredRequestConfirmationActivity({
         )}
       >
         <span className="font-medium text-foreground">{actorName}</span>
-        <span className="text-muted-foreground">updated this task</span>
+        <span className="text-muted-foreground">{translateInstant("updated this task", { defaultValue: "updated this task" })}</span>
         <a
           href={anchorId ? `#${anchorId}` : undefined}
           className="text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline"
@@ -3096,7 +3119,7 @@ function ExpiredRequestConfirmationActivity({
               expanded && "rotate-180",
             )}
           />
-          {expanded ? "Hide confirmation" : "Expired confirmation"}
+          {expanded ? translateInstant("issueChat.hideConfirmation", { defaultValue: "Hide confirmation" }) : translateInstant("issueChat.expiredConfirmation", { defaultValue: "Expired confirmation" })}
         </button>
       </div>
       {expanded ? (
@@ -3342,7 +3365,7 @@ function StaleDispositionWarningDetails({
   if (sections.length === 0) {
     return (
       <div className="text-xs leading-5 text-muted-foreground">
-        No additional details.
+        {translateInstant("No additional details.", { defaultValue: "No additional details." })}
       </div>
     );
   }
@@ -3400,7 +3423,7 @@ function StaleDispositionWarningRow({
             onClick={() => setOpen((value) => !value)}
           >
             <span className="text-sm font-medium text-foreground/80">
-              Stale disposition warning
+              {translateInstant("issueChat.staleDispositionWarning", { defaultValue: "Stale disposition warning" })}
             </span>
             <span className="ml-auto flex items-center gap-1.5">
               {message.createdAt ? (
@@ -3575,7 +3598,7 @@ function SystemNoticeCommentContent({
     }
     if (runAgentId && runId) {
       return {
-        label: authorName ?? runAgentName ?? "Paperclip",
+        label: authorName ?? runAgentName ?? translateInstant("Paperclip", { defaultValue: "Paperclip" }),
         href: `/agents/${runAgentId}/runs/${runId}`,
       };
     }
@@ -3608,11 +3631,11 @@ function SystemNoticeCommentContent({
       })
       .catch((error) => {
         toastActions?.pushToast({
-          title: "Copy failed",
+          title: translateInstant("Copy failed", { defaultValue: "Copy failed" }),
           body:
             error instanceof Error
               ? error.message
-              : "Unable to copy system notice",
+              : translateInstant("issueChat.unableToCopySystemNotice", { defaultValue: "Unable to copy system notice" }),
           tone: "error",
         });
       });
@@ -3628,11 +3651,11 @@ function SystemNoticeCommentContent({
       })
       .catch((error) => {
         toastActions?.pushToast({
-          title: "Copy failed",
+          title: translateInstant("Copy failed", { defaultValue: "Copy failed" }),
           body:
             error instanceof Error
               ? error.message
-              : "Unable to copy system notice link",
+              : translateInstant("issueChat.unableToCopySystemNoticeLink", { defaultValue: "Unable to copy system notice link" }),
           tone: "error",
         });
       });
@@ -3696,8 +3719,8 @@ function SystemNoticeCommentContent({
             <button
               type="button"
               className="inline-flex h-6 w-6 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
-              title="Copy link"
-              aria-label="Copy link to system notice"
+              title={translateInstant("Copy link", { defaultValue: "Copy link" })}
+              aria-label={translateInstant("issueChat.copySystemNoticeLinkAria", { defaultValue: "Copy link to system notice" })}
               onClick={handleCopyLink}
             >
               {copiedLink ? (
@@ -3710,8 +3733,8 @@ function SystemNoticeCommentContent({
           <button
             type="button"
             className="inline-flex h-6 w-6 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
-            title="Copy notice text"
-            aria-label="Copy system notice"
+            title={translateInstant("issueChat.copySystemNoticeText", { defaultValue: "Copy notice text" })}
+            aria-label={translateInstant("issueChat.copySystemNoticeTextAria", { defaultValue: "Copy system notice" })}
             onClick={handleCopy}
           >
             {copied ? (
@@ -3868,8 +3891,8 @@ function IssueChatSystemMessage({ message }: { message: ThreadMessage }) {
           <span className="font-medium text-foreground">{actorName}</span>
           <span className="text-muted-foreground">
             {custom.followUpRequested === true
-              ? "requested follow-up"
-              : "updated this task"}
+              ? translateInstant("requested follow-up", { defaultValue: "requested follow-up" })
+              : translateInstant("updated this task", { defaultValue: "updated this task" })}
           </span>
           <a
             href={anchorId ? `#${anchorId}` : undefined}
@@ -3882,7 +3905,7 @@ function IssueChatSystemMessage({ message }: { message: ThreadMessage }) {
         {statusChange ? (
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="text-(length:--text-nano) font-medium uppercase tracking-wider text-muted-foreground/70">
-              Status
+              {translateInstant("Status", { defaultValue: "Status" })}
             </span>
             <span className="text-muted-foreground">
               {humanizeValue(statusChange.from)}
@@ -3903,7 +3926,7 @@ function IssueChatSystemMessage({ message }: { message: ThreadMessage }) {
               )}
             >
               <span className="text-(length:--text-nano) font-medium uppercase tracking-wider text-muted-foreground/70">
-                Assignee
+                {translateInstant("Assignee", { defaultValue: "Assignee" })}
               </span>
               <AssigneeChip
                 assignee={assigneeChange.from}
@@ -3928,7 +3951,7 @@ function IssueChatSystemMessage({ message }: { message: ThreadMessage }) {
         {workspaceChange ? (
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="text-(length:--text-nano) font-medium uppercase tracking-wider text-muted-foreground/70">
-              Workspace
+              {translateInstant("Workspace", { defaultValue: "Workspace" })}
             </span>
             <span className="text-muted-foreground">
               {formatTimelineWorkspaceLabel(workspaceChange.from)}
@@ -3961,7 +3984,7 @@ function IssueChatSystemMessage({ message }: { message: ThreadMessage }) {
           >
             {displayedRunAgentName}
           </Link>
-          <span className="text-muted-foreground">run</span>
+          <span className="text-muted-foreground">{translateInstant("run", { defaultValue: "run" })}</span>
           <Link
             to={`/agents/${runAgentId}/runs/${runId}`}
             className="inline-flex items-center rounded-md border border-border bg-accent/40 px-1.5 py-0.5 font-mono text-(length:--text-nano) text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground"
@@ -4582,7 +4605,9 @@ function IssueChatDeletedComment({
   const anchorId =
     typeof custom.anchorId === "string" ? custom.anchorId : undefined;
   const authorName =
-    typeof custom.authorName === "string" ? custom.authorName : "Comment";
+    typeof custom.authorName === "string"
+      ? custom.authorName
+      : translateInstant("Comment", { defaultValue: "Comment" });
   const deletedDate = new Date(deletedAt);
   const deletedDateLabel = Number.isNaN(deletedDate.getTime())
     ? ""
@@ -4595,7 +4620,7 @@ function IssueChatDeletedComment({
       </div>
       <div className="min-w-0 rounded-md border border-dashed border-border bg-muted/20 px-3 py-2 text-sm text-muted-foreground">
         <span className="font-medium text-foreground/80">{authorName}</span>
-        <span> deleted this comment</span>
+        <span> {translateInstant("issueChat.deletedCommentSuffix", { defaultValue: "deleted this comment" })}</span>
         {deletedDateLabel ? (
           <span className="text-xs"> · {deletedDateLabel}</span>
         ) : null}
@@ -4611,6 +4636,7 @@ const IssueChatMessageRow = memo(function IssueChatMessageRow({
   stoppingRunId,
   interruptingQueuedRunId,
 }: IssueChatMessageRowProps) {
+  useUiLocale();
   const kind = issueChatMessageKind(message);
   const deletedAt = issueChatMessageDeletedAt(message);
   const activeVote = issueChatMessageActiveVote(
@@ -5416,7 +5442,7 @@ const IssueChatComposer = forwardRef<
       resolveUserLabel: (userId: string) =>
         formatAssigneeUserLabel(userId, null, userLabelMap),
     }),
-    [agentMap, currentUserId, userLabelMap],
+    [agentMap, currentUserId, userLabelMap, getLocaleRevision()],
   );
   const mentionedAgentIds = useMemo(() => extractAgentMentionIds(body), [body]);
   const plainNameCandidate = useMemo(
@@ -6722,7 +6748,7 @@ export function IssueChatThread({
                 onClick={handleJumpToLatest}
                 className="text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
-                Jump to latest
+                {translateInstant("Jump to latest", { defaultValue: "Jump to latest" })}
               </button>
             </div>
           ) : null}
@@ -6779,7 +6805,7 @@ export function IssueChatThread({
                   <TaskChatRunnerTurn items={[]} status="queued" startedAtMs={null}
                     agent={agentMap?.get(issueAssigneeAgentId)}
                     agentName={agentMap?.get(issueAssigneeAgentId)?.name}
-                    preparationLabel={submissionTakingLonger ? "Taking longer than usual…" : undefined} />
+                    preparationLabel={submissionTakingLonger ? translateInstant("projectAccess.takingLonger", { defaultValue: "Taking longer than usual…" }) : undefined} />
                 ) : null}
                 {showComposer ? (
                   <div
@@ -6817,7 +6843,7 @@ export function IssueChatThread({
                     {legacyRecoverySourceIssue ? (
                       <SystemNotice
                         tone="info"
-                        label="Legacy recovery task"
+                        label={translateInstant("issueChat.legacyRecovery", { defaultValue: "Legacy recovery task" })}
                         body={
                           <span>
                             Legacy recovery task. Newer recovery actions live on

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Issue, IssueComment } from "@paperclipai/shared";
 import { ArrowUpRight } from "lucide-react";
@@ -91,7 +92,7 @@ function OpenTaskPill({ issue, pathId }: { issue: Issue | null; pathId: string }
           state={issue ? withIssueDetailHeaderSeed(null, issue) : undefined}
           disableIssueQuicklook
         >
-          Open task
+          {translateInstant("Open task", { defaultValue: "Open task" })}
           <ArrowUpRight aria-hidden />
         </Link>
       </Button>
@@ -124,7 +125,7 @@ export function TaskPanelReader({ taskRef }: { taskRef: string }) {
           {issueView.kind === "error" ? (
             <QueryErrorState error={issueView.error} action="load this task" onRetry={issueView.retry} retrying={issueView.isFetching} />
           ) : (
-            <p role="status" className="text-sm text-muted-foreground">Loading task…</p>
+            <p role="status" className="text-sm text-muted-foreground">{translateInstant("dashboardLive.loadingTask", { defaultValue: "Loading task…" })}</p>
           )}
         </div>
         <OpenTaskPill issue={null} pathId={taskRef} />

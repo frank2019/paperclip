@@ -10,6 +10,8 @@ import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/component
 import { type HeartbeatRun, type WorkspaceOperation } from "@paperclipai/shared";
 import { redactHomePathUserSegments, redactHomePathUserSegmentsInValue } from "@paperclipai/adapter-utils";
 import { Badge } from "@/components/ui/badge";
+import { getCurrentLocale, translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 
 export const RUN_LOG_PAGE_BYTES = 256_000;
@@ -174,6 +176,7 @@ export function RunInvocationCard({
   payload: Record<string, unknown>;
   censorUsernameInLogs: boolean;
 }) {
+  useTranslation();
   const rawCommandLine = [
     typeof payload.command === "string" ? payload.command : null,
     ...(Array.isArray(payload.commandArgs)
@@ -193,29 +196,29 @@ export function RunInvocationCard({
 
   return (
     <div className="rounded-lg border border-border bg-background/60 p-3 space-y-2">
-      <div className="text-xs font-medium text-muted-foreground">Invocation</div>
+      <div className="text-xs font-medium text-muted-foreground">{translateInstant("runDetails.invocation")}</div>
       {typeof payload.adapterType === "string" && (
-        <div className="text-xs"><span className="text-muted-foreground">Adapter: </span>{payload.adapterType}</div>
+        <div className="text-xs"><span className="text-muted-foreground">{translateInstant("runDetails.adapterLabel")} </span>{payload.adapterType}</div>
       )}
       {typeof payload.cwd === "string" && (
-        <div className="text-xs break-all"><span className="text-muted-foreground">Working dir: </span><span className="font-mono">{payload.cwd}</span></div>
+        <div className="text-xs break-all"><span className="text-muted-foreground">{translateInstant("runDetails.workingDirLabel")} </span><span className="font-mono">{payload.cwd}</span></div>
       )}
       {hasAdvancedDetails && (
         <Collapsible>
           <CollapsibleTrigger className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors group">
             <ChevronRight className="h-3 w-3 transition-transform group-data-[state=open]:rotate-90" />
-            Details
+            {translateInstant("runDetails.details")}
           </CollapsibleTrigger>
           <CollapsibleContent className="pt-2 space-y-2">
             {commandLine && (
               <div className="text-xs break-all">
-                <span className="text-muted-foreground">Command: </span>
+                <span className="text-muted-foreground">{translateInstant("runDetails.commandLabel")} </span>
                 <span className={cn("font-mono", ANALYTICS_MASK_CLASS)}>{commandLine}</span>
               </div>
             )}
             {Array.isArray(payload.commandNotes) && payload.commandNotes.length > 0 && (
               <div>
-                <div className="text-xs text-muted-foreground mb-1">Command notes</div>
+                <div className="text-xs text-muted-foreground mb-1">{translateInstant("runDetails.commandNotes")}</div>
                 <ul className="list-disc pl-5 space-y-1">
                   {payload.commandNotes
                     .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
@@ -229,7 +232,7 @@ export function RunInvocationCard({
             )}
             {payload.prompt !== undefined && (
               <div>
-                <div className="text-xs text-muted-foreground mb-1">Prompt</div>
+                <div className="text-xs text-muted-foreground mb-1">{translateInstant("Prompt", { defaultValue: "Prompt" })}</div>
                 <pre className={cn(`${uiStyle("bg-neutral-100 dark:bg-neutral-950", "bg-muted")} rounded-md p-2 text-xs overflow-x-auto whitespace-pre-wrap`, ANALYTICS_MASK_CLASS)}>
                   {typeof payload.prompt === "string"
                     ? redactPathText(payload.prompt, censorUsernameInLogs)
@@ -239,7 +242,7 @@ export function RunInvocationCard({
             )}
             {payload.context !== undefined && (
               <div>
-                <div className="text-xs text-muted-foreground mb-1">Context</div>
+                <div className="text-xs text-muted-foreground mb-1">{translateInstant("Context", { defaultValue: "Context" })}</div>
                 <pre className={cn(`${uiStyle("bg-neutral-100 dark:bg-neutral-950", "bg-muted")} rounded-md p-2 text-xs overflow-x-auto whitespace-pre-wrap`, ANALYTICS_MASK_CLASS)}>
                   {JSON.stringify(redactPathValue(payload.context, censorUsernameInLogs), null, 2)}
                 </pre>
@@ -247,7 +250,7 @@ export function RunInvocationCard({
             )}
             {payload.env !== undefined && (
               <div>
-                <div className="text-xs text-muted-foreground mb-1">Environment</div>
+                <div className="text-xs text-muted-foreground mb-1">{translateInstant("Environment", { defaultValue: "Environment" })}</div>
                 <pre className={cn(`${uiStyle("bg-neutral-100 dark:bg-neutral-950", "bg-muted")} rounded-md p-2 text-xs overflow-x-auto whitespace-pre-wrap font-mono`, ANALYTICS_MASK_CLASS)}>
                   {formatEnvForDisplay(payload.env, censorUsernameInLogs)}
                 </pre>
@@ -283,15 +286,15 @@ function parseStoredLogContent(content: string): RunLogChunk[] {
 function workspaceOperationPhaseLabel(phase: WorkspaceOperation["phase"]) {
   switch (phase) {
     case "worktree_prepare":
-      return "Worktree setup";
+      return translateInstant("runDetails.phase.worktreePrepare");
     case "workspace_config_freshness":
-      return "Config freshness";
+      return translateInstant("runDetails.phase.workspaceConfigFreshness");
     case "workspace_provision":
-      return "Provision";
+      return translateInstant("runDetails.phase.workspaceProvision");
     case "workspace_teardown":
-      return "Teardown";
+      return translateInstant("runDetails.phase.workspaceTeardown");
     case "worktree_cleanup":
-      return "Worktree cleanup";
+      return translateInstant("runDetails.phase.worktreeCleanup");
     default:
       return phase;
   }
@@ -312,7 +315,23 @@ function workspaceOperationStatusTone(status: WorkspaceOperation["status"]) {
   }
 }
 
+function workspaceOperationStatusLabel(status: string) {
+  switch (status) {
+    case "succeeded":
+      return translateInstant("runDetails.status.succeeded");
+    case "failed":
+      return translateInstant("runDetails.status.failed");
+    case "running":
+      return translateInstant("runDetails.status.running");
+    case "skipped":
+      return translateInstant("runDetails.status.skipped");
+    default:
+      return status;
+  }
+}
+
 function WorkspaceOperationStatusBadge({ status }: { status: WorkspaceOperation["status"] }) {
+  useTranslation();
   return (
     <Badge variant="outline"
       className={cn(
@@ -332,6 +351,7 @@ function WorkspaceOperationLogViewer({
   operation: WorkspaceOperation;
   censorUsernameInLogs: boolean;
 }) {
+  useTranslation();
   const [open, setOpen] = useState(false);
   const logQuery = useQuery({
     queryKey: ["workspace-operation-log", operation.id],
@@ -355,14 +375,14 @@ function WorkspaceOperationLogViewer({
         className="text-(length:--text-micro) text-muted-foreground underline underline-offset-2 hover:text-foreground"
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? "Hide full log" : "Show full log"}
+        {translateInstant(open ? "runDetails.hideFullLog" : "runDetails.showFullLog")}
       </button>
       {open && (
         <div className="rounded-md border border-border bg-background/70 p-2">
-          {isLoading && <div className="text-xs text-muted-foreground">Loading log...</div>}
+          {isLoading && <div className="text-xs text-muted-foreground">{translateInstant("runDetails.loadingLog")}</div>}
           {logView.kind === "error" && <QueryErrorState size="inline" error={logView.error} onRetry={logView.retry} retrying={logView.isFetching} />}
           {!isLoading && logView.kind !== "error" && chunks.length === 0 && (
-            <div className="text-xs text-muted-foreground">No persisted log lines.</div>
+            <div className="text-xs text-muted-foreground">{translateInstant("runDetails.noPersistedLogLines")}</div>
           )}
           {chunks.length > 0 && (
             <div className={`max-h-64 overflow-y-auto rounded ${uiStyle("bg-neutral-100 p-2 font-mono text-xs dark:bg-neutral-950", "bg-muted p-2 font-mono text-xs")}`}>
@@ -401,12 +421,13 @@ export function WorkspaceOperationsSection({
   operations: WorkspaceOperation[];
   censorUsernameInLogs: boolean;
 }) {
+  useTranslation();
   if (operations.length === 0) return null;
 
   return (
     <div className="rounded-lg border border-border bg-background/60 p-3 space-y-3">
       <div className="text-xs font-medium text-muted-foreground">
-        Workspace ({operations.length})
+        {translateInstant("runDetails.workspaceCount", { count: operations.length })}
       </div>
       <div className="space-y-3">
         {operations.map((operation) => {
@@ -418,18 +439,18 @@ export function WorkspaceOperationsSection({
                 <WorkspaceOperationStatusBadge status={operation.status} />
                 <div className="text-(length:--text-micro) text-muted-foreground">
                   {relativeTime(operation.startedAt)}
-                  {operation.finishedAt && ` to ${relativeTime(operation.finishedAt)}`}
+                  {operation.finishedAt && ` ${translateInstant("runDetails.toTime", { time: relativeTime(operation.finishedAt) })}`}
                 </div>
               </div>
               {operation.command && (
                 <div className="text-xs break-all">
-                  <span className="text-muted-foreground">Command: </span>
+                  <span className="text-muted-foreground">{translateInstant("runDetails.commandLabel")} </span>
                   <span className="font-mono">{operation.command}</span>
                 </div>
               )}
               {operation.cwd && (
                 <div className="text-xs break-all">
-                  <span className="text-muted-foreground">Working dir: </span>
+                  <span className="text-muted-foreground">{translateInstant("runDetails.workingDirLabel")} </span>
                   <span className="font-mono">{operation.cwd}</span>
                 </div>
               )}
@@ -440,30 +461,30 @@ export function WorkspaceOperationsSection({
                 || asNonEmptyString(metadata?.cleanupAction)) && (
                 <div className="grid gap-1 text-xs sm:grid-cols-2">
                   {asNonEmptyString(metadata?.branchName) && (
-                    <div><span className="text-muted-foreground">Branch: </span><span className="font-mono">{metadata?.branchName as string}</span></div>
+                    <div><span className="text-muted-foreground">{translateInstant("runDetails.branchLabel")} </span><span className="font-mono">{metadata?.branchName as string}</span></div>
                   )}
                   {asNonEmptyString(metadata?.baseRef) && (
-                    <div><span className="text-muted-foreground">Base ref: </span><span className="font-mono">{metadata?.baseRef as string}</span></div>
+                    <div><span className="text-muted-foreground">{translateInstant("runDetails.baseRefLabel")} </span><span className="font-mono">{metadata?.baseRef as string}</span></div>
                   )}
                   {asNonEmptyString(metadata?.worktreePath) && (
-                    <div className="break-all"><span className="text-muted-foreground">Worktree: </span><span className="font-mono">{metadata?.worktreePath as string}</span></div>
+                    <div className="break-all"><span className="text-muted-foreground">{translateInstant("runDetails.worktreeLabel")} </span><span className="font-mono">{metadata?.worktreePath as string}</span></div>
                   )}
                   {asNonEmptyString(metadata?.repoRoot) && (
-                    <div className="break-all"><span className="text-muted-foreground">Repo root: </span><span className="font-mono">{metadata?.repoRoot as string}</span></div>
+                    <div className="break-all"><span className="text-muted-foreground">{translateInstant("runDetails.repoRootLabel")} </span><span className="font-mono">{metadata?.repoRoot as string}</span></div>
                   )}
                   {asNonEmptyString(metadata?.cleanupAction) && (
-                    <div><span className="text-muted-foreground">Cleanup: </span><span className="font-mono">{metadata?.cleanupAction as string}</span></div>
+                    <div><span className="text-muted-foreground">{translateInstant("runDetails.cleanupLabel")} </span><span className="font-mono">{metadata?.cleanupAction as string}</span></div>
                   )}
                 </div>
               )}
               {typeof metadata?.created === "boolean" && (
                 <div className="text-xs text-muted-foreground">
-                  {metadata.created ? "Created by this run" : "Reused existing workspace"}
+                  {translateInstant(metadata.created ? "runDetails.createdByThisRun" : "runDetails.reusedExistingWorkspace")}
                 </div>
               )}
               {operation.stderrExcerpt && operation.stderrExcerpt.trim() && (
                 <div>
-                  <div className={uiStyle("mb-1 text-xs text-red-700 dark:text-red-300", "mb-1 text-xs text-destructive")}>stderr excerpt</div>
+                  <div className={uiStyle("mb-1 text-xs text-red-700 dark:text-red-300", "mb-1 text-xs text-destructive")}>{translateInstant("stderr excerpt", { defaultValue: "stderr excerpt" })}</div>
                   <pre className={cn(uiStyle("rounded-md bg-red-50 p-2 text-xs whitespace-pre-wrap break-all text-red-800 dark:bg-neutral-950 dark:text-red-100", "rounded-md bg-danger-surface p-2 text-xs whitespace-pre-wrap break-all text-destructive"), ANALYTICS_MASK_CLASS)}>
                     {redactPathText(operation.stderrExcerpt, censorUsernameInLogs)}
                   </pre>
@@ -471,7 +492,7 @@ export function WorkspaceOperationsSection({
               )}
               {operation.stdoutExcerpt && operation.stdoutExcerpt.trim() && (
                 <div>
-                  <div className="mb-1 text-xs text-muted-foreground">stdout excerpt</div>
+                  <div className="mb-1 text-xs text-muted-foreground">{translateInstant("stdout excerpt", { defaultValue: "stdout excerpt" })}</div>
                   <pre className={cn(uiStyle("rounded-md bg-neutral-100 p-2 text-xs whitespace-pre-wrap break-all dark:bg-neutral-950", "rounded-md bg-muted p-2 text-xs whitespace-pre-wrap break-all"), ANALYTICS_MASK_CLASS)}>
                     {redactPathText(operation.stdoutExcerpt, censorUsernameInLogs)}
                   </pre>

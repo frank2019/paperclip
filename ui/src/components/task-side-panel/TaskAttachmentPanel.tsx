@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Download } from "lucide-react";
@@ -37,6 +39,7 @@ export function TextAttachmentPreview({ title, text, byteSize, markdown, html = 
   patch?: boolean;
   downloadUrl: string;
 }) {
+  useTranslation();
   const [mode, setMode] = useState<FilePreviewMode>("rendered");
   useEffect(() => setMode("rendered"), [title]);
   const rawDisabled = html && textExceedsPreviewByteLimit(text, TEXT_PREVIEW_MAX_BYTES, byteSize);
@@ -61,7 +64,7 @@ export function TextAttachmentPreview({ title, text, byteSize, markdown, html = 
         </Button>
       </header>
       <div className={cn(renderHtml || renderCsv ? "flex min-h-0 flex-1 flex-col overflow-hidden" : "min-h-0 min-w-0 flex-1 overflow-auto p-4", ANALYTICS_WORK_CONTENT_CLASS)}>
-        {text.length === 0 ? <p className="text-sm text-muted-foreground">File is empty.</p>
+        {text.length === 0 ? <p className="text-sm text-muted-foreground">{translateInstant("File is empty.", { defaultValue: "File is empty." })}</p>
           : renderHtml ? <HtmlArtifactPreview html={text} title={title} />
           : renderCsv ? <CsvPreview text={text} title={title} />
           : markdown && effectiveMode === "rendered" ? <MarkdownBody mediaMode="reference" replayContent="work">{text}</MarkdownBody>
@@ -97,7 +100,7 @@ export function TaskAttachmentPanel({ issueId, attachmentId }: { issueId: string
   });
   const attachmentsView = useQueryView(attachments);
   const contentView = useQueryView(content);
-  if (attachments.isLoading || attachmentsView.kind === "reconnecting") return <p className="p-4 text-sm" role="status">Loading file…</p>;
+  if (attachments.isLoading || attachmentsView.kind === "reconnecting") return <p className="p-4 text-sm" role="status">{translateInstant("Loading file…", { defaultValue: "Loading file…" })}</p>;
   if (attachmentsView.kind === "error") {
     return (
       <QueryErrorState
@@ -109,17 +112,17 @@ export function TaskAttachmentPanel({ issueId, attachmentId }: { issueId: string
       />
     );
   }
-  if (!attachment) return <p className="p-4 text-sm" role="status">File no longer available. Close this tab or choose another file.</p>;
+  if (!attachment) return <p className="p-4 text-sm" role="status">{translateInstant("File no longer available. Close this tab or choose another file.", { defaultValue: "File no longer available. Close this tab or choose another file." })}</p>;
   const downloadUrl = attachmentDownloadPath(attachment);
   if (!eligible || contentView.kind === "error") {
     return (
       <div className="space-y-3 p-4" role="alert">
         <p className="text-sm">{contentView.kind === "error" ? "Could not preview this file. Retry or download it." : "This file is too large or is not supported for text preview. Download it instead."}</p>
-        {eligible ? <Button onClick={() => void content.refetch()}>Retry</Button> : null}
-        <Button asChild variant="outline"><a href={downloadUrl} download>Download file</a></Button>
+        {eligible ? <Button onClick={() => void content.refetch()}>{translateInstant("Retry", { defaultValue: "Retry" })}</Button> : null}
+        <Button asChild variant="outline"><a href={downloadUrl} download>{translateInstant("artifacts.downloadFile", { defaultValue: "Download file" })}</a></Button>
       </div>
     );
   }
-  if (content.data === undefined) return <p className="p-4 text-sm" role="status">Loading file…</p>;
+  if (content.data === undefined) return <p className="p-4 text-sm" role="status">{translateInstant("Loading file…", { defaultValue: "Loading file…" })}</p>;
   return <TextAttachmentPreview key={attachment.id} title={attachment.originalFilename ?? attachment.id} text={content.data} byteSize={attachment.byteSize} patch={isPatchFile(attachment.originalFilename, attachment.contentType)} csv={isCsvFile(attachment.originalFilename ?? "", attachment.contentType)} markdown={isMarkdownAttachment(attachment)} html={isHtml} downloadUrl={downloadUrl} />;
 }

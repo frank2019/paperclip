@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { recordsApi, useRecordDetailMutations } from "@/api/records";
@@ -52,7 +53,7 @@ export function TaskRecordPanel({
 
   const userLabels = useMemo(
     () => buildCompanyUserLabelMap(membersQuery.data?.users ?? []),
-    [membersQuery.data?.users],
+    [membersQuery.data?.users, getLocaleRevision()],
   );
 
   const mentions = useMemo(
@@ -61,7 +62,7 @@ export function TaskRecordPanel({
         agents: agentsQuery.data,
         members: membersQuery.data?.users,
       }),
-    [agentsQuery.data, membersQuery.data?.users],
+    [agentsQuery.data, membersQuery.data?.users, getLocaleRevision()],
   );
 
   const mutations = useRecordDetailMutations({

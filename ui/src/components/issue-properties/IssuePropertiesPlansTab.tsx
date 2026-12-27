@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { DocumentRevision, Issue, IssueThreadInteraction } from "@paperclipai/shared";
@@ -117,18 +118,17 @@ export function IssuePropertiesPlansTab({
     return (
       <div className="px-1 py-6 text-sm text-muted-foreground">
         {planDocumentLoading ? (
-          "Loading plan…"
+          translateInstant("issueProperties.plans.loading", { defaultValue: "Loading plan…" })
         ) : issue.workMode === "planning" ? (
           <div className="space-y-2">
-            <p>This task is in plan mode but no plan document has been written yet.</p>
+            <p>{translateInstant("issueProperties.plans.planModeMissingDocument")}</p>
             {pendingPlanConfirmation ? (
               <p className="text-amber-foreground">
-                A plan confirmation is pending, but the plan document it should confirm is missing.
-              </p>
+                {translateInstant("issueProperties.plans.pendingConfirmationMissingDocument")}</p>
             ) : null}
           </div>
         ) : (
-          "No plan yet. The plan document, accepted plans, and their revisions will appear here."
+          translateInstant("issueProperties.plans.empty", { defaultValue: "No plan yet. The plan document, accepted plans, and their revisions will appear here." })
         )}
       </div>
     );

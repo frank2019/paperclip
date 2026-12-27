@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { CSSProperties, ReactNode } from "react";
 import { Database, FileText } from "lucide-react";
 import { Link } from "@/lib/router";
@@ -97,9 +98,9 @@ export function ChatRecordMutationBadge({
     Exclude<RecordMutationKind, "unchanged">,
     { label: string; cssVar: string }
   > = {
-    created: { label: "New", cssVar: "--status-task-done" },
-    updated: { label: "Edited", cssVar: "--status-task-in_progress" },
-    archived: { label: "Archived", cssVar: "--status-task-cancelled" },
+    created: { label: translateInstant("New", { defaultValue: "New" }), cssVar: "--status-task-done" },
+    updated: { label: translateInstant("training.columns.edited", { defaultValue: "Edited" }), cssVar: "--status-task-in_progress" },
+    archived: { label: translateInstant("Archived", { defaultValue: "Archived" }), cssVar: "--status-task-cancelled" },
   };
   const meta = map[mutation];
   return (
@@ -223,7 +224,7 @@ export function CompactRecordTable({
           <thead>
             <tr className="border-b border-border bg-muted/35 text-muted-foreground">
               <th className="py-2 pl-4 pr-3 font-medium">Record</th>
-              <th className="px-2.5 py-2 font-medium">Status</th>
+              <th className="px-2.5 py-2 font-medium">{translateInstant("Status", { defaultValue: "Status" })}</th>
               {columns.map((col) => (
                 <th
                   key={col.key}

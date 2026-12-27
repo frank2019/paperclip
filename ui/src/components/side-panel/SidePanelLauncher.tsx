@@ -1,3 +1,4 @@
+import { translateInstant, useUiLocale } from "@/i18n";
 import { useState, type ReactNode } from "react";
 import { AlertCircle, Check, Loader2 } from "lucide-react";
 import {
@@ -57,7 +58,7 @@ function LauncherContent({
         <ToolbarSearch command label={placeholder} placeholder={placeholder} query={query}
           onQueryChange={value => { setKeyboard(false); setQuery(value); }} />
       ) : <CommandInput placeholder={placeholder} aria-label={placeholder} />}
-      <CommandList className={cn(panel && "max-h-none flex-1")}>
+      <CommandList className={cn(panel && "max-h-none flex-1")} aria-label={translateInstant("sidePanel.suggestionsAria", { defaultValue: "Suggestions" })}>
         <CommandEmpty>{emptyMessage}</CommandEmpty>
         {sections.map((section, sectionIndex) => (
           <div key={section.id}>
@@ -66,8 +67,7 @@ function LauncherContent({
               {section.loading ? (
                 <div className="flex items-center gap-2 px-2 py-3 text-sm text-muted-foreground" role="status">
                   <Loader2 className="size-4 animate-spin" aria-hidden />
-                  Loading…
-                </div>
+                  {translateInstant("tools.advanced.loading")}</div>
               ) : null}
               {section.error ? (
                 <div className="flex items-start gap-2 px-2 py-3 text-sm text-muted-foreground" role="status">
@@ -96,7 +96,7 @@ function LauncherContent({
                       </span>
                     ) : null}
                   </span>
-                  {item.alreadyOpen ? <Check className="size-4 text-muted-foreground" aria-label="Already open" /> : null}
+                  {item.alreadyOpen ? <Check className="size-4 text-muted-foreground" aria-label={translateInstant("Already open")} /> : null}
                   {item.shortcut ? <CommandShortcut>{item.shortcut}</CommandShortcut> : null}
                 </CommandItem>
               ))}
@@ -116,12 +116,13 @@ export function SidePanelLauncher({
   trigger,
   open: controlledOpen,
   onOpenChange,
-  title = "Open a side panel tab",
-  description = streamlined ? undefined : "Choose a view or resource to open.",
-  placeholder = "Search tabs and resources…",
-  emptyMessage = "No matching tabs or resources.",
+  title = translateInstant("sidePanel.openTabTitle", { defaultValue: "Open a side panel tab" }),
+  description = streamlined ? undefined : translateInstant("sidePanel.openTabDescription", { defaultValue: "Choose a view or resource to open." }),
+  placeholder = translateInstant("sidePanel.searchPlaceholder", { defaultValue: "Search tabs and resources…" }),
+  emptyMessage = translateInstant("sidePanel.emptyMessage", { defaultValue: "No matching tabs or resources." }),
   className,
 }: SidePanelLauncherProps) {
+  useUiLocale();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const open = controlledOpen ?? uncontrolledOpen;
   const setOpen = onOpenChange ?? setUncontrolledOpen;

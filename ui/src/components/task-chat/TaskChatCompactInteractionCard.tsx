@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { ProjectGitAuthorizationRequestCard } from "@/components/ProjectGitAuthorizationRequestCard";
 import { itemVerdictHref } from "@/lib/item-verdict-links";
@@ -300,7 +301,7 @@ function Details({ children }: { children?: ReactNode }) {
   return (
     <details className="mt-2">
       <summary className="flex cursor-pointer list-none items-center gap-1 text-xs font-medium text-muted-foreground">
-        <ChevronDown aria-hidden className="h-3.5 w-3.5" /> Details
+        <ChevronDown aria-hidden className="h-3.5 w-3.5" /> {translateInstant("Details", { defaultValue: "Details" })}
       </summary>
       <div className="mt-2 rounded-sm bg-muted/40 px-2.5 py-2 text-sm text-muted-foreground">
         {children}
@@ -511,7 +512,7 @@ function ReceiptDisclosure({
                 </p>
               ) : null}
               <div className="mt-1 text-sm text-foreground">
-                <span className="font-medium">Answer: </span>
+                <span className="font-medium">{translateInstant("Answer:", { defaultValue: "Answer:" })} </span>
                 <QuestionAnswerValue choices={selected} written={answer?.text ?? answer?.customText} plain={hasTextConstraints(question)} />
               </div>
             </div>
@@ -582,7 +583,7 @@ function ReceiptDisclosure({
           </ul>
         ) : (
           <p className="mt-1 text-sm font-medium text-foreground">
-            No verdicts submitted
+            {translateInstant("No verdicts submitted", { defaultValue: "No verdicts submitted" })}
           </p>
         )}
         {interaction.payload.detailsMarkdown ? (
@@ -613,7 +614,7 @@ function ReceiptDisclosure({
           </ul>
         ) : interaction.status === "accepted" ? (
           <p className="text-sm font-medium text-foreground">
-            No tasks created
+            {translateInstant("No tasks created", { defaultValue: "No tasks created" })}
           </p>
         ) : null}
       </div>
@@ -694,22 +695,22 @@ function ReceiptDisclosure({
         {interaction.payload.secretProposal ? (
           <dl className="grid gap-1 rounded-sm bg-muted/45 px-3 py-2.5 text-sm">
             <div>
-              <dt className="text-xs text-muted-foreground">Secret</dt>
+              <dt className="text-xs text-muted-foreground">{translateInstant("Secret", { defaultValue: "Secret" })}</dt>
               <dd>{interaction.payload.secretProposal.sourceSecretLabel}</dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">Binding</dt>
+              <dt className="text-xs text-muted-foreground">{translateInstant("Binding", { defaultValue: "Binding" })}</dt>
               <dd className="font-mono text-xs">
                 {interaction.payload.secretProposal.configPath} →{" "}
                 {interaction.payload.secretProposal.targetAgentName}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">Why</dt>
+              <dt className="text-xs text-muted-foreground">{translateInstant("Why", { defaultValue: "Why" })}</dt>
               <dd>{interaction.payload.secretProposal.justification}</dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">Expires</dt>
+              <dt className="text-xs text-muted-foreground">{translateInstant("apps.gateways.tokens.expiresLabel", { defaultValue: "Expires" })}</dt>
               <dd>
                 {new Date(
                   interaction.payload.secretProposal.expiresAt,
@@ -733,7 +734,7 @@ function ReceiptDisclosure({
       {request}
       {answerReason ? (
         <p className="text-sm text-muted-foreground">
-          <span className="font-medium">Reason:</span> {answerReason}
+          <span className="font-medium">{translateInstant("Reason:", { defaultValue: "Reason:" })}</span> {answerReason}
         </p>
       ) : null}
     </div>
@@ -783,7 +784,7 @@ function ReceiptDisclosure({
   return (
     <details className="mt-2">
       <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
-        View original request and resolution
+        {translateInstant("View original request and resolution", { defaultValue: "View original request and resolution" })}
       </summary>
       {detail}
     </details>
@@ -916,7 +917,7 @@ function ConfirmationCard({
           </MarkdownBody>
           <details>
             <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
-              Arguments
+              {translateInstant("issueThreadInteraction.toolAction.arguments", { defaultValue: "Arguments" })}
             </summary>
             <pre className={cn("mt-2 max-h-72 overflow-auto overscroll-y-contain whitespace-pre-wrap break-words font-mono text-xs text-foreground", ANALYTICS_MASK_CLASS)}>
               {formatBoundedJsonText(interaction.payload.toolAction.argumentsSummaryJson)}
@@ -928,22 +929,22 @@ function ConfirmationCard({
       {interaction.payload.secretProposal ? (
         <dl className="mt-3 grid gap-2 rounded-sm bg-muted/45 px-3 py-2.5 text-sm">
           <div>
-            <dt className="text-xs text-muted-foreground">Secret</dt>
+            <dt className="text-xs text-muted-foreground">{translateInstant("Secret", { defaultValue: "Secret" })}</dt>
             <dd>{interaction.payload.secretProposal.sourceSecretLabel}</dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">Binding</dt>
+            <dt className="text-xs text-muted-foreground">{translateInstant("Binding", { defaultValue: "Binding" })}</dt>
             <dd className="font-mono text-xs">
               {interaction.payload.secretProposal.configPath} →{" "}
               {interaction.payload.secretProposal.targetAgentName}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">Why</dt>
+            <dt className="text-xs text-muted-foreground">{translateInstant("Why", { defaultValue: "Why" })}</dt>
             <dd>{interaction.payload.secretProposal.justification}</dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">Expires</dt>
+            <dt className="text-xs text-muted-foreground">{translateInstant("apps.gateways.tokens.expiresLabel", { defaultValue: "Expires" })}</dt>
             <dd>
               {new Date(
                 interaction.payload.secretProposal.expiresAt,
@@ -988,7 +989,7 @@ function ConfirmationCard({
               onChange={(event) => setReason(event.target.value)}
               placeholder={
                 interaction.payload.declineReasonPlaceholder ??
-                "Add a short note"
+                translateInstant("agentFeedback.notePlaceholder", { defaultValue: "Add a short note" })
               }
               className={TAKEOVER_TEXTAREA_CLASS}
               autoFocus
@@ -1010,7 +1011,7 @@ function ConfirmationCard({
                 setRejecting(false);
               }}
             >
-              Back
+              {translateInstant("Back", { defaultValue: "Back" })}
             </Button>
             <Button
               type="button"
@@ -1028,7 +1029,7 @@ function ConfirmationCard({
               {working === "reject" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {interaction.payload.rejectLabel ?? "Reject"}
+              {interaction.payload.rejectLabel ?? translateInstant("Reject", { defaultValue: "Reject" })}
             </Button>
           </>
         ) : (
@@ -1044,7 +1045,7 @@ function ConfirmationCard({
                   : void resolve("reject")
               }
             >
-              {interaction.payload.rejectLabel ?? "Reject"}
+              {interaction.payload.rejectLabel ?? translateInstant("Reject", { defaultValue: "Reject" })}
             </Button>
             <Button
               type="button"
@@ -1055,7 +1056,7 @@ function ConfirmationCard({
               {working === "accept" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {interaction.payload.acceptLabel ?? "Approve"}
+              {interaction.payload.acceptLabel ?? translateInstant("Approve", { defaultValue: "Approve" })}
             </Button>
           </>
         )}
@@ -1182,8 +1183,8 @@ function CheckboxConfirmationCard({
             <Input
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
-              placeholder="Filter options"
-              aria-label="Filter options"
+              placeholder={translateInstant("Filter options", { defaultValue: "Filter options" })}
+              aria-label={translateInstant("Filter options", { defaultValue: "Filter options" })}
               className="pl-8"
             />
           </label>
@@ -1232,7 +1233,7 @@ function CheckboxConfirmationCard({
             value={reason}
             onChange={(event) => setReason(event.target.value)}
             placeholder={
-              interaction.payload.declineReasonPlaceholder ?? "Add a short note"
+              interaction.payload.declineReasonPlaceholder ?? translateInstant("agentFeedback.notePlaceholder", { defaultValue: "Add a short note" })
             }
             className={TAKEOVER_TEXTAREA_CLASS}
             autoFocus
@@ -1251,7 +1252,7 @@ function CheckboxConfirmationCard({
               disabled={working !== null}
               onClick={() => setRejecting(false)}
             >
-              Back
+              {translateInstant("Back", { defaultValue: "Back" })}
             </Button>
             <Button
               type="button"
@@ -1268,7 +1269,7 @@ function CheckboxConfirmationCard({
               {working === "reject" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {interaction.payload.rejectLabel ?? "Decline"}
+              {interaction.payload.rejectLabel ?? translateInstant("Decline", { defaultValue: "Decline" })}
             </Button>
           </>
         ) : (
@@ -1284,7 +1285,7 @@ function CheckboxConfirmationCard({
                   : void resolve("reject")
               }
             >
-              {interaction.payload.rejectLabel ?? "Decline"}
+              {interaction.payload.rejectLabel ?? translateInstant("Decline", { defaultValue: "Decline" })}
             </Button>
             <Button
               type="button"
@@ -1480,7 +1481,7 @@ function SuggestedTasksCard({
 
   return (
     <div>
-      {(!coordinator || interaction.payload.tasks.length > 1) ? <p className="text-sm leading-5 text-foreground">Select the tasks to create.</p> : null}
+      {(!coordinator || interaction.payload.tasks.length > 1) ? <p className="text-sm leading-5 text-foreground">{translateInstant("Select the tasks to create.", { defaultValue: "Select the tasks to create." })}</p> : null}
       {interaction.payload.tasks.length > 10 ? (
         <label className="relative mt-3 block">
           <Search
@@ -1490,15 +1491,15 @@ function SuggestedTasksCard({
           <Input
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
-            placeholder="Filter suggested tasks"
-            aria-label="Filter suggested tasks"
+            placeholder={translateInstant("Filter suggested tasks", { defaultValue: "Filter suggested tasks" })}
+            aria-label={translateInstant("Filter suggested tasks", { defaultValue: "Filter suggested tasks" })}
             className="pl-8"
           />
         </label>
       ) : null}
       <ul
         className="mt-2 max-h-(--sz-28dvh) overflow-y-auto scrollbar-auto-hide"
-        aria-label="Suggested tasks"
+        aria-label={translateInstant("agentDetail.suggestedTasksAria", { defaultValue: "Suggested tasks" })}
       >
         {visibleRoots.map((node) => (
           <SuggestedTaskRow
@@ -1533,13 +1534,13 @@ function SuggestedTasksCard({
             htmlFor={`${interaction.id}-reject-reason`}
             className="text-xs font-medium text-foreground"
           >
-            {coordinator ? "What should change?" : "Why should these tasks change? (optional)"}
+            {coordinator ? "What should change?" : translateInstant("Why should these tasks change? (optional)", { defaultValue: "Why should these tasks change? (optional)" })}
           </label>
           <Textarea
             id={`${interaction.id}-reject-reason`}
             value={reason}
             onChange={(event) => setReason(event.target.value)}
-            placeholder="Add a short note"
+            placeholder={translateInstant("agentFeedback.notePlaceholder", { defaultValue: "Add a short note" })}
             className={TAKEOVER_TEXTAREA_CLASS}
             autoFocus
           />
@@ -1561,7 +1562,7 @@ function SuggestedTasksCard({
               disabled={working !== null}
               onClick={() => setRejecting(false)}
             >
-              {coordinator ? "Cancel" : "Back"}
+              {coordinator ? translateInstant("Cancel", { defaultValue: "Cancel" }) : translateInstant("Back", { defaultValue: "Back" })}
             </Button>
             <Button
               type="button"
@@ -1573,13 +1574,13 @@ function SuggestedTasksCard({
               {working === "reject" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {coordinator ? "Request revision" : "Send back"}
+              {coordinator ? translateInstant("Request revision", { defaultValue: "Request revision" }) : translateInstant("Send back", { defaultValue: "Send back" })}
             </Button>
           </>
         ) : (
           <>
             {coordinator ? <Button type="button" size="sm" variant="ghost" disabled={working !== null || !onRejectInteraction}
-              onClick={() => { setReason(""); void resolve("reject", ""); }}>Reject</Button> : null}
+              onClick={() => { setReason(""); void resolve("reject", ""); }}>{translateInstant("Reject", { defaultValue: "Reject" })}</Button> : null}
             <Button
               type="button"
               size="sm"
@@ -1587,7 +1588,7 @@ function SuggestedTasksCard({
               disabled={working !== null || !onRejectInteraction}
               onClick={() => setRejecting(true)}
             >
-              {coordinator ? "Revise…" : "Revise"}
+              {coordinator ? translateInstant("issueThreadInteraction.revise", { defaultValue: "Revise…" }) : translateInstant("Revise", { defaultValue: "Revise" })}
             </Button>
             <Button
               type="button"
@@ -1600,7 +1601,7 @@ function SuggestedTasksCard({
               {working === "accept" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {coordinator ? "Create" : "Create selected"}
+              {coordinator ? translateInstant("Create", { defaultValue: "Create" }) : translateInstant("Create selected", { defaultValue: "Create selected" })}
             </Button>
           </>
         )}
@@ -1682,7 +1683,7 @@ function ItemVerdictsCard({
   if (!item)
     return (
       <p className="text-sm text-muted-foreground">
-        No review items were provided.
+        {translateInstant("No review items were provided.", { defaultValue: "No review items were provided." })}
       </p>
     );
   const resolved = resolvedById.get(item.id);
@@ -1775,13 +1776,13 @@ function ItemVerdictsCard({
         <TaskChatComposerTakeoverControls>
           <nav
             className="flex shrink-0 items-center gap-1"
-            aria-label="Item pagination"
+            aria-label={translateInstant("Item pagination", { defaultValue: "Item pagination" })}
           >
             <Button
               type="button"
               size="icon-xs"
               variant="ghost"
-              aria-label="Previous item"
+              aria-label={translateInstant("Previous item", { defaultValue: "Previous item" })}
               disabled={working || page === 0}
               onClick={() => setPage((current) => current - 1)}
             >
@@ -1794,7 +1795,7 @@ function ItemVerdictsCard({
               type="button"
               size="icon-xs"
               variant="ghost"
-              aria-label="Next item"
+              aria-label={translateInstant("Next item", { defaultValue: "Next item" })}
               disabled={
                 working ||
                 page === items.length - 1 ||
@@ -1819,7 +1820,7 @@ function ItemVerdictsCard({
           ) : null}
         </div>
         {itemHref && !itemHref.startsWith("/api/") && (itemHref.startsWith("/") || itemHref.startsWith("#")) ? (
-          <Link to={itemHref} disableIssueQuicklook className="text-xs font-medium text-primary hover:underline">Open</Link>
+          <Link to={itemHref} disableIssueQuicklook className="text-xs font-medium text-primary hover:underline">{translateInstant("Open", { defaultValue: "Open" })}</Link>
         ) : itemHref ? (
           <a
             href={itemHref}
@@ -1827,7 +1828,7 @@ function ItemVerdictsCard({
             rel="noreferrer"
             className="text-xs font-medium text-primary hover:underline"
           >
-            Open
+            {translateInstant("Open", { defaultValue: "Open" })}
           </a>
         ) : null}
       </div>
@@ -1886,13 +1887,13 @@ function ItemVerdictsCard({
             htmlFor={`${interaction.id}-${item.id}-reason`}
             className="text-xs font-medium text-foreground"
           >
-            {interaction.payload.reasonLabel ?? "Reason"}
+            {interaction.payload.reasonLabel ?? translateInstant("issueRecoveryAction.breakGlass.reason", { defaultValue: "Reason" })}
           </label>
           <Textarea
             id={`${interaction.id}-${item.id}-reason`}
             value={draft.reason}
             onChange={(event) => setReason(event.target.value)}
-            placeholder="Add a short reason"
+            placeholder={translateInstant("Add a short reason", { defaultValue: "Add a short reason" })}
             className={TAKEOVER_TEXTAREA_CLASS}
             autoFocus
           />
@@ -1904,7 +1905,7 @@ function ItemVerdictsCard({
               disabled={!draft.reason.trim() || working}
               onClick={confirmRejectionReason}
             >
-              Submit rejection reason
+              {translateInstant("Submit rejection reason", { defaultValue: "Submit rejection reason" })}
             </Button>
           </div>
         </div>

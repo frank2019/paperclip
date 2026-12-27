@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -61,10 +62,20 @@ const PICKER_HARNESS_LABEL_OVERRIDES: Record<string, string> = {
 };
 
 const NO_ASSIGNEE_OPTION: InlineEntityOption = { id: "", label: "No assignee", searchText: "Unassigned" };
+const EFFORT_LABEL_KEYS: Record<string, string> = {
+  off: "taskComposer.effortLabels.off",
+  minimal: "taskComposer.effortLabels.minimal",
+  low: "taskComposer.effortLabels.low",
+  medium: "taskComposer.effortLabels.medium",
+  high: "taskComposer.effortLabels.high",
+  xhigh: "taskComposer.effortLabels.xhigh",
+  max: "taskComposer.effortLabels.max",
+  ultra: "taskComposer.effortLabels.ultra",
+};
 const RECENT_ASSIGNEE_LIMIT = 5;
 
 function harnessLabel(agent: Agent | undefined): string {
-  if (!agent) return "Choose an agent";
+  if (!agent) return translateInstant("Choose an agent", { defaultValue: "Choose an agent" });
   const displayType = agentDisplayAdapterType(agent);
   const providerKey = displayType === "paperclip_runner" && typeof agent.adapterConfig?.provider === "string"
     ? agent.adapterConfig.provider
@@ -75,11 +86,11 @@ function harnessLabel(agent: Agent | undefined): string {
 }
 
 function unavailableModelReason(agent: Agent | undefined): string {
-  if (!agent) return "Choose an agent to select its model and effort.";
-  if (agent.adapterType === "paperclip_runner" && agent.adapterConfig.provider === "muse") return "Muse chooses its model and effort. Paperclip has no per-task override.";
-  if (agent?.adapterType === "process") return "This agent runs a command. Its harness does not expose a model or effort setting.";
-  if (agent?.adapterType === "http") return "This agent calls an HTTP endpoint. The destination service chooses its model.";
-  return "This gateway chooses its model remotely; Paperclip has no per-task model setting for it.";
+  if (!agent) return translateInstant("taskComposer.runSettings.chooseAgentToSelectModelAndEffort", { defaultValue: "Choose an agent to select its model and effort." });
+  if (agent.adapterType === "paperclip_runner" && agent.adapterConfig.provider === "muse") return translateInstant("composerRunSettings.museManaged", { defaultValue: "Muse chooses its model and effort. Paperclip has no per-task override." });
+  if (agent?.adapterType === "process") return translateInstant("taskComposer.runSettings.commandHarnessNoModelOrEffort", { defaultValue: "This agent runs a command. Its harness does not expose a model or effort setting." });
+  if (agent?.adapterType === "http") return translateInstant("taskComposer.runSettings.httpEndpointServiceChoosesModel", { defaultValue: "This agent calls an HTTP endpoint. The destination service chooses its model." });
+  return translateInstant("taskComposer.runSettings.gatewayRemoteModelNoPerTaskSetting", { defaultValue: "This gateway chooses its model remotely; Paperclip has no per-task model setting for it." });
 }
 
 function AnimatedBody({ children }: { children: ReactNode }) {
@@ -200,7 +211,9 @@ export function ComposerRunSettingsPicker({
   const choices = composerEfforts(agent, model, knownEffortModels);
   const effort = selected.effort && choices.includes(selected.effort) ? selected.effort : null;
   const effortIndex = effort ? choices.indexOf(effort) + 1 : 0;
-  const effortLabel = effort ? EFFORT_LABELS[effort] ?? effort : "Default";
+  const effortLabel = effort
+    ? translateInstant(EFFORT_LABEL_KEYS[effort] ?? `taskComposer.effortLabels.${effort}`, { defaultValue: EFFORT_LABELS[effort] ?? effort })
+    : translateInstant("Default", { defaultValue: "Default" });
   const fastAvailable = composerFastAvailable(agent, model);
   const preferredEffort = hasTaskOverrides ? undefined : remembered ? remembered.effort : getLastComposerEffort(companyId);
   const restoredEffort = preferredEffort && choices.includes(preferredEffort) ? preferredEffort : null;
@@ -240,9 +253,17 @@ export function ComposerRunSettingsPicker({
     const recentIds = [...new Set(getCompanyRecentAssigneeSelectionIds(companyId))]
       .filter((id) => available.has(id));
     return orderItemsBySelectedAndRecent(
-      [...agentOptions, ...peopleOptions, NO_ASSIGNEE_OPTION], null, recentIds, RECENT_ASSIGNEE_LIMIT,
+      [
+        ...agentOptions,
+        ...peopleOptions,
+        {
+          ...NO_ASSIGNEE_OPTION,
+          label: translateInstant("No assignee", { defaultValue: "No assignee" }),
+          searchText: `${NO_ASSIGNEE_OPTION.searchText} ${translateInstant("Unassigned", { defaultValue: "Unassigned" })}`,
+        },
+      ], null, recentIds, RECENT_ASSIGNEE_LIMIT,
     );
-  }, [open, view, options, companyId]);
+  }, [open, view, options, companyId, getLocaleRevision()]);
   const assigneeQuery = assigneeSearch.trim().toLowerCase();
   const filteredAssignees = !assigneeQuery ? assigneeOptions : assigneeOptions.filter((item) => {
     const optionAgent = agents.get(item.id.startsWith("agent:") ? item.id.slice(6) : "");
@@ -303,19 +324,20 @@ export function ComposerRunSettingsPicker({
     rememberComposerEffort(companyId, null);
     saveSelection(DEFAULT_COMPOSER_RUN_SETTINGS, configuredModel);
   };
-  const closeButton = mobile ? <DialogClose asChild><button type="button" aria-label="Close picker" className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-accent"><X className="size-4" /></button></DialogClose> : null;
+  const closeButton = mobile ? <DialogClose asChild><button type="button" aria-label={translateInstant("Close picker", { defaultValue: "Close picker" })} className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-accent"><X className="size-4" /></button></DialogClose> : null;
   const Trigger = mobile ? DialogTrigger : PopoverTrigger;
-  const modelTrigger = <button ref={allowAssigneeChange ? undefined : triggerRef} type="button" disabled={disabled} aria-label="Select model and effort" aria-haspopup="dialog" aria-expanded={open && view !== "agents"} onClick={() => { setView("settings"); if (allowAssigneeChange) onOpenChange(true); }}
+  const modelTrigger = <button ref={allowAssigneeChange ? undefined : triggerRef} type="button" disabled={disabled} aria-label={translateInstant("Select model and effort", { defaultValue: "Select model and effort" })} aria-haspopup="dialog" aria-expanded={open && view !== "agents"} onClick={() => { setView("settings"); if (allowAssigneeChange) onOpenChange(true); }}
     className="flex h-8 min-w-0 max-w-full items-center gap-1.5 rounded-full px-2.5 text-muted-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50">
-    <span data-testid="task-chat-composer-model-label" className="min-w-0 truncate text-foreground/70">{open ? "Select model" : modelName || "Default"}</span>
+    <span data-testid="task-chat-composer-model-label" className="min-w-0 truncate text-foreground/70">{open ? translateInstant("agentConfig.selectModel", { defaultValue: "Select model" }) : modelName || translateInstant("Default", { defaultValue: "Default" })}</span>
     {!open && effort ? <span className="hidden shrink-0 sm:inline">{effortLabel}</span> : null}
     <ChevronDown className="size-3 shrink-0" aria-hidden />
   </button>;
   const AssigneeHeader = allowAssigneeChange ? "button" : "div";
+  const unassignedLabel = translateInstant("Unassigned", { defaultValue: "Unassigned" });
   const assigneeDisplayLabel = assigneeValue
-    ? options.find((item) => item.id === assigneeValue)?.label ?? agent?.name ?? "Unassigned"
-    : NO_ASSIGNEE_OPTION.label;
-  const compactAvatarContent = renderAssigneeIdentity?.(assigneeValue, agent?.name ?? "Unassigned", "trigger") ?? (
+    ? options.find((item) => item.id === assigneeValue)?.label ?? agent?.name ?? unassignedLabel
+    : translateInstant("No assignee", { defaultValue: "No assignee" });
+  const compactAvatarContent = renderAssigneeIdentity?.(assigneeValue, agent?.name ?? unassignedLabel, "trigger") ?? (
     <UserRound className="size-4 text-muted-foreground" aria-hidden />
   );
   const compactAvatarTrigger = (allowAssigneeChange || modelSupported) ? (
@@ -324,7 +346,9 @@ export function ComposerRunSettingsPicker({
         ref={triggerRef}
         type="button"
         disabled={disabled}
-        aria-label={allowAssigneeChange ? `Select assignee (${assigneeDisplayLabel})` : `Select model and effort (${assigneeDisplayLabel})`}
+        aria-label={allowAssigneeChange
+          ? translateInstant("taskComposer.selectAssigneeNamed", { name: assigneeDisplayLabel, defaultValue: `Select assignee (${assigneeDisplayLabel})` })
+          : translateInstant("taskComposer.selectModelAndEffortNamed", { name: assigneeDisplayLabel, defaultValue: `Select model and effort (${assigneeDisplayLabel})` })}
         title={assigneeDisplayLabel}
         data-testid={allowAssigneeChange ? "task-chat-composer-assignee" : "task-chat-composer-model"}
         onClick={() => {
@@ -354,10 +378,10 @@ export function ComposerRunSettingsPicker({
       {compactAvatarTrigger}
     </div>
   ) : <div data-testid="task-chat-composer-selection" className="flex min-w-0 max-w-full items-center rounded-full bg-muted text-xs font-medium">
-    {allowAssigneeChange ? <Trigger asChild><button ref={triggerRef} type="button" disabled={disabled} aria-label="Select assignee" data-testid="task-chat-composer-assignee"
+    {allowAssigneeChange ? <Trigger asChild><button ref={triggerRef} type="button" disabled={disabled} aria-label={translateInstant("Select assignee", { defaultValue: "Select assignee" })} data-testid="task-chat-composer-assignee"
       onClick={() => { setView("agents"); setHighlightedAssignee(0); }}
       className="flex h-8 min-w-0 max-w-full items-center gap-1.5 rounded-full px-2.5 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50">
-      {renderAssigneeIdentity?.(assigneeValue, agent?.name ?? "Unassigned", "trigger")}
+      {renderAssigneeIdentity?.(assigneeValue, agent?.name ?? unassignedLabel, "trigger")}
       <span data-testid="task-chat-composer-assignee-label" className="min-w-0 truncate">{assigneeDisplayLabel}</span>
       {!modelSupported ? <ChevronDown className="size-3 shrink-0 text-muted-foreground" aria-hidden /> : null}
     </button></Trigger> : null}
@@ -368,26 +392,26 @@ export function ComposerRunSettingsPicker({
 
   const body = view === "settings" ? <div className="min-h-0 overflow-y-auto overscroll-contain touch-pan-y p-3" data-testid="composer-run-settings-view">
     <div className="flex items-center gap-2">
-      <AssigneeHeader type={allowAssigneeChange ? "button" : undefined} aria-label={allowAssigneeChange ? "Choose assignee" : undefined} onClick={allowAssigneeChange ? () => setView("agents") : undefined}
+      <AssigneeHeader type={allowAssigneeChange ? "button" : undefined} aria-label={allowAssigneeChange ? translateInstant("Choose assignee", { defaultValue: "Choose assignee" }) : undefined} onClick={allowAssigneeChange ? () => setView("agents") : undefined}
         className={cn("flex min-w-0 flex-1 items-center gap-2 rounded-md px-1 py-1 text-left", allowAssigneeChange && "hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}>
-        {renderAssigneeIdentity?.(assigneeValue, agent?.name ?? "Unassigned", "option") ?? <span className="grid size-6 shrink-0 place-items-center rounded-md bg-secondary text-xs font-semibold text-secondary-foreground">{agent?.name.slice(0, 1) ?? "?"}</span>}
-        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{agent?.name ?? options.find((item) => item.id === assigneeValue)?.label ?? "Unassigned"}</span><span className="block truncate text-xs text-muted-foreground">{harnessLabel(agent)}</span></span>
+        {renderAssigneeIdentity?.(assigneeValue, agent?.name ?? unassignedLabel, "option") ?? <span className="grid size-6 shrink-0 place-items-center rounded-md bg-secondary text-xs font-semibold text-secondary-foreground">{agent?.name.slice(0, 1) ?? "?"}</span>}
+        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{agent?.name ?? options.find((item) => item.id === assigneeValue)?.label ?? translateInstant("Unassigned", { defaultValue: "Unassigned" })}</span><span className="block truncate text-xs text-muted-foreground">{harnessLabel(agent)}</span></span>
         {allowAssigneeChange ? <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden /> : null}
       </AssigneeHeader>
-      {!choices.length && modelSupported ? <button type="button" aria-label="Reset to agent default" title="Reset to agent default" disabled={!changed} onClick={reset} className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-accent disabled:opacity-40"><RotateCcw className="size-4" /></button> : null}
+      {!choices.length && modelSupported ? <button type="button" aria-label={translateInstant("Reset to agent default", { defaultValue: "Reset to agent default" })} title={translateInstant("Reset to agent default", { defaultValue: "Reset to agent default" })} disabled={!changed} onClick={reset} className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-accent disabled:opacity-40"><RotateCcw className="size-4" /></button> : null}
       {closeButton}
     </div>
     {modelSupported ? <>
-      <button type="button" aria-label="Choose exact model" onClick={() => setView("models")} className="mt-3 flex w-full items-center gap-2 rounded-md px-1 py-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="min-w-0 flex-1"><span className="block text-xs text-muted-foreground">Model</span><span className="block truncate text-sm font-medium">{modelName || "Default"}</span></span><ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+      <button type="button" aria-label={translateInstant("Choose exact model", { defaultValue: "Choose exact model" })} onClick={() => setView("models")} className="mt-3 flex w-full items-center gap-2 rounded-md px-1 py-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <span className="min-w-0 flex-1"><span className="block text-xs text-muted-foreground">{translateInstant("Model", { defaultValue: "Model" })}</span><span className="block truncate text-sm font-medium">{modelName || translateInstant("Default", { defaultValue: "Default" })}</span></span><ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />
       </button>
       {choices.length ? <div className="mt-3">
         <div className="flex items-center gap-2">
-          {fastAvailable ? <button type="button" aria-label="Fast mode" aria-pressed={selected.fast} title="Fast mode" onClick={() => onSettingsChange({ ...selected, fast: !selected.fast })} className={cn("grid size-8 shrink-0 place-items-center rounded-md hover:bg-accent", selected.fast ? "composer-run-settings-accent bg-accent" : "text-muted-foreground")}><Zap className="size-4" /></button> : <span className="size-8 shrink-0" aria-hidden />}
+          {fastAvailable ? <button type="button" aria-label={translateInstant("Fast mode", { defaultValue: "Fast mode" })} aria-pressed={selected.fast} title={translateInstant("Fast mode", { defaultValue: "Fast mode" })} onClick={() => onSettingsChange({ ...selected, fast: !selected.fast })} className={cn("grid size-8 shrink-0 place-items-center rounded-md hover:bg-accent", selected.fast ? "composer-run-settings-accent bg-accent" : "text-muted-foreground")}><Zap className="size-4" /></button> : <span className="size-8 shrink-0" aria-hidden />}
           <label htmlFor="composer-run-effort" data-testid="selected-effort" className="composer-run-settings-accent min-w-0 flex-1 text-center text-sm font-medium">{effortLabel}</label>
-          <button type="button" aria-label="Reset to agent default" title="Reset to agent default" disabled={!changed} onClick={reset} className="grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-accent disabled:opacity-40"><RotateCcw className="size-4" /></button>
+          <button type="button" aria-label={translateInstant("Reset to agent default", { defaultValue: "Reset to agent default" })} title={translateInstant("Reset to agent default", { defaultValue: "Reset to agent default" })} disabled={!changed} onClick={reset} className="grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-accent disabled:opacity-40"><RotateCcw className="size-4" /></button>
         </div>
-        <input id="composer-run-effort" type="range" min={0} max={choices.length} step={1} value={effortIndex} aria-label={agent?.adapterType === "pi_local" ? "Thinking" : "Effort"} aria-valuetext={effortLabel}
+        <input id="composer-run-effort" type="range" min={0} max={choices.length} step={1} value={effortIndex} aria-label={agent?.adapterType === "pi_local" ? translateInstant("Thinking", { defaultValue: "Thinking" }) : translateInstant("taskComposer.runSettings.effort", { defaultValue: "Effort" })} aria-valuetext={effortLabel}
           onChange={(event) => {
             const nextEffort = Number(event.target.value) === 0 ? null : choices[Number(event.target.value) - 1]!;
             rememberComposerEffort(companyId, nextEffort);
@@ -397,29 +421,29 @@ export function ComposerRunSettingsPicker({
       </div> : null}
     </> : agent ? <div className="mt-3 rounded-md bg-muted/40 px-3 py-2 text-xs text-muted-foreground" data-testid="model-unavailable">{unavailableModelReason(agent)}</div> : null}
   </div> : view === "agents" ? <div className="composer-run-settings-list-view p-2">
-    <div className="flex items-center gap-2 px-1 py-1.5"><span className="min-w-0 flex-1 text-xs font-semibold">Choose assignee</span>{closeButton}</div>
-    <div className="relative mt-2"><Search className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-muted-foreground" aria-hidden /><input autoFocus type="search" aria-label="Search assignees" placeholder="Search assignees…" value={assigneeSearch} onChange={(event) => { setAssigneeSearch(event.target.value); setHighlightedAssignee(0); }} onKeyDown={(event) => {
+    <div className="flex items-center gap-2 px-1 py-1.5"><span className="min-w-0 flex-1 text-xs font-semibold">{translateInstant("Choose assignee", { defaultValue: "Choose assignee" })}</span>{closeButton}</div>
+    <div className="relative mt-2"><Search className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-muted-foreground" aria-hidden /><input autoFocus type="search" aria-label={translateInstant("Search assignees", { defaultValue: "Search assignees" })} placeholder={translateInstant("Search assignees…", { defaultValue: "Search assignees…" })} value={assigneeSearch} onChange={(event) => { setAssigneeSearch(event.target.value); setHighlightedAssignee(0); }} onKeyDown={(event) => {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); setHighlightedAssignee((current) => filteredAssignees.length ? (current + (event.key === "ArrowDown" ? 1 : -1) + filteredAssignees.length) % filteredAssignees.length : 0); }
       if (event.key === "Enter" && filteredAssignees.length) { event.preventDefault(); chooseAssignee(filteredAssignees[Math.min(highlightedAssignee, filteredAssignees.length - 1)]!.id); }
     }} className={`h-9 w-full rounded-md border ${uiStyle("border-border bg-background pl-8 pr-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring", "field-outline bg-background pl-8 pr-2 text-sm")}`} /></div>
-    <div className="mt-2 min-h-0 max-h-60 overflow-y-auto overscroll-contain touch-pan-y" role="listbox" aria-label="Assignees">{filteredAssignees.map((item, index) => {
+    <div className="mt-2 min-h-0 max-h-60 overflow-y-auto overscroll-contain touch-pan-y" role="listbox" aria-label={translateInstant("Assignees", { defaultValue: "Assignees" })}>{filteredAssignees.map((item, index) => {
       const optionAgent = agents.get(item.id.startsWith("agent:") ? item.id.slice(6) : "");
       return <button key={item.id} type="button" role="option" aria-selected={item.id === assigneeValue} onMouseEnter={() => setHighlightedAssignee(index)} onClick={() => chooseAssignee(item.id)} className={cn("flex w-full items-center gap-2 rounded-md px-2 py-2 text-left focus-visible:outline-none", highlightedAssignee === index ? "bg-accent" : "hover:bg-accent")}>{renderAssigneeIdentity?.(item.id, item.label, "option")}<span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{item.label}</span>{optionAgent ? <span className="block truncate text-xs text-muted-foreground">{optionAgent.role}</span> : null}</span>{optionAgent ? <span className="truncate text-xs text-muted-foreground">{harnessLabel(optionAgent)}</span> : null}{item.id === assigneeValue ? <Check className="composer-run-settings-accent size-4" /> : null}</button>;
-    })}{!filteredAssignees.length ? <p className="px-2 py-2 text-xs text-muted-foreground">No matches.</p> : null}</div>
+    })}{!filteredAssignees.length ? <p className="px-2 py-2 text-xs text-muted-foreground">{translateInstant("No matches.", { defaultValue: "No matches." })}</p> : null}</div>
   </div> : <div className="composer-run-settings-list-view p-2">
-    <div className="flex items-center gap-2 px-1 py-1.5"><button type="button" aria-label="Back to selection" onClick={() => setView("settings")} className="grid size-7 place-items-center rounded-md hover:bg-accent"><ArrowLeft className="size-4" /></button><span className="min-w-0 flex-1"><span className="block text-xs font-semibold">Choose model</span><span className="block truncate text-xs text-muted-foreground">{harnessLabel(agent)}</span></span>{closeButton}</div>
-    <div className="relative mt-2"><Search className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-muted-foreground" aria-hidden /><input autoFocus type="search" aria-label="Search or paste a model ID" placeholder="Search or paste a model ID" value={modelSearch} onChange={(event) => setModelSearch(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && manualValid && !exactMatch) chooseModel(query); }} className={`h-9 w-full rounded-md border ${uiStyle("border-border bg-background pl-8 pr-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring", "field-outline bg-background pl-8 pr-2 text-sm")}`} /></div>
-    <div className="mt-2 min-h-0 max-h-60 overflow-y-auto overscroll-contain touch-pan-y" role="listbox" aria-label="Models">
-      {!query ? <button type="button" role="option" aria-selected={selected.model === null} onClick={() => chooseModel(null)} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left hover:bg-accent"><span className="min-w-0 flex-1"><span className="block text-sm font-medium">Use agent default</span><span className="block truncate text-xs text-muted-foreground">{models.find((item) => item.id === configuredModel)?.label || configuredModel || "Default"}</span></span>{selected.model === null ? <Check className="composer-run-settings-accent size-4" /> : null}</button> : null}
-      {filteredModels.map((item) => <button type="button" role="option" aria-selected={selected.model === item.id} key={item.id} onClick={() => chooseModel(item.id)} className="flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"><span className="min-w-0 flex-1"><span className="block truncate font-medium">{item.label}</span><span className="block truncate font-mono text-xs text-muted-foreground">{item.id}</span></span>{item.detail || item.id === configuredModel ? <span className="shrink-0 text-xs text-muted-foreground">{item.detail ?? "Agent default"}</span> : null}{selected.model === item.id ? <Check className="composer-run-settings-accent size-4 shrink-0" /> : null}</button>)}
-      {catalogPending ? <p className="px-2.5 py-2 text-xs text-muted-foreground">Loading models…</p> : null}
-      {!catalogPending && !filteredModels.length && query ? <p className="px-2.5 py-2 text-xs text-muted-foreground">No catalog match.</p> : null}
+    <div className="flex items-center gap-2 px-1 py-1.5"><button type="button" aria-label={translateInstant("Back to selection", { defaultValue: "Back to selection" })} onClick={() => setView("settings")} className="grid size-7 place-items-center rounded-md hover:bg-accent"><ArrowLeft className="size-4" /></button><span className="min-w-0 flex-1"><span className="block text-xs font-semibold">{translateInstant("Choose model", { defaultValue: "Choose model" })}</span><span className="block truncate text-xs text-muted-foreground">{harnessLabel(agent)}</span></span>{closeButton}</div>
+    <div className="relative mt-2"><Search className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-muted-foreground" aria-hidden /><input autoFocus type="search" aria-label={translateInstant("Search or paste a model ID", { defaultValue: "Search or paste a model ID" })} placeholder={translateInstant("Search or paste a model ID", { defaultValue: "Search or paste a model ID" })} value={modelSearch} onChange={(event) => setModelSearch(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && manualValid && !exactMatch) chooseModel(query); }} className={`h-9 w-full rounded-md border ${uiStyle("border-border bg-background pl-8 pr-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring", "field-outline bg-background pl-8 pr-2 text-sm")}`} /></div>
+    <div className="mt-2 min-h-0 max-h-60 overflow-y-auto overscroll-contain touch-pan-y" role="listbox" aria-label={translateInstant("agentConfig.modelsGroupLabel", { defaultValue: "Models" })}>
+      {!query ? <button type="button" role="option" aria-selected={selected.model === null} onClick={() => chooseModel(null)} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left hover:bg-accent"><span className="min-w-0 flex-1"><span className="block text-sm font-medium">{translateInstant("Use agent default", { defaultValue: "Use agent default" })}</span><span className="block truncate text-xs text-muted-foreground">{models.find((item) => item.id === configuredModel)?.label || configuredModel || translateInstant("Default", { defaultValue: "Default" })}</span></span>{selected.model === null ? <Check className="composer-run-settings-accent size-4" /> : null}</button> : null}
+      {filteredModels.map((item) => <button type="button" role="option" aria-selected={selected.model === item.id} key={item.id} onClick={() => chooseModel(item.id)} className="flex w-full items-center gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"><span className="min-w-0 flex-1"><span className="block truncate font-medium">{item.label}</span><span className="block truncate font-mono text-xs text-muted-foreground">{item.id}</span></span>{item.detail || item.id === configuredModel ? <span className="shrink-0 text-xs text-muted-foreground">{item.detail ?? translateInstant("executionWorkspace.mode.agent_default", { defaultValue: "Agent default" })}</span> : null}{selected.model === item.id ? <Check className="composer-run-settings-accent size-4 shrink-0" /> : null}</button>)}
+      {catalogPending ? <p className="px-2.5 py-2 text-xs text-muted-foreground">{translateInstant("Loading models…", { defaultValue: "Loading models…" })}</p> : null}
+      {!catalogPending && !filteredModels.length && query ? <p className="px-2.5 py-2 text-xs text-muted-foreground">{translateInstant("No catalog match.", { defaultValue: "No catalog match." })}</p> : null}
     </div>
-    {query && !exactMatch ? <div className="mt-2 border-t border-border pt-2"><button type="button" disabled={!manualValid} onClick={() => chooseModel(query)} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm hover:bg-accent disabled:opacity-40"><Plus className="size-4 shrink-0" aria-hidden /><span className="min-w-0 flex-1 truncate">Use exact ID <span className="font-mono font-semibold">{query}</span></span></button>{!manualValid ? <p className="px-2.5 text-xs text-destructive">{provider === "openrouter" ? "Use openrouter/provider/model with no spaces." : "Model IDs cannot contain spaces."}</p> : null}</div> : null}
-    <p className="px-2.5 pb-1 pt-2 text-xs text-muted-foreground">{provider === "openrouter" ? "Custom IDs: openrouter/provider/model. Provider access is checked when the run starts." : "Custom model IDs can be pasted here. Provider access is checked when the run starts."}</p>
+    {query && !exactMatch ? <div className="mt-2 border-t border-border pt-2"><button type="button" disabled={!manualValid} onClick={() => chooseModel(query)} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm hover:bg-accent disabled:opacity-40"><Plus className="size-4 shrink-0" aria-hidden /><span className="min-w-0 flex-1 truncate">{translateInstant("Use exact ID", { defaultValue: "Use exact ID" })} <span className="font-mono font-semibold">{query}</span></span></button>{!manualValid ? <p className="px-2.5 text-xs text-destructive">{provider === "openrouter" ? translateInstant("taskComposer.runSettings.modelIdFormat", { defaultValue: "Use openrouter/provider/model with no spaces." }) : translateInstant("taskComposer.runSettings.modelIdsNoSpaces", { defaultValue: "Model IDs cannot contain spaces." })}</p> : null}</div> : null}
+    <p className="px-2.5 pb-1 pt-2 text-xs text-muted-foreground">{provider === "openrouter" ? translateInstant("taskComposer.runSettings.customIdsHint", { defaultValue: "Custom IDs: openrouter/provider/model. Provider access is checked when the run starts." }) : translateInstant("taskComposer.runSettings.customModelIdsHint", { defaultValue: "Custom model IDs can be pasted here. Provider access is checked when the run starts." })}</p>
   </div>;
 
   // The desktop portal needs its own scroll lock inside the new-task dialog.
-  return mobile ? <Dialog open={open} onOpenChange={onOpenChange}>{triggers}<DialogContent aria-describedby={undefined} showCloseButton={false} style={mobileViewportStyle} className="composer-mobile-dialog gap-0 overflow-hidden p-0" data-testid="composer-mobile-dialog"><DialogTitle className="sr-only">{view === "agents" ? "Select assignee" : modelSupported ? "Select model and effort" : "Agent run settings"}</DialogTitle><AnimatedBody>{body}</AnimatedBody></DialogContent></Dialog>
+  return mobile ? <Dialog open={open} onOpenChange={onOpenChange}>{triggers}<DialogContent aria-describedby={undefined} showCloseButton={false} style={mobileViewportStyle} className="composer-mobile-dialog gap-0 overflow-hidden p-0" data-testid="composer-mobile-dialog"><DialogTitle className="sr-only">{view === "agents" ? translateInstant("Select assignee", { defaultValue: "Select assignee" }) : modelSupported ? translateInstant("Select model and effort", { defaultValue: "Select model and effort" }) : translateInstant("composerRunSettings.agentSettings", { defaultValue: "Agent run settings" })}</DialogTitle><AnimatedBody>{body}</AnimatedBody></DialogContent></Dialog>
     : <Popover modal open={open} onOpenChange={onOpenChange}><PopoverAnchor asChild>{triggers}</PopoverAnchor><PopoverContent side="top" align="end" sideOffset={8} className="w-80 max-w-full p-0 shadow-sm" data-testid="composer-model-popover"><AnimatedBody>{body}</AnimatedBody></PopoverContent></Popover>;
 }

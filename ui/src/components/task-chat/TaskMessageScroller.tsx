@@ -1,5 +1,18 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { readThreadScrollAnchor, threadScrollAnchorDelta, type ThreadScrollAnchor } from "./scroll-anchor";
+import { translateInstant, useUiLocale } from "@/i18n";
+import { useTranslation } from "react-i18next";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import {
+  readThreadScrollAnchor,
+  threadScrollAnchorDelta,
+  type ThreadScrollAnchor,
+} from "./scroll-anchor";
 import { cn } from "@/lib/utils";
 import { useStreamlinedTaskChatPresentation } from "./presentation-mode";
 import { ArrowDown } from "lucide-react";
@@ -65,6 +78,7 @@ interface TaskMessageScrollerProps {
  * while pinned stays instant, so no reflow/jump happens during streaming.
  */
 export function TaskMessageScroller({ children, contentKey, className, scrollingHistory, transcriptKind, entryFocusBlocked = false }: TaskMessageScrollerProps) {
+  useUiLocale();
   const streamlined = useStreamlinedTaskChatPresentation();
   const navigation = useTaskChatScrollNavigation();
   const detailEntry = useTranscriptEntryFocus();
@@ -360,7 +374,7 @@ export function TaskMessageScroller({ children, contentKey, className, scrolling
         onPointerDown={() => { pendingHashTarget.current = null; }}
         tabIndex={keyboardTranscript || scrollingHistory ? 0 : undefined}
         role={keyboardTranscript || scrollingHistory ? "region" : undefined}
-        aria-label={transcriptKind === "task" ? "Task conversation messages" : keyboardTranscript || scrollingHistory ? "Conversation messages" : undefined}
+        aria-label={transcriptKind === "task" ? translateInstant("taskChat.taskConversationMessages", { defaultValue: "Task conversation messages" }) : keyboardTranscript || scrollingHistory ? translateInstant("taskChat.conversationMessages", { defaultValue: "Conversation messages" }) : undefined}
         onClick={keyboardTranscript ? event => {
           const { currentTarget, target } = event;
           if (event.defaultPrevented || event.detail !== 1 || event.button !== 0 ||
@@ -412,22 +426,47 @@ export function TaskMessageScroller({ children, contentKey, className, scrolling
         // and composer away; heading back toward it brings them back.
         data-mobile-chrome-scroll="bottom"
       >
-        {scrollingHistory ? <>
-        {scrollingHistory && (scrollingHistory.hasMore || scrollingHistory.loading || scrollingHistory.error) ? (
-          <div role="status" className="flex h-8 items-center justify-center gap-2 text-xs text-muted-foreground" data-testid="chat-history-status">
-            {scrollingHistory.error ? <>
-              <span>Earlier messages couldn’t load.</span>
-              <button type="button" className="underline underline-offset-4" onClick={() => scrollingHistory.load()}>Retry</button>
-            </> : scrollingHistory.loading ? "Loading earlier messages…" : "Scroll up for earlier messages"}
-          </div>
-        ) : null}
-        {children}
-        </> : children}
+        {scrollingHistory ? (
+          <>
+            {scrollingHistory &&
+            (scrollingHistory.hasMore ||
+              scrollingHistory.loading ||
+              scrollingHistory.error) ? (
+              <div
+                role="status"
+                className="flex h-8 items-center justify-center gap-2 text-xs text-muted-foreground"
+                data-testid="chat-history-status"
+              >
+                {scrollingHistory.error ? (
+                  <>
+                    <span>
+                      {translateInstant("taskChat.history.loadFailed")}
+                    </span>
+                    <button
+                      type="button"
+                      className="underline underline-offset-4"
+                      onClick={() => scrollingHistory.load()}
+                    >
+                      {translateInstant("Retry", { defaultValue: "Retry" })}
+                    </button>
+                  </>
+                ) : scrollingHistory.loading ? (
+                  "Loading earlier messages…"
+                ) : (
+                  "Scroll up for earlier messages"
+                )}
+              </div>
+            ) : null}
+            {children}
+          </>
+        ) : (
+          children
+        )}
       </div>
       {pillPhase !== "hidden" ? (
         <button
           type="button"
-          aria-label="Scroll to latest"
+          aria-label={translateInstant("Scroll to latest")}
           onClick={handleJumpToLatest}
           onAnimationEnd={() => {
             if (pillPhase === "out") setPillPhase("hidden");

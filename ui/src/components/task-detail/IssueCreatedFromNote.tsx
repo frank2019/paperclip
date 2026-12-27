@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import type { IssueCreationSource } from "@paperclipai/shared";
 import { GitBranch } from "lucide-react";
 import {
@@ -21,6 +23,7 @@ export interface IssueCreatedFromNoteProps {
  * not a blocker. Renders nothing when the viewer may not see the source.
  */
 export function IssueCreatedFromNote({ createdFrom, issueLinkState, className }: IssueCreatedFromNoteProps) {
+  useTranslation();
   if (!createdFrom) return null;
   const { issue, agent } = createdFrom;
   const ref = issue.identifier ?? issue.id;
@@ -30,7 +33,7 @@ export function IssueCreatedFromNote({ createdFrom, issueLinkState, className }:
       className={cn("flex min-w-0 items-center gap-1 text-xs text-muted-foreground", className)}
     >
       <GitBranch aria-hidden className="h-3 w-3 shrink-0" />
-      <span className="shrink-0">Created from</span>
+      <span className="shrink-0">{translateInstant("Created from")}</span>
       <Link
         to={createIssueDetailPath(ref)}
         state={issueLinkState}
@@ -40,7 +43,7 @@ export function IssueCreatedFromNote({ createdFrom, issueLinkState, className }:
       >
         {issue.identifier ? `${issue.identifier} ${issue.title}` : issue.title}
       </Link>
-      {agent && <span className="shrink-0">by {agent.name}</span>}
+      {agent && <span className="shrink-0">{translateInstant("by")} {agent.name}</span>}
     </p>
   );
 }

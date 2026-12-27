@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { createUuid } from "@/lib/uuid";
 import { useCurrentAccountGuard } from "@/hooks/useAccountBoundMutation";
 import { ComposerFileDropTarget } from "./ComposerFileDropTarget";
@@ -773,7 +774,7 @@ export function TaskChatComposer({
         kind: "action",
         command: "new",
         name: "New session",
-        description: "Start fresh context here, preserving conversation history.",
+        description: translateInstant("Start fresh context here, preserving conversation history.", { defaultValue: "Start fresh context here, preserving conversation history." }),
         aliases: ["new"],
         disabled,
       }];
@@ -783,7 +784,7 @@ export function TaskChatComposer({
       kind: "action",
       command: "plan",
       name: "Plan",
-      description: "Plan before acting. Nothing changes until you accept the plan.",
+      description: translateInstant("taskChatComposer.command.planDescription", { defaultValue: "Plan before acting. Nothing changes until you accept the plan." }),
       aliases: ["plan", "planning"],
     };
     if (hasCreation) {
@@ -796,8 +797,8 @@ export function TaskChatComposer({
       name: "Goal",
       description:
         !hasRunnerGoalCapability || runnerGoalVerified === false
-          ? "Support will be verified when the session starts."
-          : "Pursue work across turns.",
+          ? translateInstant("taskChatComposer.command.goalVerifyLater", { defaultValue: "Support will be verified when the session starts." })
+          : translateInstant("taskChatComposer.command.goalDescription", { defaultValue: "Pursue work across turns." }),
       aliases: ["goal", "pursue", "continue"],
       disabled: goalUnavailable && hasRunnerGoalCapability,
       disabledReason:
@@ -818,7 +819,7 @@ export function TaskChatComposer({
     hasWorkModeChange,
     runnerGoalReason,
     runnerGoalVerified,
-  ]);
+  , getLocaleRevision()]);
 
   function updatePendingAssignee(value: string | null) {
     setPendingAssignee(value);
@@ -1663,7 +1664,7 @@ export function TaskChatComposer({
                   aria-controls={takeoverBodyId}
                   aria-expanded={!takeoverCompact}
                   onClick={toggleTakeoverExpanded}>
-                  {takeoverCompact ? "See more" : "See less"}
+                  {takeoverCompact ? translateInstant("attentionQueue.seeMore", { defaultValue: "See more" }) : translateInstant("attentionQueue.seeLess", { defaultValue: "See less" })}
                 </Button>
               ) : (
                 <Button type="button" size="icon-xs" variant="ghost" className="text-muted-foreground hover:text-foreground"
@@ -1748,7 +1749,7 @@ export function TaskChatComposer({
           className="flex h-11 min-w-0 items-center gap-2 px-2.5"
           data-testid="task-chat-composer-context"
           role="group"
-          aria-label="Task project and worktrees"
+          aria-label={translateInstant("Task project and worktrees", { defaultValue: "Task project and worktrees" })}
         >
           {creation.contextBar}
         </TaskChatComposerBar>
@@ -1813,7 +1814,7 @@ export function TaskChatComposer({
         >
           <CircleHelp className="tc-question-icon h-4 w-4 shrink-0" aria-hidden />
           <span className="min-w-0 flex-1 truncate">
-            {pendingTakeover?.label ?? takeover?.label ?? "Pending input"}
+            {pendingTakeover?.label ?? takeover?.label ?? translateInstant("taskChatComposer.pendingInput", { defaultValue: "Pending input" })}
           </span>
           <span className="shrink-0 font-medium">
             {pendingTakeover?.count ?? takeover?.pendingCount ?? 1} pending
@@ -1823,7 +1824,7 @@ export function TaskChatComposer({
           {pause && conversationMode ? (
             <div className="space-y-2">
               <TaskChatPausedTakeover {...pause} hasDraft={hasText || attachments.length > 0} />
-              <p className="text-xs text-muted-foreground">Send /new to start a fresh session and resume this conversation.</p>
+              <p className="text-xs text-muted-foreground">{translateInstant("Send /new to start a fresh session and resume this conversation.", { defaultValue: "Send /new to start a fresh session and resume this conversation." })}</p>
             </div>
           ) : null}
           <ComposerImageAttachments
@@ -1861,9 +1862,9 @@ export function TaskChatComposer({
               onChange={changeBody}
               placeholder={
                 disabled
-                  ? (disabledReason ?? "Composer disabled")
+                  ? (disabledReason ?? translateInstant("Composer disabled", { defaultValue: "Composer disabled" }))
                   : isCompact
-                    ? "Send a message"
+                    ? translateInstant("chatComposer.sendMessage", { defaultValue: "Send a message" })
                     : effectivePlaceholder
               }
               readOnly={disabled || !!uncertainSubmission || Boolean(creation && (submitting || creation.readOnly))}
@@ -1902,7 +1903,7 @@ export function TaskChatComposer({
                 variant="ghost"
                 size="icon-xs"
                 className="shrink-0 text-muted-foreground"
-                aria-label="Dismiss"
+                aria-label={translateInstant("Dismiss", { defaultValue: "Dismiss" })}
                 data-testid="task-chat-composer-error-dismiss"
                 onClick={() => setActionError(null)}
               >
@@ -1911,7 +1912,7 @@ export function TaskChatComposer({
             </div>
           ) : showSwarmHint ? (
             <p className="px-1 text-xs text-muted-foreground" data-testid="task-chat-swarm-hint">
-              Sends as a swarm: helpers work on this together in the task folder.
+              {translateInstant("taskChatComposer.swarmHint", { defaultValue: "Sends as a swarm: helpers work on this together in the task folder." })}
             </p>
           ) : null}
 
@@ -1955,9 +1956,9 @@ export function TaskChatComposer({
                         className={failed ? "overflow-visible text-clip whitespace-normal wrap-anywhere" : "max-w-48"}
                       >
                         {attachment.status === "uploading"
-                          ? "Uploading…"
+                          ? translateInstant("artifactUpload.uploading", { defaultValue: "Uploading…" })
                           : failed
-                            ? (attachment.error ?? "Upload failed")
+                            ? (attachment.error ?? translateInstant("Upload failed", { defaultValue: "Upload failed" }))
                             : [kind.label, sizeLabel]
                                 .filter(Boolean)
                                 .join(" · ")}
@@ -2021,8 +2022,8 @@ export function TaskChatComposer({
             {queuedEdit ? (
               <span className="px-1 text-xs font-medium text-muted-foreground">
                 {queuedEdit.stale
-                  ? "Queued message changed"
-                  : "Editing queued message"}
+                  ? translateInstant("taskChatComposer.queuedMessageChanged", { defaultValue: "Queued message changed" })
+                  : translateInstant("taskChatComposer.editingQueuedMessage", { defaultValue: "Editing queued message" })}
               </span>
             ) : (
               <ComposerModeChip mode={pendingMode} onRemove={onWorkModeChange ? () => changeMode("standard") : undefined}
@@ -2064,11 +2065,11 @@ export function TaskChatComposer({
               <InlineEntitySelector
                 value={assigneeValue}
                 options={reassignOptions ?? []}
-                placeholder="Assignee"
+                placeholder={translateInstant("Assignee", { defaultValue: "Assignee" })}
                 mobileTitle="Select assignee"
                 noneLabel="No assignee"
-                searchPlaceholder="Search assignees…"
-                emptyMessage="No matches."
+                searchPlaceholder={translateInstant("Search assignees…", { defaultValue: "Search assignees…" })}
+                emptyMessage={translateInstant("No matches.", { defaultValue: "No matches." })}
                 onChange={(value) => {
                   if (value && companyId) trackRecentAssigneeSelection(value, companyId);
                   updatePendingAssignee(value);
@@ -2149,7 +2150,7 @@ export function TaskChatComposer({
                 disabled={submitting}
                 className="h-8 shrink-0 rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
               >
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </button>
             ) : null}
             {showSecondaryStop ? (
@@ -2181,28 +2182,28 @@ export function TaskChatComposer({
               title={
                 showStop
                   ? stopControl.stopping
-                    ? "Stopping…"
-                    : "Stop response"
+                    ? translateInstant("Stopping…", { defaultValue: "Stopping…" })
+                    : translateInstant("Stop response", { defaultValue: "Stop response" })
                   : queuedEdit
                     ? queuedEdit.stale
-                      ? "Queue as new message"
-                      : "Save queued message"
+                      ? translateInstant("Queue as new message", { defaultValue: "Queue as new message" })
+                      : translateInstant("Save queued message", { defaultValue: "Save queued message" })
                     : uploadPending
-                      ? "Waiting for upload to finish"
+                      ? translateInstant("Waiting for upload to finish", { defaultValue: "Waiting for upload to finish" })
                       : uploadFailed
-                        ? "Remove the failed attachment to send"
+                        ? translateInstant("Remove the failed attachment to send", { defaultValue: "Remove the failed attachment to send" })
                         : `${creation?.submitLabel ?? "Send"} (${submitKey === "mod-enter" ? "⌘/Ctrl+Enter" : "Enter"})`
               }
               aria-label={
                 showStop
                   ? stopControl.stopping
-                    ? "Stopping…"
-                    : "Stop"
+                    ? translateInstant("Stopping…", { defaultValue: "Stopping…" })
+                    : translateInstant("Stop", { defaultValue: "Stop" })
                   : queuedEdit
                     ? queuedEdit.stale
-                      ? "Queue as new message"
-                      : "Save queued message"
-                    : creation?.submitLabel ?? "Send"
+                      ? translateInstant("Queue as new message", { defaultValue: "Queue as new message" })
+                      : translateInstant("Save queued message", { defaultValue: "Save queued message" })
+                    : creation?.submitLabel ?? translateInstant("Send", { defaultValue: "Send" })
               }
               aria-busy={submitting}
               className={cn(

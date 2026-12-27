@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   DndContext,
@@ -399,7 +400,7 @@ function SortableQueuedMessage({
             className="flex h-7 shrink-0 items-center rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40"
             data-testid={`task-chat-queued-auto-steer-edit-${entry.comment.id}`}
           >
-            Edit
+            {translateInstant("Edit", { defaultValue: "Edit" })}
           </button>
           <button
             type="button"
@@ -408,7 +409,7 @@ function SortableQueuedMessage({
             className="flex h-7 shrink-0 items-center rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             data-testid={`task-chat-queued-auto-steer-cancel-${entry.comment.id}`}
           >
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </button>
         </span>
       ) : (queue.targetRunId || queue.state === "deferred") && (!queue.targetRunId || queue.protocol === "legacy" || entry.source?.requiresFreshSession ||
@@ -427,7 +428,7 @@ function SortableQueuedMessage({
           ) : (
             <CornerDownRight className="h-3.5 w-3.5" aria-hidden />
           )}
-          {queue.targetRunId ? "Interrupt" : "Send"}
+          {queue.targetRunId ? translateInstant("Interrupt", { defaultValue: "Interrupt" }) : translateInstant("Send", { defaultValue: "Send" })}
         </button>
       ) : (
         <button
@@ -451,7 +452,7 @@ function SortableQueuedMessage({
         type="button"
         onClick={onDiscard}
         disabled={busy || !entry.canDiscard}
-        title="Discard queued message"
+        title={translateInstant("Discard queued message", { defaultValue: "Discard queued message" })}
         aria-label={`Discard queued message: ${label}`}
         className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-40"
         data-testid={`task-chat-queued-discard-${entry.comment.id}`}
@@ -468,7 +469,7 @@ function SortableQueuedMessage({
           <button
             type="button"
             disabled={queueMutationDisabled || immutableResponse}
-            title="Queued message actions"
+            title={translateInstant("Queued message actions", { defaultValue: "Queued message actions" })}
             aria-label={`Queued message actions: ${label}`}
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40"
           >
@@ -478,7 +479,7 @@ function SortableQueuedMessage({
         <DropdownMenuContent align="end" className="w-44">
           <DropdownMenuItem disabled={!entry.canEdit} onSelect={onEdit}>
             <Pencil className="h-4 w-4" aria-hidden />
-            Edit message
+            {translateInstant("Edit message", { defaultValue: "Edit message" })}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu> : null}
@@ -795,7 +796,7 @@ export function TaskChatQueuedMessages({
   return (
     <Container
       data-testid="task-chat-queued-messages"
-      aria-label="Queued messages"
+      aria-label={translateInstant("Queued messages", { defaultValue: "Queued messages" })}
       className={presentation === "conversation" ? "flex flex-col gap-4" : undefined}
     >
       <DndContext

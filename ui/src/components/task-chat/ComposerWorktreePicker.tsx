@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useMemo, type CSSProperties } from "react";
 import { Folder, GitBranch, GitBranchPlus, Monitor } from "lucide-react";
 import type { ExecutionWorkspaceSummary } from "@paperclipai/shared";
@@ -40,20 +41,20 @@ export function ComposerWorktreePicker({
   const groups = useMemo(() => [
     { id: "new", options: [MODE_OPTIONS[0]!] },
     {
-      id: "reuse", label: "Reuse a worktree",
+      id: "reuse", label: translateInstant("Reuse a worktree", { defaultValue: "Reuse a worktree" }),
       options: orderReusableExecutionWorkspaces(workspaces).map((workspace): WorktreeOption => ({
         key: `reuse:${workspace.id}`, value: `reuse:${workspace.id}`,
         workspaceId: workspace.id, mode: "reuse_existing", label: workspace.name,
-        description: workspace.branchName ?? "Existing workspace",
+        description: workspace.branchName ?? translateInstant("newIssue.worktree.existingWorkspace", { defaultValue: "Existing workspace" }),
         searchText: `${workspace.branchName ?? ""} ${workspace.id}`,
       })),
     },
     {
-      id: "other", label: "Other options",
+      id: "other", label: translateInstant("Other options", { defaultValue: "Other options" }),
       options: MODE_OPTIONS.filter((option) => option.mode === "shared_workspace"
         || (option.mode !== "isolated_workspace" && option.mode === mode)),
     },
-  ], [mode, workspaces]);
+  ], [mode, workspaces, getLocaleRevision()]);
 
   const value = mode === "reuse_existing" ? `reuse:${workspaceId}` : mode;
   return (
@@ -61,11 +62,11 @@ export function ComposerWorktreePicker({
       value={value}
       groups={groups}
       onValueChange={(_, option) => onChange(option.mode, option.workspaceId ?? "")}
-      placeholder="Worktrees"
+      placeholder={translateInstant("Worktrees", { defaultValue: "Worktrees" })}
       triggerAriaLabel="Worktrees"
       mobileTitle="Worktrees"
-      searchPlaceholder="Search worktrees..."
-      emptyMessage="No matching worktrees."
+      searchPlaceholder={translateInstant("newIssue.worktree.searchPlaceholder", { defaultValue: "Search worktrees..." })}
+      emptyMessage={translateInstant("No matching worktrees.", { defaultValue: "No matching worktrees." })}
       disabled={disabled}
       modal={mobile}
       contentStyle={contentStyle}
@@ -76,8 +77,8 @@ export function ComposerWorktreePicker({
         <span className="flex min-w-0 items-center gap-1.5">
           <GitBranch className="size-3.5 shrink-0" aria-hidden />
           <span className="truncate">
-            <span className="hidden text-muted-foreground sm:inline">Worktrees · </span>
-            {option?.label ?? selectedWorkspaceLabel ?? "Select worktree"}
+            <span className="hidden text-muted-foreground sm:inline">{translateInstant("Worktrees ·", { defaultValue: "Worktrees ·" })} </span>
+            {option?.label ?? selectedWorkspaceLabel ?? translateInstant("newIssue.worktree.selectWorktree", { defaultValue: "Select worktree" })}
           </span>
         </span>
       )}
@@ -96,12 +97,12 @@ export function ComposerWorktreePicker({
       }}
       listFooter={loading || error || workspaces.length === 0 ? (
         <div className="border-t border-border px-3 py-2 text-xs text-muted-foreground" role="status">
-          {loading ? "Loading existing worktrees…" : error ? (
+          {loading ? translateInstant("newIssue.worktree.loading", { defaultValue: "Loading existing worktrees…" }) : error ? (
             <span className="flex items-center justify-between gap-2">
-              Couldn't load worktrees.
-              <button type="button" className="rounded px-2 py-1 text-foreground hover:bg-accent" onClick={onRetry}>Retry</button>
+              {translateInstant("Couldn't load worktrees.", { defaultValue: "Couldn't load worktrees." })}
+              <button type="button" className="rounded px-2 py-1 text-foreground hover:bg-accent" onClick={onRetry}>{translateInstant("Retry", { defaultValue: "Retry" })}</button>
             </span>
-          ) : "No existing worktrees yet. Choose New worktree to start one."}
+          ) : translateInstant("newIssue.worktree.empty", { defaultValue: "No existing worktrees yet. Choose New worktree to start one." })}
         </div>
       ) : undefined}
     />

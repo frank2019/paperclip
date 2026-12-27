@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Plus } from "lucide-react";
 import {
@@ -249,7 +251,7 @@ export function TaskChatRichInput({
               !questionAnswer && "-ml-3",
             )}
             aria-label={attachAriaLabel}
-            title="Attach image"
+            title={translateInstant("Attach image", { defaultValue: "Attach image" })}
             disabled={disabled || uploading}
             onClick={() => fileInputRef.current?.click()}
           >

@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import type { Issue, Project } from "@paperclipai/shared";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
@@ -23,7 +25,12 @@ export function TaskGroup({ name, projectPath, children }: { name: string; proje
             </CollapsibleTrigger>
           </h2>
           {projectPath && (
-            <Link to={projectPath} aria-label={`Go to ${name} project`} title={`Go to ${name} project`} className="ml-auto inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity duration-(--motion-duration-fast) ease-(--motion-ease-standard) hover:bg-accent hover:text-foreground group-hover/header:opacity-100 group-focus-within/header:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Link
+              to={projectPath}
+              aria-label={translateInstant("issueDetail.goToProject", { name, defaultValue: `Go to ${name} project` })}
+              title={translateInstant("issueDetail.goToProject", { name, defaultValue: `Go to ${name} project` })}
+              className="ml-auto inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity duration-(--motion-duration-fast) ease-(--motion-ease-standard) hover:bg-accent hover:text-foreground group-hover/header:opacity-100 group-focus-within/header:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
             </Link>
           )}
@@ -49,6 +56,7 @@ export interface TaskDetailTasksPanelProps {
 }
 
 export function TaskDetailTasksPanel({ ancestors = [], createdFrom = null, subtasks, createdTasks, projects, isLoading, hasError, onRetry, issueLinkState }: TaskDetailTasksPanelProps) {
+  useTranslation();
   const visibleAncestors = ancestors.filter((item) => item.id !== createdFrom?.issue.id);
   const sortedSubtasks = sortTasks(subtasks);
   const displayedTaskIds = new Set([
@@ -67,7 +75,7 @@ export function TaskDetailTasksPanel({ ancestors = [], createdFrom = null, subta
       ? projectsById.get(item.projectId) ?? item.project
       : null;
     const group = groups.get(key) ?? {
-      name: project?.name ?? (item.projectId ? "Project" : "No project"),
+      name: project?.name ?? (item.projectId ? translateInstant("common.project") : translateInstant("issueDetail.noProject")),
       path: item.projectId ? `/projects/${projectRouteRef(project ?? { id: item.projectId })}/issues` : undefined,
       tasks: [],
     };
@@ -75,41 +83,41 @@ export function TaskDetailTasksPanel({ ancestors = [], createdFrom = null, subta
     groups.set(key, group);
   }
   return (
-    <section className="flex flex-col gap-6" aria-label="Related tasks">
+    <section className="flex flex-col gap-6" aria-label={translateInstant("issueProperties.relatedTasks")}>
       {createdFrom && (
-        <TaskGroup name="Created from">
+        <TaskGroup name={translateInstant("Created from")}>
           <IssueCreatedFromNote createdFrom={createdFrom} issueLinkState={issueLinkState} className="px-2 text-sm" />
         </TaskGroup>
       )}
       {visibleAncestors.length > 0 && (
-        <TaskGroup name="Ancestors">
+        <TaskGroup name={translateInstant("issueDetail.ancestors", { defaultValue: "Ancestors" })}>
           <RelationNavigationList
             items={[...visibleAncestors].reverse()}
             emptyMessage=""
-            ariaLabel="Ancestor tasks, root to parent"
+            ariaLabel={translateInstant("issueDetail.ancestorTasksAria", { defaultValue: "Ancestor tasks, root to parent" })}
             issueLinkState={issueLinkState}
           />
         </TaskGroup>
       )}
       {sortedSubtasks.length > 0 && (
-        <TaskGroup name="Subtasks">
+        <TaskGroup name={translateInstant("issueDetail.subtasks", { defaultValue: "Subtasks" })}>
           <TaskDetailSubtasksPanel items={sortedSubtasks} issueLinkState={issueLinkState} />
         </TaskGroup>
       )}
       {[...groups.entries()].sort(([, a], [, b]) => a.name.localeCompare(b.name)).map(([id, group]) => (
         <TaskGroup key={id} name={group.name} projectPath={group.path}>
-          <TaskDetailTaskList items={group.tasks} ariaLabel={`${group.name} tasks`} issueLinkState={issueLinkState} />
+          <TaskDetailTaskList items={group.tasks} ariaLabel={translateInstant("issueDetail.projectTasksAria", { name: group.name, defaultValue: `${group.name} tasks` })} issueLinkState={issueLinkState} />
         </TaskGroup>
       ))}
-      {isLoading && <p role="status" className="text-sm text-muted-foreground">Loading tasks…</p>}
+      {isLoading && <p role="status" className="text-sm text-muted-foreground">{translateInstant("Loading tasks…")}</p>}
       {hasError && (
         <div role="alert" className="flex items-center gap-2 text-sm text-destructive">
-          <span>Could not load all tasks.</span>
-          {onRetry && <Button variant="ghost" size="sm" onClick={onRetry}>Retry</Button>}
+          <span>{translateInstant("Could not load all tasks.")}</span>
+          {onRetry && <Button variant="ghost" size="sm" onClick={onRetry}>{translateInstant("Retry")}</Button>}
         </div>
       )}
       {!isLoading && !hasError && !createdFrom && ancestors.length === 0 && subtasks.length === 0 && createdTasks.length === 0 && (
-        <p className="py-6 text-center text-sm text-muted-foreground">No tasks yet.</p>
+        <p className="py-6 text-center text-sm text-muted-foreground">{translateInstant("dashboard.noTasksYet")}</p>
       )}
     </section>
   );

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -29,17 +30,32 @@ export function PendingSendNotice({
   className?: string;
 }) {
   const replayable = Boolean(onResendNow);
+  const localizedNoun = translateInstant(`pendingSend.noun.${noun}`, { defaultValue: noun });
   const title = replayable && resending
-    ? "Sending…"
+    ? translateInstant("pendingSend.title.resending", { defaultValue: "Sending…" })
     : replayable && !stalled
-      ? "Sending when reconnected…"
-      : `We couldn’t confirm whether this ${noun} was sent.`;
+      ? translateInstant("pendingSend.title.whenReconnected", { defaultValue: "Sending when reconnected…" })
+      : translateInstant("pendingSend.title.unconfirmed", {
+          noun: localizedNoun,
+          defaultValue: `We couldn’t confirm whether this ${noun} was sent.`,
+        });
   const storage = persisted
-    ? `Your ${noun} is saved on this device.`
-    : "Browser storage is unavailable. Keep this tab open or copy your text before leaving.";
+    ? translateInstant("pendingSend.storage.persisted", {
+        noun: localizedNoun,
+        defaultValue: `Your ${noun} is saved on this device.`,
+      })
+    : translateInstant("pendingSend.storage.unavailable", {
+        defaultValue: "Browser storage is unavailable. Keep this tab open or copy your text before leaving.",
+      });
   const detail = replayable
-    ? `Paperclip may already have received this ${noun}. Cancel only stops retries. Check before sending again. ${storage}`
-    : "It may already be in the conversation. Check it before sending again; Cancel keeps your text.";
+    ? translateInstant("pendingSend.detail.replayable", {
+        noun: localizedNoun,
+        storage,
+        defaultValue: `Paperclip may already have received this ${noun}. Cancel only stops retries. Check before sending again. ${storage}`,
+      })
+    : translateInstant("pendingSend.detail.unknown", {
+        defaultValue: "It may already be in the conversation. Check it before sending again; Cancel keeps your text.",
+      });
   return (
     <div
       role="status"
@@ -55,11 +71,11 @@ export function PendingSendNotice({
       <div className="flex items-center gap-2">
         {onResendNow ? (
           <Button type="button" size="sm" variant="outline" disabled={resending} onClick={onResendNow}>
-            Resend now
+            {translateInstant("pendingSend.resendNow", { defaultValue: "Resend now" })}
           </Button>
         ) : null}
         <Button type="button" size="sm" variant="ghost" disabled={resending} onClick={onCancel}>
-          Cancel
+          {translateInstant("Cancel", { defaultValue: "Cancel" })}
         </Button>
       </div>
     </div>

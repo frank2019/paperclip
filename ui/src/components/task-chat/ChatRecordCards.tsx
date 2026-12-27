@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import {
   AlertTriangle,
@@ -303,7 +304,7 @@ export function CreatedRecordsTableCard({
           >
             {expanded ? (
               <>
-                Show fewer
+                {translateInstant("taskChat.showFewer", { defaultValue: "Show fewer" })}
                 <ChevronUp className="size-3.5" aria-hidden="true" />
               </>
             ) : (
@@ -450,7 +451,7 @@ export function UpdatedRecordDiffCard({
                           diff.after?.mono && "font-mono",
                         )}
                       >
-                        {diff.after?.text ?? "Updated"}
+                        {diff.after?.text ?? translateInstant("Updated", { defaultValue: "Updated" })}
                       </span>
                     )}
                   </span>
@@ -761,7 +762,7 @@ export function CleanupArchiveCard({
                 onClick={() => void handleToggle(item)}
               >
                 <RotateCcw className="size-3" aria-hidden="true" />
-                {restored ? "Re-archive" : "Restore"}
+                {restored ? "Re-archive" : translateInstant("Restore", { defaultValue: "Restore" })}
               </Button>
             </li>
           );
@@ -861,7 +862,7 @@ export function RecordEdgeNoticeCard({
             disabled={retrying}
             onClick={onRetry}
           >
-            {retrying ? "Retrying…" : "Retry"}
+            {retrying ? translateInstant("Retrying…", { defaultValue: "Retrying…" }) : translateInstant("Retry", { defaultValue: "Retry" })}
           </Button>
         ) : null}
       </div>

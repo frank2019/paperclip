@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -312,7 +313,7 @@ export function RoutineEditDiffCard({
                       change.mono && "font-mono",
                     )}
                   >
-                    {change.after ?? change.before ?? "Updated"}
+                    {change.after ?? change.before ?? translateInstant("Updated", { defaultValue: "Updated" })}
                   </span>
                 )}
                 {change.detail ? (
@@ -339,7 +340,7 @@ export function RoutineEditDiffCard({
               aria-expanded={instructionsExpanded}
             >
               <FileText className="size-3.5 text-muted-foreground" aria-hidden="true" />
-              <span>{data.kind === "created" ? "Instructions" : "Instructions diff"}</span>
+              <span>{data.kind === "created" ? translateInstant("Instructions", { defaultValue: "Instructions" }) : "Instructions diff"}</span>
               <TaskChatDiffCounts
                 added={diffData.added}
                 removed={diffData.removed}
@@ -363,7 +364,7 @@ export function RoutineEditDiffCard({
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  Changes
+                  {translateInstant("pluginExamples.workspaceDiff.tabs.changes", { defaultValue: "Changes" })}
                 </button>
                 <button
                   type="button"
@@ -428,7 +429,7 @@ export function RoutineEditDiffCard({
                 setRestoreError(null);
               }}
             >
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button
               type="button"
@@ -438,7 +439,7 @@ export function RoutineEditDiffCard({
               onClick={() => void handleConfirmRestore()}
             >
               <RotateCcw className="size-3" aria-hidden="true" />
-              {restoring ? "Restoring…" : `Restore rev ${undoTargetRevision}`}
+              {restoring ? translateInstant("routineHistory.restoring", { defaultValue: "Restoring…" }) : `Restore rev ${undoTargetRevision}`}
             </Button>
           </div>
         </div>
@@ -505,7 +506,7 @@ export function RoutineEditDiffCard({
                       ) : (
                         <Copy className="size-3" aria-hidden="true" />
                       )}
-                      {copiedCredentialKey === urlKey ? "Copied" : "Copy URL"}
+                      {copiedCredentialKey === urlKey ? translateInstant("Copied", { defaultValue: "Copied" }) : translateInstant("agentConfig.copyUrl", { defaultValue: "Copy URL" })}
                     </Button>
                   </div>
                   <div className="flex items-center justify-between gap-2">
@@ -524,7 +525,7 @@ export function RoutineEditDiffCard({
                       ) : (
                         <Copy className="size-3" aria-hidden="true" />
                       )}
-                      {copiedCredentialKey === secretKey ? "Copied" : "Copy secret"}
+                      {copiedCredentialKey === secretKey ? translateInstant("Copied", { defaultValue: "Copied" }) : "Copy secret"}
                     </Button>
                   </div>
                 </div>
@@ -568,7 +569,7 @@ export function RoutineEditDiffCard({
             className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <History className="size-3.5" aria-hidden="true" />
-            History
+            {translateInstant("History", { defaultValue: "History" })}
           </Link>
           {showUndoButton && !confirmingUndo ? (
             <Button
@@ -579,7 +580,7 @@ export function RoutineEditDiffCard({
               onClick={() => setConfirmingUndo(true)}
             >
               <RotateCcw className="size-3" aria-hidden="true" />
-              Undo
+              {translateInstant("common.undo", { defaultValue: "Undo" })}
             </Button>
           ) : null}
         </div>
@@ -622,7 +623,7 @@ export function RoutineEditNoticeCard({ notice }: { notice: RoutineEditNoticeDat
             className="h-7 shrink-0 px-2.5 text-xs"
             onClick={notice.onRetry}
           >
-            Retry
+            {translateInstant("Retry", { defaultValue: "Retry" })}
           </Button>
         ) : null}
       </div>
@@ -656,7 +657,7 @@ export function TaskChatRoutineEditCard({
       body:
         response.secretMaterials.length > 0
           ? "Webhook triggers were recreated with new credentials shown in the card below."
-          : "Previous run history is preserved.",
+          : translateInstant("routineHistory.restoreHistoryNote", { defaultValue: "Previous run history is preserved." }),
       tone: "success",
     });
     await Promise.all([

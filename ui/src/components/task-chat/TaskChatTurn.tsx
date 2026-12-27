@@ -1,6 +1,8 @@
+import { translateInstant, useUiLocale } from "@/i18n";
 import { TaskChatRunnerTimeline } from "./TaskChatRunnerTimeline";
 import { groupImageResources } from "./image-resources";
 import { useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { TaskChatRunHealthBanner } from "./TaskChatRunHealthBanner";
 import { useStreamlinedTaskChatPresentation } from "./presentation-mode";
@@ -37,9 +39,7 @@ export function turnSummaryMetrics(
   const parts: string[] = [];
   if (summary.durationLabel) parts.push(summary.durationLabel);
   if (summary.toolCount > 0)
-    parts.push(
-      `${summary.toolCount} tool${summary.toolCount === 1 ? "" : "s"}`,
-    );
+    parts.push(translateInstant("taskChat.toolCount", { count: summary.toolCount }));
   if (summary.added > 0 || summary.removed > 0)
     parts.push(`+${summary.added} −${summary.removed}`);
   if (summary.tokensLabel) parts.push(summary.tokensLabel);
@@ -49,7 +49,9 @@ export function turnSummaryMetrics(
 /** "✓ Worked · 38s · 3 tools · +34 −3 · 12.3k tokens" (parts omitted when unknown). */
 export function turnSummaryText(summary: TaskChatTurnItem["summary"]): string {
   const metrics = turnSummaryMetrics(summary);
-  const label = summary.failed ? "Stopped" : "Worked";
+  const label = summary.failed
+    ? translateInstant("taskChat.stopped", { defaultValue: "Stopped" })
+    : translateInstant("taskChat.worked", { defaultValue: "Worked" });
   return metrics ? `${label} · ${metrics}` : label;
 }
 
@@ -79,6 +81,8 @@ export function TaskChatTurn({
   hideHeader,
   leading,
 }: TaskChatTurnProps) {
+  const { t } = useTranslation();
+  useUiLocale();
   const streamlined = useStreamlinedTaskChatPresentation();
   const parentRow = !item.settled && item.liveStatus != null;
   if (item.standaloneHeader) {
@@ -102,12 +106,16 @@ export function TaskChatTurn({
             status={item.summary.failed ? "failed" : "succeeded"}
             startedAtMs={null}
             statusContent={!item.historical && <span className="min-w-0 truncate text-sm text-muted-foreground">
-              {item.continuedAfterSteering && (completed ? "Continued after steering" : "Continued after steering · ")}
+              {item.continuedAfterSteering && (completed
+                ? translateInstant("Continued after steering", { defaultValue: "Continued after steering" })
+                : `${translateInstant("Continued after steering", { defaultValue: "Continued after steering" })} · `)}
               {completed ? null : item.summary.durationLabel
-                ? `${item.summary.failed ? "Stopped" : "Worked"} for ${item.summary.durationLabel}`
+                ? item.summary.failed
+                  ? translateInstant("Stopped for {{duration}}", { duration: item.summary.durationLabel, defaultValue: `Stopped for ${item.summary.durationLabel}` })
+                  : translateInstant("Worked for {{duration}}", { duration: item.summary.durationLabel, defaultValue: `Worked for ${item.summary.durationLabel}` })
                 : item.summary.failed
-                  ? "Stopped"
-                  : "Worked"}
+                  ? translateInstant("taskChat.stopped", { defaultValue: "Stopped" })
+                  : translateInstant("taskChat.worked", { defaultValue: "Worked" })}
             </span>}
           />
         </div> : null}
@@ -182,11 +190,11 @@ export function TaskChatTurn({
         <SummaryIcon className="h-3.5 w-3.5 shrink-0" />
       ) : null}
       <span>
-        {item.historical ? "Activity" : item.standaloneHeader && item.summary.durationLabel
-          ? `${item.summary.failed ? "Stopped" : "Worked"} for ${item.summary.durationLabel}`
+        {item.historical ? t("sidebar.activity") : item.standaloneHeader && item.summary.durationLabel
+          ? `${item.summary.failed ? t("taskChat.stopped") : t("issueChat.worked")} ${t("taskChat.forDuration", { duration: item.summary.durationLabel })}`
           : item.summary.failed
-            ? "Stopped"
-            : "Worked"}
+            ? t("taskChat.stopped")
+            : t("issueChat.worked")}
       </span>
       {!item.standaloneHeader && turnSummaryMetrics(item.summary) ? (
         // Time/tools/tokens is demoted, not deleted (PAP-502): it stays in the

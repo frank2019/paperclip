@@ -1,3 +1,4 @@
+import { translateInstant, useUiLocale } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { QuestionResponseSummary } from "./QuestionAnswerValue";
 import { questionSetForInteraction, questionResponseForInteraction } from "@/lib/question-card";
@@ -190,7 +191,7 @@ export function TaskChatMessageBody({ item, text = item.text, testId, onImageCli
       )}
     >
       {questions && response ? <div data-testid="question-answer-receipt" className="grid gap-2">
-        <p>Answered questions</p>
+        <p>{translateInstant("Answered questions", { defaultValue: "Answered questions" })}</p>
         <QuestionResponseSummary onAccent={ownMessage} questionSet={questions} response={response} />
       </div> : <MarkdownBody className={ownMessage ? "paperclip-markdown-on-accent" : undefined}
         softBreaks linkIssueReferences onImageClick={onImageClick}
@@ -210,7 +211,7 @@ function TaskChatBubbleContent({
   item,
   animateEntry = true,
   queuedAction,
-  queuedLabel = "Queued",
+  queuedLabel = translateInstant("Queued", { defaultValue: "Queued" }),
   attachedTurn,
   afterBody,
   hideAgentIdentity = false,
@@ -220,6 +221,7 @@ function TaskChatBubbleContent({
   tryAgainNoLiveExecutionPathPending,
   replayPartial = false,
 }: TaskChatBubbleProps) {
+  useUiLocale();
   const readRef = useAgentChatRead(item.id, item.createdAtIso, item.author === "agent" && !item.optimistic);
   const streamlined = useStreamlinedTaskChatPresentation();
   const coordinator = useCoordinatorPresentation();
@@ -367,7 +369,7 @@ function TaskChatBubbleContent({
           data-testid="task-chat-bubble-media"
         >
           <span className="text-xs text-muted-foreground">
-            Images · {imageRefs.length}
+            {translateInstant("Images ·")} {imageRefs.length}
           </span>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {imageRefs
@@ -412,7 +414,7 @@ function TaskChatBubbleContent({
       {!artifactsV1 && attachmentRefs.length > 0 ? (
         <div className="flex max-w-(--pct-85) flex-col gap-2">
           <span className="text-xs text-muted-foreground">
-            Files · {attachmentRefs.length}
+            {translateInstant("Files ·")} {attachmentRefs.length}
           </span>
           <AttachmentGroup data-testid="task-chat-bubble-attachments">
             {attachmentRefs.map((ref) => {
@@ -434,7 +436,7 @@ function TaskChatBubbleContent({
                     </AttachmentDescription>
                   </AttachmentContent>
                   <AttachmentTrigger
-                    aria-label={`Open ${ref.name}`}
+                    aria-label={translateInstant("taskChat.openAttachmentAria", { name: ref.name, defaultValue: `Open ${ref.name}` })}
                     onClick={video ? () => openImage(ref.url) : undefined}
                     render={video ? <button type="button" /> :
                       <a
@@ -461,7 +463,7 @@ function TaskChatBubbleContent({
           data-testid="task-chat-verification-caveats"
         >
           <p className={uiStyle("font-medium text-amber-800 dark:text-amber-200", "font-medium text-warning")}>
-            Verification caveat
+            {translateInstant("Verification caveat", { defaultValue: "Verification caveat" })}
           </p>
           <ul className="mt-1 space-y-1 text-muted-foreground">
             {item.verificationCaveats.map((caveat, index) => (
@@ -484,7 +486,7 @@ function TaskChatBubbleContent({
       {coordinator && recordedTimestamp && attachedTurn ? <span className="px-1 text-(length:--text-micro) text-muted-foreground"><CoordinatorRelativeTime value={recordedTimestamp!} /></span> : null}
       {item.hasContinuation ? null : item.optimistic ? (
         <span className="flex min-h-7 items-center gap-1 px-1 text-(length:--text-micro) text-muted-foreground">
-          <span>{item.optimistic === "queued" ? queuedLabel : "Sending…"}</span>
+          <span>{item.optimistic === "queued" ? queuedLabel : translateInstant("Sending…", { defaultValue: "Sending…" })}</span>
           {item.optimistic === "queued" ? queuedAction : null}
         </span>
       ) : attachedTurn ? (

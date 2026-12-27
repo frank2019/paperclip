@@ -1,5 +1,7 @@
 import { uiStyle } from "@/lib/ui-refresh";
 import { useMutation } from "@tanstack/react-query";
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { issuesApi } from "../api/issues";
 import { describeError } from "../api/errors";
 import { Checkbox } from "./ui/checkbox";
@@ -439,7 +441,7 @@ function BranchFacet({
         {branch ? (
           <code className="truncate font-mono text-xs text-foreground/90">{branch}</code>
         ) : (
-          <span className="text-xs italic text-muted-foreground">detached / unknown</span>
+          <span className="text-xs italic text-muted-foreground">{translateInstant("issueRecoveryAction.detachedUnknown", { defaultValue: "detached / unknown" })}</span>
         )}
       </div>
       <div className="mt-0.5 pl-5 font-mono text-(length:--text-micro) text-muted-foreground">
@@ -467,7 +469,7 @@ function DivergenceDiagnosis({
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-(length:--text-micro) font-semibold uppercase tracking-(--tracking-eyebrow) text-muted-foreground">
-          Divergence diagnosis
+          {translateInstant("issueRecoveryAction.divergenceDiagnosis", { defaultValue: "Divergence diagnosis" })}
         </span>
         <Badge variant="outline"
           data-testid="recovery-ancestry-verdict"
@@ -481,12 +483,12 @@ function DivergenceDiagnosis({
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
         <BranchFacet
-          label="Expected · recorded"
+          label={translateInstant("issueRecoveryAction.expectedRecorded", { defaultValue: "Expected · recorded" })}
           branch={divergence.expectedBranch}
           sha={divergence.expectedHeadSha}
         />
         <BranchFacet
-          label="Live · checked out"
+          label={translateInstant("issueRecoveryAction.breakGlass.live", { defaultValue: "Live · checked out" })}
           branch={divergence.liveBranch}
           sha={divergence.liveHeadSha}
         />
@@ -501,9 +503,9 @@ function DivergenceDiagnosis({
         >
           <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
           <span>
-            Worktree claimed by{" "}
+            {translateInstant("issueRecoveryAction.claimedBy", { defaultValue: "Worktree claimed by" })}{" "}
             <code className="font-mono text-foreground/90">{contentionLabel(divergence.contention)}</code>{" "}
-            {divergence.contention.hasActiveRun ? "(active run)" : "(claim held)"} — the lossless repair
+            {divergence.contention.hasActiveRun ? translateInstant("issueRecoveryAction.claimed.activeRun", { defaultValue: "(active run)" }) : translateInstant("issueRecoveryAction.claimed.held", { defaultValue: "(claim held)" })} — the lossless repair
             can&apos;t run while another workspace holds the live branch.
           </span>
         </p>
@@ -568,13 +570,12 @@ function BreakGlassOverride({
             className={`flex items-center gap-1.5 text-(length:--text-micro) font-semibold uppercase tracking-(--tracking-eyebrow) ${uiStyle("text-red-700 dark:text-red-300", "text-destructive")}`}
           >
             <OctagonAlert className="h-3.5 w-3.5" aria-hidden />
-            Break-glass reconciliation
+            {translateInstant("issueRecoveryAction.breakGlass.title", { defaultValue: "Break-glass reconciliation" })}
           </div>
           <p className="text-xs leading-5 text-muted-foreground">
             This overrides Paperclip&apos;s safety check and points the recorded workspace at the live
             branch{" "}
-            <span className="font-medium text-foreground/80">without an ancestry proof</span>. Confirm
-            the divergence below and record why before continuing.
+            <span className="font-medium text-foreground/80">{translateInstant("issueRecoveryAction.noAncestryProof", { defaultValue: "without an ancestry proof" })}</span>{translateInstant("issueRecoveryAction.confirmDivergence", { defaultValue: ". Confirm the divergence below and record why before continuing." })}
           </p>
         </div>
         <dl
@@ -582,33 +583,33 @@ function BreakGlassOverride({
           className={`space-y-1.5 rounded-md border ${uiStyle("border-red-400/40 bg-red-500/5", "border-destructive/30 bg-danger-surface")} px-2.5 py-2 text-(length:--text-micro)`}
         >
           <div className="flex items-center justify-between gap-2">
-            <dt className="shrink-0 text-muted-foreground">Recorded · expected</dt>
+            <dt className="shrink-0 text-muted-foreground">{translateInstant("issueRecoveryAction.breakGlass.recorded", { defaultValue: "Recorded · expected" })}</dt>
             <dd className="min-w-0 truncate font-mono text-foreground/90">
-              {divergence.expectedBranch ?? "detached"}
+              {divergence.expectedBranch ?? translateInstant("issueRecoveryAction.detached", { defaultValue: "detached" })}
               {expectedSha ? ` @ ${expectedSha}` : ""}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <dt className="shrink-0 text-muted-foreground">Live · checked out</dt>
+            <dt className="shrink-0 text-muted-foreground">{translateInstant("issueRecoveryAction.breakGlass.live", { defaultValue: "Live · checked out" })}</dt>
             <dd className="min-w-0 truncate font-mono text-foreground/90">
-              {divergence.liveBranch ?? "detached"}
+              {divergence.liveBranch ?? translateInstant("issueRecoveryAction.detached", { defaultValue: "detached" })}
               {liveSha ? ` @ ${liveSha}` : ""}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <dt className="shrink-0 text-muted-foreground">Ancestry verdict</dt>
+            <dt className="shrink-0 text-muted-foreground">{translateInstant("issueRecoveryAction.breakGlass.ancestryVerdict", { defaultValue: "Ancestry verdict" })}</dt>
             <dd className="font-medium">{verdictBadge.label}</dd>
           </div>
         </dl>
         <div className="space-y-1">
           <Label htmlFor="recovery-breakglass-reason" className="text-(length:--text-micro) text-muted-foreground">
-            Reason <span className={uiStyle("text-red-600 dark:text-red-400", "text-destructive")}>(required — recorded in the audit log)</span>
+            {translateInstant("issueRecoveryAction.breakGlass.reason", { defaultValue: "Reason" })} <span className={uiStyle("text-red-600 dark:text-red-400", "text-destructive")}>{translateInstant("issueRecoveryAction.breakGlass.reasonRequired", { defaultValue: "(required — recorded in the audit log)" })}</span>
           </Label>
           <Textarea
             id="recovery-breakglass-reason"
             value={reason}
             onChange={(event) => setReason(event.target.value)}
-            placeholder="e.g. Verified the live branch carries only the intended follow-up commits; safe to adopt."
+            placeholder={translateInstant("issueRecoveryAction.breakGlass.reasonPlaceholder", { defaultValue: "e.g. Verified the live branch carries only the intended follow-up commits; safe to adopt." })}
             className="min-h-20 text-xs"
             data-testid="recovery-breakglass-reason"
             aria-required="true"
@@ -626,7 +627,7 @@ function BreakGlassOverride({
             onConfirm(trimmedReason);
           }}
         >
-          {pending ? "Reconciling…" : "Reconcile anyway (break-glass)"}
+          {pending ? translateInstant("issueRecoveryAction.breakGlass.pending", { defaultValue: "Reconciling…" }) : translateInstant("issueRecoveryAction.breakGlass.confirm", { defaultValue: "Reconcile anyway (break-glass)" })}
         </Button>
       </PopoverContent>
     </Popover>
@@ -705,12 +706,10 @@ function RepairWorkspace({
             className={`flex items-center gap-1.5 text-(length:--text-micro) font-semibold uppercase tracking-(--tracking-eyebrow) ${uiStyle("text-sky-700 dark:text-sky-300", "text-info")}`}
           >
             <Wrench className="h-3.5 w-3.5" aria-hidden />
-            Repair workspace
+            {translateInstant("issueRecoveryAction.repair.title", { defaultValue: "Repair workspace" })}
           </div>
           <p className="text-xs leading-5 text-muted-foreground">
-            This is lossless — no reason required. Your uncommitted changes are committed onto a fresh
-            rescue branch, then the recorded branch is restored so the task can resume. The live branch
-            is left exactly as it is.
+            {translateInstant("issueRecoveryAction.repair.description", { defaultValue: "This is lossless — no reason required. Your uncommitted changes are committed onto a fresh rescue branch, then the recorded branch is restored so the task can resume. The live branch is left exactly as it is." })}
           </p>
         </div>
         <dl
@@ -718,20 +717,20 @@ function RepairWorkspace({
           className={`space-y-1.5 rounded-md border ${uiStyle("border-sky-400/30 bg-sky-500/5", "border-info/30 bg-info-surface")} px-2.5 py-2 text-(length:--text-micro)`}
         >
           <div className="flex items-center justify-between gap-2">
-            <dt className="shrink-0 text-muted-foreground">Dirty changes</dt>
+            <dt className="shrink-0 text-muted-foreground">{translateInstant("issueRecoveryAction.repair.dirtyChanges", { defaultValue: "Dirty changes" })}</dt>
             <dd data-testid="recovery-repair-dirty-count" className="font-medium text-foreground/90">
               {dirtyLabel}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <dt className="shrink-0 text-muted-foreground">Live branch</dt>
+            <dt className="shrink-0 text-muted-foreground">{translateInstant("issueRecoveryAction.repair.liveBranch", { defaultValue: "Live branch" })}</dt>
             <dd className="min-w-0 truncate font-mono text-foreground/90">
-              {divergence.liveBranch ?? "detached"}
-              <span className="ml-1 font-sans text-muted-foreground">(left untouched)</span>
+              {divergence.liveBranch ?? translateInstant("issueRecoveryAction.detached", { defaultValue: "detached" })}
+              <span className="ml-1 font-sans text-muted-foreground">{translateInstant("issueRecoveryAction.repair.leftUntouched", { defaultValue: "(left untouched)" })}</span>
             </dd>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <dt className="shrink-0 text-muted-foreground">Rescue branch</dt>
+            <dt className="shrink-0 text-muted-foreground">{translateInstant("issueRecoveryAction.repair.rescueBranch", { defaultValue: "Rescue branch" })}</dt>
             <dd
               data-testid="recovery-repair-rescue-branch"
               className="min-w-0 truncate font-mono text-foreground/90"
@@ -741,9 +740,9 @@ function RepairWorkspace({
             </dd>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <dt className="shrink-0 text-muted-foreground">Restore to</dt>
+            <dt className="shrink-0 text-muted-foreground">{translateInstant("issueRecoveryAction.repair.restoreTo", { defaultValue: "Restore to" })}</dt>
             <dd className="min-w-0 truncate font-mono text-foreground/90">
-              {divergence.expectedBranch ?? "recorded branch"}
+              {divergence.expectedBranch ?? translateInstant("issueRecoveryAction.repair.recordedBranch", { defaultValue: "recorded branch" })}
             </dd>
           </div>
         </dl>
@@ -758,7 +757,7 @@ function RepairWorkspace({
             onConfirm();
           }}
         >
-          {pending ? "Repairing…" : "Quarantine changes & restore branch"}
+          {pending ? translateInstant("issueRecoveryAction.repair.pending", { defaultValue: "Repairing…" }) : "Quarantine changes & restore branch"}
         </Button>
       </PopoverContent>
     </Popover>
@@ -1177,7 +1176,7 @@ export function IssueRecoveryActionCard({
       <dl className={cn("border-t bg-background/40 dark:bg-background/20", tone.divider)}>
         {lineage ? (
           <>
-            <MetadataRow label="Task owner">
+            <MetadataRow label={translateInstant("issueRecoveryAction.metadata.taskOwner", { defaultValue: "Task owner" })}>
               <span
                 className="inline-flex flex-wrap items-center gap-1.5"
                 data-testid="recovery-source-owner"
@@ -1187,39 +1186,39 @@ export function IssueRecoveryActionCard({
                   agentMap={agentMap}
                   fallback="unassigned"
                 />
-                <span className="text-muted-foreground">keeps this task</span>
+                <span className="text-muted-foreground">{translateInstant("issueRecoveryAction.owner.keepsTask", { defaultValue: "keeps this task" })}</span>
               </span>
             </MetadataRow>
-            <MetadataRow label="Recovery owner">
+            <MetadataRow label={translateInstant("issueRecoveryAction.metadata.recoveryOwner", { defaultValue: "Recovery owner" })}>
               <span
                 className="inline-flex flex-wrap items-center gap-1.5"
                 data-testid="recovery-recovery-owner"
               >
                 {lineage.lane === "native_run" && (action.ownerType !== "board" || Boolean(lineage.liveRunId)) ? (
                   <>
-                    <span className="font-medium">Paperclip</span>
-                    <span className="text-muted-foreground">recovers the existing run</span>
+                    <span className="font-medium">{translateInstant("Paperclip", { defaultValue: "Paperclip" })}</span>
+                    <span className="text-muted-foreground">{translateInstant("recovers the existing run", { defaultValue: "recovers the existing run" })}</span>
                   </>
                 ) : recoveryOwnerIsSourceOwner ? (
-                  <span className="font-medium">Original owner — retrying itself</span>
+                  <span className="font-medium">{translateInstant("issueRecoveryAction.owner.originalRetrying", { defaultValue: "Original owner — retrying itself" })}</span>
                 ) : action.ownerType === "agent" && action.ownerAgentId ? (
                   <>
                     <AgentLink agentId={action.ownerAgentId} agentMap={agentMap} />
-                    <span className="text-muted-foreground">repairs the next step only</span>
+                    <span className="text-muted-foreground">{translateInstant("issueRecoveryAction.owner.repairsNextStep", { defaultValue: "repairs the next step only" })}</span>
                   </>
                 ) : action.ownerType === "board" ? (
                   <>
                     <span className="font-medium">User input</span>
-                    <span className="text-muted-foreground">decides the next step only</span>
+                    <span className="text-muted-foreground">{translateInstant("issueRecoveryAction.owner.decidesNextStep", { defaultValue: "decides the next step only" })}</span>
                   </>
                 ) : action.ownerType === "user" && action.ownerUserId ? (
-                  <span className="font-medium">user {action.ownerUserId.slice(0, 6)}</span>
+                  <span className="font-medium">{translateInstant("companySettings.sshUserFallback", { defaultValue: "user" })} {action.ownerUserId.slice(0, 6)}</span>
                 ) : (
-                  <span className="text-muted-foreground">unassigned — pick one to wake them</span>
+                  <span className="text-muted-foreground">{translateInstant("issueRecoveryAction.unassigned", { defaultValue: "unassigned — pick one to wake them" })}</span>
                 )}
               </span>
             </MetadataRow>
-            <MetadataRow label="Retry progress">
+            <MetadataRow label={translateInstant("issueRecoveryAction.metadata.retryProgress", { defaultValue: "Retry progress" })}>
               <span
                 className="inline-flex flex-wrap items-center gap-x-2 gap-y-1"
                 data-testid="recovery-retry-progress"
@@ -1228,14 +1227,14 @@ export function IssueRecoveryActionCard({
                 data-recovery-max-attempts={lineage.maxAttempts ?? undefined}
               >
                 <AttemptMeter lineage={lineage} />
-                <span>{attemptLabel ?? "Attempts not bounded"}</span>
+                <span>{attemptLabel ?? translateInstant("issueRecoveryAction.attemptsUnbounded", { defaultValue: "Attempts not bounded" })}</span>
                 {lineage.liveRunId ? (
                   <span
                     className={RETRY_PILL_CLASS}
                     title={formatTimeAbsolute(lineage.nextRetryAt) ?? undefined}
                     data-testid="recovery-next-retry"
                   >
-                    Attempt running now
+                    {translateInstant("issueRecoveryAction.retry.running", { defaultValue: "Attempt running now" })}
                   </span>
                 ) : lineage.retryExpired ? (
                   // The due time is stated plainly as missed. Rendering it as "Next try 5m
@@ -1246,7 +1245,7 @@ export function IssueRecoveryActionCard({
                     data-testid="recovery-next-retry"
                     data-recovery-retry-expired="true"
                   >
-                    {retryOffset ? `Retry missed ${retryOffset}` : "Retry missed"}
+                    {retryOffset ? `Retry missed ${retryOffset}` : translateInstant("issueRecoveryAction.retry.missed", { defaultValue: "Retry missed" })}
                   </span>
                 ) : retryOffset ? (
                   <span
@@ -1254,59 +1253,59 @@ export function IssueRecoveryActionCard({
                     title={formatTimeAbsolute(lineage.nextRetryAt) ?? undefined}
                     data-testid="recovery-next-retry"
                   >
-                    {retryOffset === "now" ? "Next try now" : `Next try ${retryOffset}`}
+                    {retryOffset === "now" ? translateInstant("issueRecoveryAction.retry.nextNow", { defaultValue: "Next try now" }) : `Next try ${retryOffset}`}
                   </span>
                 ) : lineage.exhausted ? (
                   <span className={RETRY_PILL_CLASS} data-testid="recovery-next-retry">
-                    Automatic retries used up
+                    {translateInstant("issueRecoveryAction.retry.exhausted", { defaultValue: "Automatic retries used up" })}
                   </span>
                 ) : null}
               </span>
             </MetadataRow>
             {lineage.lane !== "source_owner" && lineage.sourceMaxAttempts !== null ? (
-              <MetadataRow label="Owner retries">
+              <MetadataRow label={translateInstant("issueRecoveryAction.metadata.ownerRetries", { defaultValue: "Owner retries" })}>
                 <span data-testid="recovery-source-attempts">
-                  The original owner used {lineage.sourceAttempt ?? lineage.sourceMaxAttempts} of{" "}
-                  {lineage.sourceMaxAttempts} automatic attempts.
+                  {translateInstant("The original owner used", { defaultValue: "The original owner used" })} {lineage.sourceAttempt ?? lineage.sourceMaxAttempts} {translateInstant("issueCommon.of", { defaultValue: "of" })}{" "}
+                  {lineage.sourceMaxAttempts} {translateInstant("automatic attempts.", { defaultValue: "automatic attempts." })}
                 </span>
               </MetadataRow>
             ) : null}
           </>
         ) : (
-        <MetadataRow label="Owner">
+        <MetadataRow label={translateInstant("issueRecoveryAction.metadata.owner", { defaultValue: "Owner" })}>
           <span className="inline-flex flex-wrap items-center gap-1.5">
             {action.ownerType === "agent" && action.ownerAgentId ? (
               <>
-                <span className="text-muted-foreground">Recovery:</span>
+                <span className="text-muted-foreground">{translateInstant("issueRecoveryAction.owner.recovery", { defaultValue: "Recovery:" })}</span>
                 <AgentLink agentId={action.ownerAgentId} agentMap={agentMap} />
               </>
             ) : action.ownerType === "board" ? (
               <span className="font-medium">User input</span>
             ) : action.ownerType === "user" && action.ownerUserId ? (
-              <span className="font-medium">user {action.ownerUserId.slice(0, 6)}</span>
+              <span className="font-medium">{translateInstant("companySettings.sshUserFallback", { defaultValue: "user" })} {action.ownerUserId.slice(0, 6)}</span>
             ) : action.ownerType === "system" ? (
-              <span className="font-medium">System</span>
+              <span className="font-medium">{translateInstant("issueRecoveryAction.owner.system", { defaultValue: "System" })}</span>
             ) : (
-              <span className="text-muted-foreground">unassigned — pick one to wake them</span>
+              <span className="text-muted-foreground">{translateInstant("issueRecoveryAction.unassigned", { defaultValue: "unassigned — pick one to wake them" })}</span>
             )}
             {action.returnOwnerAgentId ? (
               <>
-                <span className="text-muted-foreground">→ Returns to:</span>
+                <span className="text-muted-foreground">{translateInstant("issueRecoveryAction.current.owner.returnsTo", { defaultValue: "→ Returns to:" })}</span>
                 <AgentLink agentId={action.returnOwnerAgentId} agentMap={agentMap} />
               </>
             ) : null}
           </span>
         </MetadataRow>
         )}
-        <MetadataRow label="Source run">
+        <MetadataRow label={translateInstant("issueRecoveryAction.metadata.sourceRun", { defaultValue: "Source run" })}>
           <RunChip runId={sourceRunId} agentId={action.previousOwnerAgentId} />
         </MetadataRow>
         {correctiveRunId ? (
-          <MetadataRow label="Corrective run">
+          <MetadataRow label={translateInstant("issueRecoveryAction.metadata.correctiveRun", { defaultValue: "Corrective run" })}>
             <RunChip runId={correctiveRunId} agentId={action.previousOwnerAgentId} />
           </MetadataRow>
         ) : null}
-        <MetadataRow label="Evidence">
+        <MetadataRow label={translateInstant("issueRecoveryAction.metadata.evidence", { defaultValue: "Evidence" })}>
           {evidenceSummary ? (
             evidenceSummary.isCode ? (
               <span className={cn("break-words font-mono text-(length:--text-micro) text-foreground/80", ANALYTICS_MASK_CLASS)}>
@@ -1319,28 +1318,28 @@ export function IssueRecoveryActionCard({
             <MissingValue />
           )}
         </MetadataRow>
-        <MetadataRow label="Next action">
+        <MetadataRow label={translateInstant("issueRecoveryAction.metadata.nextAction", { defaultValue: "Next action" })}>
           {action.nextAction ? <span><ProviderLimitMessage>{action.nextAction}</ProviderLimitMessage></span> : <MissingValue />}
         </MetadataRow>
-        <MetadataRow label="Follow-up">
+        <MetadataRow label={translateInstant("Follow-up", { defaultValue: "Follow-up" })}>
           <span className="inline-flex flex-wrap items-center gap-1.5">
             {wakeSummary ? <span>{wakeSummary}</span> : <MissingValue />}
             {showAttempt ? (
               <span className="rounded-md border border-border/50 bg-background/60 px-1.5 py-0.5 text-(length:--text-micro) text-muted-foreground">
-                attempt {action.attemptCount} of {action.maxAttempts}
+                {translateInstant("issueRecoveryAction.attempt", { defaultValue: "attempt" })} {action.attemptCount} {translateInstant("issueCommon.of", { defaultValue: "of" })} {action.maxAttempts}
               </span>
             ) : null}
             {showTimeoutInline ? (
               <span className="rounded-md border border-border/50 bg-background/60 px-1.5 py-0.5 text-(length:--text-micro) text-muted-foreground">
-                Times out {formatTimeShort(action.timeoutAt) ?? "soon"}
+                {translateInstant("Times out", { defaultValue: "Times out" })} {formatTimeShort(action.timeoutAt) ?? translateInstant("attentionQueue.snooze.soon", { defaultValue: "soon" })}
               </span>
             ) : null}
           </span>
         </MetadataRow>
         {cardState === "resolved" && action.outcome ? (
-          <MetadataRow label="Resolution">
+          <MetadataRow label={translateInstant("issueRecoveryAction.metadata.resolution", { defaultValue: "Resolution" })}>
             <span className={cn("font-medium", tone.labelClass)}>
-              Resolved as {OUTCOME_LABEL[action.outcome]}
+              {translateInstant("Resolved as", { defaultValue: "Resolved as" })} {OUTCOME_LABEL[action.outcome]}
               {action.resolvedAt ? ` · ${formatTimeShort(action.resolvedAt) ?? ""}` : ""}
             </span>
           </MetadataRow>
@@ -1358,9 +1357,9 @@ export function IssueRecoveryActionCard({
                   size="sm"
                   variant="default"
                   data-testid="recovery-action-resolve-trigger"
-                  aria-label="Resolve recovery"
+                  aria-label={translateInstant("issueRecoveryAction.resolve.ariaLabel", { defaultValue: "Resolve recovery" })}
                 >
-                  Resolve…
+                  {translateInstant("issueRecoveryAction.resolve.trigger", { defaultValue: "Resolve…" })}
                 </Button>
               </PopoverTrigger>
               <PopoverContent
@@ -1369,7 +1368,7 @@ export function IssueRecoveryActionCard({
                 className="w-72 p-1.5"
               >
                 <div className="px-2 py-1 text-(length:--text-micro) font-semibold uppercase tracking-(--tracking-eyebrow) text-muted-foreground">
-                  Resolve recovery
+                  {translateInstant("issueRecoveryAction.resolve.ariaLabel", { defaultValue: "Resolve recovery" })}
                 </div>
                 <div className="flex flex-col">
                   {visibleResolveOptions.map((option) => (
@@ -1439,7 +1438,7 @@ export function IssueRecoveryActionCard({
                       data-testid="recovery-reissue-recommended"
                       className="ml-1 rounded-sm bg-background/25 px-1.5 py-0.5 text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-label)"
                     >
-                      Recommended
+                      {translateInstant("issueRecoveryAction.reissue.recommended", { defaultValue: "Recommended" })}
                     </span>
                   ) : null}
                 </Button>
@@ -1447,7 +1446,7 @@ export function IssueRecoveryActionCard({
               <PopoverContent align="start" sideOffset={6} className="w-80 space-y-3 p-3">
                 <div className="space-y-1">
                   <div className="text-(length:--text-micro) font-semibold uppercase tracking-(--tracking-eyebrow) text-muted-foreground">
-                    Re-issue on isolated workspace
+                    {translateInstant("issueRecoveryAction.reissue.title", { defaultValue: "Re-issue on isolated workspace" })}
                   </div>
                   <p className="text-xs leading-5 text-muted-foreground">
                     Creates a fresh copy of this task on an isolated git worktree based on the live
@@ -1456,18 +1455,18 @@ export function IssueRecoveryActionCard({
                 </div>
                 <dl className="space-y-1 rounded-md border border-border/70 bg-muted/30 px-2.5 py-2 text-(length:--text-micro)">
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-muted-foreground">Base ref</dt>
+                    <dt className="text-muted-foreground">{translateInstant("issueRecoveryAction.reissue.baseRef", { defaultValue: "Base ref" })}</dt>
                     <dd className="min-w-0 truncate font-mono text-foreground/90">{reissueBaseRef}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-muted-foreground">Recorded</dt>
+                    <dt className="text-muted-foreground">{translateInstant("issueRecoveryAction.reissue.recorded", { defaultValue: "Recorded" })}</dt>
                     <dd className="min-w-0 truncate font-mono text-foreground/80">
                       {divergence.expectedBranch ?? "—"}
                     </dd>
                   </div>
                   {reissueVerdictBadge ? (
                     <div className="flex items-center justify-between gap-2">
-                      <dt className="text-muted-foreground">Ancestry</dt>
+                      <dt className="text-muted-foreground">{translateInstant("issueRecoveryAction.reissue.ancestry", { defaultValue: "Ancestry" })}</dt>
                       <dd className="font-medium">{reissueVerdictBadge.label}</dd>
                     </div>
                   ) : null}
@@ -1487,7 +1486,7 @@ export function IssueRecoveryActionCard({
                     })
                   }
                 >
-                  {reissuePending ? "Creating…" : "Create isolated re-issue"}
+                  {reissuePending ? translateInstant("Creating…", { defaultValue: "Creating…" }) : translateInstant("issueRecoveryAction.reissue.confirm", { defaultValue: "Create isolated re-issue" })}
                 </Button>
               </PopoverContent>
             </Popover>
@@ -1502,11 +1501,11 @@ export function IssueRecoveryActionCard({
           {showResolveActions ? (
             cardState === "observe_only" ? (
               <span className="text-(length:--text-micro) text-muted-foreground">
-                Recovery is observing without interrupting the live run.
+                {translateInstant("issueRecoveryAction.footer.observeOnly", { defaultValue: "Recovery is observing without interrupting the live run." })}
               </span>
             ) : (
               <span className="text-(length:--text-micro) text-muted-foreground">
-                The card stays open until an explicit decision is recorded.
+                {translateInstant("issueRecoveryAction.footer.decisionRequired", { defaultValue: "The card stays open until an explicit decision is recorded." })}
               </span>
             )
           ) : null}
