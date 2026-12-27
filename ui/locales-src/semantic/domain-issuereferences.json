@@ -1,0 +1,22 @@
+{
+  "issueReferences.added": {
+    "en": "Added references",
+    "zh-CN": "新增引用",
+    "reviewedEnglishHash": "add693ab1d659a0fe27cd4b6405540f0f364c2e397eed7064a1db64040e270fb"
+  },
+  "issueReferences.compactAria": {
+    "en": "Task references, {{added}} added, {{removed}} removed",
+    "zh-CN": "任务引用，新增 {{added}} 个，移除 {{removed}} 个",
+    "reviewedEnglishHash": "21c4205533c47cdf53c9bbe4d3446350e5601877cdf20917d4fa8f15a0def0bc"
+  },
+  "issueReferences.dialogLabel": {
+    "en": "Task references",
+    "zh-CN": "任务引用",
+    "reviewedEnglishHash": "b2fbf4203c3219569330600b5ad01c3f091e08ae79147565a16036681827073a"
+  },
+  "issueReferences.removed": {
+    "en": "Removed references",
+    "zh-CN": "移除引用",
+    "reviewedEnglishHash": "2a89fc590d30985370fcd85289e7ecb2cdacfd06789e2b011ba8d09d27a34537"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "routinesDirectory.backToRoutines": {
+    "en": "Back to routines",
+    "reviewedEnglishHash": "1085ee523b3542646f7d5ac338eccf7c2bfda309ab0065aa8712956537591384",
+    "zh-CN": "返回例行任务"
+  },
+  "routinesDirectory.breadcrumb": {
+    "en": "Directory",
+    "reviewedEnglishHash": "c8f84c3c5378b920b0ec2702cd9963a470098638b0c8aae249f74ec1a857633a",
+    "zh-CN": "目录"
+  },
+  "routinesDirectory.directoryHeading": {
+    "en": "Routines Directory",
+    "reviewedEnglishHash": "0577f70ac5af331889a2e0727d5cb0de75b4990c9fa06806b0d1b3d6225a691a",
+    "zh-CN": "例行任务目录"
+  },
+  "routinesDirectory.disabledBody": {
+    "en": "Enable Installable routines in Experimental settings to browse and install starting templates from the Routines Directory.",
+    "reviewedEnglishHash": "5baee45a937f413c668516c8f0769e4cd70ee422cd478e301b249baa4ca7f44a",
+    "zh-CN": "请在实验功能设置中启用可安装的例行任务，以浏览并安装例行任务目录中的起始模板。"
+  },
+  "routinesDirectory.disabledTitle": {
+    "en": "Installable routines is turned off",
+    "reviewedEnglishHash": "6b21412ab9896050d380de20ec4cbc33baef93d7d9cd350008f185f6477d22db",
+    "zh-CN": "可安装的例行任务已关闭"
+  },
+  "routinesDirectory.error.loadExperimentalSettings": {
+    "en": "load experimental settings",
+    "reviewedEnglishHash": "ad2df37d555dd4bef231fddd158554882ce3c59bf64960a589504900e03beb3c",
+    "zh-CN": "加载实验功能设置"
+  },
+  "routinesDirectory.error.loadRoutineTemplates": {
+    "en": "load routine templates",
+    "reviewedEnglishHash": "9f5077a787bdbcac951ca5180083397440468bebc955a24b364a76568df0f6da",
+    "zh-CN": "加载例行模板"
+  },
+  "routinesDirectory.error.loadTemplateInstructions": {
+    "en": "load template instructions",
+    "reviewedEnglishHash": "14bb07a9d1fb6506d70ecb701f4df2b5d0faf2720419ee24ea0813005ec23aba",
+    "zh-CN": "加载模板说明"
+  },
+  "routinesDirectory.listLabel": {
+    "en": "Installable routine templates",
+    "reviewedEnglishHash": "9b71e1a37a3858994be53c31632350b8378f8e1e3a62abc1f90aac973bdbe928",
+    "zh-CN": "可安装的例行模板"
+  },
+  "routinesDirectory.noMatchBody": {
+    "en": "Try clearing your search or category filter.",
+    "reviewedEnglishHash": "39aa226657816286160e3bc24287c670b4f073c561c29aba7d6c4393fb1734ff",
+    "zh-CN": "尝试清除搜索或类别筛选。"
+  },
+  "routinesDirectory.noMatchTitle": {
+    "en": "No routine templates match",
+    "reviewedEnglishHash": "dafac6651af50fae68543a2f29263c52bef9603cc8a9d64a14e9215f93638dc8",
+    "zh-CN": "没有匹配的例行模板"
+  },
+  "routinesDirectory.readyNow": {
+    "en": "Ready now",
+    "reviewedEnglishHash": "94cfa620d33b8a34997b1add39022c60b9630140f904ce8ae8079452ee7dfcfb",
+    "zh-CN": "现在可用"
+  },
+  "routinesDirectory.search.label": {
+    "en": "Search routine templates",
+    "reviewedEnglishHash": "adfb18456742e77cba646bfdeba8eb8367a7517590b12dfc7f9f3ef7245559df",
+    "zh-CN": "搜索例行模板"
+  },
+  "routinesDirectory.search.placeholder": {
+    "en": "Search templates…",
+    "reviewedEnglishHash": "9eb0054d728403edfee058fb8e6f1aab3ab2d89627a410d604bee676bafe1f0b",
+    "zh-CN": "搜索模板…"
+  },
+  "routinesDirectory.selectOrganization": {
+    "en": "Select an organization to browse routine templates.",
+    "reviewedEnglishHash": "1c53f28dc1e4ae7410eab7ffe3a8ebc482654c28a7f893b4b1ea4910bd1ba585",
+    "zh-CN": "选择一个组织以浏览例行模板。"
+  },
+  "routinesDirectory.sheet.description": {
+    "en": "Inspect instructions and install as an editable routine.",
+    "reviewedEnglishHash": "45a2b4b905896d2598506aec4643ec9f40a0b33d3f70c171496a153b2f8c64e9",
+    "zh-CN": "查看说明并安装为可编辑的例行任务。"
+  },
+  "routinesDirectory.sheet.fallbackTitle": {
+    "en": "Routine template",
+    "reviewedEnglishHash": "7994d48e6fabf31002efd1cb059f7b613d9cf8f4c342d4ce61c99c7b16a38ae2",
+    "zh-CN": "例行模板"
+  },
+  "routinesDirectory.tile.inspectAndInstall": {
+    "en": "Inspect and install {{name}}",
+    "reviewedEnglishHash": "27c27064fc6a74769b0f5c9430193e0e4596444ac97b0001a34cf8efed24ad67",
+    "zh-CN": "查看并安装 {{name}}"
+  },
+  "routinesDirectory.tile.inspectAndInstallTitle": {
+    "en": "Inspect & install {{name}}",
+    "reviewedEnglishHash": "1d333242067218964b22f3845493c068106a229d0fe3789498df397f9802dbde",
+    "zh-CN": "查看并安装 {{name}}"
+  },
+  "routinesDirectory.tile.needs": {
+    "en": "Needs {{services}}",
+    "reviewedEnglishHash": "bc634d0042aca34c98c28506c2350ae69af321b70a721c3a99a659670d9295e5",
+    "zh-CN": "需要 {{services}}"
+  },
+  "routinesDirectory.tile.ready": {
+    "en": "Ready",
+    "reviewedEnglishHash": "5fa7aac5375c5815787fba3f49559f9b45b14023147ce0652803387974144e5f",
+    "zh-CN": "就绪"
+  },
+  "routinesDirectory.toast.installed": {
+    "en": "Routine installed",
+    "reviewedEnglishHash": "785cac939badec20412a7b26e187d3462f0091f389ce2ae9fce730405e8f2b58",
+    "zh-CN": "例行任务已安装"
+  },
+  "routinesDirectory.toast.installedPaused": {
+    "en": "Routine installed (paused)",
+    "reviewedEnglishHash": "5e53e0cdb030f91fc94f99c31cef878e6ad405b611465d9b00cd9d85e753736f",
+    "zh-CN": "例行任务已安装（已暂停）"
+  }
+}

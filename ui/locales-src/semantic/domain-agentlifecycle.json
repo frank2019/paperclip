@@ -1,0 +1,267 @@
+{
+  "agentLifecycle.phase.preparing.title": {
+    "en": "Preparing agent",
+    "reviewedEnglishHash": "60cecc61eaec6d04a32144fc27f12ca9a3c8263a981cb117851d80929f6acac6",
+    "zh-CN": "正在准备智能体"
+  },
+  "agentLifecycle.phase.preparing.description": {
+    "en": "Required resources are being prepared. Work stays queued.",
+    "reviewedEnglishHash": "fe93312cba27625ba90eacba3c5d025e41aef0e85e9417d58df1f00cbf9d2aca",
+    "zh-CN": "正在准备所需资源。工作会保持排队。"
+  },
+  "agentLifecycle.phase.verifying.title": {
+    "en": "Verifying agent",
+    "reviewedEnglishHash": "27e4a6a1a4fce1ec8f08c2b203b08371eec5663e621fe3cb0abcb740eb41bde2",
+    "zh-CN": "正在验证智能体"
+  },
+  "agentLifecycle.phase.verifying.description": {
+    "en": "The agent's environment is starting and its configuration is being checked. This can take a few minutes. Work stays queued.",
+    "reviewedEnglishHash": "40c6ee290b8fcb26d27cc4cf5d6bead216c882c156ee2e8a07912093c685d9cc",
+    "zh-CN": "正在启动智能体环境并检查其配置。这可能需要几分钟。工作会保持排队。"
+  },
+  "agentLifecycle.phase.pausing.title": {
+    "en": "Pausing agent",
+    "reviewedEnglishHash": "578783ad9737732eb27498693d2920080f1a7928a1a6ea078955cb9b706f3fce",
+    "zh-CN": "正在暂停智能体"
+  },
+  "agentLifecycle.phase.resuming.title": {
+    "en": "Resuming agent",
+    "reviewedEnglishHash": "94d0a8277cd097ae5537bb1555b7930e7a919bad62be7f2eb35e3b22454f4730",
+    "zh-CN": "正在恢复智能体"
+  },
+  "agentLifecycle.phase.terminating.title": {
+    "en": "Terminating agent",
+    "reviewedEnglishHash": "e092eccff74df03dc4ac670a939959b91be7be9d488807b04f6d038e84b407c6",
+    "zh-CN": "正在终止智能体"
+  },
+  "agentLifecycle.phase.terminating.description": {
+    "en": "Stopping execution before resource cleanup.",
+    "reviewedEnglishHash": "05eccf1768ad2b783eb4b51c5143e7c7a37ec225362e6cb38fb0d8de26508d8a",
+    "zh-CN": "正在停止执行，随后清理资源。"
+  },
+  "agentLifecycle.phase.cleaning_up.title": {
+    "en": "Cleaning up agent",
+    "reviewedEnglishHash": "1c10b40927a572cd08943c784b523cdf18c994b1aa7279525e421ca38e49cf71",
+    "zh-CN": "正在清理智能体"
+  },
+  "agentLifecycle.phase.cleaning_up.description": {
+    "en": "Required resources are being removed. Termination is not complete.",
+    "reviewedEnglishHash": "6fdd985a9088f73a288c340f3c883bb6f2986fc37f5219c016889e7a4c6837cf",
+    "zh-CN": "正在移除所需资源。终止尚未完成。"
+  },
+  "agentLifecycle.failed.preparing": {
+    "en": "Agent preparation failed",
+    "reviewedEnglishHash": "479b69f938dc84375988598e0541e3bec608eb8bc7d4c71d15a3d5e101fef35e",
+    "zh-CN": "智能体准备失败"
+  },
+  "agentLifecycle.failed.verifying": {
+    "en": "Agent verification failed",
+    "reviewedEnglishHash": "88ba1f0bbc11f07f5b9c4afff01b6727c62668f336fcd2cd7c94cf929ee73259",
+    "zh-CN": "智能体验证失败"
+  },
+  "agentLifecycle.failed.pausing": {
+    "en": "Agent pause failed",
+    "reviewedEnglishHash": "0f5f7b29e13688557e91fa1df4e5a62ed5d91da16f6e333202a392841a0179a6",
+    "zh-CN": "智能体暂停失败"
+  },
+  "agentLifecycle.failed.resuming": {
+    "en": "Agent resume failed",
+    "reviewedEnglishHash": "a456bede8c75f3c0c93f4df5305dff13cbc2be304b2ba0312b7f06f3464e381e",
+    "zh-CN": "智能体恢复失败"
+  },
+  "agentLifecycle.failed.terminating": {
+    "en": "Agent termination failed",
+    "reviewedEnglishHash": "2b9a535b01b1af4e21493dcf4cf574090a7d6105d612a13bb088c7d63fc8122b",
+    "zh-CN": "智能体终止失败"
+  },
+  "agentLifecycle.failed.cleaning_up": {
+    "en": "Agent cleanup failed",
+    "reviewedEnglishHash": "82e57b379a0788ec42617caed04e2e4fafe81ef46b87174ad2a42a5ff197d7ba",
+    "zh-CN": "智能体清理失败"
+  },
+  "agentLifecycle.retry.verifyingHint": {
+    "en": "Retry now checks the saved configuration again immediately.",
+    "reviewedEnglishHash": "37ecae01b5ebacdfdcdbe35dbc2179292131ac01e367156943ebdffe3e03d139",
+    "zh-CN": "“立即重试”会立即重新检查已保存的配置。"
+  },
+  "agentLifecycle.retry.autoHint": {
+    "en": "Paperclip retries automatically; Retry now checks again immediately.",
+    "reviewedEnglishHash": "6336f35f2bf2056fc62af169ed99122b1586a59676fcc9c7c6532dec4303baef",
+    "zh-CN": "Paperclip 会自动重试；“立即重试”会立即再次检查。"
+  },
+  "agentLifecycle.step.agentPreparation": {
+    "en": "Agent preparation",
+    "reviewedEnglishHash": "1a23ccfb4124a7a580979a0e509d22a3209850f8ba9ed4a70626fc1f2a7b42c4",
+    "zh-CN": "智能体准备"
+  },
+  "agentLifecycle.step.executionConfigCheck": {
+    "en": "Execution configuration check",
+    "reviewedEnglishHash": "86db2162d7693d681e91eed0a5413d509b43f35eb337e392ba2cad9f09524a33",
+    "zh-CN": "执行配置检查"
+  },
+  "agentLifecycle.step.stoppingExecution": {
+    "en": "Stopping agent execution",
+    "reviewedEnglishHash": "51dc1dac409e83f15bd9d9b51201406b6a5483e12dcac5caac25b3fc71b09c0e",
+    "zh-CN": "停止智能体执行"
+  },
+  "agentLifecycle.step.startingResources": {
+    "en": "Starting agent resources",
+    "reviewedEnglishHash": "839943bfa8418cf2564fabe6fbebe81c6a29c1685d487d563b5fa5c0f0f0ca9a",
+    "zh-CN": "启动智能体资源"
+  },
+  "agentLifecycle.step.resourceCleanup": {
+    "en": "Agent resource cleanup",
+    "reviewedEnglishHash": "bbda77e0b3ab35f979afa8a6ae669c263ece07b7e7fe3a80cb52a6164f23328b",
+    "zh-CN": "智能体资源清理"
+  },
+  "agentLifecycle.step.setup": {
+    "en": "Agent setup",
+    "reviewedEnglishHash": "56aa1cf4e24f67f36768c71f9de66d7974302d6010a0b71544b24ff9409f9397",
+    "zh-CN": "智能体设置"
+  },
+  "agentLifecycle.stage.requiredPluginStep": {
+    "en": "required plugin step",
+    "reviewedEnglishHash": "b76e3b03d3aa46abd329cfce05aa7a09e9da1e52704b707df807b59b77ae8943",
+    "zh-CN": "必需插件步骤"
+  },
+  "agentLifecycle.stage.findingPlugins": {
+    "en": "finding required plugins",
+    "reviewedEnglishHash": "4601b5a5ad0c4005359c86d36c109275e8cca08999b2d740fc938300f8cf029c",
+    "zh-CN": "查找必需插件"
+  },
+  "agentLifecycle.stage.savingProgress": {
+    "en": "saving progress",
+    "reviewedEnglishHash": "a7c23141f4625aeb5bb023ea9589e4da87619bbbcbc069e77d2f8e3d9249dde3",
+    "zh-CN": "保存进度"
+  },
+  "agentLifecycle.error.failed": {
+    "en": "{{step}} failed. {{reason}}",
+    "reviewedEnglishHash": "5a0dc19d85f4138bac3f40409a25cba85f75f448ae3b9e2323f4dabc328e7293",
+    "zh-CN": "{{step}}失败。{{reason}}"
+  },
+  "agentLifecycle.error.retrySuffix": {
+    "en": "Automatic verification is paused. Update Configuration or choose Retry now.",
+    "reviewedEnglishHash": "5421cba2c66c4ae028d63488fc5b21bc04695542f556b1244933ef8670c2f809",
+    "zh-CN": "自动验证已暂停。请更新配置或选择“立即重试”。"
+  },
+  "agentLifecycle.reason.aiConnectionResponsibleUserMissing": {
+    "en": "Set the responsible user before selecting this agent's AI connection.",
+    "reviewedEnglishHash": "c81af764dc092bc242282f60455006820d30da2d7492829276c652bba19a00ed",
+    "zh-CN": "请先设置负责人，再选择此智能体的 AI 连接。"
+  },
+  "agentLifecycle.reason.aiConnectionDefaultMissing": {
+    "en": "Connect an AI account and choose the responsible user's personal default for this provider.",
+    "reviewedEnglishHash": "15c4546c4ba1b39b46f46e08648fc1274a6825fabf5e5593f576f8be65d9689f",
+    "zh-CN": "请连接 AI 账户，并为该提供方选择负责人的个人默认连接。"
+  },
+  "agentLifecycle.reason.aiConnectionMissing": {
+    "en": "The selected AI connection is unavailable. Choose an available connection in Configuration.",
+    "reviewedEnglishHash": "6d0ecb8d1c5d0a262fc39a87027ead2408282753bff252973a8d6e92613b1d7b",
+    "zh-CN": "所选 AI 连接不可用。请在配置中选择一个可用的连接。"
+  },
+  "agentLifecycle.reason.aiConnectionIncompatible": {
+    "en": "Choose an AI connection compatible with this agent's harness and model in Configuration.",
+    "reviewedEnglishHash": "6f7f58d2246b7a5d33c30c9a611f5c22984affd0e5a73e1c7e51c89e77e1cc22",
+    "zh-CN": "请在配置中选择与此智能体运行环境和模型兼容的 AI 连接。"
+  },
+  "agentLifecycle.reason.aiConnectionUnavailable": {
+    "en": "Reconnect or validate the selected AI account in Configuration.",
+    "reviewedEnglishHash": "7b95a5f6aa66d67355d3cd725ee8652ac32bceef74b82570b48c20117d791c70",
+    "zh-CN": "请在配置中重新连接或验证所选 AI 账户。"
+  },
+  "agentLifecycle.reason.aiConnectionCredentialNotShared": {
+    "en": "The credential is not shared with the responsible user. Ask its owner for access or choose an authorized connection.",
+    "reviewedEnglishHash": "a6768191c765a2465a1a31dbe8c784210b9cfa4e85d1f046bcda1dcad38c5993",
+    "zh-CN": "该凭据未共享给负责人。请向所有者申请访问权限，或选择已授权的连接。"
+  },
+  "agentLifecycle.reason.harnessTestFailed": {
+    "en": "The execution test did not pass. Open Configuration and run the agent test to inspect the failed checks.",
+    "reviewedEnglishHash": "fdd6f0ab38a90f632e4a6b9466724bbc73adfbd214bda07dac07794407049bcf",
+    "zh-CN": "执行测试未通过。请打开配置并运行智能体测试以查看失败的检查项。"
+  },
+  "agentLifecycle.reason.aiConnectionRequired": {
+    "en": "This agent's environment requires a managed AI connection and an isolated Runner home. Check both in Configuration, then retry.",
+    "reviewedEnglishHash": "829142f25c715fe35ca8f5ef607a2ddb5fcbe2f5578a9bf9c178a11068115cec",
+    "zh-CN": "此智能体的环境需要托管 AI 连接和隔离的 Runner 主目录。请在配置中检查这两项后重试。"
+  },
+  "agentLifecycle.reason.harnessAuthFailed": {
+    "en": "Authentication failed. Check the agent's AI connection or sign in to its execution tool, then retry.",
+    "reviewedEnglishHash": "18853c9242606f3c2bcf766ba797270d8e802a3331d3ce4c275dbb0e58410352",
+    "zh-CN": "身份验证失败。请检查该智能体的 AI 连接，或登录其执行工具后重试。"
+  },
+  "agentLifecycle.reason.harnessPermissionDenied": {
+    "en": "The agent's AI account does not have permission to run this request. Check the account's access or choose another AI connection in Configuration, then retry.",
+    "reviewedEnglishHash": "7fbaedcf18edfef49ade0a44ed414690b7bb1f58e37706bd09be3dfd8711c3b3",
+    "zh-CN": "该智能体的 AI 账户无权运行此请求。请检查账户权限，或在配置中选择其他 AI 连接后重试。"
+  },
+  "agentLifecycle.reason.harnessQuotaExhausted": {
+    "en": "The agent's AI account has no usage remaining. Check the account's plan limits or credits, or choose another AI connection in Configuration, then retry.",
+    "reviewedEnglishHash": "1f0f15bcab567f535a81e589554ba602b873fd539690360f4246884b684642a1",
+    "zh-CN": "该智能体的 AI 账户额度已用尽。请检查账户套餐限额或额度，或在配置中选择其他 AI 连接后重试。"
+  },
+  "agentLifecycle.reason.harnessModelUnavailable": {
+    "en": "The selected model is unavailable. Choose a model supported by the agent's AI connection in Configuration, then retry.",
+    "reviewedEnglishHash": "7a110d482de5b9832bae6a02823f58ba96a759c785c235a76a16d10c294e9aeb",
+    "zh-CN": "所选模型不可用。请在配置中选择该智能体 AI 连接支持的模型后重试。"
+  },
+  "agentLifecycle.reason.harnessCommandUnavailable": {
+    "en": "The execution command was not found. Check the command and its installation in the agent's environment, then retry.",
+    "reviewedEnglishHash": "992351e30658a64923244503ee7fb9e32630517fe912ef8901b81157222f84bf",
+    "zh-CN": "未找到执行命令。请检查智能体环境中的命令及其安装情况后重试。"
+  },
+  "agentLifecycle.reason.harnessCwdInvalid": {
+    "en": "The working directory is unavailable. Check the working directory in Configuration, then retry.",
+    "reviewedEnglishHash": "002fefd6016c823f7c23d4a3f44027551bf9e39fd86c7063d27b72e8788debf2",
+    "zh-CN": "工作目录不可用。请在配置中检查工作目录后重试。"
+  },
+  "agentLifecycle.reason.harnessRateLimited": {
+    "en": "The agent's AI account is temporarily rate limited. Paperclip will retry automatically. If this continues, run the agent test in Configuration.",
+    "reviewedEnglishHash": "3f5dea2eb2c73b265a3d647b7dea8201a21812547f3b440dee1be964a27446e5",
+    "zh-CN": "该智能体的 AI 账户暂时受到速率限制。Paperclip 会自动重试。如果持续出现，请在配置中运行智能体测试。"
+  },
+  "agentLifecycle.reason.harnessProviderOverloaded": {
+    "en": "The AI provider is temporarily unavailable. Paperclip will retry automatically. If this continues, run the agent test in Configuration.",
+    "reviewedEnglishHash": "265ca5d59455ad0e3e5cfb067e5cdb4d9db2bc2b818ab7ee372e953b5f865254",
+    "zh-CN": "AI 提供方暂时不可用。Paperclip 会自动重试。如果持续出现，请在配置中运行智能体测试。"
+  },
+  "agentLifecycle.reason.harnessProbeTimedOut": {
+    "en": "The execution test timed out. Paperclip will retry automatically. If this continues, run the agent test in Configuration.",
+    "reviewedEnglishHash": "5e7ff80d7cb5b2f8ad1004299b894e4a864ddaa222088ddbf3b73b27f93c8e98",
+    "zh-CN": "执行测试超时。Paperclip 会自动重试。如果持续出现，请在配置中运行智能体测试。"
+  },
+  "agentLifecycle.reason.harnessProbeUnexpectedOutput": {
+    "en": "The execution test did not return the expected response. Run the agent test in Configuration to inspect the failed checks.",
+    "reviewedEnglishHash": "633eba0a56fd05058a9a07d8415485339420e5ed44fcc7fc6e613b9beaea6470",
+    "zh-CN": "执行测试未返回预期响应。请在配置中运行智能体测试以查看失败的检查项。"
+  },
+  "agentLifecycle.reason.harnessTestInterrupted": {
+    "en": "The execution test keeps stopping before it finishes, so this agent cannot start yet. Your AI account was not checked. Paperclip will keep trying automatically. To try sooner, choose Retry now.",
+    "reviewedEnglishHash": "8cb04b6013bd730dff2b8b0a14febd63305e24e80a00a405ee35b3b52eda06c7",
+    "zh-CN": "执行测试在完成前反复中断，因此此智能体暂时无法启动。您的 AI 账户尚未检查。Paperclip 会继续自动重试。如需尽快重试，请选择“立即重试”。"
+  },
+  "agentLifecycle.reason.runnerRevisionMismatch": {
+    "en": "The remote Runner is being updated to match this Paperclip version. Paperclip will check again automatically.",
+    "reviewedEnglishHash": "5a4dd45d3a3a52353ea5e7aaef4f8bf0963e28b8114aebc9c2685963a6f7be49",
+    "zh-CN": "远程 Runner 正在更新以匹配此 Paperclip 版本。Paperclip 会自动再次检查。"
+  },
+  "agentLifecycle.reason.testEnvironmentUnavailable": {
+    "en": "The test environment is unavailable. Check the agent's environment in Configuration. Paperclip will retry automatically.",
+    "reviewedEnglishHash": "220cefd12d5be3e951ab2eeb283ddc63e8c606c0ae40ee74ba3f7de874ed0532",
+    "zh-CN": "测试环境不可用。请在配置中检查智能体的环境。Paperclip 会自动重试。"
+  },
+  "agentLifecycle.reason.requiredPluginUnavailable": {
+    "en": "A required plugin is unavailable. Check the plugin's status in Settings. Paperclip will retry automatically.",
+    "reviewedEnglishHash": "0eff8701eb71d0e2c71e432aa6a04b9fd0f80b8898552b9fde4822b76cae5540",
+    "zh-CN": "必需的插件不可用。请在设置中检查插件状态。Paperclip 会自动重试。"
+  },
+  "agentLifecycle.reason.invalidLifecycleResult": {
+    "en": "A required plugin returned an invalid result. Check the plugin's status in Settings. Paperclip will retry automatically.",
+    "reviewedEnglishHash": "fc018240ae5f06cbadd17e272ff2e492ac5f3b2da2b864608ad04fe45ed66f11",
+    "zh-CN": "必需的插件返回了无效结果。请在设置中检查插件状态。Paperclip 会自动重试。"
+  },
+  "agentLifecycle.reason.fallback": {
+    "en": "Paperclip could not complete this step. It will retry automatically. If this continues, contact your instance administrator.",
+    "reviewedEnglishHash": "30ed9eff6968a9ee7b3060ef4353b61c50b2f72ddf20b06c38f33a6c56fbc712",
+    "zh-CN": "Paperclip 无法完成此步骤。它会自动重试。如果持续出现，请联系实例管理员。"
+  }
+}

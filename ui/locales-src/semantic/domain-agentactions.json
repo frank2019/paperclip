@@ -1,0 +1,87 @@
+{
+  "agentActions.clearError": {
+    "en": "Clear error",
+    "zh-CN": "清除错误",
+    "reviewedEnglishHash": "62eb53cf43f8d762c29532c65815cd48c8932cddb0ca4d19af266d9a5962b68d"
+  },
+  "agentActions.clearErrorAria": {
+    "en": "Clear error and return agent to idle",
+    "zh-CN": "清除错误并将智能体恢复为空闲",
+    "reviewedEnglishHash": "3fa076871930df3c9d987195754cd5c417eca7bcc76d302788ffbc42f5939dd0"
+  },
+  "agentActions.couldNotDuplicate": {
+    "en": "Could not duplicate agent",
+    "zh-CN": "无法复制智能体",
+    "reviewedEnglishHash": "db10f77ebeb7f8c9141eb62da8b32d5cabefab92f66e8b61fadb7c21c14eb775"
+  },
+  "agentActions.duplicateConfirm": {
+    "en": "Duplicate {{name}} as {{nextName}}?",
+    "zh-CN": "将 {{name}} 复制为 {{nextName}}？",
+    "reviewedEnglishHash": "c64997f0155b23a4103a184f13067cc5efb6a8ae1cf5c08cee1a3a5fbcec6836"
+  },
+  "agentActions.duplicateFailed": {
+    "en": "Failed to duplicate agent",
+    "zh-CN": "复制智能体失败",
+    "reviewedEnglishHash": "ee1f45283c17588422dfaf16e987e86b2bab6569a029553334e9e7c41dd39813"
+  },
+  "agentActions.duplicated": {
+    "en": "Agent duplicated",
+    "zh-CN": "智能体已复制",
+    "reviewedEnglishHash": "eec8cfadc35432760d5d54281511461cd6976d6285c9b4525b416896808176e6"
+  },
+  "agentActions.error.actionFailed": {
+    "en": "Action failed",
+    "zh-CN": "操作失败",
+    "reviewedEnglishHash": "6e1704d8eca96bd7170a983e6370041cd4a75617570d9a83145517d7576b2a8d"
+  },
+  "agentActions.notReadyToDuplicate": {
+    "en": "Agent is not ready to duplicate",
+    "zh-CN": "智能体尚未准备好复制",
+    "reviewedEnglishHash": "4ab0dbb396ca4d634135820e91480c4664587ad67ddc23fa0ea011594e2ad1d2"
+  },
+  "agentActions.resetSessionFailed": {
+    "en": "Failed to reset session",
+    "zh-CN": "重置会话失败",
+    "reviewedEnglishHash": "0ecbdfe91e4c0dd4d905751efa0a131a1a93c4fdb87a713bc229f7593441518c"
+  },
+  "agentActions.duplicateAgent": {
+    "en": "Duplicate agent",
+    "reviewedEnglishHash": "3a91c2aff197d8a9cf0e5849451faae1d716bbaba883217b874afa65339f2d13",
+    "zh-CN": "复制智能体"
+  },
+  "agentActions.copyAgentId": {
+    "en": "Copy agent ID",
+    "reviewedEnglishHash": "adca9433fb87afa2918f8fbbc37926e4c3797d2db15fd0ff331552923c3cd40c",
+    "zh-CN": "复制智能体 ID"
+  },
+  "agentActions.resetSessions": {
+    "en": "Reset sessions",
+    "reviewedEnglishHash": "bb04c92b4bc1eaad9581bab628278e235670f17cdbe16f7b6e365c2b05b57555",
+    "zh-CN": "重置会话"
+  },
+  "agentActions.terminateTitle": {
+    "en": "Terminate {{name}}?",
+    "reviewedEnglishHash": "64e05cc851147096146110fe52834cf97bae2cd69898c55b2f90f465d1b44365",
+    "zh-CN": "终止 {{name}}？"
+  },
+  "agentActions.terminateBody": {
+    "en": "This terminates the agent and removes it from active agent lists. It also revokes the agent's API keys. Run history and configuration are kept, but the board has no restore action.",
+    "reviewedEnglishHash": "57e55dc119913706fdc617b1484d2812f0a667eb68aeacb07ba1e43f4350d7c1",
+    "zh-CN": "这会终止该智能体并将其从活跃智能体列表中移除，同时撤销该智能体的 API 密钥。运行历史和配置会被保留，但看板不提供恢复操作。"
+  },
+  "agentActions.terminateConfirm": {
+    "en": "Terminate agent",
+    "reviewedEnglishHash": "83567f379dec75fa322f9d4033005c06acb3184171a1176978ad48415fbac398",
+    "zh-CN": "终止智能体"
+  },
+  "agentActions.runNow": {
+    "en": "Run now",
+    "reviewedEnglishHash": "0991397702fabb407256a08adbb643c936aa03a49b9e78a2e62f4303c8a03e4c",
+    "zh-CN": "立即运行"
+  },
+  "agentActions.assignTask": {
+    "en": "Assign Task",
+    "reviewedEnglishHash": "5dcdad5a47f7716b78e05ca1f38cfecee202e99db17025cad4b6b1f019a18417",
+    "zh-CN": "分配任务"
+  }
+}

@@ -1,0 +1,937 @@
+{
+  "instanceExperimentalSettings.appsDescription": {
+    "en": "Show the Apps navigation and allow access to app connections, gateways, and advanced app tooling.",
+    "reviewedEnglishHash": "8a66a441859de9364878516a02e4a95f1d7edc59e49a97cacad502c74bc0969a",
+    "zh-CN": "显示“应用”导航，并允许访问应用连接、网关和高级应用工具。"
+  },
+  "instanceExperimentalSettings.appsTitle": {
+    "en": "Apps",
+    "reviewedEnglishHash": "89dd748442c194857825848e1500abbbc5f52fb067ad27fb05dc9fb23eebba3b",
+    "zh-CN": "应用"
+  },
+  "instanceExperimentalSettings.appsToggle": {
+    "en": "Toggle apps experimental setting",
+    "reviewedEnglishHash": "164dcf0dfbaf9bc0ea194c40eea9796a34c4331183cf54545487e7b56989c19f",
+    "zh-CN": "切换“应用”实验功能"
+  },
+  "instanceExperimentalSettings.autoCreateRecoveryTasksDescription": {
+    "en": "Automatically create recovery tasks when work needs follow-up.",
+    "reviewedEnglishHash": "3d902c82353c6a3771a029ae1f8ab8d6b7c92816d23636d43003f05746f2a7b5",
+    "zh-CN": "当工作需要跟进时自动创建恢复任务。"
+  },
+  "instanceExperimentalSettings.autoCreateRecoveryTasksTitle": {
+    "en": "Auto-create recovery tasks",
+    "reviewedEnglishHash": "e66eeaa012ca0eebe3ba69c39980d431ba76c3fcd4e082a29b3542553ad78796",
+    "zh-CN": "自动创建恢复任务"
+  },
+  "instanceExperimentalSettings.autoCreateRecoveryTasksToggle": {
+    "en": "Auto-create recovery tasks",
+    "reviewedEnglishHash": "e66eeaa012ca0eebe3ba69c39980d431ba76c3fcd4e082a29b3542553ad78796",
+    "zh-CN": "自动创建恢复任务"
+  },
+  "instanceExperimentalSettings.autoRecoveryAria": {
+    "en": "Toggle task graph liveness auto-recovery",
+    "reviewedEnglishHash": "0ae3609a5ad92b99e4b9347a8c65d4ae84de3343c102ea8da5060aa43b2da6f3",
+    "zh-CN": "切换任务图存活性自动恢复"
+  },
+  "instanceExperimentalSettings.autoRecoveryDescription": {
+    "en": "Let the heartbeat scheduler create recovery tasks for task dependency chains found inside the configured lookback window.",
+    "reviewedEnglishHash": "7e7aaf60817c8f07390696360b7bf2be94ca251f633695a656be7420119355f5",
+    "zh-CN": "允许心跳调度器为配置回溯窗口内发现的任务依赖链创建恢复任务。"
+  },
+  "instanceExperimentalSettings.autoRecoveryTitle": {
+    "en": "Auto-Create Recovery Tasks",
+    "reviewedEnglishHash": "255a6c50e17c89cc6df3de9fe4dfa51bd501ae5347222596ea1546b863a3d81b",
+    "zh-CN": "自动创建恢复任务"
+  },
+  "instanceExperimentalSettings.autoRestartDevServerDescription": {
+    "en": "Restart the dev server automatically when local runtime changes require it.",
+    "reviewedEnglishHash": "ba71a20495e6ecf7a7810b700f59da946572be6a6b67dbbfe3e06b8b7d18b436",
+    "zh-CN": "当本地运行时变更需要重启时，自动重启开发服务器。"
+  },
+  "instanceExperimentalSettings.autoRestartDevServerTitle": {
+    "en": "Auto restart dev server",
+    "reviewedEnglishHash": "8ecaf4ca370a7d2126094d2f6f8a4ef65962dcb747e0e404cf8af261f5162b77",
+    "zh-CN": "自动重启开发服务器"
+  },
+  "instanceExperimentalSettings.autoRestartDevServerToggle": {
+    "en": "Auto restart dev server",
+    "reviewedEnglishHash": "8ecaf4ca370a7d2126094d2f6f8a4ef65962dcb747e0e404cf8af261f5162b77",
+    "zh-CN": "自动重启开发服务器"
+  },
+  "instanceExperimentalSettings.awsConnectorDescription": {
+    "en": "Let agents work in AWS through AWS's hosted MCP server, with short-lived credentials made for each connection.",
+    "reviewedEnglishHash": "4b80c6192e965ef403834770bb73114f78fd82bdadcbce3366a546eb525a6023",
+    "zh-CN": "让智能体通过 AWS 托管的 MCP 服务器在 AWS 中开展工作，每次连接都会生成短期凭据。"
+  },
+  "instanceExperimentalSettings.awsConnectorFootnote": {
+    "en": "Off by default. While off, the AWS connector cannot be set up or run.",
+    "reviewedEnglishHash": "75aaa7de21e47f3f3876186f6b0169ce66ffe3fd32dbebc5d402efcb1eb15d3c",
+    "zh-CN": "默认关闭。关闭期间无法配置或运行 AWS 连接器。"
+  },
+  "instanceExperimentalSettings.awsConnectorTitle": {
+    "en": "AWS connector",
+    "reviewedEnglishHash": "487a50f10f200e136fdaba7dc7fca1910cc554e5ddd3dacb7b5395e18c74401f",
+    "zh-CN": "AWS 连接器"
+  },
+  "instanceExperimentalSettings.awsConnectorToggle": {
+    "en": "Toggle AWS connector experimental setting",
+    "reviewedEnglishHash": "ad903f8b7a9dbf735ccffd21c916cdc836cd783cef4e9d50d6d6f54eef592e67",
+    "zh-CN": "切换 AWS 连接器实验功能设置"
+  },
+  "instanceExperimentalSettings.betaSkillsDescription": {
+    "en": "Allow agents to pin beta releases of the Paperclip core skill. Disabling this returns every agent to the default live skill without removing saved pins.",
+    "reviewedEnglishHash": "a19f96229d5811092bc5a1f627b107679a5b3e3f2c05280504d64403021a80a6",
+    "zh-CN": "允许智能体固定 Paperclip 核心技能的测试版本（beta）。禁用后，所有智能体会恢复默认正式版技能，但不会删除已保存的固定版本。"
+  },
+  "instanceExperimentalSettings.betaSkillsTitle": {
+    "en": "Beta skills",
+    "reviewedEnglishHash": "f9c378a36b089aab277247a4fe838738db7293a2b4a845550ad9af4e430ecfe0",
+    "zh-CN": "Beta 技能"
+  },
+  "instanceExperimentalSettings.betaSkillsToggle": {
+    "en": "Toggle beta skills experimental setting",
+    "reviewedEnglishHash": "18bcdc9204fc1763a77120c01da144fca5c7a5a7ed5ddef9eb16ee1e3bb02e7c",
+    "zh-CN": "切换 Beta 技能实验功能设置"
+  },
+  "instanceExperimentalSettings.builtInAgentsTitle": {
+    "en": "Built-in Agents",
+    "reviewedEnglishHash": "d65ba4e58d87949d4984b94409c7882c164d61663e7f5deedb7e795b7ccaca71",
+    "zh-CN": "内置智能体"
+  },
+  "instanceExperimentalSettings.builtInAgentsToggle": {
+    "en": "Toggle built-in agents experimental setting",
+    "reviewedEnglishHash": "9a7e402262ad29ede477c3eb40fcd65d289d3719686167f83a79e086b2c5bf26",
+    "zh-CN": "切换内置智能体实验功能设置"
+  },
+  "instanceExperimentalSettings.casesDescription": {
+    "en": "Durable work products such as blog posts and tweet storms that tasks create and iterate on. Adds the Cases tab and the agent case API.",
+    "reviewedEnglishHash": "d26785ea4ee0d3cffa26e0d3a29cd7bd6cff88b26346fede9d0557178aca2802",
+    "zh-CN": "由任务创建并持续迭代的博客文章、推文串等持久工作成果。启用后会添加“案例”标签页和智能体案例 API。"
+  },
+  "instanceExperimentalSettings.casesDisabledDescription": {
+    "en": "Turning Cases off hides the tab and blocks the case API; existing case data is kept.",
+    "reviewedEnglishHash": "071a24195955a896fcdae8bf707e5be820858e38ce9ca406aef1401cd9d1546d",
+    "zh-CN": "关闭案例功能会隐藏标签页并阻止案例 API，但会保留现有案例数据。"
+  },
+  "instanceExperimentalSettings.casesTitle": {
+    "en": "Cases",
+    "reviewedEnglishHash": "2249bd503ec47d7224fd147948bbd6fc286c2b653d5d46422989529ff31e4666",
+    "zh-CN": "案例"
+  },
+  "instanceExperimentalSettings.casesToggle": {
+    "en": "Toggle cases experimental setting",
+    "reviewedEnglishHash": "c1e5a9cc2dca15522dfcb99b271745103ee20637f23d3c0de14965797f8c3582",
+    "zh-CN": "切换案例实验功能设置"
+  },
+  "instanceExperimentalSettings.checkingRecoveryCandidates": {
+    "en": "Checking recovery candidates...",
+    "reviewedEnglishHash": "112756a5c5758c6b18f97c9bb269f1a63e304b3d30383bfc464f5c35e2b141f0",
+    "zh-CN": "正在检查恢复候选项..."
+  },
+  "instanceExperimentalSettings.classicTaskInterfaceDescription": {
+    "en": "Restores the previous task detail page: the page-level header with inline description editing, the plain comment thread, and the fixed Properties sidebar. Chat-only features — streaming activity folding, inline plan and question cards, and the three-mode composer — are unavailable in the classic view.",
+    "reviewedEnglishHash": "9bfb92d86960ea5b077b7e950ff9637e0d2d4f7cd642c7061a563ec881e7269e",
+    "zh-CN": "恢复旧版任务详情页，包括页面级标题、描述内联编辑、普通评论讨论串和固定属性侧栏。经典视图不支持流式活动折叠、内联计划和问题卡片以及三模式编辑器等聊天专属功能。"
+  },
+  "instanceExperimentalSettings.classicTaskInterfaceFootnote": {
+    "en": "Switching takes effect immediately. No task data is affected.",
+    "reviewedEnglishHash": "0483cf02391d11194a5183f27eeea9a8cb197d3abf67b8e0bb65088584f2664d",
+    "zh-CN": "切换会立即生效，不会影响任何任务数据。"
+  },
+  "instanceExperimentalSettings.classicTaskInterfaceTitle": {
+    "en": "Classic Task Interface",
+    "reviewedEnglishHash": "bc2e9527f09d202caaecd6f950734a2429214835deb6e318afb4fffb5d2507ee",
+    "zh-CN": "经典任务界面"
+  },
+  "instanceExperimentalSettings.classicTaskInterfaceToggle": {
+    "en": "Toggle classic task interface experimental setting",
+    "reviewedEnglishHash": "ee0ace71d8c4315b594a07cbea541ac83a9089be325d531ccba8af04aab9138c",
+    "zh-CN": "切换经典任务界面实验功能设置"
+  },
+  "instanceExperimentalSettings.cloudSyncDescription": {
+    "en": "Sync selected instance data with the cloud when enabled.",
+    "reviewedEnglishHash": "f530c0965f530fcaad26e18aa6f3844e74bce3b4b75b300b5c800e90056133de",
+    "zh-CN": "启用后将选定的实例数据同步到云端。"
+  },
+  "instanceExperimentalSettings.cloudSyncTitle": {
+    "en": "Cloud sync",
+    "reviewedEnglishHash": "b656469b64fc80dad7a7faf7dff978a34a3e7c89eccb9340ea5204985112fc44",
+    "zh-CN": "云同步"
+  },
+  "instanceExperimentalSettings.cloudSyncToggle": {
+    "en": "Cloud sync",
+    "reviewedEnglishHash": "b656469b64fc80dad7a7faf7dff978a34a3e7c89eccb9340ea5204985112fc44",
+    "zh-CN": "云同步"
+  },
+  "instanceExperimentalSettings.conferenceChatDescription": {
+    "en": "Adds a Conference Room — one chat where you and your whole team work together — plus the live activity feed and the redesigned onboarding. Also restyles task threads as chat bubbles. Turn off anytime to restore the classic UI.",
+    "reviewedEnglishHash": "85a01bb1573efac0a3df384bbaa872650893b6892bccb50cf469b6017b185c76",
+    "zh-CN": "添加“会议室”，让你和整个团队在同一聊天中协作，并提供实时活动流和重新设计的引导流程。任务讨论串也会改为聊天气泡样式；可随时关闭以恢复经典界面。"
+  },
+  "instanceExperimentalSettings.conferenceChatTitle": {
+    "en": "Conference Room Chat",
+    "reviewedEnglishHash": "d312c1e7609ca6df74c82d48a544727456a9bcf37a4cd31774c6c7c74e00dc71",
+    "zh-CN": "会议室聊天"
+  },
+  "instanceExperimentalSettings.conferenceChatToggle": {
+    "en": "Toggle conference room chat experimental setting",
+    "reviewedEnglishHash": "27a1027532b5cc6b9adf4f8b775fcaa12decefd2c65601646240984d6749e058",
+    "zh-CN": "切换会议室聊天实验功能设置"
+  },
+  "instanceExperimentalSettings.conferenceRoomDescription": {
+    "en": "Enable shared issue chat rooms for coordinated discussion.",
+    "reviewedEnglishHash": "9e3c017aea3cb64112d4766707cd201530d982232c6087eda4dc7423ddbc3e40",
+    "zh-CN": "启用用于协同讨论的共享任务聊天室。"
+  },
+  "instanceExperimentalSettings.conferenceRoomTitle": {
+    "en": "Conference room",
+    "reviewedEnglishHash": "becafdd2da1c8e5058b18622e9ace97116e49c1bb72091a9c4aaf718be325a44",
+    "zh-CN": "会议室"
+  },
+  "instanceExperimentalSettings.conferenceRoomToggle": {
+    "en": "Conference room",
+    "reviewedEnglishHash": "becafdd2da1c8e5058b18622e9ace97116e49c1bb72091a9c4aaf718be325a44",
+    "zh-CN": "会议室"
+  },
+  "instanceExperimentalSettings.confirmAutoRecovery": {
+    "en": "Enable automatic recovery task creation now?",
+    "reviewedEnglishHash": "013e77b7fb0ba97a869f01935ee06f1aa02f900f9ec2f81aade52761879a4d70",
+    "zh-CN": "现在启用自动恢复任务创建吗？"
+  },
+  "instanceExperimentalSettings.createRecoveryTasksFailed": {
+    "en": "Create recovery tasks failed",
+    "reviewedEnglishHash": "1c3c8dbd32acc75b51804f37f0a86aba8fc783a17f4a450e0d5b2c3892df848c",
+    "zh-CN": "创建恢复任务失败"
+  },
+  "instanceExperimentalSettings.currentWindow": {
+    "en": "Current window",
+    "reviewedEnglishHash": "0cce3fe5b858b51df36ff739ed36777d8ff58ffd7aa035631574fb79b46a1109",
+    "zh-CN": "当前窗口"
+  },
+  "instanceExperimentalSettings.decisionsDescription": {
+    "en": "Show the Decisions item in the main sidebar, the attention home that surfaces tasks awaiting your input, while the surface is still being evaluated.",
+    "reviewedEnglishHash": "2ca7940274a881ae88d49e42693638485e021341f691348a4d333b7e20a072d4",
+    "zh-CN": "在主侧栏显示“决策”入口，用于集中呈现等待你输入的任务；此界面仍在评估中。"
+  },
+  "instanceExperimentalSettings.decisionsTitle": {
+    "en": "Decisions",
+    "reviewedEnglishHash": "cfa6a08af3ed587100e647bd922ea291b8b542ee523cee20b10b416a2f8d7adc",
+    "zh-CN": "决策"
+  },
+  "instanceExperimentalSettings.decisionsToggle": {
+    "en": "Toggle decisions experimental setting",
+    "reviewedEnglishHash": "ecd6c0c1c4970b668afb873e123e9f2204aa93efd9ec0c50d081df3f080fcae8",
+    "zh-CN": "切换决策实验功能设置"
+  },
+  "instanceExperimentalSettings.enableAndCreate": {
+    "en": "Enable and create",
+    "reviewedEnglishHash": "34967e54e9946d3c2bd3b0fba3651d199c79c6d01fd785cf9d596a3a50271713",
+    "zh-CN": "启用并创建"
+  },
+  "instanceExperimentalSettings.enableOnly": {
+    "en": "Enable only",
+    "reviewedEnglishHash": "9c67b2400b5343e70ffbe85d72607fd6c5e8de95281a56128ea66051bca1474a",
+    "zh-CN": "仅启用"
+  },
+  "instanceExperimentalSettings.environmentsDescription": {
+    "en": "Enable company environment configuration and workspace targets.",
+    "reviewedEnglishHash": "e2ce10a377bb2423104fde1c15ed64441801499892ae7189e5bf89a76f063068",
+    "zh-CN": "启用公司环境配置和工作区目标。"
+  },
+  "instanceExperimentalSettings.environmentsTitle": {
+    "en": "Environments",
+    "reviewedEnglishHash": "07437cd651bed86ed83d954361d8e85f2de81677e267224bd85ec2c83349bf96",
+    "zh-CN": "环境"
+  },
+  "instanceExperimentalSettings.environmentsToggle": {
+    "en": "Environments",
+    "reviewedEnglishHash": "07437cd651bed86ed83d954361d8e85f2de81677e267224bd85ec2c83349bf96",
+    "zh-CN": "环境"
+  },
+  "instanceExperimentalSettings.executionSuppressed": {
+    "en": "Execution is suppressed — effectively off.",
+    "reviewedEnglishHash": "7f517ce7f9bb3d8efa29a961ede5ed623fc5129d19bc9cf092f411b3f4856bce",
+    "zh-CN": "执行已被抑制，实际等同于关闭。"
+  },
+  "instanceExperimentalSettings.externalObjectsDescription": {
+    "en": "Detect external URLs in tasks and show resolved status for pull requests, tickets, and other referenced work objects.",
+    "reviewedEnglishHash": "4a8e4378d08da64318ed8500ec0b25246c7f3f6e150b3bd375c838bbf77a7950",
+    "zh-CN": "检测任务中的外部 URL，并显示 Pull Request、工单和其他引用工作对象的解析状态。"
+  },
+  "instanceExperimentalSettings.externalObjectsTitle": {
+    "en": "Enable External Objects",
+    "reviewedEnglishHash": "ea85e671d52a8ee7dcf8d2c2a69ef9503071a444e99504d435343d5bd187fc31",
+    "zh-CN": "启用外部对象"
+  },
+  "instanceExperimentalSettings.externalObjectsToggle": {
+    "en": "Toggle external objects experimental setting",
+    "reviewedEnglishHash": "6d68653e9dda0009eba3dd70950bb5167c24e3a1375a1a8695e437542ecfcb31",
+    "zh-CN": "切换外部对象实验功能设置"
+  },
+  "instanceExperimentalSettings.fileViewerDescription": {
+    "en": "Enable browsing and previewing workspace files from task pages.",
+    "reviewedEnglishHash": "16ea3de4a338e2185355c711de9e255ae200133c7526862a17ac9323ce964211",
+    "zh-CN": "允许在任务页面浏览和预览工作区文件。"
+  },
+  "instanceExperimentalSettings.fileViewerTitle": {
+    "en": "File viewer",
+    "reviewedEnglishHash": "b32f63260872b27b8f94dadb35ce39a64413a8c21c6a92a44a85b1d88bf946d5",
+    "zh-CN": "文件查看器"
+  },
+  "instanceExperimentalSettings.fileViewerToggle": {
+    "en": "File viewer",
+    "reviewedEnglishHash": "b32f63260872b27b8f94dadb35ce39a64413a8c21c6a92a44a85b1d88bf946d5",
+    "zh-CN": "文件查看器"
+  },
+  "instanceExperimentalSettings.goalsSidebarLinkDescription": {
+    "en": "Restore the Goals item in the main sidebar while the goals surface is being evaluated.",
+    "reviewedEnglishHash": "4f370832b26d4ac36178f3dc4e3736616ef5ef7aee9393afa304b744bc53cd91",
+    "zh-CN": "在目标界面仍处于评估期间，将“目标”入口恢复到主侧栏。"
+  },
+  "instanceExperimentalSettings.goalsSidebarLinkTitle": {
+    "en": "Goals Sidebar Link",
+    "reviewedEnglishHash": "1229533e285027712d96aecf87095eb71666ad4ab27ee17ed0c9a506abf4bebe",
+    "zh-CN": "目标侧栏入口"
+  },
+  "instanceExperimentalSettings.goalsSidebarLinkToggle": {
+    "en": "Toggle goals sidebar link experimental setting",
+    "reviewedEnglishHash": "22dd3785b5263f5c1f866345f58e9ee11a9c64311ea5bf47e3bfeb4aa500cd53",
+    "zh-CN": "切换目标侧栏入口实验功能设置"
+  },
+  "instanceExperimentalSettings.isolatedWorkspacesDescription": {
+    "en": "Run agent work in isolated workspaces when configured.",
+    "reviewedEnglishHash": "72b2484400a5ab01ea174aa8be924e018d986bc3b9571342ad38fcee4bc63c16",
+    "zh-CN": "在配置后让智能体工作运行于隔离工作区中。"
+  },
+  "instanceExperimentalSettings.isolatedWorkspacesTitle": {
+    "en": "Isolated workspaces",
+    "reviewedEnglishHash": "93a9cff78cee95443bf9c187c9ce14f8df23c9f46e00992476e6377820027d12",
+    "zh-CN": "隔离工作区"
+  },
+  "instanceExperimentalSettings.isolatedWorkspacesToggle": {
+    "en": "Isolated workspaces",
+    "reviewedEnglishHash": "93a9cff78cee95443bf9c187c9ce14f8df23c9f46e00992476e6377820027d12",
+    "zh-CN": "隔离工作区"
+  },
+  "instanceExperimentalSettings.issuePlanDecompositionPanelDescription": {
+    "en": "Show accepted-plan decomposition history on issue detail pages. Intended for debugging and validating subtask creation behavior while the presentation is still being refined.",
+    "reviewedEnglishHash": "eb694baca5a375264c2f10b0e99ec00fdcef4415818a34a8a2f2644d2d8a9667",
+    "zh-CN": "在任务详情页显示已接受计划的拆解历史。用于在展示方式仍在优化时调试和验证子任务创建行为。"
+  },
+  "instanceExperimentalSettings.issuePlanDecompositionPanelTitle": {
+    "en": "Issue Plan Decomposition Panel",
+    "reviewedEnglishHash": "8f08a8baf2484ce8bac764875a1e6d30509c150d459d5e1e381d370f667d7a38",
+    "zh-CN": "任务计划拆解面板"
+  },
+  "instanceExperimentalSettings.issuePlanDecompositionPanelToggle": {
+    "en": "Toggle issue plan decomposition panel experimental setting",
+    "reviewedEnglishHash": "d2b5bcccc140bfdfd1995abde972323303e734377887d36ed70d5b65722b6153",
+    "zh-CN": "切换任务计划拆解面板实验功能设置"
+  },
+  "instanceExperimentalSettings.loadFailed": {
+    "en": "Failed to load experimental settings.",
+    "reviewedEnglishHash": "73f7e3e898d5cc931e08ef801da3426e20036c4da94ae3a40178c229d18ba92e",
+    "zh-CN": "加载实验设置失败。"
+  },
+  "instanceExperimentalSettings.loading": {
+    "en": "Loading experimental settings...",
+    "reviewedEnglishHash": "2f2d8e11776aaaa196899714d661f0995c38dbfe371980140e08f589bf171be0",
+    "zh-CN": "正在加载实验设置..."
+  },
+  "instanceExperimentalSettings.lookbackHours": {
+    "en": "Lookback hours",
+    "reviewedEnglishHash": "4249665906ce596f3e682f794edc338459fb7e20afa7b3b44da0b489da758500",
+    "zh-CN": "回溯小时数"
+  },
+  "instanceExperimentalSettings.lookbackHoursInvalid": {
+    "en": "Enter a lookback window between 1 and 720 hours.",
+    "reviewedEnglishHash": "87025ae672f37e9ae01ed9f6af52d03775e41eaea2d548c0f076a8320e2ead48",
+    "zh-CN": "请输入 1 到 720 小时之间的回溯窗口。"
+  },
+  "instanceExperimentalSettings.managedByCloud": {
+    "en": "Managed by Paperclip Cloud",
+    "reviewedEnglishHash": "1c9b7618c1cd77c2669b1f7c7f37567581db3e95cb9a595ea8b87017dd063d60",
+    "zh-CN": "由 Paperclip Cloud 管理"
+  },
+  "instanceExperimentalSettings.managedSandboxOnlyDescription": {
+    "en": "Hide the local environment and run all agents in the platform-managed sandbox environment.",
+    "reviewedEnglishHash": "8df08911ff1a6cb4a03c2f651e1f4f8fc6fd7d335814aee5c63544852470f77b",
+    "zh-CN": "隐藏本地环境，并让所有智能体都在平台托管的沙箱环境中运行。"
+  },
+  "instanceExperimentalSettings.managedSandboxOnlyTitle": {
+    "en": "Managed Sandbox Only",
+    "reviewedEnglishHash": "f7ce75876da2892b1861f38b7f169c9e1f3e3b0a37c5d062727365351629cd16",
+    "zh-CN": "仅使用托管沙箱"
+  },
+  "instanceExperimentalSettings.managedSandboxOnlyToggle": {
+    "en": "Toggle managed sandbox only experimental setting",
+    "reviewedEnglishHash": "129ac5d57752b38903b3e989495752d67a2c2381cd08286b6dbde784509b8c5e",
+    "zh-CN": "切换仅使用托管沙箱实验功能设置"
+  },
+  "instanceExperimentalSettings.mcpTasksDescription": {
+    "en": "Let connected apps run long actions, such as CI runs or deploys, as tasks Paperclip keeps track of. If an action outlasts a call, a restart, or a deploy, the agent collects the result later and the work is never started twice.",
+    "reviewedEnglishHash": "4f1f3c12af325f0dec7f2267ca4f50d0e99926f64363484bf74f71a55e23a06d",
+    "zh-CN": "让已连接的应用将长时间运行的操作（如 CI 运行或部署）作为 Paperclip 跟踪的任务来执行。即使操作跨越单次调用、重启或部署，智能体稍后也能获取结果，且任务绝不会重复启动。"
+  },
+  "instanceExperimentalSettings.mcpTasksFootnote": {
+    "en": "Applies to apps that support MCP Tasks. Turning this off stops new tasks; apps then answer as before.",
+    "reviewedEnglishHash": "819b91679e5ce1dbbf1074e2fb21a68a2af4977bbdf346453964114d3d11e3d8",
+    "zh-CN": "适用于支持 MCP Tasks 的应用。关闭后会停止新任务；应用将恢复此前的响应方式。"
+  },
+  "instanceExperimentalSettings.mcpTasksTitle": {
+    "en": "Durable app actions (MCP Tasks)",
+    "reviewedEnglishHash": "265f06bc7b47e12c5410a7c6b0763918cdd40758958198751d8290cb32748022",
+    "zh-CN": "持久应用操作（MCP Tasks）"
+  },
+  "instanceExperimentalSettings.mcpTasksToggle": {
+    "en": "Toggle durable app actions experimental setting",
+    "reviewedEnglishHash": "c7c2f966d1ae22b976eff1408d13511e6edcabf086e04946061574b193cee491",
+    "zh-CN": "切换持久应用操作实验功能设置"
+  },
+  "instanceExperimentalSettings.noRecoveryTasksNow": {
+    "en": "No recovery tasks need to be created right now.",
+    "reviewedEnglishHash": "50250d5d00c8649516d3db66f75c8a986c5d2d8b8d73213304001521dbc2fa23",
+    "zh-CN": "当前不需要创建恢复任务。"
+  },
+  "instanceExperimentalSettings.openAiDotFootnote": {
+    "en": "Requires an authenticated instance with a public HTTPS URL. Turning this off blocks Dot calls and new work; saved connections are kept.",
+    "reviewedEnglishHash": "836769d11118576a99580da15ed21a8f04701d8657a890b2fbbf961cfa35d651",
+    "zh-CN": "需要已认证且配置公共 HTTPS URL 的实例。关闭后会阻止 Dot 调用与新工作，已保存的连接会保留。"
+  },
+  "instanceExperimentalSettings.outsideLookback": {
+    "en": "outside the configured lookback and will not be touched.",
+    "reviewedEnglishHash": "8309687fcfb19a5d2b1fca0d7fb690edfe554fbbba0f522a07782307110f51af",
+    "zh-CN": "项位于配置的回溯范围之外，不会被处理。"
+  },
+  "instanceExperimentalSettings.paperclipRunnerDescription": {
+    "en": "Allow agents to select Paperclip Runner, including authenticated runner ingress when a sandbox requires it. First-run setup offers qualified GitHub Copilot. Turning this off hides the choice without affecting existing native runs.",
+    "reviewedEnglishHash": "7878163dcb50af7ede49188cda418f24d74cb39c25b66dc7f08ce5568b9568b2",
+    "zh-CN": "允许智能体选择 Paperclip Runner；当沙盒需要时支持已认证的 runner 入口。首次设置会提供符合条件的 GitHub Copilot。关闭后会隐藏该选项，不影响现有原生运行。"
+  },
+  "instanceExperimentalSettings.planDecompositionDescription": {
+    "en": "Show accepted-plan decomposition history on task detail pages. Intended for debugging and validating subtask creation behavior while the presentation is still being refined.",
+    "reviewedEnglishHash": "3e9fb613987375742d79a73acc193c5828f0246a8609f25dcf2b22fdb692e68c",
+    "zh-CN": "在任务详情页显示已接受计划的分解历史，用于调试和验证子任务创建行为；界面仍在完善中。"
+  },
+  "instanceExperimentalSettings.planDecompositionTitle": {
+    "en": "Task Plan Decomposition Panel",
+    "reviewedEnglishHash": "40d166a26a49dc11823c5bc474e21ce383de67c24e88edeb421a7245f4d622e7",
+    "zh-CN": "任务计划分解面板"
+  },
+  "instanceExperimentalSettings.planDecompositionToggle": {
+    "en": "Toggle task plan decomposition panel experimental setting",
+    "reviewedEnglishHash": "51f902df83adc1652a999e7b1ccf0d796ded8cf408a38f716c871584e493bf95",
+    "zh-CN": "切换任务计划分解面板实验功能设置"
+  },
+  "instanceExperimentalSettings.previewExecutionHint": {
+    "en": "This is an isolated git-worktree preview instance. Turn this on to let the scheduler execute runs here. Only tasks created after enabling will run automatically — copied/pre-existing tasks stay parked. Toggling off and on resets the cutoff.",
+    "reviewedEnglishHash": "1cf25435e06c37acece60ad2d06a73d45ebc4ebc4b2a19528e2f2a320395187e",
+    "zh-CN": "这是隔离的 git worktree 预览实例。启用后，调度器可在此执行运行。只有启用后创建的任务会自动运行；复制或已存在的任务仍保持停放。关闭再开启会重置截止时间。"
+  },
+  "instanceExperimentalSettings.previewFailed": {
+    "en": "Preview failed",
+    "reviewedEnglishHash": "97ce5234adcb496777f58f98c34ad8d328f18f41a2b2aa8e7f2a32453dd8f6fc",
+    "zh-CN": "预览失败"
+  },
+  "instanceExperimentalSettings.recoveryPreviewSummary": {
+    "en": "{{count}} recovery candidates found.",
+    "reviewedEnglishHash": "bd0515aecd8931b81a1d2b696b929ca9dcc9d3f4c0e848286563d36e9807fc8c",
+    "zh-CN": "发现 {{count}} 个恢复候选项。"
+  },
+  "instanceExperimentalSettings.recoveryState.blockedByAssignedBacklogIssue": {
+    "en": "Blocked by an assigned backlog task",
+    "reviewedEnglishHash": "acbe79d0851998125f2f958fa506d99583b7606109be9d3e44f0e769a4ea9d60",
+    "zh-CN": "被已分配的待办任务阻塞"
+  },
+  "instanceExperimentalSettings.recoveryState.blockedByCancelledIssue": {
+    "en": "Blocked by a cancelled task",
+    "reviewedEnglishHash": "d394603c9783661d137bdb414145ac2dfd93578f7694c80e70b7ae5587ae8e67",
+    "zh-CN": "被已取消任务阻塞"
+  },
+  "instanceExperimentalSettings.recoveryState.blockedByUnassignedIssue": {
+    "en": "Blocked by an unassigned task",
+    "reviewedEnglishHash": "1f6163e46600ffbd559f9b1bfaceb61dbd7661a2bc9fbafe397a423743f38245",
+    "zh-CN": "被未分配任务阻塞"
+  },
+  "instanceExperimentalSettings.recoveryState.blockedByUninvokableAssignee": {
+    "en": "Blocked by an unavailable assignee",
+    "reviewedEnglishHash": "805b376196d1a6031237c8e5d3110d428658f08c6bc38309ad4c085a41656b4b",
+    "zh-CN": "被不可用的负责人阻塞"
+  },
+  "instanceExperimentalSettings.recoveryState.inReviewWithoutActionPath": {
+    "en": "In review without an action path",
+    "reviewedEnglishHash": "79ee3b4799e1391ed1ddf59c657c60f0151ae8183935dfa1d688349881cfed15",
+    "zh-CN": "审核中但没有后续操作路径"
+  },
+  "instanceExperimentalSettings.recoveryState.invalidReviewParticipant": {
+    "en": "Invalid review participant",
+    "reviewedEnglishHash": "2d28a00f42c54555c2a3d7a1ec19968e66a2ae19de91cf15c3f2e17b15979117",
+    "zh-CN": "审核参与者无效"
+  },
+  "instanceExperimentalSettings.recoveryTarget": {
+    "en": "Recovery target",
+    "reviewedEnglishHash": "969dd1c5df90680279c5df99ff13298892f344b1c186ae40a0a3079f8ccb20b1",
+    "zh-CN": "恢复目标"
+  },
+  "instanceExperimentalSettings.responsibilitiesDescription": {
+    "en": "Replace the classic dashboard with one built around the areas you care about and the responsibilities you own in each. An agent can interview you to create it, and you can undo any change.",
+    "reviewedEnglishHash": "5a90d734a9994fe21e3718464a1224ee978a288de8e2722a2157a5899480f53a",
+    "zh-CN": "用围绕你关注的领域及各自职责构建的仪表盘替代经典仪表盘。智能体可以通过访谈帮你创建，且任何更改都可撤销。"
+  },
+  "instanceExperimentalSettings.responsibilitiesFootnote": {
+    "en": "Turning this off brings back the classic dashboard. Your areas and responsibilities are kept.",
+    "reviewedEnglishHash": "f8726c3b4eeafbf2f4cbb4167e8375478ef28376cca844719689478ff4274058",
+    "zh-CN": "关闭后将恢复经典仪表盘。你的领域与职责配置会保留。"
+  },
+  "instanceExperimentalSettings.responsibilitiesTitle": {
+    "en": "Areas & Responsibilities dashboard",
+    "reviewedEnglishHash": "64c3c9838116c24a00811fca3320e4233dbc6818fee41d6f742a9ce6a3bbdca8",
+    "zh-CN": "领域与职责仪表盘"
+  },
+  "instanceExperimentalSettings.responsibilitiesToggle": {
+    "en": "Toggle Areas & Responsibilities dashboard experimental setting",
+    "reviewedEnglishHash": "bdf1e3c6ba77fee17d5561429696e83fb43f4bbc6fba4309e1003494b1eddf4d",
+    "zh-CN": "切换领域与职责仪表盘实验功能设置"
+  },
+  "instanceExperimentalSettings.runNow": {
+    "en": "Run now",
+    "reviewedEnglishHash": "0991397702fabb407256a08adbb643c936aa03a49b9e78a2e62f4303c8a03e4c",
+    "zh-CN": "立即运行"
+  },
+  "instanceExperimentalSettings.runningAfter": {
+    "en": "Running tasks created after",
+    "reviewedEnglishHash": "590de07dbd7e534957fea808ecdbc048de816026cf2b29724ef0d7b2dad85518",
+    "zh-CN": "运行创建于此时间之后的任务"
+  },
+  "instanceExperimentalSettings.saveHours": {
+    "en": "Save hours",
+    "reviewedEnglishHash": "306dea41a5ee31ff8913dd31ac0e1559d0869f00123f39dc6c613bf2d365ec4a",
+    "zh-CN": "保存小时数"
+  },
+  "instanceExperimentalSettings.serverInfoDebugViewDescription": {
+    "en": "Show a \"Server\" section in the account drawer with the current server restart time and running commit.",
+    "reviewedEnglishHash": "da21aa822f8ef28e0b0346add0acc1d9af4352c9fc5aa3867eaefba84fd50e3c",
+    "zh-CN": "在账户抽屉中显示“服务器”区域，包含当前服务器重启时间和正在运行的提交。"
+  },
+  "instanceExperimentalSettings.serverInfoDebugViewTitle": {
+    "en": "Server Info Debug View",
+    "reviewedEnglishHash": "bf7d35b54ddf6ebf39aedd421c9ee616fc2e1c676e960cdae8d63a3f19169a48",
+    "zh-CN": "服务器信息调试视图"
+  },
+  "instanceExperimentalSettings.serverInfoDebugViewToggle": {
+    "en": "Toggle server info debug view experimental setting",
+    "reviewedEnglishHash": "e1406edda7054bd5b38214f0387e8ad0fe7ee113eed9c9da3173381b39f1b8db",
+    "zh-CN": "切换服务器信息调试视图实验功能设置"
+  },
+  "instanceExperimentalSettings.simplifiedEnglishInteractionsDescription": {
+    "en": "Instruct agents to write user interactions (plan confirmations, questions, suggested tasks, and checkbox prompts) in ASD-STE100 Simplified Technical English, with brief context on what information the decision needs and what happens for each choice.",
+    "reviewedEnglishHash": "048b7ab2b8864399f33bc5bf312f5fe1ec3baec848e97bec290c5b8aa417ad8b",
+    "zh-CN": "要求智能体使用 ASD-STE100 简化技术英语编写用户交互（计划确认、问题、建议任务和复选框提示），并简要说明决策需要哪些信息以及各选项会产生什么结果。"
+  },
+  "instanceExperimentalSettings.simplifiedEnglishInteractionsTitle": {
+    "en": "Simplified English Interactions",
+    "reviewedEnglishHash": "6f7129868f1e81525882a2180efcd7c70a6b8f775053e3f021cd90d481f95db1",
+    "zh-CN": "简化英语交互"
+  },
+  "instanceExperimentalSettings.simplifiedEnglishInteractionsToggle": {
+    "en": "Toggle simplified English interactions experimental setting",
+    "reviewedEnglishHash": "295fd74074fad0b3bb08a7e71037f3c01defe43f3ae5f08f84aceec53dae4080",
+    "zh-CN": "切换简化英语交互实验功能设置"
+  },
+  "instanceExperimentalSettings.skippedOutsideLookback": {
+    "en": "Skipped outside lookback window",
+    "reviewedEnglishHash": "24d349477de6ca616aa24f0a0459788b6877fc354ade4a558f725f5512f6b1a6",
+    "zh-CN": "因超出回溯窗口而跳过"
+  },
+  "instanceExperimentalSettings.smokeLabDescription": {
+    "en": "Add a \"Smoke Lab\" tab under Apps → Developer and an \"Integration smoke\" card on the dashboard for exercising every integration path against deterministic local fixtures (fake OAuth provider + loopback MCP servers). Private (non-public) deployments only.",
+    "reviewedEnglishHash": "098ef8a6ce1269e4429cee2fbd56cb946bb84dac2b378528db3f0a81ed4550c7",
+    "zh-CN": "在“应用 → 开发者”下添加“冒烟实验室”标签页，并在仪表盘上添加“集成冒烟测试”卡片，用于通过确定性的本地夹具（模拟 OAuth 提供方 + 回环 MCP 服务器）验证所有集成路径。仅限非公开部署。"
+  },
+  "instanceExperimentalSettings.smokeLabTitle": {
+    "en": "Smoke Lab",
+    "reviewedEnglishHash": "876badbfdc245f318e7954ed1287330ac40ca94860c092d58cd5a90f55280fba",
+    "zh-CN": "冒烟实验室"
+  },
+  "instanceExperimentalSettings.smokeLabToggle": {
+    "en": "Toggle smoke lab experimental setting",
+    "reviewedEnglishHash": "a4deb51b5dfe361e72b1c23c902df92068a311496e659919ee2dcdc22a2eafa5",
+    "zh-CN": "切换“冒烟实验室”实验功能"
+  },
+  "instanceExperimentalSettings.statusCardsDescription": {
+    "en": "Enable the experimental shared status-card board and its gated API. Existing card data is kept when this is disabled.",
+    "reviewedEnglishHash": "7e3b32f64f5656d06661b7f696a35f7e98677316cb7eaf806aa2ef2340eda4a0",
+    "zh-CN": "启用实验性的共享状态卡片看板及其受控 API。禁用后仍会保留现有卡片数据。"
+  },
+  "instanceExperimentalSettings.statusCardsFootnote": {
+    "en": "Enabling Status Cards also enables Summaries.",
+    "reviewedEnglishHash": "25c3f2274bc1e75d6f2bd5876be7b20510d2cbb42f137f8a76b588dad65dfabe",
+    "zh-CN": "启用状态卡片时也会启用摘要。"
+  },
+  "instanceExperimentalSettings.statusCardsTitle": {
+    "en": "Status Cards",
+    "reviewedEnglishHash": "a992c41e645a01c68d99589190bb5a7094e6eb8c78da70c427fbaf84da841352",
+    "zh-CN": "状态卡片"
+  },
+  "instanceExperimentalSettings.statusCardsToggle": {
+    "en": "Toggle status cards experimental setting",
+    "reviewedEnglishHash": "41d6cd1267f26acfcfe0b2cf2b09725cff2dff950716df2f3d0c0f85aff915ce",
+    "zh-CN": "切换状态卡片实验功能设置"
+  },
+  "instanceExperimentalSettings.streamlinedNavDescription": {
+    "en": "Reduces the maximum number of items in the left navigation bar — nests Projects under Work with a dedicated Projects page, and shows only active agents (max 5 recently-active) in the sidebar.",
+    "reviewedEnglishHash": "17875df9f8916fdd37aff66386c39a9de6a506a1a3bcf46c86d77f9e88537c82",
+    "zh-CN": "减少左侧导航栏可显示的项目数：在“工作”下收纳“项目”并提供专门的项目页面，侧边栏仅显示活跃智能体（最多 5 个最近活跃的智能体）。"
+  },
+  "instanceExperimentalSettings.streamlinedNavTitle": {
+    "en": "Streamlined Left Navigation Bar",
+    "reviewedEnglishHash": "dcb6039d53a79f7ee6c468e9e9493202bf389bf2d1d3511a4e2a8709af98c010",
+    "zh-CN": "精简导航"
+  },
+  "instanceExperimentalSettings.streamlinedNavToggle": {
+    "en": "Toggle streamlined left navigation experimental setting",
+    "reviewedEnglishHash": "1ef0b80c75e5d261080aed5b5e58a53a314a2084d27fe98878b0fee755d089e1",
+    "zh-CN": "精简导航"
+  },
+  "instanceExperimentalSettings.subtitle": {
+    "en": "Try guarded features before they become default.",
+    "reviewedEnglishHash": "6d18f1a00bf8e447b2464b718a4e2ca33fbcabe6a8672a4619c7a1444f634eb4",
+    "zh-CN": "在功能默认启用前先试用受控功能。"
+  },
+  "instanceExperimentalSettings.summariesDescription": {
+    "en": "Show Summarizer-generated status slots on project and workspace pages, with on-demand refresh and revision history. Existing summary data is kept when this is disabled.",
+    "reviewedEnglishHash": "b36fdb9b1097c685661de9c46b6f98c6003bd6b2dac9bba7df6520628cdcf49b",
+    "zh-CN": "在项目和工作区页面显示由摘要智能体生成的状态摘要，支持按需刷新和修订历史。关闭后仍会保留现有摘要数据。"
+  },
+  "instanceExperimentalSettings.summariesFootnote": {
+    "en": "Status Cards requires Summaries. Disabling Summaries also disables Status Cards.",
+    "reviewedEnglishHash": "f65c6afbc5954a84bdd74e1ead57b1cbcb9c336c09dc1ff66f18a9e27d115e19",
+    "zh-CN": "状态卡片依赖摘要。禁用摘要时也会禁用状态卡片。"
+  },
+  "instanceExperimentalSettings.summariesTitle": {
+    "en": "Summaries",
+    "reviewedEnglishHash": "87bc590e047d3df4a8e448ac83e371fad69dd73607752cccb0ff7d34263cef8f",
+    "zh-CN": "摘要"
+  },
+  "instanceExperimentalSettings.summariesToggle": {
+    "en": "Toggle summaries experimental setting",
+    "reviewedEnglishHash": "fb6d1386c6a15fecf05cb841a507586c859a73de2cca7f2524afc5458842463b",
+    "zh-CN": "切换摘要实验功能"
+  },
+  "instanceExperimentalSettings.taskWatchdogsDescription": {
+    "en": "Show task detail controls for configuring watchdog agents that verify stopped task subtrees and restore live paths when work should continue.",
+    "reviewedEnglishHash": "e49db28aff6a1cd08cb1a34cc2ed1d9304009143afdc80b09fbba68a6e1aa3e9",
+    "zh-CN": "在任务详情页显示用于配置看护智能体的控件；这些智能体会检查停滞的任务子树，并在工作应继续时恢复可执行路径。"
+  },
+  "instanceExperimentalSettings.taskWatchdogsTitle": {
+    "en": "Task Watchdogs",
+    "reviewedEnglishHash": "e379b53ac9cde57f23268cba5bf970532eb0687b3af9c5ae12c7f76bbecf0d2c",
+    "zh-CN": "任务看护"
+  },
+  "instanceExperimentalSettings.taskWatchdogsToggle": {
+    "en": "Toggle task watchdogs experimental setting",
+    "reviewedEnglishHash": "66733ea5a3e97b0cb36efa4e5c3a5642f297093bc5096d3f1a5299dce3f5c691",
+    "zh-CN": "任务看护"
+  },
+  "instanceExperimentalSettings.updateFailed": {
+    "en": "Update failed",
+    "reviewedEnglishHash": "e58282fd73fb8580874eef14682a44e6d0054908d7a1b925de6f64ad303afe03",
+    "zh-CN": "更新失败"
+  },
+  "instanceExperimentalSettings.warningBody": {
+    "en": "These features are opt-in and come with no compatibility guarantees. They may change, break, or be removed without notice. Avoid relying on them for critical or production workflows.",
+    "reviewedEnglishHash": "2bf20acf9e5a2c8bd9ac36ec5c1f1d7648969daab200cde2dae1b891db0ee162",
+    "zh-CN": "这些功能需要主动启用，且不保证兼容性。它们可能随时变更、失效或被移除，恕不另行通知。请勿将其用于关键或生产工作流。"
+  },
+  "instanceExperimentalSettings.warningTitle": {
+    "en": "Experimental features may break at any time.",
+    "reviewedEnglishHash": "c56337a6aee9131e901513a636c3dea3c37e7eb81796fb6bd64fb53cbb6923a8",
+    "zh-CN": "实验功能随时可能失效。"
+  },
+  "instanceExperimentalSettings.workspacesDescription": {
+    "en": "Show execution workspace controls in project configuration and allow isolated workspace behavior for new and existing task runs.",
+    "reviewedEnglishHash": "0744839207f63ac58ad81e23707654185a1470545cee268ca8acf142b840b753",
+    "zh-CN": "在项目配置中显示执行工作区控件，并允许新旧任务运行使用隔离工作区。"
+  },
+  "instanceExperimentalSettings.worktreeRunExecutionArmed": {
+    "en": "Running tasks created after {{timestamp}}.",
+    "reviewedEnglishHash": "adf1300b01ca86e272c3e41de6635f242c83692a5ce5ddeaae35cca7016b9c19",
+    "zh-CN": "将运行在 {{timestamp}} 之后创建的任务。"
+  },
+  "instanceExperimentalSettings.worktreeRunExecutionDescription": {
+    "en": "This is an isolated git-worktree preview instance. Turn this on to let the scheduler execute runs here. Only tasks created after enabling will run automatically; copied or pre-existing tasks stay parked. Toggling off and on resets the cutoff.",
+    "reviewedEnglishHash": "d3ff03fcfbaf358be10ed7b85ce3a77cdfb0012c374259f5cc2b316e3ee4d066",
+    "zh-CN": "这是一个隔离的 Git worktree 预览实例。启用后，调度器可以在此执行运行。只有启用后创建的任务会自动运行；复制或预先存在的任务仍保持停放。关闭后重新启用会重置生效时间。"
+  },
+  "instanceExperimentalSettings.worktreeRunExecutionInstanceMismatch": {
+    "en": "This setting was armed in a different instance and copied here, so no tasks run automatically.",
+    "reviewedEnglishHash": "bb8225347471b1849d27cd117498e4dff8d1ce1bed140c73ad725560ae0249bc",
+    "zh-CN": "此设置在另一个实例中启用后被复制到这里，因此任务不会自动运行。"
+  },
+  "instanceExperimentalSettings.worktreeRunExecutionMissingCutoff": {
+    "en": "This setting is missing its activation cutoff, so no tasks run automatically.",
+    "reviewedEnglishHash": "122b697179700cdf42f6f20a696d137daef5ccd829bef1907e0b9d950bf65b6f",
+    "zh-CN": "此设置缺少生效时间，因此任务不会自动运行。"
+  },
+  "instanceExperimentalSettings.worktreeRunExecutionMissingInstanceId": {
+    "en": "This preview instance has no stable instance ID, so no tasks run automatically.",
+    "reviewedEnglishHash": "57ef929567611e3b17dad0ce56c2eb8b1e941cd48031ad09a06fcad0707cb541",
+    "zh-CN": "此预览实例没有稳定的实例 ID，因此任务不会自动运行。"
+  },
+  "instanceExperimentalSettings.worktreeRunExecutionRearm": {
+    "en": "Toggle it off and back on to arm execution for tasks created here.",
+    "reviewedEnglishHash": "bb5fd3d44f2ca7a41394637ca8e27c549696317105f80028465b66817c9a8751",
+    "zh-CN": "请关闭后重新启用，为在此创建的任务激活自动执行。"
+  },
+  "instanceExperimentalSettings.worktreeRunExecutionSuppressedTitle": {
+    "en": "Execution is suppressed; this setting is effectively off.",
+    "reviewedEnglishHash": "3e2b01a7742d8da0da307a8a5fabccb5c7328fc05e6a5221b603e7cea4fa0357",
+    "zh-CN": "执行已被抑制；此设置实际处于关闭状态。"
+  },
+  "instanceExperimentalSettings.worktreeRunExecutionTitle": {
+    "en": "Run tasks in this worktree",
+    "reviewedEnglishHash": "ddf0b4126c8d5127ee4da6b934da522e13e2307d321f7e3b297e0a10f8978887",
+    "zh-CN": "在此 worktree 中运行任务"
+  },
+  "instanceExperimentalSettings.worktreeRunExecutionToggle": {
+    "en": "Toggle worktree run execution setting",
+    "reviewedEnglishHash": "0818b1789db9ffab75cb608348b0b77e3e03c432db2fa3382da41d13ffb2fc04",
+    "zh-CN": "切换 worktree 运行执行设置"
+  },
+  "instanceExperimentalSettings.chatConnectorsDescription": {
+    "en": "Connect agents to Slack, Discord, and Telegram conversations.",
+    "reviewedEnglishHash": "be2ad00481f5da618d4f5244ae00e449701bfd8e4d61d0b480e3661923ba3819",
+    "zh-CN": "将智能体连接到 Slack、Discord 和 Telegram 对话。"
+  },
+  "instanceExperimentalSettings.chatConnectorsFootnote": {
+    "en": "Turning this off hides experimental chat setup and connected-task controls. Existing chat connections keep running. AgentMail, GitHub review bots, Microsoft Teams Bot, and tool connectors are unaffected.",
+    "reviewedEnglishHash": "6de7ee99bcfd2945d985c18d151a14a162d110940a64b5e349eb85b882afb65e",
+    "zh-CN": "关闭后将隐藏实验性聊天配置和关联任务控件。现有聊天连接会继续运行。AgentMail、GitHub 评审机器人、Microsoft Teams Bot 和工具连接器不受影响。"
+  },
+  "instanceExperimentalSettings.microsoftTeamsBotTitle": {
+    "en": "Microsoft Teams Bot",
+    "reviewedEnglishHash": "5aed70df33442d91c068a5ca801cc5bfbbf26562c1b40a18adde2364c82a7714",
+    "zh-CN": "Microsoft Teams 机器人"
+  },
+  "instanceExperimentalSettings.microsoftTeamsBotDescription": {
+    "en": "Let people start and continue Paperclip work with an agent from Microsoft Teams.",
+    "reviewedEnglishHash": "322b35a7596ddae080ab6832fc31ef44b6de0af06bdf04b311a7cf7c7be31325",
+    "zh-CN": "让人们可以在 Microsoft Teams 中通过智能体发起并继续 Paperclip 工作。"
+  },
+  "instanceExperimentalSettings.microsoftTeamsBotFootnote": {
+    "en": "Turning this off hides Microsoft Teams Bot setup and connected-task controls. Existing connections keep running. Aggregator Microsoft Teams tool connections are unaffected.",
+    "reviewedEnglishHash": "4ceb4f6cafc5c31ccead7b0f4b2582938fcde9c14805d589a09382174eaef047",
+    "zh-CN": "关闭后将隐藏 Microsoft Teams 机器人配置和关联任务控件。现有连接会继续运行。通过聚合器连接的 Microsoft Teams 工具不受影响。"
+  },
+  "instanceExperimentalSettings.microsoftTeamsBotToggle": {
+    "en": "Toggle Microsoft Teams Bot experimental setting",
+    "reviewedEnglishHash": "51a0b200a34b21f60d06a29c3efbd8c6940162886cbfa4e4d7d8224df49e47cd",
+    "zh-CN": "切换 Microsoft Teams Bot 实验功能设置"
+  },
+  "instanceExperimentalSettings.codeModeTitle": {
+    "en": "Code Mode",
+    "reviewedEnglishHash": "d25537327e46c4dea02bb6718ff348f7c7a41687e898eeb3d99a357141665b65",
+    "zh-CN": "代码模式"
+  },
+  "instanceExperimentalSettings.codeModeDescription": {
+    "en": "Expose the sandboxed run_paperclip_script tool to Paperclip Runner agents so they can compose multiple Paperclip and connector tool calls, filter payloads, and reduce results in a single JavaScript step.",
+    "reviewedEnglishHash": "950ab7ba92f3571895d14134eac11ea3ee33dde27ee5b2b2b245f66432da8b17",
+    "zh-CN": "向 Paperclip Runner 智能体提供沙盒化的 run_paperclip_script 工具，使其可以在单个 JavaScript 步骤中组合多个 Paperclip 和连接器工具调用、筛选载荷并归约结果。"
+  },
+  "instanceExperimentalSettings.codeModeFootnote": {
+    "en": "Turning this off hides run_paperclip_script from agent tool definitions and refuses new script executions.",
+    "reviewedEnglishHash": "45ff67817e5dad04fb7631fd4fc0e331d01de759126d7be1d4bb22f91fbbb08c",
+    "zh-CN": "关闭后会从智能体工具定义中隐藏 run_paperclip_script，并拒绝新的脚本执行。"
+  },
+  "instanceExperimentalSettings.codeModeToggle": {
+    "en": "Toggle Code Mode experimental setting",
+    "reviewedEnglishHash": "a9f79c8a6c13328a9dcd9febad821ce018cd1e70cdab721d33f4037413da5e21",
+    "zh-CN": "切换代码模式实验功能设置"
+  },
+  "instanceExperimentalSettings.antigravitySwarmFootnote": {
+    "en": "Local computers with a Google sign-in only. Helper actions are approved automatically. Paperclip does not sandbox the helpers: their shell commands can write outside the task folder, for example in temp directories.",
+    "reviewedEnglishHash": "300a18d56ee8795157ae4adfa5c7ae3f39dc6552007d56cba8b06329de69eaff",
+    "zh-CN": "仅限已登录 Google 的本地计算机。助手操作会自动批准。Paperclip 不会对助手进行沙盒隔离：其 Shell 命令可以写入任务文件夹之外的位置，例如临时目录。"
+  },
+  "instanceExperimentalSettings.antigravitySwarmToggle": {
+    "en": "Toggle Google Antigravity swarm experimental setting",
+    "reviewedEnglishHash": "545f23a91fc7f5fcbc1e72618caa67fa4594c76c6136be29d0d46cc1f093ace4",
+    "zh-CN": "切换 Google Antigravity 集群协同实验功能设置"
+  },
+  "instanceExperimentalSettings.installableRoutinesTitle": {
+    "en": "Installable routines",
+    "reviewedEnglishHash": "ce59c89b7487cd1c068006b0edcf13ec7940f65ecbcf2d34df5f9e8011a43e98",
+    "zh-CN": "可安装的例行任务"
+  },
+  "instanceExperimentalSettings.installableRoutinesDescription": {
+    "en": "Browse and install ready-made routine templates in the Routines Directory, and let agents search and recommend routine templates as inline cards in tasks and chats.",
+    "reviewedEnglishHash": "660bbc857caa62f204cf8c484cbdb09db713aead856a8183ec032b6066096861",
+    "zh-CN": "在例行任务目录中浏览并安装现成的例行模板，并允许智能体以任务和聊天中的内联卡片搜索和推荐例行模板。"
+  },
+  "instanceExperimentalSettings.installableRoutinesFootnote": {
+    "en": "Turning this off hides the Routines Directory and agent template recommendations. Routines you already installed remain editable copies.",
+    "reviewedEnglishHash": "e13fa847e0202551bbdec1c2884a7b41009f8cc5fe1ec502bed0e492cae14cb5",
+    "zh-CN": "关闭后将隐藏例行任务目录和智能体模板推荐。已安装的例行任务仍可作为可编辑副本使用。"
+  },
+  "instanceExperimentalSettings.installableRoutinesToggle": {
+    "en": "Toggle installable routines experimental setting",
+    "reviewedEnglishHash": "b9f25a7b66548b0df1673d4ff1e63f9cf9c76c577323469d75ae2ae3b43fb44e",
+    "zh-CN": "切换可安装例行任务实验功能设置"
+  },
+  "instanceExperimentalSettings.personalizedDecisionsTitle": {
+    "en": "Personalized Decisions Prioritization",
+    "reviewedEnglishHash": "953feb48cfb622f9a706a57509fb12ffd153d7a13abace67830965a18adf3835",
+    "zh-CN": "个性化决策优先级"
+  },
+  "instanceExperimentalSettings.personalizedDecisionsDescription": {
+    "en": "Prioritize /decisions for each user using a daily learned preference profile and the company Decision Model. Requires a configured Decision Model in Settings → Connections.",
+    "reviewedEnglishHash": "aefea1c8a3a58bd87ac0774527f4ed08abf639edd7831aed55ade976a5721922",
+    "zh-CN": "使用每日学习的偏好档案和组织决策模型为每位用户排序 /decisions。需要在“设置 → 连接”中配置决策模型。"
+  },
+  "instanceExperimentalSettings.personalizedDecisionsToggle": {
+    "en": "Toggle personalized decisions prioritization experimental setting",
+    "reviewedEnglishHash": "c76ac75beab58937da4177e7290ed024afe7caf5afe7d311615734ecd99344ff",
+    "zh-CN": "切换个性化决策优先级实验功能设置"
+  },
+  "instanceExperimentalSettings.azureFoundryTitle": {
+    "en": "Azure Foundry",
+    "reviewedEnglishHash": "b317786d1a5343c6ed1c5544162c1311f2d46d2c707d3d01f63064e061c8c6d2",
+    "zh-CN": "Azure Foundry"
+  },
+  "instanceExperimentalSettings.azureFoundryDescription": {
+    "en": "Connect Azure Microsoft Foundry projects for model inference, hire custom Foundry agents into your org chart, and run agents on Azure Foundry Hosted Agents or BYO AKS.",
+    "reviewedEnglishHash": "fec79e9baf63f0b662c170200d5208f4874acdb7371ab3bf665e33d6f92843a7",
+    "zh-CN": "连接 Azure Microsoft Foundry 项目以进行模型推理，将自定义 Foundry 智能体加入组织架构，并在 Azure Foundry Hosted Agents 或自带 AKS 上运行智能体。"
+  },
+  "instanceExperimentalSettings.azureFoundryFootnote": {
+    "en": "Off by default. Turning this off hides Microsoft Foundry from Onboarding, New Agent setup, Connectors, and Environments.",
+    "reviewedEnglishHash": "e04f3e270b796411e1339d215cb0d90bba7e90e5db2d27eea070158f85b2dbbb",
+    "zh-CN": "默认关闭。关闭后会从引导流程、新建智能体、连接器和环境中隐藏 Microsoft Foundry。"
+  },
+  "instanceExperimentalSettings.azureFoundryToggle": {
+    "en": "Toggle Azure Foundry experimental setting",
+    "reviewedEnglishHash": "8a0ede6ee96fbf0fc5517e966e5450612f95b45c6dc205d52090fe2d6f9b74df",
+    "zh-CN": "切换 Azure Foundry 实验功能设置"
+  },
+  "instanceExperimentalSettings.googleWorkspaceClosedBetaTitle": {
+    "en": "Google Workspace Paperclip Closed Beta",
+    "reviewedEnglishHash": "3e071592654d0088a04158cbac9745c13d7a973b18284c1c980626e4b9d434bc",
+    "zh-CN": "Google Workspace Paperclip 封闭测试"
+  },
+  "instanceExperimentalSettings.googleWorkspaceClosedBetaDescription": {
+    "en": "Show the self-managed Google Workspace Closed Beta connector that uses your own Google OAuth client.",
+    "reviewedEnglishHash": "44dc39489bb6d4a4bcb914c451374e8d1420ad467d3e082d608b027f1f6cb442",
+    "zh-CN": "显示使用你自己的 Google OAuth 客户端的自管理 Google Workspace 封闭测试连接器。"
+  },
+  "instanceExperimentalSettings.googleWorkspaceClosedBetaFootnote": {
+    "en": "On by default while Paperclip's official Google Workspace connector is in review. Turn off on stacks that should only offer the official managed connector.",
+    "reviewedEnglishHash": "5bf2c812a3da5c946bfe886f8ac8928fc01a218701da87efb8495db8197a1e36",
+    "zh-CN": "在 Paperclip 官方 Google Workspace 连接器审核期间默认开启。若部署环境只应提供官方托管连接器，请关闭此项。"
+  },
+  "instanceExperimentalSettings.googleWorkspaceClosedBetaToggle": {
+    "en": "Toggle Google Workspace Paperclip Closed Beta connector setting",
+    "reviewedEnglishHash": "117fa6010d23d0bc77f2edbdef513ede111607f2721b3dce7e054d68362f4653",
+    "zh-CN": "切换 Google Workspace Paperclip 封闭测试连接器设置"
+  },
+  "instanceExperimentalSettings.museFootnote": {
+    "en": "Requires Paperclip Runner and an authenticated instance with a public HTTPS URL. Turning this off blocks new work; cleanup and stop evidence remain available. Provider usage and cost are unavailable.",
+    "reviewedEnglishHash": "97327c96aaffb19cbd99e4e2e1af0f51238b68c71d067b1e7c655a05d60a6778",
+    "zh-CN": "需要 Paperclip Runner 以及带有公网 HTTPS URL 的已认证实例。关闭后将阻止新任务派发；清理与停止凭据仍可使用。提供方用量与费用不可用。"
+  },
+  "instanceExperimentalSettings.museToggle": {
+    "en": "Toggle Muse experimental setting",
+    "reviewedEnglishHash": "ef7e5e713e758d14a6b206890910ff41b692f21a5aac5a574fce80e7cf15a1e1",
+    "zh-CN": "切换 Muse 实验功能设置"
+  },
+  "instanceExperimentalSettings.openAiDotTitle": {
+    "en": "OpenAI Dot",
+    "reviewedEnglishHash": "42ec255030bac8a801718cfc4e86a397761582489e6e464e8ced83a0879649fa",
+    "zh-CN": "OpenAI Dot"
+  },
+  "instanceExperimentalSettings.openAiDotToggle": {
+    "en": "Toggle OpenAI Dot experimental setting",
+    "reviewedEnglishHash": "3dc061cf05f57d026a41f7968f178dfdb2a1e8b900289377f8741cfc0e6c5cee",
+    "zh-CN": "切换 OpenAI Dot 实验设置"
+  },
+  "instanceExperimentalSettings.recordDatabasesTitle": {
+    "en": "Record Databases",
+    "reviewedEnglishHash": "0bf56da6487fa3c708f09850ffff3730ae21c82a2a2686d6ed5d9731efebc526",
+    "zh-CN": "记录数据库"
+  },
+  "instanceExperimentalSettings.recordDatabasesDescription": {
+    "en": "Browse and edit structured company records in typed databases with lazy slash-path folders, Table and Board views, two-way relations, files & media, linked tasks, and Markdown document bodies.",
+    "reviewedEnglishHash": "d118acd550257ca0c56d0d0e21d2355689efd03c47a19bc5241ec2c5ff31523f",
+    "zh-CN": "在具有延迟加载斜杠路径文件夹、表格与看板视图、双向关系、文件与媒体、关联任务和 Markdown 文档正文的类型化数据库中浏览并编辑结构化组织记录。"
+  },
+  "instanceExperimentalSettings.recordDatabasesFootnote": {
+    "en": "Turning this off hides the Databases web UI routes; agent APIs, CLI commands, and existing database and record data remain active.",
+    "reviewedEnglishHash": "a9c263797e655ba19342483cfffdac06acafa953ec1fe9b42e97316b47a126bf",
+    "zh-CN": "关闭后将隐藏数据库 Web UI 路由；智能体 API、CLI 命令以及现有数据库和记录数据仍保持可用。"
+  },
+  "instanceExperimentalSettings.recordDatabasesToggle": {
+    "en": "Toggle Record Databases experimental setting",
+    "reviewedEnglishHash": "7430959fca32c7fed154e9151c41eb832233f6f1cb13713a184cf918d6d251b7",
+    "zh-CN": "切换记录数据库实验功能设置"
+  },
+  "instanceExperimentalSettings.teamsDescription": {
+    "en": "Create teams of people and agents, manage team membership and privacy, and share private record databases, projects, and tasks with whole teams.",
+    "reviewedEnglishHash": "8fdc5e4915cb44ddfb00c8a29eb87cca4b2673676cc397020dd239283f87601d",
+    "zh-CN": "创建由人员和智能体组成的团队，管理团队成员和隐私设置，并与整个团队共享私有记录数据库、项目和任务。"
+  },
+  "instanceExperimentalSettings.teamsFootnote": {
+    "en": "Turning this off hides the Teams UI; existing team memberships and security boundaries stay enforced.",
+    "reviewedEnglishHash": "ce854e970cd416428173ea777d4e4c78ffbc364e5e84d943236d4a032dbf7ea1",
+    "zh-CN": "关闭后将隐藏团队 UI；现有团队成员关系和安全边界仍会继续强制执行。"
+  },
+  "instanceExperimentalSettings.teamsToggle": {
+    "en": "Toggle Teams experimental setting",
+    "reviewedEnglishHash": "d1d09be60ac837451eafa1884233750dff966e59f800ed5b966261be5279939e",
+    "zh-CN": "切换团队实验功能设置"
+  },
+  "instanceExperimentalSettings.isolatedWorkspacesByDefaultTitle": {
+    "en": "Use Isolated Workspaces By Default",
+    "reviewedEnglishHash": "10a22b32ed9524922a01bdad84f01fe636c0adc31810474315583146a83c459a",
+    "zh-CN": "默认使用隔离工作区"
+  },
+  "instanceExperimentalSettings.isolatedWorkspacesByDefaultDescription": {
+    "en": "Treat a project that has no execution workspace policy of its own as if it selected isolated workspaces, so its tasks get a per-task worktree instead of sharing the project checkout. A project that carries its own policy keeps it.",
+    "reviewedEnglishHash": "805e765a5bcdf98c3676e703071ff37b8591920d306a7f95928510cbb623777c",
+    "zh-CN": "未设置自身执行工作区策略的项目默认使用隔离工作区，让每个任务拥有独立工作树，而非共享项目检出目录。已设置自身策略的项目继续使用原策略。"
+  },
+  "instanceExperimentalSettings.isolatedWorkspacesByDefaultToggle": {
+    "en": "Toggle isolated workspaces by default experimental setting",
+    "reviewedEnglishHash": "a347810ce07c4aca44a48e0fa5accfb2d5728b3abfa3fa6c210e31224985996a",
+    "zh-CN": "切换默认隔离工作区实验设置"
+  },
+  "instanceExperimentalSettings.managedEnvironmentOnlyToggle": {
+    "en": "Toggle managed environment only experimental setting",
+    "reviewedEnglishHash": "227e72b3a2e04d0111f65979c8bf1f17e406c7b3aecd135e0d7d7794315beac3",
+    "zh-CN": "切换仅使用托管环境实验设置"
+  },
+  "instanceExperimentalSettings.worktreeRunningAfter": {
+    "en": "Running tasks created after",
+    "reviewedEnglishHash": "590de07dbd7e534957fea808ecdbc048de816026cf2b29724ef0d7b2dad85518",
+    "zh-CN": "正在运行在此时间之后创建的任务"
+  },
+  "instanceExperimentalSettings.loadAction": {
+    "en": "load experimental settings",
+    "reviewedEnglishHash": "ad2df37d555dd4bef231fddd158554882ce3c59bf64960a589504900e03beb3c",
+    "zh-CN": "加载实验性设置"
+  },
+  "instanceExperimentalSettings.openRoutinesDirectoryAction": {
+    "en": "Open Routines Directory",
+    "reviewedEnglishHash": "c4a9b05478df12de666149e98144cabc0aae23c61fef8225a2c389dc05b7eff5",
+    "zh-CN": "打开例行任务目录"
+  },
+  "instanceExperimentalSettings.openDatabasesAction": {
+    "en": "Open Databases",
+    "reviewedEnglishHash": "c31674dc3efc368c56f78e9dd12f0b86e93ac0bd0f38b7dd6a590e5ba6b00e67",
+    "zh-CN": "打开数据库"
+  },
+  "instanceExperimentalSettings.openTeamsAction": {
+    "en": "Open Teams",
+    "reviewedEnglishHash": "a6d5b862d4c81445d79b9d744805070d31e03dfd7e6f0220fbfb860c0890e056",
+    "zh-CN": "打开团队"
+  }
+}

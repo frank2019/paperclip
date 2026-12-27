@@ -1,0 +1,77 @@
+{
+  "desktop.background.message": {
+    "en": "Closing the window keeps the local service and tasks running. Provider usage and charges may continue. Open the tray menu to show the window or quit the app.",
+    "reviewedEnglishHash": "ba24043ac8f1c3eae8617d74658246c70ed98162b32e81514eb6e467b5f2eb4d",
+    "zh-CN": "关闭窗口后，本地服务和任务仍会运行，可能继续产生模型用量和费用。可通过托盘菜单重新打开窗口或退出应用。"
+  },
+  "desktop.background.show": {
+    "en": "Keep window open",
+    "reviewedEnglishHash": "796ae0338fae342a4375bf6641577b7c74f88adf4486984c4dace028e43663f0",
+    "zh-CN": "保持窗口打开"
+  },
+  "desktop.background.stay": {
+    "en": "Continue in background",
+    "reviewedEnglishHash": "2682539a6ec8d8ad69738e0ce9864c4d4176e5667db2fa75e70df9890505cfac",
+    "zh-CN": "继续后台运行"
+  },
+  "desktop.notification.approvalTitle": {
+    "en": "Approval needed",
+    "reviewedEnglishHash": "9928dd82f38fb09386ed14b4251ee6ee10e4d7c45a366d3a98ef2a34fc6453a2",
+    "zh-CN": "有审批待处理"
+  },
+  "desktop.notification.runFailedTitle": {
+    "en": "Agent run failed",
+    "reviewedEnglishHash": "6435822689bf73fd38da6104ea8e31b6f9dc0901127c9371911be4db416d69f2",
+    "zh-CN": "智能体运行失败"
+  },
+  "desktop.notification.runTimedOutTitle": {
+    "en": "Agent run timed out",
+    "reviewedEnglishHash": "380762d36a8070a28e56246f1ada2b7055cdf6bec59598ced12ef8ca83fa64c5",
+    "zh-CN": "智能体运行超时"
+  },
+  "desktop.quit.confirm": {
+    "en": "Quit app",
+    "reviewedEnglishHash": "83e69e8a3025aacb89f5804e22dacab9b11340c097023f87b1d0ecee946b9a8d",
+    "zh-CN": "退出应用"
+  },
+  "desktop.quit.keepRunning": {
+    "en": "Keep running",
+    "reviewedEnglishHash": "154949dbda2aa4ee3f87798c267b4c6f9354c5b9f5108ecfd189a5d43346742c",
+    "zh-CN": "继续运行"
+  },
+  "desktop.quit.message": {
+    "en": "Quitting closes the local service and may interrupt tasks. Some remote or native agent work may continue; check its status after reopening.",
+    "reviewedEnglishHash": "8b236162fd2cd12a522d3ccf6ed33de56c2170dea1a5113fbb8ef97f454eca00",
+    "zh-CN": "退出将关闭本地服务，并可能中断任务。部分远程或原生智能体任务可能继续执行，重新打开后请核对运行状态。"
+  },
+  "desktop.quit.runningDetail": {
+    "en": "At least {{count}} task(s) are running in the current company. Other work may also be active.",
+    "reviewedEnglishHash": "3da6743f662a8c4c16489353ee9e4cb2956efb96d1a90b9c44443f3b32c35f15",
+    "zh-CN": "当前公司至少有 {{count}} 个任务正在运行，其他任务也可能仍在执行。"
+  },
+  "desktop.quit.unknownDetail": {
+    "en": "The current run status is unavailable. Tasks may still be running in this or other companies.",
+    "reviewedEnglishHash": "1bf9efad4e3fb2d1551c6543f12e4a6f55c987a96e04eed87f6332094fef401d",
+    "zh-CN": "暂时无法确认运行状态，当前公司或其他公司仍可能有任务正在执行。"
+  },
+  "desktop.shutdown.message": {
+    "en": "Saving window state and closing the local service. Please wait.",
+    "reviewedEnglishHash": "845ea00294c4b53648f2a2d482ea5333c0ac557418c5b549a903829fd466e672",
+    "zh-CN": "正在保存窗口状态并关闭本地服务，请稍候。"
+  },
+  "desktop.tray.closeToTray": {
+    "en": "Close window to tray",
+    "reviewedEnglishHash": "debd9438767cd3fccf275e7c5f10764afbdb19c8f21f78770ef74f92c7efb59e",
+    "zh-CN": "关闭窗口时保留到托盘"
+  },
+  "desktop.tray.notifications": {
+    "en": "Important notifications",
+    "reviewedEnglishHash": "a6db93105b722718e8489afb0c4e450da8407506d7e31f02eba2fe528fe81707",
+    "zh-CN": "重要事项通知"
+  },
+  "desktop.tray.settings": {
+    "en": "Desktop settings",
+    "reviewedEnglishHash": "08d8e71dab970ba78edc2b71c66b753d654bf41cd3f8bb3b53c92f88cd355ee2",
+    "zh-CN": "桌面设置"
+  }
+}

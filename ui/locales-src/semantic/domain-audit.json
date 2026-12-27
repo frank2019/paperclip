@@ -1,0 +1,37 @@
+{
+  "audit.agentCommentary": {
+    "en": "Agent commentary",
+    "zh-CN": "智能体评论",
+    "reviewedEnglishHash": "5dd2a523ac9bd92ddfbee766f0ec201192b728f8496c3ea846d13752a1a77463"
+  },
+  "audit.section.activity": {
+    "en": "Activity",
+    "reviewedEnglishHash": "38da1505ca8373288489495101b14f24ac95078f520ad64df18272aa6054f750",
+    "zh-CN": "活动"
+  },
+  "audit.section.budgets": {
+    "en": "Budgets",
+    "reviewedEnglishHash": "a1a06e046b0b9ad36e712f098b0c9b350b7ad9e1f562f72bb24c01dcf6e616e5",
+    "zh-CN": "预算"
+  },
+  "audit.section.commentary": {
+    "en": "Commentary",
+    "reviewedEnglishHash": "4a7a75ab79cde05b0b1baa8f7a704c991586ea44d7e7793e57178ef56f778ff8",
+    "zh-CN": "评论"
+  },
+  "audit.section.costs": {
+    "en": "Costs",
+    "reviewedEnglishHash": "b88fc5fc4765148eb545962cddf4f19e4ca0380a533c047005f567a77695dcfd",
+    "zh-CN": "费用"
+  },
+  "audit.section.runs": {
+    "en": "Runs",
+    "reviewedEnglishHash": "848f54e89660cea4357644039ac5d7146f76c8e85df5c04076e08feb7e7547f0",
+    "zh-CN": "运行"
+  },
+  "audit.section.timeline": {
+    "en": "Timeline",
+    "reviewedEnglishHash": "9dcff98e275f0cb911f1523ef5c629c0aabe9e3b642a6b71ac7d2569e9717121",
+    "zh-CN": "时间线"
+  }
+}

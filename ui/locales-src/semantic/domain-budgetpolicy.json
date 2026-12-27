@@ -1,0 +1,227 @@
+{
+  "budgetPolicy.projectPaused": {
+    "en": "Execution is paused for this project until the budget block is resolved.",
+    "zh-CN": "在预算阻塞问题解决前，此项目的执行已暂停。",
+    "reviewedEnglishHash": "cbc2c7c3a219aaad05ed6dd4bab871c47bfcae388dac57607d022a8cdca6c5e5"
+  },
+  "budgetPolicy.scope.agent": {
+    "en": "Agent",
+    "zh-CN": "智能体",
+    "reviewedEnglishHash": "11b39c93777e8f1f3983bdba7c72b22fe68cfea20c677e9de53e17cb7dbfb19f"
+  },
+  "budgetPolicy.scope.company": {
+    "en": "Organization",
+    "zh-CN": "组织",
+    "reviewedEnglishHash": "d764d42592fc968709b4c6c25c6e6b77919295dfce2c57ead02bedac5ddb3218"
+  },
+  "budgetPolicy.scope.project": {
+    "en": "Project",
+    "zh-CN": "项目",
+    "reviewedEnglishHash": "985959785319747668373cc6dee294b11db782b03cdd90a2851fbdc0637c6b7b"
+  },
+  "budgetPolicy.scopePaused": {
+    "en": "Heartbeats are paused for this scope until the budget block is resolved.",
+    "zh-CN": "在预算阻塞问题解决前，此范围的心跳任务已暂停。",
+    "reviewedEnglishHash": "c518d1f0d33c93388b91b17ba58e1439831c1cd717cceb9516709683128ab198"
+  },
+  "budgetPolicy.utilizationLabel": {
+    "en": "Budget utilization: {{percent}}% used",
+    "zh-CN": "预算使用率：已使用 {{percent}}%",
+    "reviewedEnglishHash": "f67a17ea0d38a0081a70a3d91f2b89e474e7c9f11efcd5f3e761dce25c536ffb"
+  },
+  "budgetPolicy.window.calendarMonthUtc": {
+    "en": "Monthly UTC",
+    "reviewedEnglishHash": "5a1173adb44405db47e3dc95c3ec703403b8bc2b59499a85f075d3cf5d81ed12",
+    "zh-CN": "每月（UTC）"
+  },
+  "budgetPolicy.window.lifetime": {
+    "en": "Lifetime",
+    "reviewedEnglishHash": "bdcd897ab8ed585981ac297f3df0ee185c82a7a65c39ef3af8f863354086ef21",
+    "zh-CN": "全周期"
+  },
+  "budgetPolicy.window.rolling24h": {
+    "en": "Rolling 24 hours",
+    "reviewedEnglishHash": "3c2c35df7235c74a3b2aa0586f97eefa00ffa38ab47d89a510d8a17c5edcbeab",
+    "zh-CN": "滚动 24 小时"
+  },
+  "budgetPolicy.window.rolling72h": {
+    "en": "Rolling 72 hours",
+    "reviewedEnglishHash": "4cc76210e55859a2265d37e46919854c9679b5292d3f4b200328c9d39b4a3052",
+    "zh-CN": "滚动 72 小时"
+  },
+  "budgetPolicy.window.rolling7d": {
+    "en": "Rolling 7 days",
+    "reviewedEnglishHash": "57eb9c4adb3f288e6d89db28dbf86dbad1da74b92db4ae30b3a18f2d6df3d2ef",
+    "zh-CN": "滚动 7 天"
+  },
+  "budgetPolicy.windowShort.rolling24h": {
+    "en": "24h",
+    "reviewedEnglishHash": "0b509e6d4c97d169f054897e72a9d70905e12c89ef711215e5f1f66f529a719d",
+    "zh-CN": "24 小时"
+  },
+  "budgetPolicy.windowShort.rolling72h": {
+    "en": "72h",
+    "reviewedEnglishHash": "1d68d8c8fab487e9b90dc3596a4f74d07611006ca29b5f069832fee4dfd51e6d",
+    "zh-CN": "72 小时"
+  },
+  "budgetPolicy.windowShort.rolling7d": {
+    "en": "7d",
+    "reviewedEnglishHash": "a7c742643c7cc56cde61922fb5e8d3548a30b717e8e8b38bc5ec903f2c0be6d2",
+    "zh-CN": "7 天"
+  },
+  "budgetPolicy.windowShort.calendarMonthUtc": {
+    "en": "Month",
+    "reviewedEnglishHash": "310ca503ef36f177ddbc760463fcaec1edc6eca12bfd590ad7bb244b31e59543",
+    "zh-CN": "月"
+  },
+  "budgetPolicy.windowShort.lifetime": {
+    "en": "Lifetime",
+    "reviewedEnglishHash": "bdcd897ab8ed585981ac297f3df0ee185c82a7a65c39ef3af8f863354086ef21",
+    "zh-CN": "全周期"
+  },
+  "budgetPolicy.windowLabel.budget": {
+    "en": "{{window}} budget",
+    "reviewedEnglishHash": "68e1b2617290e3927cb247659d8e3580baac592605b4cabd77f65a75fb6c9468",
+    "zh-CN": "{{window}}预算"
+  },
+  "budgetPolicy.windowLabel.attemptedRunCap": {
+    "en": "{{window}} attempted-run cap",
+    "reviewedEnglishHash": "c65890cbec89e83804a8bc89ceaed7d72c95e4fe757a293d8d4c2dfbc35a69a0",
+    "zh-CN": "{{window}}尝试运行上限"
+  },
+  "budgetPolicy.runCountOne": {
+    "en": "{{count}} run",
+    "reviewedEnglishHash": "d0e4b16000f73ccbbf97863bb97f4a7b43c8c88a746f954063c808ba3143a498",
+    "zh-CN": "{{count}} 次运行"
+  },
+  "budgetPolicy.runCountOther": {
+    "en": "{{count}} runs",
+    "reviewedEnglishHash": "8b3ce3003800f93b313030b8d36119a6d6649d37d4cbf2eeafdaf270f5d6dc3e",
+    "zh-CN": "{{count}} 次运行"
+  },
+  "budgetPolicy.attemptedStarts": {
+    "en": "Attempted starts ({{window}})",
+    "reviewedEnglishHash": "be2174c4369fa245d852ee4befe638aaaf6eaef720522d9aa2edb3536bfe5b82",
+    "zh-CN": "尝试启动（{{window}}）"
+  },
+  "budgetPolicy.hardCap": {
+    "en": "Hard cap",
+    "reviewedEnglishHash": "e6d7c50f5671a963e2ce39c02f7764558f5a5f192bd04dbc485ca2d4dbc1329d",
+    "zh-CN": "硬性上限"
+  },
+  "budgetPolicy.softAlert": {
+    "en": "Soft alert at {{percent}}%",
+    "reviewedEnglishHash": "ac3df5d33332380d2c6b5950430a773da77fb590b91990c623e35110142d2d2d",
+    "zh-CN": "达到 {{percent}}% 时预警"
+  },
+  "budgetPolicy.preLeaseEnforced": {
+    "en": "Pre-lease enforced",
+    "reviewedEnglishHash": "daf1e3e4db11d1a7ed8b6288ac1c9ee020d7480abf3faa6c58131d01a08cc19a",
+    "zh-CN": "预租约强制执行"
+  },
+  "budgetPolicy.pauseWithReason": {
+    "en": "{{reason}} pause",
+    "reviewedEnglishHash": "73a265750302a5316c4036f9deccefe6f6fc6b0bd837684ae75e52ffb33b735d",
+    "zh-CN": "{{reason}}后暂停"
+  },
+  "budgetPolicy.pauseReason.manual": {
+    "en": "manual",
+    "reviewedEnglishHash": "36bde66f289a35683683b041c6d8f418a5f36607b547da25d00ad55891e80b88",
+    "zh-CN": "手动"
+  },
+  "budgetPolicy.pauseReason.budget": {
+    "en": "budget",
+    "reviewedEnglishHash": "0af96a8ed622a394e8b2a239284ee46e9a7a7b0ec38191bbd08571b171118dd6",
+    "zh-CN": "预算"
+  },
+  "budgetPolicy.pauseReason.emergencyStop": {
+    "en": "emergency_stop",
+    "reviewedEnglishHash": "fd7d2ea1ba9b709842b37cee8200c5fa1f05caea0fd58412bb3dd4c4edb6bb4c",
+    "zh-CN": "紧急停止"
+  },
+  "budgetPolicy.pauseReason.system": {
+    "en": "system",
+    "reviewedEnglishHash": "bbc5e661e106c6dcd8dc6dd186454c2fcba3c710fb4d8e71a60c93eaf077f073",
+    "zh-CN": "系统"
+  },
+  "budgetPolicy.pauseReason.companyArchived": {
+    "en": "company_archived",
+    "reviewedEnglishHash": "a4d4692b57e00ca17f4a2317ab4425e476c0965354b4937adaef7a0f7198aab0",
+    "zh-CN": "公司已归档"
+  },
+  "budgetPolicy.pauseReason.import": {
+    "en": "import",
+    "reviewedEnglishHash": "d942f64886578d8747312e368ed92d9f6b2a8d45556f0f924e2444fe911d15af",
+    "zh-CN": "导入"
+  },
+  "budgetPolicy.pauseReason.setup": {
+    "en": "setup",
+    "reviewedEnglishHash": "8fb6d5f37e8055ce720bd0b1d56587f88c0071f285966ba17e72b2b12672aa73",
+    "zh-CN": "设置"
+  },
+  "budgetPolicy.pendingRuns": {
+    "en": "{{count}} completed runs await accounting.",
+    "reviewedEnglishHash": "3d07c46efc87d7d4c728690014b5c34d6aacb4326efb2133c3cca4a4c543a255",
+    "zh-CN": "{{count}} 个已完成的运行等待核算。"
+  },
+  "budgetPolicy.unpricedEvents": {
+    "en": "{{count}} usage events are unpriced. Known spend excludes their unknown cost.",
+    "reviewedEnglishHash": "07f4524d5459684e69bcb24cc8227afe2b5629126bca3a87e7fab8038abd1047",
+    "zh-CN": "{{count}} 个用量事件未定价。已知支出不包括其未知费用。"
+  },
+  "budgetPolicy.attempt.manual": {
+    "en": "Manual",
+    "reviewedEnglishHash": "b0b9fe24ffa9629125bdc59b122f80d605ab604eb1b74485c2f2ecfde26576ae",
+    "zh-CN": "手动"
+  },
+  "budgetPolicy.attempt.scheduled": {
+    "en": "Scheduled",
+    "reviewedEnglishHash": "4724f344c1c0e4a1c5e4085610cc31bf67d0959dfda9793d4605b7b329399775",
+    "zh-CN": "定时"
+  },
+  "budgetPolicy.attempt.delegated": {
+    "en": "Delegated",
+    "reviewedEnglishHash": "dd341e5d100e662afaece640599296ad65ca98617a03774b4546857ddb52c268",
+    "zh-CN": "委派"
+  },
+  "budgetPolicy.attempt.webhook": {
+    "en": "Webhook",
+    "reviewedEnglishHash": "4814f62c108d82de42a65c515d56fc220b7fe8521510fd128919664daaa167bb",
+    "zh-CN": "Webhook"
+  },
+  "budgetPolicy.attempt.retried": {
+    "en": "Retried",
+    "reviewedEnglishHash": "2146f24a9115d375dae665d401e0ce00dca17137876937cb380b1cfd5279f35a",
+    "zh-CN": "重试"
+  },
+  "budgetPolicy.attempt.preLeaseFailed": {
+    "en": "Pre-lease failed",
+    "reviewedEnglishHash": "a76e7ce368d7d401ed451c4cb69f98a19adaad90b942c4b6981fd824c13fdbd2",
+    "zh-CN": "预租约失败"
+  },
+  "budgetPolicy.rollingWindow": {
+    "en": "Rolling window",
+    "reviewedEnglishHash": "5b1c7a433e6524799cc38fdbbd370ccd1da322381ed134ae19f643b270fb4da4",
+    "zh-CN": "滚动窗口"
+  },
+  "budgetPolicy.maxAttemptedRuns": {
+    "en": "Max attempted runs",
+    "reviewedEnglishHash": "dfa04e54eeb4061b8535c49537fc0d2abd195c56f4b0b5b02cddd89b6efebc6d",
+    "zh-CN": "最大尝试运行数"
+  },
+  "budgetPolicy.updateCap": {
+    "en": "Update cap",
+    "reviewedEnglishHash": "b65de942fd160f4e5fb71aff3a611e1d0b85cdb7830d06b1e03957f97b2ba783",
+    "zh-CN": "更新上限"
+  },
+  "budgetPolicy.setCap": {
+    "en": "Set cap",
+    "reviewedEnglishHash": "05ba3d9821ab5e86a48f24259cd482d1a977ae560450e2d662083ac2b999d842",
+    "zh-CN": "设置上限"
+  },
+  "budgetPolicy.invalidRunCap": {
+    "en": "Enter a valid non-negative integer run cap.",
+    "reviewedEnglishHash": "e301c59a091e25c718d9df576859b4e1fc99fd6b2f28c2d54217dd4f38c10a49",
+    "zh-CN": "请输入有效的非负整数运行上限。"
+  }
+}

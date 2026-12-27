@@ -1,0 +1,462 @@
+{
+  "cases.actions.changeStatus": {
+    "en": "Change case status",
+    "reviewedEnglishHash": "11df1e0cf2ceacf0d49e96c9ae7acf40dad5fadbd6d6b11d22ade70c20deecef",
+    "zh-CN": "更改案例状态"
+  },
+  "cases.columns.chooseVisible": {
+    "en": "Choose visible columns",
+    "reviewedEnglishHash": "6d57d5992556a833f7784e707ed751de15c3937b17ae30e96030ea4fa9413361",
+    "zh-CN": "选择显示的列"
+  },
+  "cases.columns.createdAt": {
+    "en": "Created at",
+    "reviewedEnglishHash": "775b5bf9646856d5c599dc8bff4aa3244de6e04badd263185840f391d403f94a",
+    "zh-CN": "创建时间"
+  },
+  "cases.columns.desktopRows": {
+    "en": "Desktop case rows",
+    "reviewedEnglishHash": "5b0058bde5c1814b6085a0752e7d239ba1e28db45ebe45fc00d00f5c348577bc",
+    "zh-CN": "桌面端案例行"
+  },
+  "cases.columns.id": {
+    "en": "ID",
+    "reviewedEnglishHash": "3843971dcfdee5083e6289e1bbdbb003e538b5a8a668fc43ae4f19d415ac18a2",
+    "zh-CN": "ID"
+  },
+  "cases.columns.identifier": {
+    "en": "Identifier",
+    "reviewedEnglishHash": "9b10587f84a2c3749305f3421c8f2838ed88b0ab1e44326ff9eeb48083373144",
+    "zh-CN": "编号"
+  },
+  "cases.columns.key": {
+    "en": "Key",
+    "reviewedEnglishHash": "99a52df3ff3d499488e2fa28150c4106a2cb5e928891a830a9aa3922b2d32160",
+    "zh-CN": "键"
+  },
+  "cases.columns.parent": {
+    "en": "Parent case",
+    "reviewedEnglishHash": "67636e37bde9aac212c414e227627d4c51b5f5f7c8ea546d1bd073d9d7783dc9",
+    "zh-CN": "父案例"
+  },
+  "cases.columns.phase": {
+    "en": "Phase",
+    "reviewedEnglishHash": "46342ec1eec9d78dd13d15f0e035d625a9b357b3493f8c2baef668633194852c",
+    "zh-CN": "阶段"
+  },
+  "cases.columns.project": {
+    "en": "Project",
+    "reviewedEnglishHash": "985959785319747668373cc6dee294b11db782b03cdd90a2851fbdc0637c6b7b",
+    "zh-CN": "项目"
+  },
+  "cases.columns.resetDefaults": {
+    "en": "Reset defaults",
+    "reviewedEnglishHash": "4542d49a520543f9c895e3beedc4ca2988ba4776f6d924350b46744ebc29cdd5",
+    "zh-CN": "恢复默认列"
+  },
+  "cases.columns.status": {
+    "en": "Status",
+    "reviewedEnglishHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+    "zh-CN": "状态"
+  },
+  "cases.columns.title": {
+    "en": "Title",
+    "reviewedEnglishHash": "7e8cd2056da73a7fefb6cd91f4e5d199d08d9058c517b9a2476b1b520324d674",
+    "zh-CN": "标题"
+  },
+  "cases.columns.type": {
+    "en": "Type",
+    "reviewedEnglishHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+    "zh-CN": "类型"
+  },
+  "cases.columns.updated": {
+    "en": "Updated",
+    "reviewedEnglishHash": "3a5ecca188c0579c00ee24cf3cab21bd02c15a06f7a70cc8e0a8ff2381dcbbfd",
+    "zh-CN": "更新时间"
+  },
+  "cases.columns.visibleFields": {
+    "en": "Visible fields",
+    "reviewedEnglishHash": "8b34a4a37d37fbc3f478cfec88cb1942ae2754d7b935db15d2f198d966418163",
+    "zh-CN": "显示字段"
+  },
+  "cases.common.noProject": {
+    "en": "No project",
+    "reviewedEnglishHash": "f34c2be0d1c5f5622eb03be1f67e13dee2ce3dbb71201d909e76a761c29d8bcb",
+    "zh-CN": "无项目"
+  },
+  "cases.common.none": {
+    "en": "None",
+    "reviewedEnglishHash": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91",
+    "zh-CN": "无"
+  },
+  "cases.common.unknownProject": {
+    "en": "Unknown project",
+    "reviewedEnglishHash": "ed51cfeff0d96984b5a5fd0be3bb17df29251b7b41b720a5d11964e1d336ac7f",
+    "zh-CN": "未知项目"
+  },
+  "cases.empty.description": {
+    "en": "Cases are durable work products — blog posts, tweet storms, docs pages — that tasks create and iterate on. In v1 they're created by agents, not from the UI.",
+    "reviewedEnglishHash": "fca393da935fbde8b707efe49d440b8524a55b1db1908dd5a27182e43f300b26",
+    "zh-CN": "案例是由任务创建并持续迭代的持久工作成果，例如博客文章、推文串和文档页面。V1 中案例由智能体创建，不能从界面直接创建。"
+  },
+  "cases.empty.featureFlagPrefix": {
+    "en": "Feature is gated by the",
+    "reviewedEnglishHash": "fea763e6cdaf0b72ae2643ffd2d8040f508cf0c5d80a97697ecee471994265fd",
+    "zh-CN": "此功能由"
+  },
+  "cases.empty.featureFlagSuffix": {
+    "en": "experimental flag (Settings → Experimental).",
+    "reviewedEnglishHash": "11168efe33b342c37b41b215d67532be27319ccb70ac39053bc39eddc6a2726b",
+    "zh-CN": "实验开关控制（设置 → 实验功能）。"
+  },
+  "cases.empty.skillPromptIntro": {
+    "en": "To start creating cases, add this to a skill:",
+    "reviewedEnglishHash": "592628332fbdfd19679aa6680f705d284c059f7eda541ea8fd4d78f50a162f59",
+    "zh-CN": "要开始创建案例，请将以下内容加入技能："
+  },
+  "cases.empty.skillReferenceSuffix": {
+    "en": "for the API.",
+    "reviewedEnglishHash": "e9c183a408336cfdb0a5fd10ff839821157a41a8d9fba2a42aef7fc26b0bfbfd",
+    "zh-CN": "了解 API。"
+  },
+  "cases.empty.title": {
+    "en": "No cases yet",
+    "reviewedEnglishHash": "709b3afd531f2b0d60b84ae197d7049da718a12582d3f7e7e6b690887558471e",
+    "zh-CN": "暂无案例"
+  },
+  "cases.experimental": {
+    "en": "Experimental",
+    "reviewedEnglishHash": "3dc9f569422dcfdadcb2c33f3eb2ee6fcebc8ba679bd63e690f9ddd0ff7c24be",
+    "zh-CN": "实验功能"
+  },
+  "cases.filteredEmpty.message": {
+    "en": "No cases match these filters.",
+    "reviewedEnglishHash": "1b03f825591047af94dc17240652cf29891b594a5487f19c4d5936f6814e65f9",
+    "zh-CN": "没有符合筛选条件的案例。"
+  },
+  "cases.filters.all": {
+    "en": "All",
+    "reviewedEnglishHash": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+    "zh-CN": "全部"
+  },
+  "cases.filters.allLabels": {
+    "en": "All labels",
+    "reviewedEnglishHash": "3e8340066184126c9c94d5fee1da0ac7756f891428c1a908017b08fe2b869c01",
+    "zh-CN": "全部标签"
+  },
+  "cases.filters.allStatuses": {
+    "en": "All statuses",
+    "reviewedEnglishHash": "8ee57323a6f24cc7a5e2395cc0bec1eafc76799ef0e0f31c7a81ddb87faf7a2b",
+    "zh-CN": "全部状态"
+  },
+  "cases.filters.allTypes": {
+    "en": "All types",
+    "reviewedEnglishHash": "f10988e79e8d9a49f45a71ecf3f4ebe143a96eb9d83272156ab54101b3777046",
+    "zh-CN": "全部类型"
+  },
+  "cases.filters.aria": {
+    "en": "Filter cases",
+    "reviewedEnglishHash": "9fec841b1fe797b3e1ba2cf4ad85abd16e11cdf2a3706362bf80034cee2eb256",
+    "zh-CN": "筛选案例"
+  },
+  "cases.filters.ariaActive_one": {
+    "en": "Filter cases ({{count}} active)",
+    "reviewedEnglishHash": "142cd56879cc4fc76786fb7bd8d452624e3b9cb42f091d1f0c238a5800878d0f",
+    "zh-CN": "筛选案例（已启用 {{count}} 项）"
+  },
+  "cases.filters.ariaActive_other": {
+    "en": "Filter cases ({{count}} active)",
+    "reviewedEnglishHash": "142cd56879cc4fc76786fb7bd8d452624e3b9cb42f091d1f0c238a5800878d0f",
+    "zh-CN": "筛选案例（已启用 {{count}} 项）"
+  },
+  "cases.filters.clear": {
+    "en": "Clear filters",
+    "reviewedEnglishHash": "7179ea0035fca783ec62b7185659b68c75f2a7c12b909306a57183dc9b3fa44b",
+    "zh-CN": "清除筛选"
+  },
+  "cases.filters.filterByProjectAria": {
+    "en": "Filter by project",
+    "reviewedEnglishHash": "9e2a0aec37e5b42da5bcee32bfdef4f50794b723598c35aacee4313b48a0cb50",
+    "zh-CN": "按项目筛选"
+  },
+  "cases.filters.filterByStatusAria": {
+    "en": "Filter by status",
+    "reviewedEnglishHash": "94d5a7703a8250de4c9e24b29839ffafa5d8477efb19c56ebce83470102e6212",
+    "zh-CN": "按状态筛选"
+  },
+  "cases.filters.filterByTypeAria": {
+    "en": "Filter by type",
+    "reviewedEnglishHash": "51035b5b67dca0d1ea2348d44a4b18658fd03a3ea4f774aaadc2ac6bcb4c61bc",
+    "zh-CN": "按类型筛选"
+  },
+  "cases.filters.label": {
+    "en": "Label",
+    "reviewedEnglishHash": "0e66373f45dcf3dd656151e519f7ee5e3d558d9c22cb87df339bbdd2b6c6a3c1",
+    "zh-CN": "标签"
+  },
+  "cases.filters.noTypes": {
+    "en": "No types yet",
+    "reviewedEnglishHash": "0c1355281bf6e951b1a4847c068841bbd3a408fe780b2917089f946fa4aee9c0",
+    "zh-CN": "暂无类型"
+  },
+  "cases.filters.popoverAria": {
+    "en": "Case filters",
+    "reviewedEnglishHash": "ac221f00001642799201616d7cc874987844d869b9a064ba7892e5ae572107aa",
+    "zh-CN": "案例筛选"
+  },
+  "cases.filters.project": {
+    "en": "Project",
+    "reviewedEnglishHash": "985959785319747668373cc6dee294b11db782b03cdd90a2851fbdc0637c6b7b",
+    "zh-CN": "项目"
+  },
+  "cases.filters.search": {
+    "en": "Search",
+    "reviewedEnglishHash": "49c266baaaa70981ea188fa714d5c40cf13830d786a861c9943ae0d26a7f3fe9",
+    "zh-CN": "搜索"
+  },
+  "cases.filters.selectedProject": {
+    "en": "Selected project",
+    "reviewedEnglishHash": "dcdc01256306be8291ab75256134a96d398ff6d48ceb8d82faf11d6e6dbfa3f7",
+    "zh-CN": "所选项目"
+  },
+  "cases.filters.status": {
+    "en": "Status",
+    "reviewedEnglishHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+    "zh-CN": "状态"
+  },
+  "cases.filters.type": {
+    "en": "Type",
+    "reviewedEnglishHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+    "zh-CN": "类型"
+  },
+  "cases.group.none": {
+    "en": "None",
+    "reviewedEnglishHash": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91",
+    "zh-CN": "不分组"
+  },
+  "cases.group.popoverAria": {
+    "en": "Group cases",
+    "reviewedEnglishHash": "76ac827a2871919d43000c1e6eca1576a8672de0dd7014fe88fdd8ba4b47bff7",
+    "zh-CN": "案例分组"
+  },
+  "cases.group.project": {
+    "en": "Project",
+    "reviewedEnglishHash": "985959785319747668373cc6dee294b11db782b03cdd90a2851fbdc0637c6b7b",
+    "zh-CN": "项目"
+  },
+  "cases.group.status": {
+    "en": "Status",
+    "reviewedEnglishHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+    "zh-CN": "状态"
+  },
+  "cases.group.type": {
+    "en": "Type",
+    "reviewedEnglishHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+    "zh-CN": "类型"
+  },
+  "cases.groupCount.one": {
+    "en": "{{count}} case",
+    "reviewedEnglishHash": "e991cddae8dc0db3c8d7223f3cc6f895352eb2bbb8addde7ada2adb7345e912c",
+    "zh-CN": "{{count}} 个案例"
+  },
+  "cases.groupCount.other": {
+    "en": "{{count}} cases",
+    "reviewedEnglishHash": "8700ff245d12062d641128a743cd11497eb736c9953a76331432569589d60691",
+    "zh-CN": "{{count}} 个案例"
+  },
+  "cases.labels.caseId": {
+    "en": "case ID",
+    "reviewedEnglishHash": "9c869d6f7ed1f0c6b91577c7a543347987678e72884229572a478e4ca961bd92",
+    "zh-CN": "案例 ID"
+  },
+  "cases.labels.caseKey": {
+    "en": "case key",
+    "reviewedEnglishHash": "a741eb3c912be5a2aa563b82629a177b641297047763f6c4cb82ad8d6b317e23",
+    "zh-CN": "案例键"
+  },
+  "cases.list.ariaLabel": {
+    "en": "Case list",
+    "reviewedEnglishHash": "6e5d67948527b2bf9a2c35d2cfd6c43befa0385f3f38871e591c43479bf5b313",
+    "zh-CN": "案例列表"
+  },
+  "cases.list.controlsAria": {
+    "en": "Case controls",
+    "reviewedEnglishHash": "54f82102d34234bb4a9682b3746ebe2263856cc4d2dfdc554f84f8374b66ade6",
+    "zh-CN": "案例控制栏"
+  },
+  "cases.list.countPlus": {
+    "en": "{{count}}+ cases",
+    "reviewedEnglishHash": "5664f540b73e4d754b35f93ffdf9cf08ab500dfcfb0fe1e39197712424d0aa3d",
+    "zh-CN": "{{count}}+ 个案例"
+  },
+  "cases.list.filtersLoadError": {
+    "en": "Some case filters couldn’t be loaded.",
+    "reviewedEnglishHash": "6704d545f93b8f91353ed658019ca5d2ed308582a7f7786cfddfa69f49f0e9a2",
+    "zh-CN": "部分案例筛选项无法加载。"
+  },
+  "cases.list.firstPage": {
+    "en": "First page",
+    "reviewedEnglishHash": "0bdbb750609ca61cb4a59ff84d565d437a5cd9a1abeb8abc0aaf243ceaec70b5",
+    "zh-CN": "第一页"
+  },
+  "cases.list.loadError": {
+    "en": "Cases couldn’t be loaded.",
+    "reviewedEnglishHash": "e0d0123ff23191700df581df779790881067d18bbd6ba84b737c5f45b30dc41c",
+    "zh-CN": "无法加载案例。"
+  },
+  "cases.list.loading": {
+    "en": "Loading cases…",
+    "reviewedEnglishHash": "ac19ccc4e3486d4f48933289e12b9dc10b01822517b6d128220902da5176edd3",
+    "zh-CN": "正在加载案例…"
+  },
+  "cases.list.noCasesOnPage": {
+    "en": "No cases on this page",
+    "reviewedEnglishHash": "688b6e266ec98c98506d4f93a482b97b5a577ad06fe968c01c1beb0d0373f832",
+    "zh-CN": "当前页没有案例"
+  },
+  "cases.list.pageRangeCount": {
+    "en": "{{start}}–{{end}} cases",
+    "reviewedEnglishHash": "20b5c9d754c2da1d183440c6d476a4d3dc8970adc2b308115cacb882f13147d4",
+    "zh-CN": "第 {{start}}–{{end}} 个案例"
+  },
+  "cases.list.pagesAria": {
+    "en": "Case list pages",
+    "reviewedEnglishHash": "0067e1d3e3b2fc8678d1812d87747cf973f2bb3c14bf91ebcb17bd3ca73db957",
+    "zh-CN": "案例列表分页"
+  },
+  "cases.list.projectUnavailable": {
+    "en": "Project unavailable",
+    "reviewedEnglishHash": "3d035c318fef3a2cd388755d5cc6e0f411a02a73f3797a9bd6b561d753002e80",
+    "zh-CN": "项目不可用"
+  },
+  "cases.list.retryFilters": {
+    "en": "Retry filters",
+    "reviewedEnglishHash": "b3bfa71ecfeace0488806a7cdf8bcab8b5695b61c6caa26549ce4030a44db7f6",
+    "zh-CN": "重试加载筛选项"
+  },
+  "cases.list.selectCompany": {
+    "en": "Select a company to view cases.",
+    "reviewedEnglishHash": "f3ccfd3be346f99c85e9dc9e8804ad1cf6000d13965102d9ff2f30b880a3c48e",
+    "zh-CN": "请选择一个公司以查看案例。"
+  },
+  "cases.list.updating": {
+    "en": "Updating cases…",
+    "reviewedEnglishHash": "1d3d0d7f34423dfe483c322430fbd6e62b49f1781a6acd802b24c148652c950d",
+    "zh-CN": "正在更新案例…"
+  },
+  "cases.row.noTaskLinked": {
+    "en": "No task linked",
+    "reviewedEnglishHash": "9ab7ec8db9bb1ea1fa664eea6ff7b6bca0577a1fa5cf1d984af11f928e786a95",
+    "zh-CN": "未关联任务"
+  },
+  "cases.row.taskUnavailable": {
+    "en": "Task unavailable",
+    "reviewedEnglishHash": "8e7e15761d565d0eeb54691fff6ddb84808d5a64cf4e3d123fcef82369ef5886",
+    "zh-CN": "任务不可用"
+  },
+  "cases.search.ariaLabel": {
+    "en": "Search cases",
+    "reviewedEnglishHash": "22c2a4061665d165ca1ac59267361ba389d728a028dfb07cd577d78c21253ab4",
+    "zh-CN": "搜索案例"
+  },
+  "cases.search.placeholder": {
+    "en": "Search cases...",
+    "reviewedEnglishHash": "7485f988914700c2eb38bcc60cf54bc0dceb56dab79e1b2e18a9f21111514807",
+    "zh-CN": "搜索案例..."
+  },
+  "cases.sort.createdAt": {
+    "en": "Created at",
+    "reviewedEnglishHash": "775b5bf9646856d5c599dc8bff4aa3244de6e04badd263185840f391d403f94a",
+    "zh-CN": "创建时间"
+  },
+  "cases.sort.id": {
+    "en": "ID",
+    "reviewedEnglishHash": "3843971dcfdee5083e6289e1bbdbb003e538b5a8a668fc43ae4f19d415ac18a2",
+    "zh-CN": "ID"
+  },
+  "cases.sort.lastUpdated": {
+    "en": "Last updated",
+    "reviewedEnglishHash": "382ac5f308f76c24b2c981e2041943bc2be2229cbd285ad362b9af1cfc386ef8",
+    "zh-CN": "最近更新"
+  },
+  "cases.sort.popoverAria": {
+    "en": "Sort cases",
+    "reviewedEnglishHash": "15f14cf78e655ddc223821cdae955d92eb83aa0f4847f02c048dc08416ca451e",
+    "zh-CN": "案例排序"
+  },
+  "cases.sort.project": {
+    "en": "Project",
+    "reviewedEnglishHash": "985959785319747668373cc6dee294b11db782b03cdd90a2851fbdc0637c6b7b",
+    "zh-CN": "项目"
+  },
+  "cases.sort.status": {
+    "en": "Status",
+    "reviewedEnglishHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+    "zh-CN": "状态"
+  },
+  "cases.sort.title": {
+    "en": "Title",
+    "reviewedEnglishHash": "7e8cd2056da73a7fefb6cd91f4e5d199d08d9058c517b9a2476b1b520324d674",
+    "zh-CN": "标题"
+  },
+  "cases.sort.type": {
+    "en": "Type",
+    "reviewedEnglishHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+    "zh-CN": "类型"
+  },
+  "cases.status.draft": {
+    "en": "Draft",
+    "reviewedEnglishHash": "ebf12ef47cf575b3ba9a3cc019c5310146fdac88f6d1be6618d6e91158c2f174",
+    "zh-CN": "草稿"
+  },
+  "cases.title": {
+    "en": "Cases",
+    "reviewedEnglishHash": "2249bd503ec47d7224fd147948bbd6fc286c2b653d5d46422989529ff31e4666",
+    "zh-CN": "案例"
+  },
+  "cases.toolbar.columns": {
+    "en": "Columns",
+    "reviewedEnglishHash": "53aade77cd69a77bbb51bf8ca4e7ea8b282db75edce8883775e47042478d35b5",
+    "zh-CN": "列"
+  },
+  "cases.toolbar.filters": {
+    "en": "Filters",
+    "reviewedEnglishHash": "546ebb8eb993ea561029d9febd84c363bdb09010bb2cb915a8287762b76b9a64",
+    "zh-CN": "筛选"
+  },
+  "cases.toolbar.group": {
+    "en": "Group",
+    "reviewedEnglishHash": "34ca0e76608842ff3e7d924a455a396a82f471052c15e3f2ed7f090ac702e5c1",
+    "zh-CN": "分组"
+  },
+  "cases.toolbar.sort": {
+    "en": "Sort",
+    "reviewedEnglishHash": "bec69036aa27e7fab7d44cad3909477b76631c39ba46fd7841ea71aae7e5a735",
+    "zh-CN": "排序"
+  },
+  "cases.tree.collapse": {
+    "en": "Collapse {{title}}",
+    "reviewedEnglishHash": "70c216244f059cf8784050d446d11c17d4120cd945508bda57399c8fe8d057d6",
+    "zh-CN": "折叠 {{title}}"
+  },
+  "cases.tree.expand": {
+    "en": "Expand {{title}}",
+    "reviewedEnglishHash": "be9b82ddf9156121ef6e216d0066675618c332eb3116b6cd67b7bfe484c8fda8",
+    "zh-CN": "展开 {{title}}"
+  },
+  "cases.tree.parent": {
+    "en": "Parent",
+    "reviewedEnglishHash": "5f7953f7c9b6ba16602898e540795140db39847cf03fd10d32ef636cded0360e",
+    "zh-CN": "父案例"
+  },
+  "cases.tree.showFlat": {
+    "en": "Show flat case list",
+    "reviewedEnglishHash": "92f7380848872bac6e2f1e437002f9718892fda809700a253b8f12ad57a63dc7",
+    "zh-CN": "显示平铺案例列表"
+  },
+  "cases.tree.showHierarchy": {
+    "en": "Show parent/children tree",
+    "reviewedEnglishHash": "879fb924111ecc9e39c14d2d52fca2ab76379da1c62640d6088a7d0dc48d35e6",
+    "zh-CN": "显示父子案例树"
+  }
+}

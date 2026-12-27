@@ -1,0 +1,222 @@
+{
+  "dashboard.activeBudgetIncidentOne": {
+    "en": "{{count}} active budget incident",
+    "reviewedEnglishHash": "04215ad1efd6b5096bace80bbef62bc38eb172b81ef41249a7c1a712088e8435",
+    "zh-CN": "{{count}} 个正在处理的预算事件"
+  },
+  "dashboard.activeBudgetIncidentOther": {
+    "en": "{{count}} active budget incidents",
+    "reviewedEnglishHash": "749f28b2109d59259a298df4cda170dfeebb78ee4cdc2df0273ce55a92041603",
+    "zh-CN": "{{count}} 个正在处理的预算事件"
+  },
+  "dashboard.activeBudgetIncidents": {
+    "en": "{{count}} active budget incidents",
+    "reviewedEnglishHash": "749f28b2109d59259a298df4cda170dfeebb78ee4cdc2df0273ce55a92041603",
+    "zh-CN": "{{count}} 个活跃预算事件"
+  },
+  "dashboard.agentSummary": {
+    "en": "{{running}} running, {{paused}} paused, {{errors}} errors",
+    "reviewedEnglishHash": "e1304aa808a145f4d798a7965d24ca27efc71e7810778d2145e499d21489190e",
+    "zh-CN": "{{running}} 个运行中，{{paused}} 个已暂停，{{errors}} 个错误"
+  },
+  "dashboard.agentsEnabled": {
+    "en": "Agents Enabled",
+    "reviewedEnglishHash": "868836bd07e6cc5c286ebdea0f04f04dde0902c90b62265f0ecd961c655d3f07",
+    "zh-CN": "已启用智能体"
+  },
+  "dashboard.awaitingBoardReview": {
+    "en": "Awaiting board review",
+    "reviewedEnglishHash": "19d0be454cbc0740143fe3bfce24cca92cffd5ada189c1d7fec0c2bc1f1868d9",
+    "zh-CN": "等待董事会审核"
+  },
+  "dashboard.awaitingReview": {
+    "en": "Awaiting review",
+    "reviewedEnglishHash": "4848885e3fc43f6cff11c82a609642cb227e17232891f8c07b3d71dd67754bdd",
+    "zh-CN": "等待审核"
+  },
+  "dashboard.budgetOverridesAwaitingReview": {
+    "en": "{{count}} budget overrides awaiting board review",
+    "reviewedEnglishHash": "367bb3a84d4ec91fe78985a1f6a701971151166d899da96082086b86406e8497",
+    "zh-CN": "{{count}} 项预算豁免等待董事会审核"
+  },
+  "dashboard.budgetOverridesAwaitingReviewCount": {
+    "en": "{{count}} budget overrides awaiting review",
+    "reviewedEnglishHash": "da9ab8d03128f4b602f007ba05052bd944fd172fe9cc7a6d795bf80a10316893",
+    "zh-CN": "{{count}} 项预算覆盖等待审核"
+  },
+  "dashboard.budgetSummary": {
+    "en": "{{pausedAgents}} agents paused · {{pausedProjects}} projects paused · {{pendingApprovals}} pending budget approvals",
+    "reviewedEnglishHash": "912cb3d518449570fead0e0921e873f93451233eb7a568dfc57d52d2a641d22a",
+    "zh-CN": "{{pausedAgents}} 个智能体已暂停 · {{pausedProjects}} 个项目已暂停 · {{pendingApprovals}} 条预算审批待处理"
+  },
+  "dashboard.budgetUsage": {
+    "en": "{{percent}}% of {{budget}} budget",
+    "reviewedEnglishHash": "18555cecdb25a164ba4d57b7c2c7d27c319072fee9f3e6860c02712fa6d0a5ad",
+    "zh-CN": "已使用预算 {{percent}}%，总预算 {{budget}}"
+  },
+  "dashboard.createOneHere": {
+    "en": "Create one here",
+    "reviewedEnglishHash": "8c89c0c5dc3ed2825c3733c04d15cf888518818e7c622c4e78d9c04d696be829",
+    "zh-CN": "在这里创建一个"
+  },
+  "dashboard.createOrSelectCompany": {
+    "en": "Create or select a company to view the dashboard.",
+    "reviewedEnglishHash": "34e178b2ca3c73d75bddae25b84395c09f3f1ad19dae7cbbaa5dc0302e8541a5",
+    "zh-CN": "创建或选择一家公司以查看仪表盘。"
+  },
+  "dashboard.getStarted": {
+    "en": "Get Started",
+    "reviewedEnglishHash": "983f311018642b0ae60c71253b5735579906d43d260ea926ebe5e815b1c97abb",
+    "zh-CN": "开始使用"
+  },
+  "dashboard.importedAgentsPaused": {
+    "en": "{{count}} imported agent is paused and will not run.",
+    "reviewedEnglishHash": "bb48a679265e4af29a50785cfc4e1aaf582f91a97ea8b2c6a869fdba31be368b",
+    "zh-CN": "{{count}} 个导入的智能体已暂停，不会运行。"
+  },
+  "dashboard.importedAgentsPaused_other": {
+    "en": "{{count}} imported agents are paused and will not run.",
+    "reviewedEnglishHash": "a794f6b5030025afd040238b677f8a196c7f7054d83c6154271b36e2dca12f2e",
+    "zh-CN": "{{count}} 个导入的智能体已暂停，不会运行。"
+  },
+  "dashboard.issuesByPriority": {
+    "en": "Issues by Priority",
+    "reviewedEnglishHash": "c78ad14353619a3e435cb0c4bd389f2a534a5590d05a720d234fa51d1ee92703",
+    "zh-CN": "按优先级统计任务"
+  },
+  "dashboard.issuesByStatus": {
+    "en": "Issues by Status",
+    "reviewedEnglishHash": "8e042929ddf0a6c8c4a3580af41228894cba36a65b9000164b0c2f49f4a6fead",
+    "zh-CN": "按状态统计任务"
+  },
+  "dashboard.issuesDayTooltip": {
+    "en": "{{date}}: {{count}} issues",
+    "reviewedEnglishHash": "73195fcdd6bf0ed1d70b878afef5e35200695d3af9f23bb0103e93b262ee55d1",
+    "zh-CN": "{{date}}：{{count}} 个任务"
+  },
+  "dashboard.last14Days": {
+    "en": "Last 14 days",
+    "reviewedEnglishHash": "d9f1e16176a554790b3215a9bd1c9b5f4ffa38f7e670ecfa850932598ad02718",
+    "zh-CN": "最近 14 天"
+  },
+  "dashboard.monthSpend": {
+    "en": "Month Spend",
+    "reviewedEnglishHash": "b10177a40c608f418bea1e82d0edcd8e5707bcf50e483853f8686fb58a0da1ec",
+    "zh-CN": "本月支出"
+  },
+  "dashboard.noAgents": {
+    "en": "You have no agents.",
+    "reviewedEnglishHash": "6461ce7cef79538bef595f368a4eae958f2e24fc1638016d1f048c59894bcef8",
+    "zh-CN": "你还没有智能体。"
+  },
+  "dashboard.noTasksYet": {
+    "en": "No tasks yet.",
+    "reviewedEnglishHash": "5a889457d27958e345b5aa4791823c763698b1560c0ec3603952196e7ae75b7d",
+    "zh-CN": "还没有任务。"
+  },
+  "dashboard.openBudgets": {
+    "en": "Open budgets",
+    "reviewedEnglishHash": "f5376c2582f72e20ab78d06c93be0123408c0f4c8bd74704c054fdee524e750c",
+    "zh-CN": "查看预算"
+  },
+  "dashboard.pendingApprovals": {
+    "en": "Pending Approvals",
+    "reviewedEnglishHash": "495aae902643b78a537ee9003aa26c5c036e46033b612b927a3c53cd31dc9b17",
+    "zh-CN": "待审批"
+  },
+  "dashboard.recentActivity": {
+    "en": "Recent Activity",
+    "reviewedEnglishHash": "9ef7d438ce5b0a38eff194ebaff4030d1d2621737ce362b7117c367d7cdce57c",
+    "zh-CN": "最近活动"
+  },
+  "dashboard.recentTasks": {
+    "en": "Recent Tasks",
+    "reviewedEnglishHash": "49a027ddc61602c1b0210420e655bda959fcaa787de22956a94d45811a5de1eb",
+    "zh-CN": "最近任务"
+  },
+  "dashboard.resumeAll": {
+    "en": "Resume all",
+    "reviewedEnglishHash": "43e673c5503d43df306e75b25239f277084d41260359f601e6dc300c3bbcd97b",
+    "zh-CN": "全部恢复"
+  },
+  "dashboard.resumeImportedAgentsFailed": {
+    "en": "Could not resume {{count}} imported agent.",
+    "reviewedEnglishHash": "1feebc6859bea80ac4eadf9589d574bddae767e21f4c102a9d6c806e875f1c6f",
+    "zh-CN": "无法恢复 {{count}} 个导入的智能体。"
+  },
+  "dashboard.resumeImportedAgentsFailed_other": {
+    "en": "Could not resume {{count}} imported agents.",
+    "reviewedEnglishHash": "ac4d0daf73e550cb5431b9bf212e79c30319ec96cd7a8739418b27d716b37100",
+    "zh-CN": "无法恢复 {{count}} 个导入的智能体。"
+  },
+  "dashboard.resumeImportedAgentsNone": {
+    "en": "No agents were resumed. Try again after resolving the agents’ setup errors.",
+    "reviewedEnglishHash": "2ff9f5a6dc397764ae9bbb9e2a14a33c9f94c3cfd50741dfb728ffb7fab0e202",
+    "zh-CN": "没有智能体被恢复。解决智能体的设置错误后请重试。"
+  },
+  "dashboard.resumeImportedAgentsPartial": {
+    "en": "{{resumed}} agent resumed. Review the remaining paused agents and try again.",
+    "reviewedEnglishHash": "d113b5f030ebefca9324d50bd8f04145b92cc1d6b1ebf4448868f1d5189855a4",
+    "zh-CN": "已恢复 {{resumed}} 个智能体。请检查其余已暂停的智能体后重试。"
+  },
+  "dashboard.resumeImportedAgentsPartial_other": {
+    "en": "{{resumed}} agents resumed. Review the remaining paused agents and try again.",
+    "reviewedEnglishHash": "a54cd2335cd1b389780717975ffb397066d004023fd62fa4a8e41b4b2ca2552d",
+    "zh-CN": "已恢复 {{resumed}} 个智能体。请检查其余已暂停的智能体后重试。"
+  },
+  "dashboard.runActivity": {
+    "en": "Run Activity",
+    "reviewedEnglishHash": "fe11724808acbe9ce7db7beebf168d0d09fc20d7c004fdc2fdf9f07590fd95d8",
+    "zh-CN": "运行活动"
+  },
+  "dashboard.runDayTooltipFailed": {
+    "en": "  failed: {{count}}",
+    "reviewedEnglishHash": "74df3feb5732cdcdac5229191ef3b6e7ceb0f78505f13e4678b56baac88f3589",
+    "zh-CN": "  失败：{{count}}"
+  },
+  "dashboard.runDayTooltipOther": {
+    "en": "  other: {{count}}",
+    "reviewedEnglishHash": "8a0ffb4c0fbf2b3a3e2991a0c8eb758a669ca53b4675a0d85b4128137192a0f7",
+    "zh-CN": "  其他：{{count}}"
+  },
+  "dashboard.runDayTooltipRecovered": {
+    "en": "  recovered: {{count}} (retry succeeded)",
+    "reviewedEnglishHash": "28d75653423824ba33d6397a4effa6cb42261b19875e47526b70db2356f1ca06",
+    "zh-CN": "  已恢复：{{count}}（重试成功）"
+  },
+  "dashboard.runDayTooltipSucceeded": {
+    "en": "  succeeded: {{count}}",
+    "reviewedEnglishHash": "0a5181808694079a746f7aac58fc511168f35d0785c41b86216fd259df40ce99",
+    "zh-CN": "  成功：{{count}}"
+  },
+  "dashboard.runDayTooltipTotal": {
+    "en": "{{date}}: {{count}} runs",
+    "reviewedEnglishHash": "2a20e2d7078362e7cbb6951b94e91498d8a0d7afce9441ffff558673f5b93e97",
+    "zh-CN": "{{date}}：{{count}} 次运行"
+  },
+  "dashboard.successRate": {
+    "en": "Success Rate",
+    "reviewedEnglishHash": "5068c6c343ffda3e486241d5e345451b8f730db575a59fdf6ec2ee78227c1aec",
+    "zh-CN": "成功率"
+  },
+  "dashboard.taskSummary": {
+    "en": "{{open}} open, {{blocked}} blocked",
+    "reviewedEnglishHash": "0e41ceb4893b5b0a38bb7380bba0df865fe5b6ace7e06e87e2d419fb47e37438",
+    "zh-CN": "{{open}} 个未关闭，{{blocked}} 个阻塞"
+  },
+  "dashboard.tasksInProgress": {
+    "en": "Tasks In Progress",
+    "reviewedEnglishHash": "63bf7d342080af7fbf981914df937aeca3ded4f0f5078338b4e0ce4cd994170e",
+    "zh-CN": "进行中的任务"
+  },
+  "dashboard.title": {
+    "en": "Dashboard",
+    "reviewedEnglishHash": "67b696468610b879ed7f224dbf6b0861f27e39d20454cb9d7af1ec52d3e5eeaa",
+    "zh-CN": "仪表盘"
+  },
+  "dashboard.unlimitedBudget": {
+    "en": "Unlimited budget",
+    "reviewedEnglishHash": "3c7719943f33a6ed95b636ccbdf846e0e33da0bad7acf471a772ea02d70360d1",
+    "zh-CN": "预算不限"
+  }
+}

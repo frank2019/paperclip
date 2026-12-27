@@ -1,0 +1,137 @@
+{
+  "builtInBundle.adapter": {
+    "en": "Adapter",
+    "reviewedEnglishHash": "0252b84901033771a99fae063abde949b7f3298a78fa86238eb880ebe95b666c",
+    "zh-CN": "适配器"
+  },
+  "builtInBundle.adapterNeedsSetup": {
+    "en": "Pick an adapter this coach can run on.",
+    "reviewedEnglishHash": "16924add5e35e263d1599f50abb9f2817f03473b3e4f865a6683e66c13448331",
+    "zh-CN": "请选择此教练可使用的适配器。"
+  },
+  "builtInBundle.adapterPendingApproval": {
+    "en": "Waiting on board hire approval before this coach can run.",
+    "reviewedEnglishHash": "2b45c99aa16ad56a91edef266c0b77c8701c25d122852a8548d716bca6daa162",
+    "zh-CN": "此教练需要等待董事会批准雇用后才能运行。"
+  },
+  "builtInBundle.disableSchedule": {
+    "en": "Disable schedule",
+    "reviewedEnglishHash": "514c1707c58b4ed03c20a2bffc59dd6360183d09f335ff58ce754930d5463196",
+    "zh-CN": "停用计划"
+  },
+  "builtInBundle.disableScheduleTitle": {
+    "en": "Disable the weekly schedule?",
+    "reviewedEnglishHash": "dc2e4df7a45fa887546191262e03e75e275850feb266b48fcb72a0ee8c0ec6a0",
+    "zh-CN": "停用每周计划？"
+  },
+  "builtInBundle.drift.missing": {
+    "en": "Not materialized yet - recreate it from the shipped default.",
+    "reviewedEnglishHash": "7b6af247646acbe91bd7c32408c93b394fe90937a6043dfa65e7d87837259c9b",
+    "zh-CN": "尚未生成，请根据随附默认值重新创建。"
+  },
+  "builtInBundle.drift.operatorModified": {
+    "en": "You've edited this. Your changes are kept until you reset.",
+    "reviewedEnglishHash": "0059115ec8c7248ed6b106ff65cb8f1c9de3522c265b43c44d15385a09ebd9a4",
+    "zh-CN": "你已编辑此资源。重置前会保留这些更改。"
+  },
+  "builtInBundle.enableScheduleTitle": {
+    "en": "Enable the weekly schedule?",
+    "reviewedEnglishHash": "639afd2782aec3c44629c018c0160f593187f3453e9e6059d212d3a7f9f4f240",
+    "zh-CN": "启用每周计划？"
+  },
+  "builtInBundle.enableWeekly": {
+    "en": "Enable weekly",
+    "reviewedEnglishHash": "c35f144a9c8f4ce2e43535c30483ce932b6763954ad0cc37f280f8bbcb36876f",
+    "zh-CN": "启用每周计划"
+  },
+  "builtInBundle.instructions": {
+    "en": "Instructions",
+    "reviewedEnglishHash": "934652dce41d62d3c9ff34b2c5e44e3addaedc67d6137328a9fe75a63c51dbac",
+    "zh-CN": "说明"
+  },
+  "builtInBundle.proposal": {
+    "en": "Proposal",
+    "reviewedEnglishHash": "5d42766c7ecac46c344f7ed2f8940a0054b00641cb56876ceb30c9eab50159b0",
+    "zh-CN": "提案"
+  },
+  "builtInBundle.proposalDetail": {
+    "en": "A proposed Reflection Coach update is waiting for review.",
+    "reviewedEnglishHash": "175caf7ec2fbe2c34475485530b93154e142b490067689ff67c5bb738416f29d",
+    "zh-CN": "一项 Reflection Coach 更新提案正在等待审核。"
+  },
+  "builtInBundle.recreate": {
+    "en": "Recreate",
+    "reviewedEnglishHash": "15efb691cac50d3ebec8b2d5b55a7947a99d553983ebfe2d88e3f486871bf2a3",
+    "zh-CN": "重新创建"
+  },
+  "builtInBundle.recreateTitle": {
+    "en": "Recreate {{label}}?",
+    "reviewedEnglishHash": "69bf6e59de12f23d56b6937b82cc82097a66910d763148c07e9614ed5a9d336c",
+    "zh-CN": "重新创建{{label}}？"
+  },
+  "builtInBundle.resetLabel": {
+    "en": "Reset {{label}}",
+    "reviewedEnglishHash": "4c2a53e943186e2f691097ba7ed0f3dbb50f6e13ab7be39c216945b6a0599b7e",
+    "zh-CN": "重置{{label}}"
+  },
+  "builtInBundle.resetTitle": {
+    "en": "Reset {{label}} to the shipped default?",
+    "reviewedEnglishHash": "f1ffbeb78b62dcdec0d08683f0f2c9928a0b12fda6c0e68d4a316bd032ce5d1e",
+    "zh-CN": "将{{label}}重置为随附默认值？"
+  },
+  "builtInBundle.reviewProposal": {
+    "en": "Review proposal",
+    "reviewedEnglishHash": "fc3188f4404639204a110d0619b51df1432ef815861f7d00794508be6417a57b",
+    "zh-CN": "审核提案"
+  },
+  "builtInBundle.routine": {
+    "en": "Routine",
+    "reviewedEnglishHash": "0b5baf309897ec7e2def5db089f1f4ec5b15d5912296577d655d00ca0fc40b59",
+    "zh-CN": "例行任务"
+  },
+  "builtInBundle.routineLower": {
+    "en": "routine",
+    "reviewedEnglishHash": "fde55b36ec36cbcd2832b6b9f8f59ea0cf6d942c528053ca1171c063069a74cf",
+    "zh-CN": "例行任务"
+  },
+  "builtInBundle.runOnce": {
+    "en": "Run once",
+    "reviewedEnglishHash": "5f041f4be2d3becdcb1363508b415794005ddbcfae08c4d6d5a29d615ea73922",
+    "zh-CN": "运行一次"
+  },
+  "builtInBundle.runOnceTitle": {
+    "en": "Run Reflection Coach once?",
+    "reviewedEnglishHash": "4cb5c954c165c52c0d09c4cad7c2c689740382553ae4a97b19b0ec3c00199279",
+    "zh-CN": "运行一次 Reflection Coach？"
+  },
+  "builtInBundle.scheduleDisabledDetail": {
+    "en": "Nothing runs until you enable the weekly schedule - it costs zero tokens by default.",
+    "reviewedEnglishHash": "a5c706cab559a58c5ec776fd56f289712328ada9a05148644b9b55b891307744",
+    "zh-CN": "启用每周计划前不会运行任何内容，默认不消耗词元。"
+  },
+  "builtInBundle.scheduleEnabledDetail": {
+    "en": "The weekly schedule is enabled and can create background work.",
+    "reviewedEnglishHash": "9b70076d5357592e74e79b2e344e09914414c514e09460f27c2aac01e686aaa3",
+    "zh-CN": "每周计划已启用，可以创建后台工作。"
+  },
+  "builtInBundle.skill": {
+    "en": "Skill",
+    "reviewedEnglishHash": "6df1bb18a59ab97df82e307b93fe4f3bbda34d531bcbb79ec573dda23ba64918",
+    "zh-CN": "技能"
+  },
+  "builtInBundle.status": {
+    "en": "Bundle status",
+    "reviewedEnglishHash": "7d35c70373addf7eda71b2b60e9f41279d4809d84147c07d15807c8c934619b8",
+    "zh-CN": "资源包状态"
+  },
+  "builtInBundle.updateTitle": {
+    "en": "Update {{label}} to the newest default?",
+    "reviewedEnglishHash": "442b9f9346b32231035b350d6a03f87935ae2c8016c44af1d09ece1ffbd02ad4",
+    "zh-CN": "将{{label}}更新为最新默认值？"
+  },
+  "builtInBundle.weeklySchedule": {
+    "en": "Weekly schedule",
+    "reviewedEnglishHash": "6cbc7c2647d5178c1368df91db7c094e53b7b53bc7a39897d342207b453bf0a4",
+    "zh-CN": "每周计划"
+  }
+}

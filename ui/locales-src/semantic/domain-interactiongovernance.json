@@ -1,0 +1,167 @@
+{
+  "interactionGovernance.column.cap": {
+    "en": "Cap",
+    "zh-CN": "范围上限",
+    "reviewedEnglishHash": "1257ac04471db97becf0cd70818dbd6e4437f11afefd321065f199a14d986cb9"
+  },
+  "interactionGovernance.column.defaultPolicy": {
+    "en": "Default policy",
+    "zh-CN": "默认策略",
+    "reviewedEnglishHash": "8cca8b216a06c5f70be1bfc63e97ef2b793fdf5772a2b2c818a408b00f12d7e1"
+  },
+  "interactionGovernance.column.kind": {
+    "en": "Kind",
+    "zh-CN": "类型",
+    "reviewedEnglishHash": "f5387f9bb6ed70315a77fdcb9335facc27a9bf241f35955bd2755c55e0c016c7"
+  },
+  "interactionGovernance.description": {
+    "en": "Thread interactions are open by default: <audience>Anyone</audience> in the organization — the board or any agent, including the one that asked — can respond. Narrow a kind only when you need to. <defaults>Default policy</defaults> is the audience new cards get when the requester does not ask for one; <cap>Cap</cap> narrows every request of that kind and can never widen one. Tool-approval confirmations always stay <human>Human only</human>.",
+    "zh-CN": "默认情况下，组织内的<audience>任何人</audience>都能回复对话中的交互请求，包括董事会成员和所有智能体，也包括发起请求的智能体。仅在需要时限制某类交互的回复范围。<defaults>默认策略</defaults>决定请求者未指定回复对象时，新卡片采用的范围；<cap>范围上限</cap>只能收紧每条此类请求的回复范围，不能放宽范围。工具操作审批始终<human>仅限人工</human>。",
+    "reviewedEnglishHash": "182642faa6ac49fbbe6002fb084051c756c7553d2e771b2095e6f0b5ccc4c07d"
+  },
+  "interactionGovernance.effect.humanOnlyCap": {
+    "en": "Every request is human only.",
+    "zh-CN": "每个请求都仅限人工处理。",
+    "reviewedEnglishHash": "5e5a4a0693e358f8acd8fd69906610cb30b148bd3e33b00f8bb68001a1baaa5f"
+  },
+  "interactionGovernance.effect.humanOnlyDefault": {
+    "en": "Only humans can resolve this interaction by default.",
+    "zh-CN": "默认情况下，仅人工可以处理此交互。",
+    "reviewedEnglishHash": "69b49d58f915c751b71ab892442720ea2fc8d036f981bf22b05593a509433574"
+  },
+  "interactionGovernance.effect.noCap": {
+    "en": "No cap; use the audience requested by the interaction.",
+    "zh-CN": "不设上限；采用交互请求指定的受众。",
+    "reviewedEnglishHash": "e5ec6cca656fabf6059ec20f67c291896ccc6960ce594f938a56773411dd02bd"
+  },
+  "interactionGovernance.effect.notCreatorCap": {
+    "en": "Every request excludes its creator.",
+    "zh-CN": "每个请求都会排除其创建者。",
+    "reviewedEnglishHash": "bdd1d3b1103f34ddf25127994f97d02b3fa76e544f8495c65e0f52390712a158"
+  },
+  "interactionGovernance.effect.notCreatorDefault": {
+    "en": "The creator cannot resolve its own interaction by default.",
+    "zh-CN": "默认情况下，创建者不能处理自己发起的交互。",
+    "reviewedEnglishHash": "8b7285b33fad54add7faf04289202a36587a8188a60cdcbb947ab110016bd2df"
+  },
+  "interactionGovernance.effect.openDefault": {
+    "en": "Anyone in the company can respond unless the requester narrows the audience.",
+    "zh-CN": "除非请求者缩小受众范围，否则公司中的任何人都可以响应。",
+    "reviewedEnglishHash": "5b906edb476f58ca1d8d65ce580f06bbe0e84837158cca0ca3de525532bf3d06"
+  },
+  "interactionGovernance.kind.askUserQuestions": {
+    "en": "Ask user questions",
+    "zh-CN": "向用户提问",
+    "reviewedEnglishHash": "85f982633587e0c1eafe2c5f2a82800426e783e8a4393531204abd5392f8b9ff"
+  },
+  "interactionGovernance.kind.checkboxConfirmations": {
+    "en": "Checkbox confirmations",
+    "zh-CN": "复选确认",
+    "reviewedEnglishHash": "b7f92c403f79c2e90cdddc0396d6d3e9495b844914a90c5e95a39c83df284261"
+  },
+  "interactionGovernance.kind.confirmations": {
+    "en": "Confirmations",
+    "zh-CN": "确认",
+    "reviewedEnglishHash": "5dfa99a6fa762317d2573a51f75567281f5460a2521f37713a82f5eac0b22c77"
+  },
+  "interactionGovernance.kind.connectionRequests": {
+    "en": "Connection requests",
+    "zh-CN": "连接请求",
+    "reviewedEnglishHash": "7c3a0985aafb420faa8c95171b7f2d641b6406fda16be73775560ca0806254f8"
+  },
+  "interactionGovernance.kind.itemVerdicts": {
+    "en": "Item verdicts",
+    "zh-CN": "逐项裁决",
+    "reviewedEnglishHash": "7023d1056988ae1c0e92e56492056cc349af28f9f74033f16cb39bcb8c02cd42"
+  },
+  "interactionGovernance.kind.proposedAutomations": {
+    "en": "Proposed automations",
+    "zh-CN": "提议的自动化",
+    "reviewedEnglishHash": "11b2d807eb89150c9e9643d2c12f9367e419b675b99d544e7a00423600b339bf"
+  },
+  "interactionGovernance.kind.proposedBars": {
+    "en": "Proposed bars",
+    "zh-CN": "提议的职责栏",
+    "reviewedEnglishHash": "42528b7d1425a7deff0246f10fb29c4fd0950851581ec5d96b1b040857183d0c"
+  },
+  "interactionGovernance.kind.proposedDashboardChanges": {
+    "en": "Proposed dashboard changes",
+    "zh-CN": "提议的仪表盘变更",
+    "reviewedEnglishHash": "42d3c7a849800e9fc09e7f12e10d3b8ec2b8c4bb47d8a66064e067b8c4e15ccf"
+  },
+  "interactionGovernance.kind.routineOffers": {
+    "en": "Routine offers",
+    "zh-CN": "例行任务提议",
+    "reviewedEnglishHash": "0e7d040df029e6f709db36fdef46ff553f7dee8613b42b64c8c51ec6d8997fa6"
+  },
+  "interactionGovernance.kind.suggestTasks": {
+    "en": "Suggested tasks",
+    "zh-CN": "建议任务",
+    "reviewedEnglishHash": "5addd6fff8dd7969a12d449ba08a6d85be3de71d4b66f8797768be5f7e9da9aa"
+  },
+  "interactionGovernance.title": {
+    "en": "Interaction governance",
+    "zh-CN": "交互治理",
+    "reviewedEnglishHash": "55a23137de6cd800fabdc8d7134ac4cabf9e803aa298adec7f4ef08c49e5fc9f"
+  },
+  "interactionGovernance.unset.cap": {
+    "en": "No cap",
+    "zh-CN": "无上限",
+    "reviewedEnglishHash": "59db2115b7b072e590aae53c8d80b1bcf1e6b08fe3c5edb4351a3d9c07e5aca6"
+  },
+  "interactionGovernance.unset.defaultPolicy": {
+    "en": "Anyone (default)",
+    "zh-CN": "任何人（默认）",
+    "reviewedEnglishHash": "9a3ee13fc2e37a3962254e1383c073e279648b0eb54608b2ee9b34348d68663a"
+  },
+  "interactionGovernance.kind.interactiveReviews": {
+    "en": "Interactive reviews",
+    "reviewedEnglishHash": "328cba61f6aba3d3074a55802e30d9296f229ae9016510d4c5d459f44acb70f3",
+    "zh-CN": "交互式评审"
+  },
+  "interactionGovernance.kind.routineTemplateRecommendations": {
+    "en": "Routine template recommendations",
+    "reviewedEnglishHash": "134e64d2b6f8cd1fa8d33559b163b61114e578efa4e4226304b23485682cda51",
+    "zh-CN": "例行模板推荐"
+  },
+  "interactionGovernance.unset.defaultPolicyEffect": {
+    "en": "New cards are open — users and agents can respond, including the agent that asked.",
+    "reviewedEnglishHash": "2ea4770d04d60572a272fa5b50e7678346e57497f6c407f57292c81d9f9d688c",
+    "zh-CN": "新卡片默认开放 — 用户和智能体都可以回复，包括发起请求的智能体。"
+  },
+  "interactionGovernance.unset.capEffect": {
+    "en": "A request keeps whatever audience it asks for.",
+    "reviewedEnglishHash": "fa03d0870f827bd1c8370c2c61605f75b747de38be6f65f9e3cf5f951ccabf3d",
+    "zh-CN": "请求保留其指定的受众范围。"
+  },
+  "interactionGovernance.effect.defaultNotCreator": {
+    "en": "New cards exclude the agent that created them, so the answer comes from someone else.",
+    "reviewedEnglishHash": "b48d3270a3b12d34418c46a4c0ed261ca0d792bbd91e36bc544dff6cea6f87b3",
+    "zh-CN": "新卡片将排除创建它们的智能体，因此答案会来自其他人。"
+  },
+  "interactionGovernance.effect.defaultHumanOnly": {
+    "en": "New cards wait for a user in the organization. Agents are turned away.",
+    "reviewedEnglishHash": "1cfec14e4e9bfd79dd1c12bd72d249895f97ad2c6f40c83bef8da5a5897f4522",
+    "zh-CN": "新卡片会等待组织内的用户处理。智能体会被拒绝。"
+  },
+  "interactionGovernance.effect.capNotCreator": {
+    "en": "Even a card that asks for Anyone is narrowed to exclude its creator.",
+    "reviewedEnglishHash": "be5d40cd133271814c18db377d495eefec23f6df224cac852c4bfee690604597",
+    "zh-CN": "即使是请求“任何人”的卡片，也会收窄范围以排除其创建者。"
+  },
+  "interactionGovernance.effect.capHumanOnly": {
+    "en": "Every card of this kind waits for a person, whatever it asked for.",
+    "reviewedEnglishHash": "dc832bd62183a99eaa6208a6b9d571b4d9e55687e2a55ba0b0d6b24b8f506b04",
+    "zh-CN": "此类卡片无论请求什么范围，都会等待人工处理。"
+  },
+  "interactionGovernance.aria.defaultResolver": {
+    "en": "Default resolver audience for {{kind}}",
+    "reviewedEnglishHash": "03db4316cfa72ba0aee1874689788135bfceeca7d8565b27fd878b49be832bbf",
+    "zh-CN": "{{kind}} 的默认回复受众"
+  },
+  "interactionGovernance.aria.resolverCap": {
+    "en": "Resolver cap for {{kind}}",
+    "reviewedEnglishHash": "dcbc4b6635aa04ad960bcfe981a8586d0aa68cff204a56f8ed854dfa77618c50",
+    "zh-CN": "{{kind}} 的回复范围上限"
+  }
+}

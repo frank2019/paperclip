@@ -83,7 +83,7 @@ import {
 } from "@paperclipai/shared";
 import type { InspectDatabaseBackupHealthOptions } from "./services/database-backup-health.js";
 import type { StorageService } from "./storage/types.js";
-import { httpLogger, errorHandler } from "./middleware/index.js";
+import { httpLogger, errorHandler, localeMiddleware, localeResponseHeadersMiddleware } from "./middleware/index.js";
 import { skillAccessRequestContext } from "./services/skill-access.js";
 import { actorMiddleware } from "./middleware/auth.js";
 import { supportSessionAnswers } from "./middleware/support-session-answers.js";
@@ -241,6 +241,7 @@ import { managedAgentProfileRoutes } from "./routes/managed-agent-profiles.js";
 import { remoteAgentProfileRoutes } from "./routes/remote-agent-profiles.js";
 import { pluginUiStaticRoutes } from "./routes/plugin-ui-static.js";
 import { readBrandedStaticIndexHtml } from "./static-index-html.js";
+import { applyUiLocaleToHtml, resolveInitialUiLocale } from "./ui-locale.js";
 import { applyUiContentSecurityPolicy } from "./ui-content-security-policy.js";
 import { sandboxedFrameRoutes } from "./routes/sandboxed-frame.js";
 import { photonLinkPreviewRoutes } from "./routes/photon-link-previews.js";
@@ -571,6 +572,8 @@ export async function createApp(
   },
 ) {
   const app = express();
+  app.use(localeMiddleware);
+  app.use("/api", localeResponseHeadersMiddleware);
   applyTrustProxy(app, parseTrustProxyEnv(process.env.TRUST_PROXY));
   applyBaselineSecurityHeaders(app);
   app.use("/api", apiDefaultSecurityHeadersMiddleware());
@@ -1325,10 +1328,18 @@ export async function createApp(
       }
       // Serve root/index through the same runtime HTML transform as SPA routes.
       staticUi.get(["/", "/index.html"], (req, res) => {
-        const html = applyUiContentSecurityPolicy(res, readBrandedStaticIndexHtml(uiDist, req.path, liveAuthPublicBaseUrl()));
+        const initialLocale = resolveInitialUiLocale(req.get("Accept-Language"), req.query?.lng);
+        const html = applyUiContentSecurityPolicy(
+          res,
+          applyUiLocaleToHtml(readBrandedStaticIndexHtml(uiDist, req.path, liveAuthPublicBaseUrl()), initialLocale),
+        );
         res
           .type("html")
-          .set("Cache-Control", "no-cache")
+          .set({
+            "Cache-Control": "no-cache",
+            "Content-Language": initialLocale.locale,
+          })
+          .vary("Accept-Language")
           .send(html);
       });
       // Non-hashed static files (favicon.ico, manifest, robots.txt, etc.):
@@ -1357,11 +1368,19 @@ export async function createApp(
           res.status(404).end();
           return;
         }
-        const html = applyUiContentSecurityPolicy(res, readBrandedStaticIndexHtml(uiDist, req.path, liveAuthPublicBaseUrl()));
+        const initialLocale = resolveInitialUiLocale(req.get("Accept-Language"), req.query?.lng);
+        const html = applyUiContentSecurityPolicy(
+          res,
+          applyUiLocaleToHtml(readBrandedStaticIndexHtml(uiDist, req.path, liveAuthPublicBaseUrl()), initialLocale),
+        );
         res
           .status(200)
-          .set("Content-Type", "text/html")
-          .set("Cache-Control", "no-cache")
+          .set({
+            "Content-Type": "text/html",
+            "Cache-Control": "no-cache",
+            "Content-Language": initialLocale.locale,
+          })
+          .vary("Accept-Language")
           .end(html);
       });
     } else {
@@ -1454,11 +1473,23 @@ export async function createApp(
         return;
       }
       try {
-        const html = applyUiContentSecurityPolicy(res, await renderViteHtml.render(req.originalUrl), {
-          // The dev client's HMR socket listens on its own port.
-          devConnectSources: [`ws://*:${hmrPort}`],
-        });
-        res.status(200).set({ "Content-Type": "text/html" }).end(html);
+        const initialLocale = resolveInitialUiLocale(req.get("Accept-Language"), req.query?.lng);
+        const html = applyUiContentSecurityPolicy(
+          res,
+          applyUiLocaleToHtml(await renderViteHtml.render(req.originalUrl), initialLocale),
+          {
+            // The dev client's HMR socket listens on its own port.
+            devConnectSources: [`ws://*:${hmrPort}`],
+          },
+        );
+        res
+          .status(200)
+          .set({
+            "Content-Type": "text/html",
+            "Content-Language": initialLocale.locale,
+          })
+          .vary("Accept-Language")
+          .end(html);
       } catch (err) {
         next(err);
       }

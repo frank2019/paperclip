@@ -1,0 +1,927 @@
+{
+  "newAgent.advancedAgentConfiguration": {
+    "en": "Advanced agent configuration",
+    "reviewedEnglishHash": "ad035bd3308d84dc526843e1336cc3d9261590a9a4c6c71bb2d621a790615ac6",
+    "zh-CN": "高级智能体配置"
+  },
+  "newAgent.advancedDescription": {
+    "en": "Choose your adapter type for advanced setup.",
+    "reviewedEnglishHash": "ab31c345a402ad56bd0a9293787f2e51b17fa5851a2b6f73c1e7fcd714b53e7a",
+    "zh-CN": "选择一个适配器类型，继续高级配置。"
+  },
+  "newAgent.advancedLink": {
+    "en": "I want advanced configuration myself",
+    "reviewedEnglishHash": "c26baad592e280b24f17a23b9936d051ee6f44e03b43243a28c8416ecf81cb43",
+    "zh-CN": "我想自己进行高级配置"
+  },
+  "newAgent.agentInviteApprovalHint": {
+    "en": "Agent invites create a join request first. A company admin still approves the request before the agent can claim its API key.",
+    "reviewedEnglishHash": "f7c6d59d8e741d25a8ce3ca4b4bcae309b97f302eb2fbcfe8088fcaee9a09f84",
+    "zh-CN": "智能体邀请会先创建加入请求。公司管理员批准后，智能体才能领取自己的 Paperclip API key。"
+  },
+  "newAgent.agentInviteCreated": {
+    "en": "Agent invite created",
+    "reviewedEnglishHash": "ce830d8faeb2d6c9c2caed137cc510be85f636aa98306ccdbb462f27d0f4eeb2",
+    "zh-CN": "已创建智能体邀请"
+  },
+  "newAgent.agentOnboardingPrompt": {
+    "en": "Agent onboarding prompt",
+    "reviewedEnglishHash": "e2f7c7dd4a12fde8d19fcb47ce4f5f12360ab9d113e16ee8a23b99c3ff08f8a7",
+    "zh-CN": "智能体入职提示"
+  },
+  "newAgent.askCeo": {
+    "en": "Ask the CEO to create a new agent",
+    "reviewedEnglishHash": "57dffcc47a0eb506ff363c7a4ae860859118dac21685d776d352c11f9c2c9de4",
+    "zh-CN": "让 CEO 创建一个新智能体"
+  },
+  "newAgent.back": {
+    "en": "Back",
+    "reviewedEnglishHash": "76900f1bfd16c8d4dd3d25e6f46638d7165aee23883ccea6bfe071c514421769",
+    "zh-CN": "返回"
+  },
+  "newAgent.basics.candidate": {
+    "en": "Candidate",
+    "reviewedEnglishHash": "b2452d1eba32254aac41a394ae0ded977d9e5e6584313170b2a25e4b0a44db88",
+    "zh-CN": "候选"
+  },
+  "newAgent.basics.chooseAdapterAction": {
+    "en": "Choose adapter",
+    "reviewedEnglishHash": "83a3d0a902c86b70d1fea6c84e73c82364818cc123c9ed54dbecf33210358d86",
+    "zh-CN": "选择适配器"
+  },
+  "newAgent.basics.chooseAdapterTitle": {
+    "en": "Choose an adapter",
+    "reviewedEnglishHash": "ea43ab7d464433ea9d4b943eb911f46a07ad0cef5b00a861030b92a230c34bbe",
+    "zh-CN": "选择适配器"
+  },
+  "newAgent.basics.configureAgentAction": {
+    "en": "Configure agent",
+    "reviewedEnglishHash": "14c603bd68de7530626429c1cc2173030fd92bdee055108ad34d092ee27b9c27",
+    "zh-CN": "配置智能体"
+  },
+  "newAgent.basics.howShouldWork": {
+    "en": "How should {{name}} work?",
+    "reviewedEnglishHash": "957709b4514d8bd811ef629c49f4fba04182ad69cada49fe4ad18380dd21122b",
+    "zh-CN": "希望 {{name}} 如何工作？"
+  },
+  "newAgent.basics.meetDescription": {
+    "en": "Start with a name. Make them your own.",
+    "reviewedEnglishHash": "8d8fc9f2333c03eb35ebd18174dbef4895947a9f04aa058eb12a352e434d21eb",
+    "zh-CN": "先取个名字，打造属于你的智能体。"
+  },
+  "newAgent.basics.meetTitle": {
+    "en": "Meet your next agent",
+    "reviewedEnglishHash": "945b95776ed6e2104b37c0da0bbfdcb6d333bb400019a9337e20edda9e4fdac1",
+    "zh-CN": "认识你的下一位智能体"
+  },
+  "newAgent.basics.namePlaceholder": {
+    "en": "e.g. Darnold",
+    "reviewedEnglishHash": "4c64e4feedf5facc55e284b880e79b8b4d1937807d2f56e833317b0a06f2049b",
+    "zh-CN": "例如：小助手"
+  },
+  "newAgent.basics.notAvailableYet": {
+    "en": "Not available yet",
+    "reviewedEnglishHash": "787406ddea2a10a482aadb0a7af672d2621eef25af4aba9af33d4ae4ed135509",
+    "zh-CN": "暂不可用"
+  },
+  "newAgent.basics.saveError": {
+    "en": "Could not save agent setup.",
+    "reviewedEnglishHash": "1c159892ad557d616b1570819d593bd4248088749c4161ed92137bc2b4022fb0",
+    "zh-CN": "无法保存智能体设置。"
+  },
+  "newAgent.choiceIntro": {
+    "en": "Ask a leader to propose the hire, configure a runtime yourself, or send an onboarding prompt to an external agent.",
+    "reviewedEnglishHash": "7e840f33fb0db82e8569743cff24462f451bcd45f13d86db2dbdcd29de748ccf",
+    "zh-CN": "可以让负责人提出招聘建议，也可以自己配置运行时，或向外部智能体发送入职提示。"
+  },
+  "newAgent.companySkillsEmpty": {
+    "en": "No optional company skills installed yet.",
+    "reviewedEnglishHash": "95be11725923be8c7750d5cc40649a83fa3f9e7ff5aed66ff433321c40c6ff66",
+    "zh-CN": "当前还没有安装可选的公司技能。"
+  },
+  "newAgent.companySkillsTitle": {
+    "en": "Company skills",
+    "reviewedEnglishHash": "1cc698b5f2367aab4f058539425904c14fb595ffb37d080d4a57f347daff2c6a",
+    "zh-CN": "公司技能"
+  },
+  "newAgent.configureRuntimeManually": {
+    "en": "Configure a runtime manually",
+    "reviewedEnglishHash": "3910e33e702fab294eac7b4642b07e29d49e343a32039b96b514cddd01a62652",
+    "zh-CN": "手动配置运行时"
+  },
+  "newAgent.connectMuse": {
+    "en": "Connect your Muse",
+    "reviewedEnglishHash": "3e78038c45002147ea6ea738734cb62997a820460f6e94113c8a5b3e16e700b9",
+    "zh-CN": "连接您的 Muse"
+  },
+  "newAgent.connectTitle": {
+    "en": "Connect {{source}}",
+    "reviewedEnglishHash": "ecd17c0218dfa270306a6f6b1f6be41e747fbfc5ee7e0f8e1041d7e60bbdc157",
+    "zh-CN": "连接 {{source}}"
+  },
+  "newAgent.copiedPrompt": {
+    "en": "Copied prompt",
+    "reviewedEnglishHash": "15284f989c03bfa80385de95b5bc87b150cc8e349573514058257e60df0fc546",
+    "zh-CN": "已复制提示"
+  },
+  "newAgent.copyInvitationPrompt": {
+    "en": "Copy invitation prompt",
+    "reviewedEnglishHash": "f745c56581a66f7ea568f161d52053f3c12054158b8560d50b10e1ba41fe2d38",
+    "zh-CN": "复制邀请提示"
+  },
+  "newAgent.copyPairingCode": {
+    "en": "Copy pairing code",
+    "reviewedEnglishHash": "23ce8e5fed30145813e960479014afd890e621b35c554e281ba1aab970a59d19",
+    "zh-CN": "复制配对码"
+  },
+  "newAgent.copyPrompt": {
+    "en": "Copy prompt",
+    "reviewedEnglishHash": "ffc64b8bb8c4532dd3df46f541a61e131d0a0ce5c9993db071afec0bfc272e5e",
+    "zh-CN": "复制提示"
+  },
+  "newAgent.copyPromptManuallyAbove": {
+    "en": "Copy the agent onboarding prompt manually from the field above.",
+    "reviewedEnglishHash": "75dc9d9a80f3f0de6b0d9c63f45e2d3e4ff9740e380f253ad86fde6fa5cc8f59",
+    "zh-CN": "请从上方字段手动复制智能体入职提示。"
+  },
+  "newAgent.copyPromptManuallyBelow": {
+    "en": "Copy the agent onboarding prompt manually from the field below.",
+    "reviewedEnglishHash": "23425da5820611ce67ed3dbac0e85abf194fcbb489507e249f11ceab3acbae52",
+    "zh-CN": "请从下方字段手动复制智能体入职提示。"
+  },
+  "newAgent.copySetupPrompt": {
+    "en": "Copy setup prompt",
+    "reviewedEnglishHash": "9a5d81ccb428b2fa004e1cb9a1431e25e5bfa291c632116a5fb0d7eee6f1dfce",
+    "zh-CN": "复制设置提示"
+  },
+  "newAgent.createAgent": {
+    "en": "Create agent",
+    "reviewedEnglishHash": "14de4863d7d4e8317b7323bc7a012600fe03f72d3bda743b28d049898ab208a2",
+    "zh-CN": "创建智能体"
+  },
+  "newAgent.creatingAgent": {
+    "en": "Creating agent...",
+    "reviewedEnglishHash": "3b9ff09bd8673a1281de70a09709c836a83599b6708959dd6b9a42b16eaee7c8",
+    "zh-CN": "正在创建智能体..."
+  },
+  "newAgent.cursorCloudNotice": {
+    "en": "Experimental. Cursor hosts this agent’s execution environment. A Paperclip computer is not required. Cursor manages cloud command permissions; the effective model is not acknowledged.",
+    "reviewedEnglishHash": "4c3a3833e5fc8bbf0773c3896e0fa30feeb23dcb657efeffd3bfe1a9034df526",
+    "zh-CN": "实验性功能。Cursor 托管此智能体的执行环境，无需 Paperclip 计算机。Cursor 会管理云端命令权限，且不会返回实际使用的模型标识。"
+  },
+  "newAgent.defaultIssueDescription": {
+    "en": "(type in what kind of agent you want here)",
+    "reviewedEnglishHash": "f19fefa554c23ce82ec5add6e04605121681e5d2d6e70ce53116c190d51282ae",
+    "zh-CN": "（在这里输入你想要的智能体类型）"
+  },
+  "newAgent.defaultIssueTitle": {
+    "en": "Create a new agent",
+    "reviewedEnglishHash": "fe7aef650ea194e1dd325007fe0ec2fc22b293a0b32c0d3bffacb116247b427d",
+    "zh-CN": "创建一个新的智能体"
+  },
+  "newAgent.dotAgentUnavailableDescription": {
+    "en": "Your Dot is connected. This agent must be available in Paperclip before it can receive assignments.",
+    "reviewedEnglishHash": "f43d4b7282ffab798b7244ce7a9236e09dea5d491566502d4962b1e807197ecd",
+    "zh-CN": "你的 Dot 已连接。该智能体必须在 Paperclip 中可用，才能接收任务分配。"
+  },
+  "newAgent.dotCanWork": {
+    "en": "Your Dot can now receive assignments and work with {{company}}.",
+    "reviewedEnglishHash": "c0de1ca8120139bf9a39c0c27b53985d509f4a50ad37cbd7e32226c3d6d64a4c",
+    "zh-CN": "你的 Dot 现在可以接收任务并与{{company}}协作。"
+  },
+  "newAgent.dotCheckComplete": {
+    "en": ": complete",
+    "reviewedEnglishHash": "1fdd2a3e0615a017503d86585b707421f970891d583d3df126afdb931c408eae",
+    "zh-CN": "：已完成"
+  },
+  "newAgent.dotCheckConnectedDescription": {
+    "en": "Your Dot has connected to this agent.",
+    "reviewedEnglishHash": "2f62cfe470bf72f4a93711ef9b13eac12448991c89615564e4ae5f3a04b76cf0",
+    "zh-CN": "你的 Dot 已连接到此智能体。"
+  },
+  "newAgent.dotCheckConnectedTitle": {
+    "en": "Connected to Paperclip",
+    "reviewedEnglishHash": "9bead607f6effa17794b1fc3a5c2dab3f8b8ea7a24600ae6416a570b2bd9e80a",
+    "zh-CN": "已连接到 Paperclip"
+  },
+  "newAgent.dotCheckInProgress": {
+    "en": ": in progress",
+    "reviewedEnglishHash": "490c5d40186c6e323cbfc1d82bdcbc9d02c2d12408f82232666ce25ff1d4edae",
+    "zh-CN": "：进行中"
+  },
+  "newAgent.dotCheckNeedsAttention": {
+    "en": ": needs attention",
+    "reviewedEnglishHash": "1b7268b694579eb708179433735967f5724f0ac67651475db771b74814b04520",
+    "zh-CN": "：需要处理"
+  },
+  "newAgent.dotCheckTestDescription": {
+    "en": "Your Dot received our test and replied to Paperclip.",
+    "reviewedEnglishHash": "56479cf93ae8a574e60d7f199749663327597d82bcb223cd5a99682042bb871c",
+    "zh-CN": "你的 Dot 已收到测试事件并回复 Paperclip。"
+  },
+  "newAgent.dotCheckTestTitle": {
+    "en": "Test event confirmed",
+    "reviewedEnglishHash": "ea80720e34eaf6f29374869dda892cdc2cd2155cb1b61f4f82e9b87fdc2bba3a",
+    "zh-CN": "已确认测试事件"
+  },
+  "newAgent.dotCheckUpdatesDescription": {
+    "en": "Your Dot is subscribed to new assignments and messages.",
+    "reviewedEnglishHash": "c3ce7d9405b0cbc32a30d3ca488184ee0b9e9baa07df1fc6f115fa5a97f1918b",
+    "zh-CN": "你的 Dot 已订阅新的任务分配和消息。"
+  },
+  "newAgent.dotCheckUpdatesTitle": {
+    "en": "Task updates enabled",
+    "reviewedEnglishHash": "8c846354156c52a73946c98cfd29d08344243dcce78db16c13ec022dd293c2e6",
+    "zh-CN": "已启用任务更新"
+  },
+  "newAgent.dotCheckWaiting": {
+    "en": ": waiting",
+    "reviewedEnglishHash": "1c9b478097648c499578c1889e039cb88132082966860f8499926520a4ed3fdb",
+    "zh-CN": "：等待中"
+  },
+  "newAgent.dotConnectTitle": {
+    "en": "Connect your Dot",
+    "reviewedEnglishHash": "767ddfb33ac2cde24e1078527fc1b38f11471f3e27cf03749334928af9754e83",
+    "zh-CN": "连接你的 Dot"
+  },
+  "newAgent.dotConnectedTitle": {
+    "en": "Your Dot is connected",
+    "reviewedEnglishHash": "fb43dfd6e86aee17891198a1b5e3cfdd0f46e23f3e87ee17c22e544a653088a5",
+    "zh-CN": "你的 Dot 已连接"
+  },
+  "newAgent.dotConnectingDescription": {
+    "en": "Your Dot has connected. We’re checking that task updates can travel both ways.",
+    "reviewedEnglishHash": "c3420609adf279b0bada0b5b6bbdc888be04972c65db141e8e3f4f3dc0e6c7d8",
+    "zh-CN": "你的 Dot 已连接。我们正在检查任务更新能否双向传递。"
+  },
+  "newAgent.dotConnectionChecks": {
+    "en": "Dot connection checks",
+    "reviewedEnglishHash": "0c8a99e80eed8f3fc03b5887cf41b76e9329baeadb3074e6a0e35f3872b1a580",
+    "zh-CN": "Dot 连接检查"
+  },
+  "newAgent.dotFinishingDescription": {
+    "en": "Your Dot has connected and confirmed task updates. Paperclip is preparing it for assignments.",
+    "reviewedEnglishHash": "71c04a6b6ae2624aed564f76f2d6c5e6ded7969d839471e9d321967181e0432e",
+    "zh-CN": "你的 Dot 已连接并确认任务更新。Paperclip 正在为它准备任务分配。"
+  },
+  "newAgent.dotProgressAgentUnavailable": {
+    "en": "Agent unavailable",
+    "reviewedEnglishHash": "d6bf283bee98b1e7921c6c93031591bc094f7bac2bd798ae8a0692040986b4f4",
+    "zh-CN": "智能体不可用"
+  },
+  "newAgent.dotProgressConfirming": {
+    "en": "Confirming connection…",
+    "reviewedEnglishHash": "4984b6f091dd1a8f2c0c68151474f1b0941369b2b29389d5f0603daf9f3ae8c8",
+    "zh-CN": "正在确认连接…"
+  },
+  "newAgent.dotProgressConnecting": {
+    "en": "Connecting…",
+    "reviewedEnglishHash": "72021eb70e91b4d58254586a8519393a281eb830c165bf1ec42a5057d425bcaf",
+    "zh-CN": "连接中…"
+  },
+  "newAgent.dotProgressFinishing": {
+    "en": "Finishing setup…",
+    "reviewedEnglishHash": "6e06d26442b0e405e59734db37e966ff6a641790196ce31cfe63eaa91eab136d",
+    "zh-CN": "正在完成设置…"
+  },
+  "newAgent.dotProgressNeedsAttention": {
+    "en": "Needs attention",
+    "reviewedEnglishHash": "c1ebc7817870e5be78fceae559ba5fcac2b68d5c5498d8080298004f3f79d62d",
+    "zh-CN": "需要关注"
+  },
+  "newAgent.dotProgressUpdatesPaused": {
+    "en": "Updates paused",
+    "reviewedEnglishHash": "fee1ce1889f2b9d549d0e502498b16bdeb080d7b492858182cccb1bbf5f9b7c3",
+    "zh-CN": "更新已暂停"
+  },
+  "newAgent.dotPromptDescription": {
+    "en": "Copy the setup prompt and send it to your Dot in ChatGPT. Your Dot will connect itself; we’ll watch for it here.",
+    "reviewedEnglishHash": "1a2636dd3a80ca85dfdf91d62a921a2cad33179c74d0408ae4021d0c89a2e272",
+    "zh-CN": "复制设置提示并发送给 ChatGPT 中的 Dot。你的 Dot 会自行连接；我们会在此等待它出现。"
+  },
+  "newAgent.dotReadyDescription": {
+    "en": "Your Dot can now receive assignments and work with {{companyName}}.",
+    "reviewedEnglishHash": "7d206733f5816483e5ea862c857d91ca341e523210605a6fe1d588534b46b39b",
+    "zh-CN": "你的 Dot 现在可以接收任务分配并与 {{companyName}} 协作。"
+  },
+  "newAgent.dotResumeBeforeConnect": {
+    "en": "Resume this agent before connecting Dot.",
+    "reviewedEnglishHash": "c8e5670d9f8af38355853da3af11a85380437c1199a47858b7b75a69afa55026",
+    "zh-CN": "连接 Dot 前请先恢复此智能体。"
+  },
+  "newAgent.dotSetupPromptDescription": {
+    "en": "Send this whole prompt to your Dot in ChatGPT.",
+    "reviewedEnglishHash": "35a46b44f374371db473c531c04e3dcb0030f65e3482f50cb7a2fc8bdbeba5b0",
+    "zh-CN": "将整段提示发送给 ChatGPT 中的 Dot。"
+  },
+  "newAgent.dotStatusAgentUnavailable": {
+    "en": "Connection checks passed, but this agent cannot receive tasks. Resolve the agent’s setup blocker in Paperclip.",
+    "reviewedEnglishHash": "b7943a4afdf7396a7e062a424046d6d8465e48790781522362cd0c43bd759709",
+    "zh-CN": "连接检查已通过，但此智能体无法接收任务。请在 Paperclip 中解决其设置阻塞问题。"
+  },
+  "newAgent.dotStatusConnected": {
+    "en": "Your Dot connected. Waiting for it to enable task updates.",
+    "reviewedEnglishHash": "468c40a47d620dbf675c21c5468976399c3adea413baf5164d62c7b1d9dae2b2",
+    "zh-CN": "你的 Dot 已连接。正在等待它启用任务更新。"
+  },
+  "newAgent.dotStatusEventTimeout": {
+    "en": "Your Dot connected, but hasn’t confirmed the test event. Ask it to check Paperclip, then retry.",
+    "reviewedEnglishHash": "fe6f905ccbcb86095fcd67222a9e11587271b23a86874f27f3462efa692508a1",
+    "zh-CN": "你的 Dot 已连接，但尚未确认测试事件。请让它检查 Paperclip 后重试。"
+  },
+  "newAgent.dotStatusFinishing": {
+    "en": "Your Dot confirmed the test event. Paperclip is finishing agent setup.",
+    "reviewedEnglishHash": "c8ad7564f0de58cb8dc1c7d76877b53a011b73162de30ef6f7c4093020829c87",
+    "zh-CN": "你的 Dot 已确认测试事件。Paperclip 正在完成智能体设置。"
+  },
+  "newAgent.dotStatusOffline": {
+    "en": "Connection updates paused. Reconnect to check the latest status.",
+    "reviewedEnglishHash": "0ac862488767311e16038a0687627941fd5d3fe6fbffe7c93694e2a11aecc51d",
+    "zh-CN": "连接更新已暂停。重新连接以检查最新状态。"
+  },
+  "newAgent.dotStatusPromptUnavailable": {
+    "en": "This setup prompt was replaced in another window. Create a fresh prompt to continue.",
+    "reviewedEnglishHash": "9e442cc45bdea8c9df97a5a3030546f84c083331a1d7cc2fdd8a20aebc2a14bc",
+    "zh-CN": "此设置提示已在另一个窗口中被替换。请创建新的提示以继续。"
+  },
+  "newAgent.dotStatusReady": {
+    "en": "Your Dot is ready for tasks. Messages can travel both ways.",
+    "reviewedEnglishHash": "9c2bdcca9627ebb391779e56812b6bb0c4eb88ecd73a490859a31e46652fb0c1",
+    "zh-CN": "你的 Dot 已可处理任务。消息可以双向传递。"
+  },
+  "newAgent.dotStatusTesting": {
+    "en": "Waiting for your Dot to confirm a test event. No task will be created.",
+    "reviewedEnglishHash": "0987dfc96914db784d77aa3108394fa94d12f4519abb11edbe81dcb83f7c9b17",
+    "zh-CN": "正在等待你的 Dot 确认测试事件。不会创建任务。"
+  },
+  "newAgent.dotStatusWaiting": {
+    "en": "Watching for your Dot. Updates will appear here automatically.",
+    "reviewedEnglishHash": "f4d8732ff5a556f27e8724869416579da8753331027f2b6a5a15697f148e391d",
+    "zh-CN": "正在等待你的 Dot。更新会自动显示在这里。"
+  },
+  "newAgent.dotTerminated": {
+    "en": "This agent was terminated. Invite another agent to connect Dot.",
+    "reviewedEnglishHash": "c369847646e785284a6bf343ab4415139717c6605e67b09ecca7b066f8587fb0",
+    "zh-CN": "此智能体已终止。请邀请另一个智能体来连接 Dot。"
+  },
+  "newAgent.dotWaiting": {
+    "en": "Waiting…",
+    "reviewedEnglishHash": "612ffc5ce9d47467c4e089f2e7c29dce87509c5d3fc44f07e92c269c2c72c119",
+    "zh-CN": "等待中…"
+  },
+  "newAgent.externalAgentExamples": {
+    "en": "(OpenClaw, Hermes, or any agent that can call the invite API.)",
+    "reviewedEnglishHash": "96fa031271b169579f734522385d93ea874c079bf96a85634a0c127a01e0aee1",
+    "zh-CN": "（OpenClaw、Hermes，或任何能够调用邀请 API 的智能体。）"
+  },
+  "newAgent.externalInvitationBody": {
+    "en": "The invitation includes everything your agent needs to join {{companyName}}. You can review its request before granting access.",
+    "reviewedEnglishHash": "e86f19efb971afb218f792b5561d3315d90c4474d71e7c87839018baa5cb2b44",
+    "zh-CN": "邀请中包含你的智能体加入 {{companyName}} 所需的全部信息。你可以在授予访问权限前查看其请求。"
+  },
+  "newAgent.externalInviteDescription": {
+    "en": "Bring an agent you already use into {{companyName}}.",
+    "reviewedEnglishHash": "0e6e122f03ea6fac81b04542023850a447a368177487c1d1442a65ba13400e35",
+    "zh-CN": "将你已经在使用的智能体加入 {{companyName}}。"
+  },
+  "newAgent.externalPreparing": {
+    "en": "Preparing…",
+    "reviewedEnglishHash": "5d1fa38bcf0d88ca03d187718fd6cf8ad128f288f66d402d331476a85774d08d",
+    "zh-CN": "准备中…"
+  },
+  "newAgent.externalPresetDotDescription": {
+    "en": "Your Dot in ChatGPT",
+    "reviewedEnglishHash": "f37d30dc40d1f272f44050371d43220d1fb5b36576bfbd29f033795625627a93",
+    "zh-CN": "你在 ChatGPT 中的 Dot"
+  },
+  "newAgent.externalPresetGrokBotDescription": {
+    "en": "An existing Bot in Grok",
+    "reviewedEnglishHash": "9f82cc50d64f320339de88a438fec08bf879954a74c8b7d01687e9dc832144fc",
+    "zh-CN": "Grok 中现有的机器人"
+  },
+  "newAgent.externalPresetHermesDescription": {
+    "en": "An existing Hermes agent",
+    "reviewedEnglishHash": "45e1aa6503b67d7955a1aff38801c1b454a5e42e266036728a816fa601687b13",
+    "zh-CN": "已有的 Hermes 智能体"
+  },
+  "newAgent.externalPresetMuseDescription": {
+    "en": "Your personal Muse at muse.ai",
+    "reviewedEnglishHash": "f30c007963966112bc58051fb456f455d2be77729024908b7229896dbe0f204a",
+    "zh-CN": "您在 muse.ai 的个人 Muse"
+  },
+  "newAgent.externalPresetOther": {
+    "en": "Other",
+    "reviewedEnglishHash": "f97e9da0e3b879f0a9df979ae260a5f7e1371edb127c1862d4f861981166cdc1",
+    "zh-CN": "其他"
+  },
+  "newAgent.externalPresetOtherDescription": {
+    "en": "Any agent that can connect to Paperclip",
+    "reviewedEnglishHash": "86fd8dd36045a10423146c65d2d893cb8103db5fda28eec3b5d27d361023a457",
+    "zh-CN": "任何可以连接到 Paperclip 的智能体"
+  },
+  "newAgent.externalPromptDescription": {
+    "en": "Copy the invitation prompt and send it to your agent. Approve its join request in Paperclip when it’s ready.",
+    "reviewedEnglishHash": "312240faa017ed1a627680d93280a73513b52fac5db56a8544bfc0f39b14507e",
+    "zh-CN": "复制邀请提示并发送给你的智能体。准备就绪后，在 Paperclip 中批准其加入请求。"
+  },
+  "newAgent.externalSetupPromptDescription": {
+    "en": "Send this whole prompt to your agent.",
+    "reviewedEnglishHash": "9932ca25cfe410fe874d13a4737a1dc1063e015f87b87544e7ed6f680537f33f",
+    "zh-CN": "将整段提示发送给你的智能体。"
+  },
+  "newAgent.failedToCreateAgent": {
+    "en": "Failed to create agent.",
+    "reviewedEnglishHash": "f9aeb12e3817205e5197cca9a09acdfdd584728cdb19427fbf676f2eec693890",
+    "zh-CN": "创建智能体失败。"
+  },
+  "newAgent.failedToCreateAgentInvite": {
+    "en": "Failed to create agent invite",
+    "reviewedEnglishHash": "90f61a1ff2c4d7adf7842cdc6684198217eb4c1bf632dbacf6b0372d7903c40e",
+    "zh-CN": "创建智能体邀请失败"
+  },
+  "newAgent.firstAgentCeoNote": {
+    "en": "This will be the CEO",
+    "reviewedEnglishHash": "f00215f59f6032e18da82a78922ff42427a0ef30f60c9a60de56a80099f93fc4",
+    "zh-CN": "这将成为 CEO"
+  },
+  "newAgent.generateOnboardingPrompt": {
+    "en": "Generate onboarding prompt",
+    "reviewedEnglishHash": "8248025e2413bf22a45ce369e42bd228497c4945d18a3c6eb3ae764fdd845bde",
+    "zh-CN": "生成入职提示"
+  },
+  "newAgent.generating": {
+    "en": "Generating…",
+    "reviewedEnglishHash": "d20a4476a0a85978547a5781e7e575e8358f102137bf253706db20ee0fe6061c",
+    "zh-CN": "生成中…"
+  },
+  "newAgent.grok.pairingCodeDescription": {
+    "en": "Copy this code into Paperclip’s authorization page. Do not paste it into Bot chat. Expires {{time}}.",
+    "reviewedEnglishHash": "9cc051de57ed0b182761925ef377ac59fd27ebf0ca07a7bf25c79723f60cd768",
+    "zh-CN": "将此代码复制到 Paperclip 授权页面。请勿粘贴到 Bot 聊天中。过期时间 {{time}}。"
+  },
+  "newAgent.grokBotCanWork": {
+    "en": "{{bot}} can receive assignments and work with {{company}}.",
+    "reviewedEnglishHash": "939eedfa5a61bcc23ae2ea4aaa865d19809899afce03b4949111169db883acc8",
+    "zh-CN": "{{bot}} 可以接收任务并与{{company}}协作。"
+  },
+  "newAgent.grokBringExisting": {
+    "en": "Bring an existing Bot into {{company}}. It continues to run in Grok Bot.",
+    "reviewedEnglishHash": "ec7a641f8a03889e823379fed031546cde4e5da374b73b472dca656101402286",
+    "zh-CN": "将现有 Bot 引入{{company}}。它将继续在 Grok Bot 中运行。"
+  },
+  "newAgent.invite.adminApprovalPending": {
+    "en": "An organization admin needs to approve this agent before {{provider}} can connect. This page will update after approval.",
+    "reviewedEnglishHash": "842022bab20272a3ac8f2e5bbe9ffcb0eb6a1c33e8855500d78c5de79745ffe4",
+    "zh-CN": "组织管理员需要先批准此智能体，{{provider}} 才能连接。批准后此页面会自动更新。"
+  },
+  "newAgent.invite.invitationDescription": {
+    "en": "The invitation includes everything your agent needs to join {{companyName}}. You can review its request before granting access.",
+    "reviewedEnglishHash": "e86f19efb971afb218f792b5561d3315d90c4474d71e7c87839018baa5cb2b44",
+    "zh-CN": "邀请已包含你的智能体加入 {{companyName}} 所需的全部内容。你可以在授予访问权限前查看其请求。"
+  },
+  "newAgent.invite.reconnectPrompt": {
+    "en": "Reconnect {{agentName}} in {{companyName}} to your personal Muse. This keeps the same Paperclip agent.",
+    "reviewedEnglishHash": "742b3d5e985d4959cc1d8a8ea794395473f82c6d6862d165e33f9dbd9f03580d",
+    "zh-CN": "在 {{companyName}} 中重新连接 {{agentName}} 到你的个人 Muse。这将保留同一个 Paperclip 智能体。"
+  },
+  "newAgent.inviteAgent": {
+    "en": "Invite your agent",
+    "reviewedEnglishHash": "ed92323744524a87fc3780a993490f8a3f1ddf3d9ed971984200ea6734569525",
+    "zh-CN": "邀请你的智能体"
+  },
+  "newAgent.inviteExternalAgent": {
+    "en": "Invite an external agent",
+    "reviewedEnglishHash": "0c21d4548b1504b50a73d208c8c15c34b4dd760236b645798fb6317d1224d5cd",
+    "zh-CN": "邀请外部智能体"
+  },
+  "newAgent.inviteGenericDescription": {
+    "en": "Bring an agent you already use into {{company}}.",
+    "reviewedEnglishHash": "1011e3f765a79ec306275c86015d6eb328b85cfe202c4828fda652d7bd8c0d37",
+    "zh-CN": "将你正在使用的智能体引入{{company}}。"
+  },
+  "newAgent.inviteHermesAgent": {
+    "en": "Invite your Hermes agent",
+    "reviewedEnglishHash": "ac9065918d57199616a4055f5ea4a1212e6dd62cc246df42baa0721020377644",
+    "zh-CN": "邀请你的 Hermes 智能体"
+  },
+  "newAgent.inviteMuse": {
+    "en": "Invite your Muse",
+    "reviewedEnglishHash": "4af6c11b3221c5b68a69ef8859c429448947fc46046b09fedf04c0f905541ae0",
+    "zh-CN": "邀请您的 Muse"
+  },
+  "newAgent.invitePromptDescription": {
+    "en": "Generate a one-time onboarding prompt that any compatible agent can use to request access, wait for approval, and claim its Paperclip API key.",
+    "reviewedEnglishHash": "149019202854cab141f41bb8d207bc900b798511997332331c4dbbb6199426d7",
+    "zh-CN": "生成一次性入职提示，让任何兼容智能体都可以请求访问、等待审批并领取自己的 Paperclip API key。"
+  },
+  "newAgent.invitePromptForAgent": {
+    "en": "Copy the invitation prompt and send it to your {{prefix}}agent. Approve its join request in Paperclip when it’s ready.",
+    "reviewedEnglishHash": "6ca6b62662f25ad20d29ebdded515261ce0278eaceb75fcab97a95027032156d",
+    "zh-CN": "复制邀请提示并发送给你的{{prefix}}智能体。当其准备就绪后，在 Paperclip 中批准其加入请求。"
+  },
+  "newAgent.museAccountConfirmFailed": {
+    "en": "Unable to confirm your account. Refresh to resume Muse setup.",
+    "reviewedEnglishHash": "0311dff20c2286183913425edb9c51a3005ed0b10a0435aa1a386fc338dd8688",
+    "zh-CN": "无法确认你的账户。请刷新以继续 Muse 设置。"
+  },
+  "newAgent.museCanWork": {
+    "en": "Muse can receive assignments and work with {{company}}.",
+    "reviewedEnglishHash": "95e2ed11a85040cae2167531e4593614daecb12da87aa1f293a5ae3049c2e490",
+    "zh-CN": "Muse 可以接收任务并与{{company}}协作。"
+  },
+  "newAgent.museConnectedTitle": {
+    "en": "Muse is connected",
+    "reviewedEnglishHash": "35b1e6440003337c9d50fa3c76681a8884a2d4b219823f934543b27bfc74d39e",
+    "zh-CN": "Muse 已连接"
+  },
+  "newAgent.museDetailsDescription": {
+    "en": "Give your personal Muse a name and role in {{companyName}}.",
+    "reviewedEnglishHash": "4d32d9fc96230e97e75a08154d7b341b007f5084e255baa08ab42f4699136573",
+    "zh-CN": "为您在 {{companyName}} 中的个人 Muse 设置名称和角色。"
+  },
+  "newAgent.museGiveNameRole": {
+    "en": "Give your personal Muse a name and role in {{company}}.",
+    "reviewedEnglishHash": "99164a40654eb12544eb8e56ad4ebffc263ba62b728ad17ff657fb82e0592039",
+    "zh-CN": "在{{company}}中为你的个人 Muse 设置名称和角色。"
+  },
+  "newAgent.museInvitationRequirements": {
+    "en": "Muse requires an authenticated Paperclip instance with a public HTTPS URL and a company operator account.",
+    "reviewedEnglishHash": "5e7ef9e6d8ece585ff25920e05705a58dd81f9bd4ae970a63b490820c4def651",
+    "zh-CN": "Muse 需要具有公开 HTTPS 地址且已认证的 Paperclip 实例，以及公司操作员账户。"
+  },
+  "newAgent.museMissingPublicOrigin": {
+    "en": "This instance has no public HTTPS URL for Muse. Ask your instance administrator to configure a stable public HTTPS address, then refresh setup. Muse cannot connect through a local-only address.",
+    "reviewedEnglishHash": "abf704db34621873cdd0516169edfa485a5ab9c20a5801405c03b37969ee4980",
+    "zh-CN": "此实例没有可供 Muse 使用的公共 HTTPS URL。请让实例管理员配置稳定的公共 HTTPS 地址，然后刷新设置。Muse 无法通过仅本地地址连接。"
+  },
+  "newAgent.museOperatorRequired": {
+    "en": "Use an authenticated Paperclip instance with a public HTTPS URL and a company operator account. Local trusted access alone cannot connect Muse.",
+    "reviewedEnglishHash": "2d30241c08109f45ba1d1fbac0dff486fe043bfbf68fc71136bb573c0ef393c1",
+    "zh-CN": "请使用具有公共 HTTPS URL 和公司操作员账户的已认证 Paperclip 实例。仅本地可信访问无法连接 Muse。"
+  },
+  "newAgent.musePreparingDescription": {
+    "en": "We’re checking whether this instance can prepare Muse setup.",
+    "reviewedEnglishHash": "b752ba886515a20a528c762102690cc38a43a628fdfbf75bce304bd290f6ea12",
+    "zh-CN": "正在检查此实例是否可以准备 Muse 设置。"
+  },
+  "newAgent.musePromptDescription": {
+    "en": "Paste the setup prompt into your current Muse conversation. Complete Connect Paperclip if Muse asks, then approve this Paperclip hostname. Muse keeps the connection credential in its secure vault. The hostname permission applies to future requests.",
+    "reviewedEnglishHash": "2882d02d5341aa66d248c2d43e603f718899e62722f5c875b170abfc34e959dd",
+    "zh-CN": "将设置提示粘贴到当前 Muse 对话中。如果 Muse 提示，请完成连接 Paperclip，然后批准此 Paperclip 主机名。Muse 会在安全保险库中保存连接凭据；此主机名权限会用于后续请求。"
+  },
+  "newAgent.museReadyDescription": {
+    "en": "Muse can receive assignments and work with {{companyName}}.",
+    "reviewedEnglishHash": "761d5c3d94b1e26676f51e2a2859aab47efc8c1056a4c5724f40261d0aafad73",
+    "zh-CN": "Muse 现在可以接收任务并与 {{companyName}} 协作。"
+  },
+  "newAgent.openCodeModelRequired": {
+    "en": "OpenCode agents require a model before they can be tested.",
+    "reviewedEnglishHash": "32cf20edd3b2e38260a9a330258658eb046a2fd84f96c8070946ec31148defee",
+    "zh-CN": "OpenCode 智能体需要先选择模型才能测试。"
+  },
+  "newAgent.optionalAgentMessage": {
+    "en": "Optional message for the agent",
+    "reviewedEnglishHash": "28ffcc307de3aa6c518ab4f199cba801a75c84c2d6b8cdb5d3a1a58d3348bb96",
+    "zh-CN": "给智能体的可选消息"
+  },
+  "newAgent.optionalAgentMessagePlaceholder": {
+    "en": "Add onboarding context, expected role, or first instructions.",
+    "reviewedEnglishHash": "a9d680448cb5db903ae1a6e9632bb63fac9578c54cf518b21f8d1f9e634330ae",
+    "zh-CN": "添加入职上下文、预期角色或初始指令。"
+  },
+  "newAgent.promptReady": {
+    "en": "Agent onboarding prompt ready below.",
+    "reviewedEnglishHash": "eedce03c941a86ded9bfccef49dd11214924610558f5b1df1c0d773223120751",
+    "zh-CN": "智能体入职提示已在下方生成。"
+  },
+  "newAgent.promptReadyCopied": {
+    "en": "Agent onboarding prompt ready below and copied to clipboard.",
+    "reviewedEnglishHash": "0f57c40d9d5e21b6fef8fe350786238bb457cc589201e9ef734b953ace43197c",
+    "zh-CN": "智能体入职提示已在下方生成，并已复制到剪贴板。"
+  },
+  "newAgent.providerConnection.continueToProvider": {
+    "en": "Continue to {{provider}}",
+    "reviewedEnglishHash": "3426a48f842a9d723aeac71967ba171ef78bcb03e322fa908f9f2fac835698b8",
+    "zh-CN": "继续前往 {{provider}}"
+  },
+  "newAgent.providerConnection.missingSavedConnection": {
+    "en": "The login did not return a saved connection. Try again.",
+    "reviewedEnglishHash": "35407fca6141c3d5f8c64dee769cf9ca7af520a59e3103b97e6dff59a390b044",
+    "zh-CN": "登录未返回已保存的连接，请重试。"
+  },
+  "newAgent.providerConnection.prepareSignInFailed": {
+    "en": "Could not prepare sign-in. Reload this page to try again.",
+    "reviewedEnglishHash": "f89460cd30450471640c4995f4c71928cf25a88e0639a8a80e14548522dfddbd",
+    "zh-CN": "无法准备登录，请重新加载页面重试。"
+  },
+  "newAgent.providerConnection.retrieveSavedFailed": {
+    "en": "Could not retrieve the saved connection. Go back and retry.",
+    "reviewedEnglishHash": "f016b92c55ebdcab385a9952cd2e5083ca74b0c4341286455f0db1e90ab6c183",
+    "zh-CN": "无法获取已保存的连接，请返回重试。"
+  },
+  "newAgent.providerConnection.retryKeyPlaceholder": {
+    "en": "Key entered. Retry the connection.",
+    "reviewedEnglishHash": "43912a0d7bab5cc28c238bfc92b48ec0d92b80454dc1c3dc1668f4e094d96155",
+    "zh-CN": "已输入密钥，请重新尝试连接。"
+  },
+  "newAgent.providerConnection.signInToProvider": {
+    "en": "Sign in to {{provider}}",
+    "reviewedEnglishHash": "b47688800f56bdaef54b307a8c353d613a5779a7330cfefc691a8a5707591c89",
+    "zh-CN": "登录 {{provider}}"
+  },
+  "newAgent.providerConnection.useExistingEnvironment": {
+    "en": "Use the existing provider connection for this environment.",
+    "reviewedEnglishHash": "c910c4a898f08c6a9311707700ce9d56b61dd44d8151f365592547afa718720a",
+    "zh-CN": "使用此环境现有的提供方连接。"
+  },
+  "newAgent.providerConnection.useSavedClaude": {
+    "en": "Use your saved Claude subscription for this agent.",
+    "reviewedEnglishHash": "bb2c110688d831e78fd31608817f3ca50e83e5c682da2d0caa51a3b766d1c027",
+    "zh-CN": "为此智能体使用你已保存的 Claude 订阅。"
+  },
+  "newAgent.providerConnection.waitingAuth": {
+    "en": "Waiting for auth…",
+    "reviewedEnglishHash": "abb10b99761062931722367ceb4a70c46618ced62eb3c64f0730f28b54ad9457",
+    "zh-CN": "正在等待授权…"
+  },
+  "newAgent.providerConnection.waitingCode": {
+    "en": "Waiting for code",
+    "reviewedEnglishHash": "f22b705c3b7ce68f30f6056bbefc696c593a34a6b942e21f42c5b3d580f06018",
+    "zh-CN": "正在等待授权码"
+  },
+  "newAgent.recommendation": {
+    "en": "We recommend letting your CEO handle agent setup. They know the org structure and can configure reporting, permissions, and adapters.",
+    "reviewedEnglishHash": "bdca66c006f051ee8c61dd30c3536d1651409fa28a01de12933a3bdc990948fd",
+    "zh-CN": "建议让你的 CEO 来处理智能体创建。他更了解组织结构，也能顺手配置汇报关系、权限和适配器。"
+  },
+  "newAgent.recommended": {
+    "en": "Recommended",
+    "reviewedEnglishHash": "d70604e8430461372849bbd123d85771e11423870a507e8fa4650a7e9a5a50ef",
+    "zh-CN": "推荐"
+  },
+  "newAgent.runtimeChoiceHint": {
+    "en": "Choose the runtime Paperclip should start or resume directly.",
+    "reviewedEnglishHash": "126a19106967be053a3b599ee87c86dfef37d974325bbe4d6da186b38f40a9d8",
+    "zh-CN": "选择 Paperclip 应直接启动或恢复的运行时。"
+  },
+  "newAgent.sendPromptHint": {
+    "en": "Send this prompt to the external agent that should join this company.",
+    "reviewedEnglishHash": "a99cc54d61476d5aa8adec279baa789a20121f578ec6318530cc886a14a85010",
+    "zh-CN": "把这段提示发送给要加入此公司的外部智能体。"
+  },
+  "newAgent.setup.agentPaused": {
+    "en": "Your agent is paused",
+    "reviewedEnglishHash": "418f91068a5f33d1192b9b2441b070f22dca6eeb8206a401be40ace6ee462ddf",
+    "zh-CN": "你的智能体已暂停"
+  },
+  "newAgent.setup.agentReady": {
+    "en": "Your agent is ready",
+    "reviewedEnglishHash": "bf213d4f14f8cecca596d420efaa79ce39395b2dcd6800b6a2127d66afa7ab21",
+    "zh-CN": "你的智能体已就绪"
+  },
+  "newAgent.setup.antigravityCandidate": {
+    "en": "Google Antigravity candidate is enabled for testing on this instance.",
+    "reviewedEnglishHash": "0e5ede999818edcd3b1e88567356ff45849d10e19cc43ddb34a22f99f2b97338",
+    "zh-CN": "此实例已启用 Google Antigravity 候选版以供测试。"
+  },
+  "newAgent.setup.antigravityPending": {
+    "en": "Google Antigravity is not available yet. You can connect your Google account and review settings. This agent cannot finish setup or run tasks yet. Model and connection settings are not saved to this agent yet.",
+    "reviewedEnglishHash": "0c6af11d95c112b261d9c14a438bd43ca2737154a8dc959d2408401be1c85cce",
+    "zh-CN": "Google Antigravity 暂不可用。你可以先连接 Google 账户并预览设置。此智能体尚无法完成设置或运行任务，模型与连接设置也暂不会保存至该智能体。"
+  },
+  "newAgent.setup.assignTask": {
+    "en": "Assign {{name}} a Task",
+    "reviewedEnglishHash": "f0d77a366e98106411a9c68bd6eab66b452b4795b61ac2bdea7dc042e3bbcac3",
+    "zh-CN": "为 {{name}} 分配任务"
+  },
+  "newAgent.setup.backToAgents": {
+    "en": "Back to Agents",
+    "reviewedEnglishHash": "28a2018a409007fc3626a9f73e37dc695e73b1246a659cbac7070cac540f1ce7",
+    "zh-CN": "返回智能体列表"
+  },
+  "newAgent.setup.backToAgentsAction": {
+    "en": "Back to agents",
+    "reviewedEnglishHash": "7da2164b2679aec23b3a76b90bd08d1abd31288812e65c1c5ef0c10023ae4230",
+    "zh-CN": "返回智能体"
+  },
+  "newAgent.setup.changeAdapter": {
+    "en": "Change adapter",
+    "reviewedEnglishHash": "0d84fc0029e0ea8c4ba11ef0019af0f2e9c6e20d42ee3f98cab4f41858070861",
+    "zh-CN": "更换适配器"
+  },
+  "newAgent.setup.creating": {
+    "en": "Creating your agent…",
+    "reviewedEnglishHash": "f9cb256797a694eecd095a5c46e17909d505fa04a826e055288efad4cc8fe34d",
+    "zh-CN": "正在创建你的智能体…"
+  },
+  "newAgent.setup.dotBillingHint": {
+    "en": "Dot does not report token usage or cost. Paperclip cannot enforce a provider spend ceiling; known company and agent budget limits still apply.",
+    "reviewedEnglishHash": "e22939899c00945bf722bbaaa564ce37d3cffa7dfb53f4ac67bc882e747dfba2",
+    "zh-CN": "Dot 不会上报词元用量或费用。Paperclip 无法强制执行提供方消费上限；但已设置的公司和智能体预算限制依然生效。"
+  },
+  "newAgent.setup.dotCreated": {
+    "en": "Your Dot agent has been created",
+    "reviewedEnglishHash": "2b64e542da05414557e10533d04ffa94c83c73a92485d2e4a2f32690c01f1bb1",
+    "zh-CN": "你的 Dot 智能体已创建"
+  },
+  "newAgent.setup.dotHelp": {
+    "en": "Pair your Dot and test event delivery in configuration before assigning work.",
+    "reviewedEnglishHash": "8909236066a70fd3790f4841c2523ee1a962596060107a445c1724a06b1a617c",
+    "zh-CN": "在分配工作前，请先在配置中配对 Dot 并测试事件投递。"
+  },
+  "newAgent.setup.editConfiguration": {
+    "en": "Edit configuration",
+    "reviewedEnglishHash": "3076810095c3d8bea49cfd09ab1738ea5b0fb6d2aa0394c01a325015a2b2e1b2",
+    "zh-CN": "编辑配置"
+  },
+  "newAgent.setup.finishingHelp": {
+    "en": "Paperclip is preparing and verifying your agent. You can assign a task when it is ready.",
+    "reviewedEnglishHash": "acea527b1513db20966a71df5e77b3a6d4d444aff1c234db9917ef3cd6672e9b",
+    "zh-CN": "Paperclip 正在准备并验证你的智能体。就绪后即可为其分配任务。"
+  },
+  "newAgent.setup.finishingSetup": {
+    "en": "Finishing agent setup",
+    "reviewedEnglishHash": "4c48019a5e6968acc0772fa6727c61c03a4a61e068468c22731757fe2a3a9f63",
+    "zh-CN": "正在完成智能体设置"
+  },
+  "newAgent.setup.kimiBaseUrlHint": {
+    "en": "Optional override for your provider endpoint.",
+    "reviewedEnglishHash": "1f92d2d49e09f477ee047c3c5be8de09a57236240738f2eab4fb4dfd745f40f2",
+    "zh-CN": "可选的提供方端点覆盖地址。"
+  },
+  "newAgent.setup.kimiBaseUrlLabel": {
+    "en": "Kimi API base URL",
+    "reviewedEnglishHash": "b46e77c4df79ef575d300305062d7b96ce59dbb48124d3c239c01d3ca8937a95",
+    "zh-CN": "Kimi API 基础 URL"
+  },
+  "newAgent.setup.kimiModelLabel": {
+    "en": "Kimi API model name",
+    "reviewedEnglishHash": "d880c2be9c0434c9ecbd5b59f4e5c763026eeeb8561f799c7dd47ecad41594af",
+    "zh-CN": "Kimi API 模型名称"
+  },
+  "newAgent.setup.kimiProtocolLabel": {
+    "en": "Kimi API protocol",
+    "reviewedEnglishHash": "2fd46541e58944c0780a6cf1d7c7895535666e00f5242f772560db3556164164",
+    "zh-CN": "Kimi API 协议"
+  },
+  "newAgent.setup.loadCreatedError": {
+    "en": "Could not load the created agent. Return to Agents to view it.",
+    "reviewedEnglishHash": "07abe0b11e9461b83dd12505a0df3d6f2f30507e4565924dc9390730f87cd782",
+    "zh-CN": "无法加载已创建的智能体。请返回智能体列表查看。"
+  },
+  "newAgent.setup.loadingCreated": {
+    "en": "Loading your agent…",
+    "reviewedEnglishHash": "48046357d49e459c212d4af38b0bbcd100531e313d7c35093205e336027d812b",
+    "zh-CN": "正在加载你的智能体…"
+  },
+  "newAgent.setup.loadingSetup": {
+    "en": "Loading your agent setup…",
+    "reviewedEnglishHash": "0fddbaffa59d6a47bfe0f3858ee239afb8a35e9f139fd4806104d313cca3dc99",
+    "zh-CN": "正在加载智能体设置…"
+  },
+  "newAgent.setup.localMachine": {
+    "en": "Local machine",
+    "reviewedEnglishHash": "2424a1564127ccc8a1e69ea5abb27fe6079e0b0fe42b345067bc69f503322df7",
+    "zh-CN": "本地机器"
+  },
+  "newAgent.setup.nativeAppServerRunner": {
+    "en": "Native app server runner",
+    "reviewedEnglishHash": "6254c5e60349e936c6c00bd4aa07a2625818e9e1eaa1a7bd0636fe674d4f45a4",
+    "zh-CN": "原生应用服务器运行器"
+  },
+  "newAgent.setup.pausedHelp": {
+    "en": "Review the agent’s status in configuration before assigning work.",
+    "reviewedEnglishHash": "c07db7aa30cc4974e5dfe205be1380367a501d3a73acfb52e2beb1d333411ccf",
+    "zh-CN": "在分配工作前，请在配置中检查该智能体的状态。"
+  },
+  "newAgent.setup.pendingApprovalHelp": {
+    "en": "An organization administrator must approve this agent before it can work.",
+    "reviewedEnglishHash": "77d7c0fff464d622321dfee8f33ace0090db38be528da7c47d31c76c28239ffb",
+    "zh-CN": "组织管理员需先批准此智能体，之后才可开始工作。"
+  },
+  "newAgent.setup.preparingComputer": {
+    "en": "Preparing your agent computer…",
+    "reviewedEnglishHash": "9d62a64ecf52c3394b0b46b1997664bd7d0bca3692659b55ac6de521ca7c1fd2",
+    "zh-CN": "正在准备你的智能体计算环境…"
+  },
+  "newAgent.setup.readyHelp": {
+    "en": "Assign a task when you’re ready for this agent to work.",
+    "reviewedEnglishHash": "adbf2c57694b3da1beac098d0fb6696153650a4ba4a1cdfb5f0ce8a76b92fd1b",
+    "zh-CN": "准备好让此智能体开始工作时，即可为它分配任务。"
+  },
+  "newAgent.setup.retryComputerError": {
+    "en": "Could not retry computer preparation.",
+    "reviewedEnglishHash": "85c419e2ecf1d5877670e7f01a952e449a04b6a29d96f2351a0ab78ec78349c9",
+    "zh-CN": "无法重试计算环境准备。"
+  },
+  "newAgent.setup.retryPreparation": {
+    "en": "Retry preparation",
+    "reviewedEnglishHash": "e42e093a3e4efc1826f7659e8d8beeae9bdd8b0e7829931328bf34c187b9ce62",
+    "zh-CN": "重试准备"
+  },
+  "newAgent.setup.retrySavingEnvironment": {
+    "en": "Retry saving environment",
+    "reviewedEnglishHash": "971a3b0fcfba735dbaa5181d38432b81ff7c8a126d4a6024431b2e18124bc57f",
+    "zh-CN": "重试保存环境"
+  },
+  "newAgent.setup.submittedForApproval": {
+    "en": "Agent submitted for approval",
+    "reviewedEnglishHash": "9357fe166529b09a13036c574b9093b8235ac6cc1e3caafef3970c39f27bce75",
+    "zh-CN": "智能体已提交审批"
+  },
+  "newAgent.setup.useKimiKey": {
+    "en": "Use a Kimi Code API key for this runner.",
+    "reviewedEnglishHash": "83327238ea49398824d6e131bde55ecaf14e3faaf94eec46b1c8c9fe5defeb8a",
+    "zh-CN": "为此运行器使用 Kimi Code API 密钥。"
+  },
+  "newAgent.setup.useProviderModelId": {
+    "en": "Use a {{provider}}/model ID.",
+    "reviewedEnglishHash": "502ed9c234ea8e63d196be9b9075aaa1a182f777d7828af3ec3592e9884a6a92",
+    "zh-CN": "使用 {{provider}}/model 格式的 ID。"
+  },
+  "newAgent.testAgent": {
+    "en": "Test agent",
+    "reviewedEnglishHash": "44b088ce6496547e16c3b22582468e7b1473a488a6fcfedf57ce73b9f95fab27",
+    "zh-CN": "测试智能体"
+  },
+  "newAgent.testingAgent": {
+    "en": "Testing agent...",
+    "reviewedEnglishHash": "e74541a273bd36ab39249382e588bbe80c008ef92b1cca34cb11971275c08397",
+    "zh-CN": "正在测试智能体..."
+  },
+  "newAgent.title": {
+    "en": "Add a new agent",
+    "reviewedEnglishHash": "6e0f890e6c8355b971e8fb180e008ebe2feaa020383cbe406302372c5adb3e41",
+    "zh-CN": "添加智能体"
+  },
+  "newAgent.titlePlaceholder": {
+    "en": "Agent title",
+    "reviewedEnglishHash": "b63fa84060f1f4749ce22a48436c7eb45eb182032d714c33b68070859b320a32",
+    "zh-CN": "智能体职称"
+  },
+  "newAgent.validation.antigravityModelId": {
+    "en": "Choose or enter an exact Google Antigravity model ID.",
+    "reviewedEnglishHash": "5903963f853d1818503bff8afd5410f7caab442ed245e460448e28f62c387d1c",
+    "zh-CN": "请选择或输入准确的 Google Antigravity 模型 ID。"
+  },
+  "newAgent.validation.copilotModel": {
+    "en": "Refresh Copilot models and select an available model before creating this agent.",
+    "reviewedEnglishHash": "67f6087b09d824069fd981246238095de02228c0af04291fd74f23d7614ce7cb",
+    "zh-CN": "请刷新 Copilot 模型列表，并在创建此智能体前选择一个可用模型。"
+  },
+  "newAgent.validation.cursorApiKey": {
+    "en": "Enter a Cursor API key.",
+    "reviewedEnglishHash": "16226bb87d9820b13b49824c15aeffd9caa90c20e07d01cde4209366ab1cfdb4",
+    "zh-CN": "请输入 Cursor API 密钥。"
+  },
+  "newAgent.validation.cursorModelId": {
+    "en": "Enter the exact Cursor Cloud model ID.",
+    "reviewedEnglishHash": "32279de67564ba4061f6f0dc9dea5127a32f7c517ad9cc290487ffe611821d5c",
+    "zh-CN": "请输入准确的 Cursor Cloud 模型 ID。"
+  },
+  "newAgent.validation.dotBillingAck": {
+    "en": "Acknowledge external provider billing before creating your Dot agent.",
+    "reviewedEnglishHash": "5dccc379224652a42f14c8d40ddfc560cbf2dfa7ad2f8a9d5bd19aaf3e229201",
+    "zh-CN": "创建 Dot 智能体前，请先确认外部提供方计费说明。"
+  },
+  "newAgent.validation.envKeyOrSecret": {
+    "en": "Enter {{envKey}} or select an organization secret.",
+    "reviewedEnglishHash": "9ae24bdf4897e56d30c2deab523787724d56c2aaed3effece5248d44543ed0bd",
+    "zh-CN": "请输入 {{envKey}} 或选择一个组织密钥。"
+  },
+  "newAgent.validation.githubRepoUrl": {
+    "en": "Enter a GitHub repository URL.",
+    "reviewedEnglishHash": "f1953f7cbd56f5a6108a3283b38efdcec8072bbe69641002616bc568bacecc70",
+    "zh-CN": "请输入 GitHub 仓库 URL。"
+  },
+  "newAgent.validation.kimiApiModelName": {
+    "en": "Enter the Kimi API model name.",
+    "reviewedEnglishHash": "b90b9fe2d5178fee589df396a19698aa071b9671d909204ce9dae85e9f8eb448",
+    "zh-CN": "请输入 Kimi API 模型名称。"
+  },
+  "newAgent.validation.kimiKeyOrSecret": {
+    "en": "Enter KIMI_API_KEY or select an organization secret.",
+    "reviewedEnglishHash": "cc7b0242470c092bc614af75be6bd920500f12615ced9d581c3d9a7d30bf3370",
+    "zh-CN": "请输入 KIMI_API_KEY 或选择一个组织密钥。"
+  },
+  "newAgent.validation.kimiModelId": {
+    "en": "Enter the exact Kimi model ID.",
+    "reviewedEnglishHash": "89ceb5c95e08cd4913d12c7acf87b8e788b34f1c5a7375afd88c9c76872a7941",
+    "zh-CN": "请输入准确的 Kimi 模型 ID。"
+  },
+  "newAgent.validation.providerModelFormat": {
+    "en": "Choose or enter a model in provider/model format.",
+    "reviewedEnglishHash": "52b1bb73b476f2734523022a0b0ed3011923a5bb6ec39030f53558cba83e2ed0",
+    "zh-CN": "请选择或输入 provider/model 格式的模型。"
+  },
+  "newAgent.validation.validEndpointUrl": {
+    "en": "Enter a valid endpoint URL.",
+    "reviewedEnglishHash": "a55ab9e6e77e10302ac72404415856cb9e2b2ee867c1c0f56794948437c68ab6",
+    "zh-CN": "请输入有效的端点 URL。"
+  },
+  "newAgent.yourOrganization": {
+    "en": "your organization",
+    "reviewedEnglishHash": "bb0bdf0a41b52187effd43fe2acf86fca5d22b995263d753c9af48f417de67f9",
+    "zh-CN": "你的组织"
+  }
+}

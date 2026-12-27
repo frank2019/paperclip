@@ -1,0 +1,237 @@
+{
+  "companyEmergencyStop.verifiedStoppedTitle": {
+    "en": "Company stopped — verified zero active runs, leases, and sandboxes",
+    "reviewedEnglishHash": "11e08ed8e2a1c096bbf4568fa9f19c34fdf75348a8e02a0e5957aadb7ba3e3dd",
+    "zh-CN": "组织已停止 — 已验证不存在活跃运行、租约和沙箱"
+  },
+  "companyEmergencyStop.stoppingTitle": {
+    "en": "Emergency STOP in progress — cancelling runs and terminating sandboxes...",
+    "reviewedEnglishHash": "9090992cf126a99664bdfbafd482764cbac0ce047999db68f2283909c37ed5be",
+    "zh-CN": "紧急停止进行中 — 正在取消运行并终止沙箱..."
+  },
+  "companyEmergencyStop.unconfirmedReceipt_one": {
+    "en": "Company stopped — {{count}} provider sandbox termination receipt still unconfirmed",
+    "reviewedEnglishHash": "66b550e1bf3294b37c2833ca5380b3074506b2652d9257a5bbe2e1ec54319604",
+    "zh-CN": "组织已停止 — 仍有 {{count}} 个提供商沙箱终止回执未确认"
+  },
+  "companyEmergencyStop.unconfirmedReceipt_other": {
+    "en": "Company stopped — {{count}} provider sandbox termination receipts still unconfirmed",
+    "reviewedEnglishHash": "1eaf1c0edad9cc4dedb0c023c1062fe036ddc970178623eaef7dd4e14d8898b6",
+    "zh-CN": "组织已停止 — 仍有 {{count}} 个提供商沙箱终止回执未确认"
+  },
+  "companyEmergencyStop.persisted": {
+    "en": "Persisted across restarts",
+    "reviewedEnglishHash": "b7dce76310c1e0180ee0976ddc8d6bdb58953eda507b3d221d2a7412838d0566",
+    "zh-CN": "跨重启保持"
+  },
+  "companyEmergencyStop.sinceTime": {
+    "en": "since {{time}}",
+    "reviewedEnglishHash": "6c07a276c5c54385a73d9ba9597c2f64f8f7799885a69f4e68d209522e311a22",
+    "zh-CN": "自 {{time}} 起"
+  },
+  "companyEmergencyStop.reasonSuffix": {
+    "en": "Reason: {{reason}}",
+    "reviewedEnglishHash": "9c5b890662ab808eb15e84282d7f502730d6a782fe80c652b5e4990e8170d4a3",
+    "zh-CN": "原因：{{reason}}"
+  },
+  "companyEmergencyStop.resumeCompany": {
+    "en": "Resume company",
+    "reviewedEnglishHash": "818dc5ad08c246d2ed49bbaf496cdd0660d4afd5da4609c38aa21368382ef900",
+    "zh-CN": "恢复组织"
+  },
+  "companyEmergencyStop.killSwitch": {
+    "en": "Execution kill switch",
+    "reviewedEnglishHash": "59666ebdf8504937d8c48839922740ef911ddc07dc8ab04a679a87ece1cb5517",
+    "zh-CN": "执行急停开关"
+  },
+  "companyEmergencyStop.pausedWithReason": {
+    "en": "Paused ({{reason}})",
+    "reviewedEnglishHash": "b5066a8d99df405070b3df247d0a5fab3f9e8b1a940b68de318585bc9b17233d",
+    "zh-CN": "已暂停（{{reason}}）"
+  },
+  "companyEmergencyStop.manual": {
+    "en": "manual",
+    "reviewedEnglishHash": "36bde66f289a35683683b041c6d8f418a5f36607b547da25d00ad55891e80b88",
+    "zh-CN": "手动"
+  },
+  "companyEmergencyStop.stopping": {
+    "en": "Stopping...",
+    "reviewedEnglishHash": "6f68db105f37fff11ee9a12477fcbade5093d58dc03a4e9ff025f1e5be12a287",
+    "zh-CN": "正在停止..."
+  },
+  "companyEmergencyStop.verifiedStopped": {
+    "en": "Verified stopped",
+    "reviewedEnglishHash": "27e213df1fddd1a1408ef27c70a12c6fe5cf0c1129a862754b4318a99737f3fc",
+    "zh-CN": "已验证停止"
+  },
+  "companyEmergencyStop.stoppedUnconfirmed": {
+    "en": "Stopped ({{count}} unconfirmed)",
+    "reviewedEnglishHash": "cbc7854b6b75bd5443becd4efd92ec2269def4cbf80a6cbd0d6fd4751067fa19",
+    "zh-CN": "已停止（{{count}} 个未确认）"
+  },
+  "companyEmergencyStop.description": {
+    "en": "Blocks all new starts and retries, cancels queued and running work, terminates active Daytona sandboxes, and keeps the UI online so you can verify stop proof.",
+    "reviewedEnglishHash": "c1ff25b35851729430a178976f47f6cdb0e8d06a691366ffe2685674d964c0a3",
+    "zh-CN": "阻止所有新启动和重试，取消排队及运行中的工作，终止活跃的 Daytona 沙箱，并保持 UI 在线以便你验证停止凭据。"
+  },
+  "companyEmergencyStop.emergencyStop": {
+    "en": "Emergency STOP",
+    "reviewedEnglishHash": "3626a61e104a5ff671c7f1aa62480c4d03b71c8e59bb508cbf8521c99cdad441",
+    "zh-CN": "紧急停止"
+  },
+  "companyEmergencyStop.confirmTitle": {
+    "en": "Confirm immediate Emergency STOP",
+    "reviewedEnglishHash": "b24eb3f30fc8ce1c3576a65cc9a25c0c1b268f3f754121498e69269026cc36de",
+    "zh-CN": "确认立即紧急停止"
+  },
+  "companyEmergencyStop.confirmPrefix": {
+    "en": "This will immediately block all manual, scheduled, webhook, and retry starts, cancel",
+    "reviewedEnglishHash": "ab1a4d6eb19b85e84de10c92d957fefd810a883e291e77d0e23af4831c1064a3",
+    "zh-CN": "这将立即阻止所有手动、定时、Webhook 和重试启动，取消"
+  },
+  "companyEmergencyStop.activeCount": {
+    "en": "{{count}} active",
+    "reviewedEnglishHash": "4802553ea222b16ad738b68543a5d17b939ee6ea20cdcb46453107d9ebf7b2cf",
+    "zh-CN": "{{count}} 个活跃"
+  },
+  "companyEmergencyStop.confirmMiddle": {
+    "en": "and",
+    "reviewedEnglishHash": "6201111b83a0cb5b0922cb37cc442b9a40e24e3b1ce100a4bb204f4c63fd2ac0",
+    "zh-CN": "和"
+  },
+  "companyEmergencyStop.queuedCount": {
+    "en": "{{count}} queued",
+    "reviewedEnglishHash": "302e35e690e78dcdda1c73f4a7e6e912c573c148344a14df14606ef5f181569d",
+    "zh-CN": "{{count}} 个排队"
+  },
+  "companyEmergencyStop.confirmMiddle2": {
+    "en": "runs, and terminate",
+    "reviewedEnglishHash": "fbfc41bc29b76b61872f39efc8b7e0faf4986530f81bb94b8fcbb4e4a97c51f2",
+    "zh-CN": "运行，并终止"
+  },
+  "companyEmergencyStop.sandboxCount": {
+    "en": "{{count}} active sandboxes",
+    "reviewedEnglishHash": "11f075f8fe75a20a9f0e2adf5bbb054a38a9a8e0f6a34d2dac70047480339dab",
+    "zh-CN": "{{count}} 个活跃沙箱"
+  },
+  "companyEmergencyStop.confirmSuffix": {
+    "en": ". The company stays stopped across restarts until you click Resume.",
+    "reviewedEnglishHash": "fa18ea7d45792b3edd94015b839833dff4d67f65c8e2202c05772ff61cefb3b2",
+    "zh-CN": "。组织会跨重启保持停止，直到你点击“恢复”。"
+  },
+  "companyEmergencyStop.reasonPlaceholder": {
+    "en": "Optional audit reason (e.g., pilot stop verification)",
+    "reviewedEnglishHash": "6473f5d045b96dfcb9398879ced078c21c516fa64b2a66bc5cb2e80243dbdaad",
+    "zh-CN": "可选审计原因（例如：试点停止验证）"
+  },
+  "companyEmergencyStop.stopEverythingNow": {
+    "en": "Stop everything now",
+    "reviewedEnglishHash": "aa8b199fdc308610b114e29f41f876d0de779ad4207a6acbe8494a782cda336b",
+    "zh-CN": "立即停止全部"
+  },
+  "companyEmergencyStop.liveProof": {
+    "en": "Live stop-verification proof",
+    "reviewedEnglishHash": "7381ff9faa94b7e69df0593c9f12431a3c083cb8a4a652646a0c97f9a523f8ce",
+    "zh-CN": "实时停止验证凭据"
+  },
+  "companyEmergencyStop.recheckLeases": {
+    "en": "Re-check leases",
+    "reviewedEnglishHash": "c0cfe6aad00e164b427b0409e625f8bec47b2f41ed0c340524387a0d06d5eb34",
+    "zh-CN": "重新检查租约"
+  },
+  "companyEmergencyStop.refreshProof": {
+    "en": "Refresh proof",
+    "reviewedEnglishHash": "aab8a79240795cb28a19ddf58f3d0cb8a9f43ebaf9bcaef43027fcc076d2bb1d",
+    "zh-CN": "刷新凭据"
+  },
+  "companyEmergencyStop.admissionGate": {
+    "en": "Admission gate (manual, scheduled, webhook, retries)",
+    "reviewedEnglishHash": "b4f785332dcfccff195e0820aacf1c8bbf5b87314a77ba325e47bda0fc134915",
+    "zh-CN": "准入关卡（手动、定时、Webhook、重试）"
+  },
+  "companyEmergencyStop.blockedPersisted": {
+    "en": "Blocked · persisted in Postgres",
+    "reviewedEnglishHash": "b7b3e90d66cda3028ad1f13cc0d464b57445f3960154c7282f1f77560672257e",
+    "zh-CN": "已阻止 · 已持久化到 Postgres"
+  },
+  "companyEmergencyStop.acceptingWork": {
+    "en": "Accepting work",
+    "reviewedEnglishHash": "5fd785bbdaae07d7535a940e3246c1fef99f4b34a144dc782f7fc378bbc90110",
+    "zh-CN": "接受工作"
+  },
+  "companyEmergencyStop.queuedAndRetries": {
+    "en": "Queued & scheduled-retry runs",
+    "reviewedEnglishHash": "0b8dd8a26408abb60504cf6595a007fa61ff9828e8907392d4bd7d9d0692ae71",
+    "zh-CN": "排队与计划重试运行"
+  },
+  "companyEmergencyStop.zeroQueued": {
+    "en": "0 queued",
+    "reviewedEnglishHash": "be04fdf0da5f0e394399ce71bd092f5da01c7a1370251d2413e5708021a53b37",
+    "zh-CN": "0 个排队"
+  },
+  "companyEmergencyStop.queuedMixed": {
+    "en": "{{queued}} queued · {{retry}} retry",
+    "reviewedEnglishHash": "db470a1c896ebf920fba09e108c0e7c7bf1278c22dce4305cd68483a3e126115",
+    "zh-CN": "{{queued}} 个排队 · {{retry}} 个重试"
+  },
+  "companyEmergencyStop.activeHeartbeat": {
+    "en": "Active heartbeat runs & browser sessions",
+    "reviewedEnglishHash": "9282b206fb9eec2159c1d4893b3ca0fb86d93ebd03494e71862894cfb5c87ea3",
+    "zh-CN": "活跃心跳运行与浏览器会话"
+  },
+  "companyEmergencyStop.zeroActive": {
+    "en": "0 active",
+    "reviewedEnglishHash": "f251843740534a2015bff834a2c17cd94830accfc9d2223e9d94dcf658038bab",
+    "zh-CN": "0 个活跃"
+  },
+  "companyEmergencyStop.activeMixed": {
+    "en": "{{runs}} runs · {{browser}} browser",
+    "reviewedEnglishHash": "9f02402e1d7f10e1ab2fc59070d508741bebd4b74801666b77b15ea6c11f0a34",
+    "zh-CN": "{{runs}} 个运行 · {{browser}} 个浏览器"
+  },
+  "companyEmergencyStop.controllerLeases": {
+    "en": "Native runner controller leases",
+    "reviewedEnglishHash": "2d8817671247ad1a094d0f6b2654496d54cb66fa867aa59878b89c77daf72680",
+    "zh-CN": "原生运行器控制器租约"
+  },
+  "companyEmergencyStop.leasesZero": {
+    "en": "0 active · all finalized",
+    "reviewedEnglishHash": "7023dd34262f36167f42ee2503af8262806d120878b398e6085e7b21f1c4f7ac",
+    "zh-CN": "0 个活跃 · 已全部完成"
+  },
+  "companyEmergencyStop.leasesHeld": {
+    "en": "{{count}} held",
+    "reviewedEnglishHash": "6a6a18bbcb540c613f0adccb5d89d27fb4beafec853b6272e1cc5f7ed7d6b96b",
+    "zh-CN": "已持有 {{count}} 个"
+  },
+  "companyEmergencyStop.providerSandboxes": {
+    "en": "Provider sandboxes (Daytona environment_leases)",
+    "reviewedEnglishHash": "d4b5bcc0b811087af9cb19d23df0e8a4a61e2adc92f89f3a92b12ed44ab974fc",
+    "zh-CN": "提供商沙箱（Daytona environment_leases）"
+  },
+  "companyEmergencyStop.receipt_one": {
+    "en": "1 receipt",
+    "reviewedEnglishHash": "364aab37d037f1765dd0a9632e20dd9d360b4d4d11ed1d4ca423447057afa08d",
+    "zh-CN": "1 份回执"
+  },
+  "companyEmergencyStop.receipt_other": {
+    "en": "{{count}} receipts",
+    "reviewedEnglishHash": "0a4952a682bd84521a1c73a663ea4489b0f1da6c3d9257f5ae48b7ac20fd26fe",
+    "zh-CN": "{{count}} 份回执"
+  },
+  "companyEmergencyStop.sandboxesZero": {
+    "en": "0 live · {{receipts}}",
+    "reviewedEnglishHash": "2c4b97bece9a0ee5a0336f4bdef636bc3b1f88c28bd2cbc902ff126b877633d0",
+    "zh-CN": "0 个活跃 · {{receipts}}"
+  },
+  "companyEmergencyStop.sandboxesUnconfirmed": {
+    "en": "{{count}} unconfirmed · {{receipts}}",
+    "reviewedEnglishHash": "3fd0ac6b66accac47eeb164812a870246b05884f06d52cf3ae64164042815544",
+    "zh-CN": "{{count}} 个未确认 · {{receipts}}"
+  },
+  "companyEmergencyStop.sandboxesLive": {
+    "en": "{{count}} live",
+    "reviewedEnglishHash": "90625b7547196b661bcf0f712ba724074a610fcff7c5025af576de15dd75fcec",
+    "zh-CN": "{{count}} 个活跃"
+  }
+}

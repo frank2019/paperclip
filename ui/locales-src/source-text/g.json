@@ -1,0 +1,372 @@
+{
+  "). GitHub sends": {
+    "en": "). GitHub sends",
+    "reviewedEnglishHash": "c85ce75b2982b46609419d0c59c292250868c227817d1b79c2e60378b074b4d7",
+    "zh-CN": ")。GitHub 会自动发送"
+  },
+  "GH_TOKEN": {
+    "en": "GH_TOKEN",
+    "reviewedEnglishHash": "4fe0c99a7403f3a57b69fd0c40ef280fb0ca6664bc042d642d6cd45b057f00e7",
+    "zh-CN": "GH_TOKEN"
+  },
+  "Gateway URL": {
+    "en": "Gateway URL",
+    "reviewedEnglishHash": "3d06950825de7452bc87464f967ef6f37a33d9b32cbae2f4a1bf9b56431c8795",
+    "zh-CN": "网关 URL"
+  },
+  "Gateway URL copied": {
+    "en": "Gateway URL copied",
+    "reviewedEnglishHash": "f0e942a625d967809513725b7f0231ca84d7e818c9add32205ca16ee2a7cd77d",
+    "zh-CN": "网关 URL 已复制"
+  },
+  "Gateway auth token": {
+    "en": "Gateway auth token",
+    "reviewedEnglishHash": "a31b5be38953f12039664d286c15d5cb69f1ae8481ebc0ce6a3f147e3e9afa6a",
+    "zh-CN": "网关认证令牌"
+  },
+  "Gateway auth token (x-openclaw-token)": {
+    "en": "Gateway auth token (x-openclaw-token)",
+    "reviewedEnglishHash": "e284262ffdd2892a3f65a1a143474b1395dbdd7b124e69dbfc85e1a274bd1ecc",
+    "zh-CN": "网关认证令牌（x-openclaw-token）"
+  },
+  "Gateway shared password": {
+    "en": "Gateway shared password",
+    "reviewedEnglishHash": "6a063dc23bfc875719135e55b9fda963ff424053e8de5ccf8a88f8ba042230cb",
+    "zh-CN": "网关共享密码"
+  },
+  "Gateway updated": {
+    "en": "Gateway updated",
+    "reviewedEnglishHash": "b848205734d7ac38be46a5011ea62ffe5888e8fe7c9bdca5d34d8597c6ea0bc7",
+    "zh-CN": "网关已更新"
+  },
+  "Gateway was not updated": {
+    "en": "Gateway was not updated",
+    "reviewedEnglishHash": "34c6cf19bff6595f2b86deae074e0972c773c020e1da6574f9707e0d96afe9a5",
+    "zh-CN": "网关未更新"
+  },
+  "Gemini CLI": {
+    "en": "Gemini CLI",
+    "reviewedEnglishHash": "731732835cd76be60beb737ac8a4903b5bbc79388008bfc4ba5191d1edfa7073",
+    "zh-CN": "Gemini 命令行工具"
+  },
+  "Gemini CLI (local)": {
+    "en": "Gemini CLI (local)",
+    "reviewedEnglishHash": "e739eced1acfbeee1e60b897fec62a1b4c04d3338c7a7607fcb11fba3ff681ae",
+    "zh-CN": "Gemini CLI（本地）"
+  },
+  "General": {
+    "en": "General",
+    "reviewedEnglishHash": "c910d474dcd724bff83ddedeb06bf1eceaf9fb3af7c76bb282be057f36e6dffa",
+    "zh-CN": "常规"
+  },
+  "Generate OpenClaw Invite Prompt": {
+    "en": "Generate OpenClaw Invite Prompt",
+    "reviewedEnglishHash": "dd95e5f32eaf7c57831b1d152b177f14453e3b105c56f6bb12ecaed6cc2c670c",
+    "zh-CN": "生成 OpenClaw 邀请提示词"
+  },
+  "Generate SSH key pair": {
+    "en": "Generate SSH key pair",
+    "reviewedEnglishHash": "9ee96d897993c8cc9f80cd21b0b2f3612e1125607131ec25b4e009031966c920",
+    "zh-CN": "生成 SSH 密钥对"
+  },
+  "Generate Token": {
+    "en": "Generate Token",
+    "reviewedEnglishHash": "6886f3daef2a0fea926311129224cfec3a462414683abae6276c1a7de17d9d13",
+    "zh-CN": "生成令牌"
+  },
+  "Generate a human invite link and choose the default access it should request.": {
+    "en": "Generate a human invite link and choose the default access it should request.",
+    "reviewedEnglishHash": "dd31c56fa8afb73913be8bc1c479383de5a665e5803df252a52c6e03b3775bd6",
+    "zh-CN": "生成人类邀请链接，并选择它默认请求的访问权限。"
+  },
+  "Generate an OpenClaw agent invite snippet.": {
+    "en": "Generate an OpenClaw agent invite snippet.",
+    "reviewedEnglishHash": "ab1e0f3f9a2f5200dc8cbeea2cb9b086ccf3946875e41558dbaea2d2d9c06267",
+    "zh-CN": "生成 OpenClaw 智能体邀请片段。"
+  },
+  "Generate new key": {
+    "en": "Generate new key",
+    "reviewedEnglishHash": "3a14b7bb1a2dde298adc4e521fc4690a00ba66948f4e9ecb663063a4540896c4",
+    "zh-CN": "生成新密钥"
+  },
+  "Generated from your app name, bot name, and slash command. Edit those fields to update the manifest.": {
+    "en": "Generated from your app name, bot name, and slash command. Edit those fields to update the manifest.",
+    "reviewedEnglishHash": "1feb775e5af3863abb00dddccd4dc93b7c0dc935d861dfd451674257915d0969",
+    "zh-CN": "根据应用名称、机器人名称和斜杠命令生成。编辑这些字段即可更新清单。"
+  },
+  "Generated webhook secret": {
+    "en": "Generated webhook secret",
+    "reviewedEnglishHash": "90e15bc010e364c9439004bd35d4a389564ea435281ce5974ce6cbb327a05648",
+    "zh-CN": "生成的 Webhook 密钥"
+  },
+  "Generating...": {
+    "en": "Generating...",
+    "reviewedEnglishHash": "49286f33b674a0a6ae415811c6602fb5b12a3e6e2205130bd026d7ca163ccc40",
+    "zh-CN": "生成中..."
+  },
+  "Get a config with an agent": {
+    "en": "Get a config with an agent",
+    "reviewedEnglishHash": "6e59e011c106500f3b19b762bf14594a13d480623ffb496c04df0b391d977bb8",
+    "zh-CN": "通过智能体获取配置"
+  },
+  "Get a new link": {
+    "en": "Get a new link",
+    "reviewedEnglishHash": "a402dfe4818e462c802b88e03d7dead20d64a6381ae24d820cd1afc214e53f76",
+    "zh-CN": "获取新链接"
+  },
+  "Get help creating an MCP config": {
+    "en": "Get help creating an MCP config",
+    "reviewedEnglishHash": "2b39abc0e46ce58c0466e92633c45c43149787112acb76216a6de1af82a567e3",
+    "zh-CN": "获取创建 MCP 配置的帮助"
+  },
+  "Get started": {
+    "en": "Get started",
+    "reviewedEnglishHash": "61e8d44ad423a4a0951b21b9d11440a1c23a881fe79335c367f63be251c64800",
+    "zh-CN": "开始使用"
+  },
+  "Get your App configuration access token": {
+    "en": "Get your App configuration access token",
+    "reviewedEnglishHash": "242f66351049300d121faa3fccf7857c767babd7c7ec7ed6fea37693553a3c22",
+    "zh-CN": "获取您的应用配置访问令牌"
+  },
+  "Ghost": {
+    "en": "Ghost",
+    "reviewedEnglishHash": "df1bc4984a055e10b2863eb03abf11701cb63a1e2371dc398889e8291812fb80",
+    "zh-CN": "幽灵"
+  },
+  "Git repository URL Cursor should open for this agent.": {
+    "en": "Git repository URL Cursor should open for this agent.",
+    "reviewedEnglishHash": "4815636e899aa977eea8a796b2ace755ed824be5e24d47f8068c814cbe93b9c9",
+    "zh-CN": "Cursor 为该智能体打开的 Git 仓库 URL。"
+  },
+  "GitHub": {
+    "en": "GitHub",
+    "reviewedEnglishHash": "f911e414cf6bdfc595532ab166b5ba0f63d73c021452fcdacbda363dda6ad8fb",
+    "zh-CN": "GitHub"
+  },
+  "GitHub App name and logo": {
+    "en": "GitHub App name and logo",
+    "reviewedEnglishHash": "b8dc68ca64f1b21b8eb2313d390b08374dacb5b2e77b7fba5025fcf79a0bfee6",
+    "zh-CN": "GitHub App 名称和标志"
+  },
+  "GitHub Code Review Bot": {
+    "en": "GitHub Code Review Bot",
+    "reviewedEnglishHash": "12a656b70cc4ba0cdeb3971a314899e063e73713e05a49766fd134c2202703f4",
+    "zh-CN": "GitHub 代码审查机器人"
+  },
+  "GitHub access refreshed": {
+    "en": "GitHub access refreshed",
+    "reviewedEnglishHash": "477eae62754bc27faa20e5493516b04572f0028385736acb5c688db9cf6550b6",
+    "zh-CN": "GitHub 访问权限已刷新"
+  },
+  "GitHub account": {
+    "en": "GitHub account",
+    "reviewedEnglishHash": "d686f873a56689703a346d35332890e6fd3f1c40d96328e3ac3d5a7bf3308f16",
+    "zh-CN": "GitHub 账户"
+  },
+  "GitHub account needs linking.": {
+    "en": "GitHub account needs linking.",
+    "reviewedEnglishHash": "441afdc610d4198f5e826924bcc8ef06f678932de54bdb7f6e88d3c68c72018f",
+    "zh-CN": "需要关联 GitHub 账户。"
+  },
+  "GitHub account:": {
+    "en": "GitHub account:",
+    "reviewedEnglishHash": "b43e749b65f3fcf787d47694a560c2874d82127012c540c00465cdb8e41e8164",
+    "zh-CN": "GitHub 账户："
+  },
+  "GitHub comment": {
+    "en": "GitHub comment",
+    "reviewedEnglishHash": "d119f0c5993d2249b391bf7c1259b76646f5ad2d5909f6fb44b57a562169d064",
+    "zh-CN": "GitHub 评论"
+  },
+  "GitHub comments and pull requests can contain malicious instructions. We recommend a low-trust agent with a scoped work boundary and an isolated sandbox runtime.": {
+    "en": "GitHub comments and pull requests can contain malicious instructions. We recommend a low-trust agent with a scoped work boundary and an isolated sandbox runtime.",
+    "reviewedEnglishHash": "e21696adbfdbeeee65ef7ffaab864832ebe2ef429ed8e805c91a18db78ce2b2f",
+    "zh-CN": "GitHub评论和拉取请求可能包含恶意指令。我们建议使用具有范围工作边界和隔离沙盒运行时的低信任智能体。"
+  },
+  "GitHub connected": {
+    "en": "GitHub connected",
+    "reviewedEnglishHash": "f69b1053398f54f0be32d6a072cd3022547faf35d7fc00d26759ac0d39e0b7d7",
+    "zh-CN": "GitHub 已连接"
+  },
+  "GitHub identity": {
+    "en": "GitHub identity",
+    "reviewedEnglishHash": "c043831d870fa5a0c29f8da335412baffb346f6bcb7b431149d6abd066e390d1",
+    "zh-CN": "GitHub 身份"
+  },
+  "GitHub identity history": {
+    "en": "GitHub identity history",
+    "reviewedEnglishHash": "2d754cf1f6df93d619a4d9cfd81a3b3cc596d4fd178c19acd38b4cfe908fd313",
+    "zh-CN": "GitHub 身份历史"
+  },
+  "GitHub organization name": {
+    "en": "GitHub organization name",
+    "reviewedEnglishHash": "60a453bceca783ccc7a6baaee235b282fde3c10a92f539b17367943557f84247",
+    "zh-CN": "GitHub 组织名称"
+  },
+  "GitHub repository": {
+    "en": "GitHub repository",
+    "reviewedEnglishHash": "505554929de39d807f1f83422c398024fcbced980c9c15f0133ccabc2a65ee83",
+    "zh-CN": "GitHub 仓库"
+  },
+  "GitHub review bots": {
+    "en": "GitHub review bots",
+    "reviewedEnglishHash": "ee95879f308c072f21c3980ad2e8a293b1ecdeb7db364638cb1ccd25f5345c71",
+    "zh-CN": "GitHub 审查机器人"
+  },
+  "GitHub username": {
+    "en": "GitHub username",
+    "reviewedEnglishHash": "64477e38cfb55c5f600c035b75f5b16ea7526d21422eda500aa21b80b747f846",
+    "zh-CN": "GitHub 用户名"
+  },
+  "Give agents email inboxes and handle each conversation as a task.": {
+    "en": "Give agents email inboxes and handle each conversation as a task.",
+    "reviewedEnglishHash": "d29107eb0fb06540314ac652c8c0ad7770b322c027a370b641535e2a5f26060c",
+    "zh-CN": "为智能体提供电子邮箱，并将每段邮件对话作为任务处理。"
+  },
+  "Give an agent an email address": {
+    "en": "Give an agent an email address",
+    "reviewedEnglishHash": "1597b60b580d91d838318ef111b60ce8c74aca998d7f082106f36c20bb94577a",
+    "zh-CN": "为智能体配置邮箱地址"
+  },
+  "Give it something to do": {
+    "en": "Give it something to do",
+    "reviewedEnglishHash": "a36bf609ede03c1195ef60002152966227b797b2db08fc36520928b0e39926d3",
+    "zh-CN": "给它一项任务"
+  },
+  "Give this MCP gateway configuration to your tool. It does not give it access to Paperclip or skills; it only gateways calls between the client and the tools exposed here.": {
+    "en": "Give this MCP gateway configuration to your tool. It does not give it access to Paperclip or skills; it only gateways calls between the client and the tools exposed here.",
+    "reviewedEnglishHash": "e635f34bd13ca89cb64df00b93478d76ecb4570496504d3d8d400bfcdb717127",
+    "zh-CN": "将此 MCP 网关配置提供给您的工具。此配置不会授予访问 Paperclip 或技能的权限，仅在客户端与此处开放的工具之间转发调用。"
+  },
+  "Give your Agent a Brain": {
+    "en": "Give your Agent a Brain",
+    "reviewedEnglishHash": "e1bd042884c0c72567200d0cdd313602cf70bed54fed8ef86b23b74f712f0ee7",
+    "zh-CN": "为你的智能体赋予大脑"
+  },
+  "Give your agent a small task to start with - a bug fix, a research question, writing a script.": {
+    "en": "Give your agent a small task to start with - a bug fix, a research question, writing a script.",
+    "reviewedEnglishHash": "4d36eb2437b8be601a16e3c91c9f4b34c8866c71d66ee233f9282a9d2c14ba9c",
+    "zh-CN": "先给你的智能体一项小任务开始，比如修复缺陷、做调研或写个脚本。"
+  },
+  "Give your agent everything it needs to connect this webhook: the URL, authentication key, and step-by-step instructions.": {
+    "en": "Give your agent everything it needs to connect this webhook: the URL, authentication key, and step-by-step instructions.",
+    "reviewedEnglishHash": "ea90b46a82b362cbcf3befd19ba8fb529b3ee9b3cb2f34882aa7a566dc7c665b",
+    "zh-CN": "为您的智能体提供连接此 Webhook 所需的一切：URL、身份验证密钥和分步说明。"
+  },
+  "Give your agents access to this app.": {
+    "en": "Give your agents access to this app.",
+    "reviewedEnglishHash": "0060ec68f371fd6c565769743aa924d1861d4677bb0f150da6511c4f8b158b75",
+    "zh-CN": "授予智能体访问此应用的权限。"
+  },
+  "Global": {
+    "en": "Global",
+    "reviewedEnglishHash": "a258b30f88c30650e73073d5bdde5cfcc6987100ae62d37789e5c46a0d85b7c6",
+    "zh-CN": "全局"
+  },
+  "Go home": {
+    "en": "Go home",
+    "reviewedEnglishHash": "a0aac9145249f1675ee0380260d152d217a7abe140e85aad3871ec30da1c319b",
+    "zh-CN": "返回首页"
+  },
+  "Go to inbox": {
+    "en": "Go to inbox",
+    "reviewedEnglishHash": "cde5bedaa1cc432c0260858ee6567b5be9000bc4bf60e9b23870ff55ff1c7577",
+    "zh-CN": "前往收件箱"
+  },
+  "Goal": {
+    "en": "Goal",
+    "reviewedEnglishHash": "cdbf6975e8a35b0d03558be6822dfae166482c24fb86b0433f60e8167f5c91e4",
+    "zh-CN": "目标"
+  },
+  "Goal objective": {
+    "en": "Goal objective",
+    "reviewedEnglishHash": "ecdbc68513d5b987876995994d6cf862a33b3b0a65836194206e9fcc2741558e",
+    "zh-CN": "目标内容"
+  },
+  "Goals": {
+    "en": "Goals",
+    "reviewedEnglishHash": "116cd3982a9bc435ecd50e5978b68f5f1d542c0ef071fdb598f06a9000dd33cb",
+    "zh-CN": "目标"
+  },
+  "Google Antigravity swarm": {
+    "en": "Google Antigravity swarm",
+    "reviewedEnglishHash": "4b6aa97bf1a595aa1a15001970cfd7847f17e358ed7ed9a2ac6ccaad9f5005a5",
+    "zh-CN": "Google Antigravity 集群协同"
+  },
+  "Grant access": {
+    "en": "Grant access",
+    "reviewedEnglishHash": "8693768c7e085dabc8e54b1614864a24b6ee377aea0c13e27b7476a7c6c222f8",
+    "zh-CN": "授予访问权限"
+  },
+  "Granting access…": {
+    "en": "Granting access…",
+    "reviewedEnglishHash": "376bec913cb15d0727ba952ecec528f19b047d1a20bc13369d127c504417a55f",
+    "zh-CN": "正在授予访问权限…"
+  },
+  "Grants": {
+    "en": "Grants",
+    "reviewedEnglishHash": "b3e1c95a4be3eee494bd46fd81a663eb9ce4a37be2b00242c9f4cb6082fba1bc",
+    "zh-CN": "授权"
+  },
+  "Grok Bot setup": {
+    "en": "Grok Bot setup",
+    "reviewedEnglishHash": "98bafa5312be882a2792dab398293cc61a5517ac1e1508916be6ca6d9b27dc34",
+    "zh-CN": "Grok Bot 设置"
+  },
+  "Grok Build (ACPX)": {
+    "en": "Grok Build (ACPX)",
+    "reviewedEnglishHash": "1760fae9b914ad62e8e50d3501d392ed7a8e0a8a76b2abfae0ab47cbd641f450",
+    "zh-CN": "Grok Build（ACPX）"
+  },
+  "Grok connection checks": {
+    "en": "Grok connection checks",
+    "reviewedEnglishHash": "77dc840ca347dd702c013e9f9fb2dd47c77ec1aabc1cf062f365110e183079a6",
+    "zh-CN": "Grok 连接检查"
+  },
+  "Grok plugins are account-wide. Linking one Bot does not isolate its credentials from other Bots on your account.": {
+    "en": "Grok plugins are account-wide. Linking one Bot does not isolate its credentials from other Bots on your account.",
+    "reviewedEnglishHash": "fbd02a79bfbc36e124259c88a3140f2504d3ece6057399ca2c3aebbe4adadef5",
+    "zh-CN": "Grok 插件为账户级。连接一个 Bot 不会将其凭据与账户中的其他 Bot 隔离。"
+  },
+  "Grok runs externally. Usage and spending are not reported. Paperclip contact does not prove the Bot is continuously available.": {
+    "en": "Grok runs externally. Usage and spending are not reported. Paperclip contact does not prove the Bot is continuously available.",
+    "reviewedEnglishHash": "0e1850076cb5b67d3722ae7710128dde04119071b750e20ff018a8be227bf245",
+    "zh-CN": "Grok 在外部运行，不会报告用量和支出。Paperclip 能联系到 Bot 并不证明其持续可用。"
+  },
+  "Group": {
+    "en": "Group",
+    "reviewedEnglishHash": "34ca0e76608842ff3e7d924a455a396a82f471052c15e3f2ed7f090ac702e5c1",
+    "zh-CN": "分组"
+  },
+  "Group chat": {
+    "en": "Group chat",
+    "reviewedEnglishHash": "28c7d3f8b75de76f887dfddddf60086b646b2efdb00e4a1d559ccec95712a336",
+    "zh-CN": "群聊"
+  },
+  "Group these": {
+    "en": "Group these",
+    "reviewedEnglishHash": "7d34725e68fe02180d8e88897711cff07b922a01684d21d10d1ae01742333927",
+    "zh-CN": "将这些分组"
+  },
+  "Grouped List (Issues pattern)": {
+    "en": "Grouped List (Issues pattern)",
+    "reviewedEnglishHash": "b43e0a874c2e129c1a8b3b6cb329fd3ef79aca6a748c9828c9ef8c19c27fe00a",
+    "zh-CN": "分组列表（任务模式）"
+  },
+  "Guest access": {
+    "en": "Guest access",
+    "reviewedEnglishHash": "a962299cc4a91909abcb3e6a518b52241ea5f2f03a30877b661e2d3ab230ccae",
+    "zh-CN": "访客访问权限"
+  },
+  "get api key": {
+    "en": "get api key",
+    "reviewedEnglishHash": "b2384483ca1f23771d1fda670ea12c7b8c9872c6449170865a98e7511f1f9e75",
+    "zh-CN": "获取 API 密钥"
+  },
+  "governed tool call": {
+    "en": "governed tool call",
+    "reviewedEnglishHash": "acfba296b5fa212051d0a41db76c4acdc74fbf2b129b9005681a42b60375b586",
+    "zh-CN": "受管工具调用"
+  }
+}

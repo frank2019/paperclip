@@ -1,0 +1,27 @@
+{
+  "instanceAccess.adminRequired": {
+    "en": "Instance admin access is required to manage users.",
+    "zh-CN": "需要实例管理员权限才能管理用户。",
+    "reviewedEnglishHash": "1dccd82928242527d8134c93dc3a02cbdf89d6b5689b4c8ef02b1189a8839d62"
+  },
+  "instanceAccess.saveOrganizationAccess": {
+    "en": "Save organization access",
+    "zh-CN": "保存组织访问权限",
+    "reviewedEnglishHash": "8806566c25c4ce309f0958a9b6007977eead0e50586e6a87659bfa8072e0ca80"
+  },
+  "instanceAccess.activeMemberships_one": {
+    "en": "{{count}} active organization membership",
+    "reviewedEnglishHash": "f6fcd46a9b022a94f86fe7c9b983fe395e2c353d50f7ec6beb6a088768d224c9",
+    "zh-CN": "{{count}} 个活跃组织成员身份"
+  },
+  "instanceAccess.activeMemberships_other": {
+    "en": "{{count}} active organization memberships",
+    "reviewedEnglishHash": "364e5561d70b57e06d1331faebda2fd61bb6642ad5688c6b1d2e8d441df2c62d",
+    "zh-CN": "{{count}} 个活跃组织成员身份"
+  },
+  "instanceAccess.loadAction": {
+    "en": "load user access",
+    "reviewedEnglishHash": "83bda510b1b06f025ad75b59639762db779386cca81f2df09a27136e9d77c6c3",
+    "zh-CN": "加载用户访问权限"
+  }
+}

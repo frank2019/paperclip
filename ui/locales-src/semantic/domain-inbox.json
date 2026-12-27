@@ -1,0 +1,467 @@
+{
+  "inbox.adapter": {
+    "en": "adapter:",
+    "reviewedEnglishHash": "ff5e712559ce4c0e377de4524b51e98add262d470c25c7a731da91feeb45981c",
+    "zh-CN": "适配器："
+  },
+  "inbox.agentErrors": {
+    "en": "{{count}} agent has errors",
+    "reviewedEnglishHash": "f611c98d064fd66cc05af8f5e4da5c81e53b22360d423e9fe2a4231544fce220",
+    "zh-CN": "{{count}} 个智能体发生错误"
+  },
+  "inbox.agentJoinRequest": {
+    "en": "Agent join request{{agent}}",
+    "reviewedEnglishHash": "bed1b546716292643b804bfd222a03b9d250ce8866644c7bb650251cabf43c66",
+    "zh-CN": "智能体加入请求{{agent}}"
+  },
+  "inbox.alerts": {
+    "en": "Alerts",
+    "reviewedEnglishHash": "f62e9267d196c761f503dbffb17b9a52c4134de48b9959754c4bd78a9ad053b8",
+    "zh-CN": "提醒"
+  },
+  "inbox.allApprovalStatuses": {
+    "en": "All approval statuses",
+    "reviewedEnglishHash": "eadb0e28eb2711236996b1c2b19e85720d5d30a08eeb8484b66df23c951952d8",
+    "zh-CN": "所有审批状态"
+  },
+  "inbox.allCategories": {
+    "en": "All categories",
+    "reviewedEnglishHash": "9d5097a837102a179a2d08a921a260c5058495e78469c3f1bad37a1b4bf59053",
+    "zh-CN": "所有分类"
+  },
+  "inbox.approvalStatus": {
+    "en": "Approval status",
+    "reviewedEnglishHash": "5a66175a2ba3931a1b078892ef7eed48697cb573a51486317e36a4209d8d68e6",
+    "zh-CN": "审批状态"
+  },
+  "inbox.approvalStatus.actionable": {
+    "en": "Needs action",
+    "reviewedEnglishHash": "e382d466c25613b68d82a7438e14c7615d0785cb283d0c051c0a486b4628abea",
+    "zh-CN": "待处理"
+  },
+  "inbox.approvalStatus.all": {
+    "en": "All approval statuses",
+    "reviewedEnglishHash": "eadb0e28eb2711236996b1c2b19e85720d5d30a08eeb8484b66df23c951952d8",
+    "zh-CN": "全部审批状态"
+  },
+  "inbox.approvalStatus.resolved": {
+    "en": "Resolved",
+    "reviewedEnglishHash": "5be3c2c8354e1eb924b03a3dcc7fa4172e9aa0f4917b46b44fcc7daf8835d7a7",
+    "zh-CN": "已处理"
+  },
+  "inbox.approvals": {
+    "en": "Approvals",
+    "reviewedEnglishHash": "2bfc3471571e5c008cb26bd839b0d4cbcb1132fc9d6c8206bb595fa26e83a45b",
+    "zh-CN": "审批"
+  },
+  "inbox.approve": {
+    "en": "Approve",
+    "reviewedEnglishHash": "6007acbe30b2cd98703e83350ea665c06009fcd51f26dd73b309294235f45f21",
+    "zh-CN": "批准"
+  },
+  "inbox.archived": {
+    "en": "Archived",
+    "reviewedEnglishHash": "bdb86505f8062d15f152cef71dd4ca89609d5bf8e98771dcd2c9f70d247403da",
+    "zh-CN": "已归档"
+  },
+  "inbox.budgetUtilization": {
+    "en": "Budget at {{percent}}% utilization this month",
+    "reviewedEnglishHash": "2a6c4fe9ba98c9385d5b6b0baf589c2ce10850427e3bdbc9c1e990c0da8ee598",
+    "zh-CN": "本月预算使用率 {{percent}}%"
+  },
+  "inbox.category": {
+    "en": "Category",
+    "reviewedEnglishHash": "292c06f0045a45d044be282b132b7055ae224e18e02b523a451d8ea96fadfd24",
+    "zh-CN": "分类"
+  },
+  "inbox.category.alerts": {
+    "en": "Alerts",
+    "reviewedEnglishHash": "f62e9267d196c761f503dbffb17b9a52c4134de48b9959754c4bd78a9ad053b8",
+    "zh-CN": "告警"
+  },
+  "inbox.category.all": {
+    "en": "All categories",
+    "reviewedEnglishHash": "9d5097a837102a179a2d08a921a260c5058495e78469c3f1bad37a1b4bf59053",
+    "zh-CN": "全部分类"
+  },
+  "inbox.category.approvals": {
+    "en": "Approvals",
+    "reviewedEnglishHash": "2bfc3471571e5c008cb26bd839b0d4cbcb1132fc9d6c8206bb595fa26e83a45b",
+    "zh-CN": "审批"
+  },
+  "inbox.category.failedRuns": {
+    "en": "Failed runs",
+    "reviewedEnglishHash": "24afc952b6cc94759fc61339a5514b871b6adf51dd0716ded6fad2a22fc84a30",
+    "zh-CN": "失败运行"
+  },
+  "inbox.category.joinRequests": {
+    "en": "Join requests",
+    "reviewedEnglishHash": "a1321fc27dc597a57ccbc6dc1e94fdf27668528d297d22c30dc7e15c5431d7bd",
+    "zh-CN": "加入申请"
+  },
+  "inbox.category.recent": {
+    "en": "My recent tasks",
+    "reviewedEnglishHash": "0b598c2cf848fccdef14ab9150b212ca1e062fd36a664a6d58741a12b799fcd2",
+    "zh-CN": "我最近的任务"
+  },
+  "inbox.chooseColumns": {
+    "en": "Choose which inbox columns stay visible",
+    "reviewedEnglishHash": "ad899478db8b91da14ce5b38b9c3765b2c16ce48cc275e155941bf87aa30d804",
+    "zh-CN": "选择要显示的收件箱列"
+  },
+  "inbox.controls": {
+    "en": "{{surface}} controls",
+    "reviewedEnglishHash": "5c11eb149a8376e4d5f3541e2ae3ed88890e8754a74b43a83ab06acbe0e1c8fe",
+    "zh-CN": "{{surface}} 控制"
+  },
+  "inbox.disableNesting": {
+    "en": "Disable parent-child nesting",
+    "reviewedEnglishHash": "8c5a4b177b78f1f530ec95e359257c5cd886d233c41eb77b2c7dc40222ad47b3",
+    "zh-CN": "关闭父子任务嵌套"
+  },
+  "inbox.dismiss": {
+    "en": "Dismiss",
+    "reviewedEnglishHash": "48845bff334a50a59aaecf499f28a7a24c3b4b891b8b18a9f1169ad8e8a6b261",
+    "zh-CN": "忽略"
+  },
+  "inbox.dismissFromInbox": {
+    "en": "Dismiss from inbox",
+    "reviewedEnglishHash": "314eb6905f9fc4959495c7ef2accade1a063b534184fa7ff289a9e41727e6808",
+    "zh-CN": "从收件箱中忽略"
+  },
+  "inbox.earlier": {
+    "en": "Earlier",
+    "reviewedEnglishHash": "e10ae990740118886b011c218c7d0777c5c203954e0038747965ddbe5aea1744",
+    "zh-CN": "更早"
+  },
+  "inbox.empty.filters": {
+    "en": "No inbox items match these filters.",
+    "reviewedEnglishHash": "6215f5f864700f2299ce414e7b3f40e26555e1248ac900288409de9337c81506",
+    "zh-CN": "没有符合这些筛选条件的收件箱项目。"
+  },
+  "inbox.empty.recent": {
+    "en": "No recent inbox items.",
+    "reviewedEnglishHash": "7a612a8906f17e31005e24e1dc12503ca745409940ebb738dd72b65a5e13fd32",
+    "zh-CN": "没有最近的收件箱项目。"
+  },
+  "inbox.empty.search": {
+    "en": "No inbox items match your search.",
+    "reviewedEnglishHash": "035ac018f0edb5cba8bf99ef771d668fb3861611150162077803fb01a24cc9ef",
+    "zh-CN": "没有符合搜索条件的收件箱项目。"
+  },
+  "inbox.empty.unread": {
+    "en": "No new inbox items.",
+    "reviewedEnglishHash": "d2b837d7882a7850443fa8079ab4c8f1019605fd83f601f255341353a2a9b173",
+    "zh-CN": "没有新的收件箱项目。"
+  },
+  "inbox.empty.zero": {
+    "en": "Inbox zero.",
+    "reviewedEnglishHash": "9399b9e57bfb84b09c2e8f25445f20530de1281cf6e77b2279005bb924d68308",
+    "zh-CN": "收件箱已清空。"
+  },
+  "inbox.enableNesting": {
+    "en": "Enable parent-child nesting",
+    "reviewedEnglishHash": "18cf6dba7656852e8cd0293d7814bac179ce184698bcaa0f94da0d4fc470c1e4",
+    "zh-CN": "启用父子任务嵌套"
+  },
+  "inbox.errors": {
+    "en": "errors",
+    "reviewedEnglishHash": "be4bd56772770471b639574d919a92de16c0e522ea5601e2892461691bdf9545",
+    "zh-CN": "个错误"
+  },
+  "inbox.failedRun": {
+    "en": "Failed run{{agent}}",
+    "reviewedEnglishHash": "bd0ee994ca649abd5e87119310026bf6080bc6a28fce29e27faba7c44da91015",
+    "zh-CN": "运行失败{{agent}}"
+  },
+  "inbox.failedRuns": {
+    "en": "Failed runs",
+    "reviewedEnglishHash": "24afc952b6cc94759fc61339a5514b871b6adf51dd0716ded6fad2a22fc84a30",
+    "zh-CN": "失败运行"
+  },
+  "inbox.failedToApprove": {
+    "en": "Failed to approve",
+    "reviewedEnglishHash": "de0c2e40fd7a091dd181e135e3f5c4cd3db5295af5f627334d0334fa0dd228c5",
+    "zh-CN": "审批通过失败"
+  },
+  "inbox.failedToApproveJoinRequest": {
+    "en": "Failed to approve join request",
+    "reviewedEnglishHash": "3b65e5b7c998c9dc2c00af7a7ee1331ac05d9993935e621b74f42cf54ebe2022",
+    "zh-CN": "批准加入请求失败"
+  },
+  "inbox.failedToArchiveTask": {
+    "en": "Failed to archive task",
+    "reviewedEnglishHash": "ab3328ec3513c7fb900ab2acf17020abc4dff2ceec35ecc4244baafcf8a0efdc",
+    "zh-CN": "归档任务失败"
+  },
+  "inbox.failedToReject": {
+    "en": "Failed to reject",
+    "reviewedEnglishHash": "46960413b9a81e252b8c2d5871203b256e933d75f71421a818b2e9e7fca1a908",
+    "zh-CN": "拒绝失败"
+  },
+  "inbox.failedToRejectJoinRequest": {
+    "en": "Failed to reject join request",
+    "reviewedEnglishHash": "4d68f6e11d9ae57f64e18f55600d0b6fb0e2b8e5ae494ba4735d32699cc47190",
+    "zh-CN": "拒绝加入请求失败"
+  },
+  "inbox.failedToUndoArchive": {
+    "en": "Failed to undo inbox archive",
+    "reviewedEnglishHash": "f52fe16f6a79e73b0354b9ed699b5206b758708a381de0e6297dd5c5c034b505",
+    "zh-CN": "撤销收件箱归档失败"
+  },
+  "inbox.filterFeedback.activeStatuses": {
+    "en": "Active statuses — open tasks, whether or not an agent is running.",
+    "reviewedEnglishHash": "74d3d2859f7dc9a918713f0c8bc56b54c0999d96cb7ec3c54869fa6d128ab350",
+    "zh-CN": "活跃状态 — 未关闭的任务，无论是否有智能体正在运行。"
+  },
+  "inbox.filterFeedback.liveOnly": {
+    "en": "Live runs only — tasks currently connected to an agent run.",
+    "reviewedEnglishHash": "5511c53d88d7b87a65294cd841b75f5540b35a9521c4f99ee7210a8419e3b174",
+    "zh-CN": "仅限实时运行 — 当前关联正在执行的智能体运行的任务。"
+  },
+  "inbox.fromIp": {
+    "en": "from IP",
+    "reviewedEnglishHash": "339ac5d9a05253e7ea2334538216e3942228807c20db6fd8fd7964f8a0ff8ac7",
+    "zh-CN": "来源 IP"
+  },
+  "inbox.group": {
+    "en": "Group",
+    "reviewedEnglishHash": "34ca0e76608842ff3e7d924a455a396a82f471052c15e3f2ed7f090ac702e5c1",
+    "zh-CN": "分组"
+  },
+  "inbox.groupBy.assignee": {
+    "en": "Responsible",
+    "reviewedEnglishHash": "bc110a6d0722098ac63e93b5fd6222afe478819ec5a6f4ce2557330684eb6264",
+    "zh-CN": "负责人"
+  },
+  "inbox.groupBy.none": {
+    "en": "None",
+    "reviewedEnglishHash": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91",
+    "zh-CN": "不分组"
+  },
+  "inbox.groupBy.project": {
+    "en": "Project",
+    "reviewedEnglishHash": "985959785319747668373cc6dee294b11db782b03cdd90a2851fbdc0637c6b7b",
+    "zh-CN": "项目"
+  },
+  "inbox.groupBy.type": {
+    "en": "Type",
+    "reviewedEnglishHash": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+    "zh-CN": "类型"
+  },
+  "inbox.groupBy.workspace": {
+    "en": "Workspace",
+    "reviewedEnglishHash": "87bb59ba2f92f2a5a9f13e021fd58dd14ae5c065b1046146875e6e68d5ebc8b7",
+    "zh-CN": "工作区"
+  },
+  "inbox.interruption.projectAccess": {
+    "en": "Agent needs project access",
+    "reviewedEnglishHash": "a05899c9fb8154c8c6f5f5eb987f23db8bd418e521cbff172831d51d1a08bc1d",
+    "zh-CN": "智能体需要项目访问权限"
+  },
+  "inbox.interruption.providerBilling": {
+    "en": "Review provider billing and usage",
+    "reviewedEnglishHash": "17d991fe70571c03a891a03a9c574ca6cf0b47a9618d84e5474094faa3d0202e",
+    "zh-CN": "检查提供方账单与用量"
+  },
+  "inbox.interruption.question": {
+    "en": "Respond to the pending question",
+    "reviewedEnglishHash": "2a57f608443daeaf0255cc6a26eeb30e98c37225cd5cba8a19142aa0001ecd80",
+    "zh-CN": "回复待处理的问题"
+  },
+  "inbox.interruption.unblock": {
+    "en": "The agent needs your help",
+    "reviewedEnglishHash": "a601889f1614955ff14ca9181c74038f54fdf538f02f498e64840bcc6c030cf0",
+    "zh-CN": "智能体需要你的协助"
+  },
+  "inbox.joinRequests": {
+    "en": "Join requests",
+    "reviewedEnglishHash": "a1321fc27dc597a57ccbc6dc1e94fdf27668528d297d22c30dc7e15c5431d7bd",
+    "zh-CN": "加入请求"
+  },
+  "inbox.markAllRead": {
+    "en": "Mark all as read",
+    "reviewedEnglishHash": "d7592650e1c90a85fc6151e5454c57227d9474f1ce9fdbf184178bea34974c44",
+    "zh-CN": "全部标记为已读"
+  },
+  "inbox.markAllReadDescription": {
+    "en": "This will mark {{count}} unread {{items}} as read",
+    "reviewedEnglishHash": "5ba86dded19c3c8f8ef20195ddde9994c3ca8064b0991b140d32ee6dc45ba04b",
+    "zh-CN": "这将把 {{count}} 个未读{{items}}标记为已读"
+  },
+  "inbox.markAllReadTitle": {
+    "en": "Mark all as read?",
+    "reviewedEnglishHash": "0bf166e29608656d16cd76e6433dcbf5dbaf61460bf657822d17975f4f248c5a",
+    "zh-CN": "全部标记为已读？"
+  },
+  "inbox.markAsRead": {
+    "en": "Mark as read",
+    "reviewedEnglishHash": "50c8b81faf51e7d1433c62086339c8eed71f7577278b1b797e684b3da3465b73",
+    "zh-CN": "标记为已读"
+  },
+  "inbox.markReadPrefix": {
+    "en": "This will mark",
+    "reviewedEnglishHash": "5317ddf52a821f7ddbba9c23e205c96684eb06b7c78fefc6b19c0435bdc879b4",
+    "zh-CN": "这会将"
+  },
+  "inbox.markReadSuffix": {
+    "en": "as read.",
+    "reviewedEnglishHash": "5777cbb15a3df61e519b378020ad154baf8a208340a4df18fba05d350c12afb2",
+    "zh-CN": "标记为已读。"
+  },
+  "inbox.marking": {
+    "en": "Marking…",
+    "reviewedEnglishHash": "98a436e57b71dd50e137eb611e1378e3ac605acae291745ce601cbb0ebb7ba66",
+    "zh-CN": "正在标记…"
+  },
+  "inbox.myRecentTasks": {
+    "en": "My recent tasks",
+    "reviewedEnglishHash": "0b598c2cf848fccdef14ab9150b212ca1e062fd36a664a6d58741a12b799fcd2",
+    "zh-CN": "我最近的任务"
+  },
+  "inbox.needsAction": {
+    "en": "Needs action",
+    "reviewedEnglishHash": "e382d466c25613b68d82a7438e14c7615d0785cb283d0c051c0a486b4628abea",
+    "zh-CN": "需要处理"
+  },
+  "inbox.newTaskInGroup": {
+    "en": "New task in {{group}}",
+    "reviewedEnglishHash": "3acd861db6db7b23cfdbc8142cbdd2e8e7dec729f284325942723013d84d3f30",
+    "zh-CN": "在 {{group}} 中新建任务"
+  },
+  "inbox.otherResults": {
+    "en": "Other results",
+    "reviewedEnglishHash": "d2fcaa7d025063fa94debdf913053a7f2e87de006ca0c73bf330979d87c1828c",
+    "zh-CN": "其他结果"
+  },
+  "inbox.partialLoadNotice": {
+    "en": "Some inbox items couldn’t load. Showing available items.",
+    "reviewedEnglishHash": "35eb8fe2fdd96170d58dad322b2281d68cb78cb6149cf2f8fedfef3620be7b0c",
+    "zh-CN": "部分收件箱项目未能加载，当前显示可用项目。"
+  },
+  "inbox.reject": {
+    "en": "Reject",
+    "reviewedEnglishHash": "ab604a360777735fe2993aec7d4ffae415f1515b0a4c989269603fd3d5c07b61",
+    "zh-CN": "拒绝"
+  },
+  "inbox.requested": {
+    "en": "requested",
+    "reviewedEnglishHash": "c6a91ee7f93b091b009a611956b9c0a9b414e4ee111666cdf3e87e2271defa79",
+    "zh-CN": "请求者"
+  },
+  "inbox.requestedBy": {
+    "en": "requested by {{name}}",
+    "reviewedEnglishHash": "3cfd0142faf9c5a22d2450533bb1954f7eb414e298e553b845b565b08e8e42bc",
+    "zh-CN": "由 {{name}} 请求"
+  },
+  "inbox.requestedFromIp": {
+    "en": "requested {{time}} from IP {{ip}}",
+    "reviewedEnglishHash": "4199582ca734696d728801e1c6ed5d9c7933cb43cedf8f4c8d7d2287dd77e057",
+    "zh-CN": "于 {{time}} 从 IP {{ip}} 发起请求"
+  },
+  "inbox.resolved": {
+    "en": "Resolved",
+    "reviewedEnglishHash": "5be3c2c8354e1eb924b03a3dcc7fa4172e9aa0f4917b46b44fcc7daf8835d7a7",
+    "zh-CN": "已解决"
+  },
+  "inbox.retry": {
+    "en": "Retry",
+    "reviewedEnglishHash": "942087cc2d41e01304b7195558d093d10c72af8e838c7556d6a02d471ee71852",
+    "zh-CN": "重试"
+  },
+  "inbox.retryMissingItems": {
+    "en": "Retry missing items",
+    "reviewedEnglishHash": "e0369d69eb0378caea39b0ff32883fa3587b892f6803f0658117bf185461c8c1",
+    "zh-CN": "重试加载缺失项目"
+  },
+  "inbox.retrySkipped": {
+    "en": "Retry was skipped.",
+    "reviewedEnglishHash": "1b8e35e74fac0cc55509a855616577216fcdf948f969c2ba03a615b4b1a08dfc",
+    "zh-CN": "未执行重试。"
+  },
+  "inbox.retrying": {
+    "en": "Retrying…",
+    "reviewedEnglishHash": "a16c8b1c95956fbabce3ed5506c7e1b4a2d10c86f7adfc7ae084f2d3df9f5174",
+    "zh-CN": "正在重试…"
+  },
+  "inbox.searchGenericPlaceholder": {
+    "en": "Search {{surface}}…",
+    "reviewedEnglishHash": "10edf7bde6accc76f351076b67b7054a61ccadbd6c1ef8061bc514641c4692bc",
+    "zh-CN": "搜索{{surface}}…"
+  },
+  "inbox.searchPlaceholder": {
+    "en": "Search inbox…",
+    "reviewedEnglishHash": "d684b9b792bde6c0ad95c4f621f76fd4d7a5095656d00e15d7d4a4f31e958ce1",
+    "zh-CN": "搜索收件箱…"
+  },
+  "inbox.selectCompany": {
+    "en": "Select a company to view inbox.",
+    "reviewedEnglishHash": "593895d9d781983a840e58535503133d1a9eac465e464cc82be3f55df03044d6",
+    "zh-CN": "请先选择公司以查看收件箱。"
+  },
+  "inbox.selectOrg": {
+    "en": "Select an organization to view inbox.",
+    "reviewedEnglishHash": "b389056406d3dd75411c2ba8ea9c348ffe9a83a64e224709bb77c1ea3ba687f9",
+    "zh-CN": "请选择一个组织以查看收件箱。"
+  },
+  "inbox.selectOrgGeneric": {
+    "en": "Select an organization to view {{surface}}.",
+    "reviewedEnglishHash": "8d8630e10486206e8c4cabafbfb7a7f34714947a1dac0bd658adbbfc8bddc646",
+    "zh-CN": "请选择一个组织以查看{{surface}}。"
+  },
+  "inbox.sort": {
+    "en": "Sort",
+    "reviewedEnglishHash": "bec69036aa27e7fab7d44cad3909477b76631c39ba46fd7841ea71aae7e5a735",
+    "zh-CN": "排序"
+  },
+  "inbox.surfaceInbox": {
+    "en": "inbox",
+    "reviewedEnglishHash": "caadbcffec9038112a5642fc15e5aa67de8723f20d00d02cf27d39b708070d2c",
+    "zh-CN": "收件箱"
+  },
+  "inbox.surfaceTasks": {
+    "en": "tasks",
+    "reviewedEnglishHash": "085154084c7427596104bc42f51f59f6d3ffd3d5f49f098210c20449fb7b2c71",
+    "zh-CN": "任务"
+  },
+  "inbox.tabs.all": {
+    "en": "All",
+    "reviewedEnglishHash": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+    "zh-CN": "全部"
+  },
+  "inbox.tabs.blocked": {
+    "en": "Blocked",
+    "reviewedEnglishHash": "18f2a0947f9d6523991b29b450307f22773f57d65f7efb98d48a167df04d6b1d",
+    "zh-CN": "已阻塞"
+  },
+  "inbox.tabs.mine": {
+    "en": "Mine",
+    "reviewedEnglishHash": "f57afb7d275a26df0de0e933b28c16f2462e84c09ad605945a4c6163f2be3baa",
+    "zh-CN": "我的"
+  },
+  "inbox.tabs.recent": {
+    "en": "Recent",
+    "reviewedEnglishHash": "690dbe9dc0993c4256683738fc3fd541cfa96f60d299be33343615dd58179d93",
+    "zh-CN": "最近"
+  },
+  "inbox.tabs.unread": {
+    "en": "Unread",
+    "reviewedEnglishHash": "1b9f384c1436f607447ff66db22dcfe569141506b7499589a9b4857580075b26",
+    "zh-CN": "未读"
+  },
+  "inbox.taskArchived": {
+    "en": "Task archived",
+    "reviewedEnglishHash": "0e7819fbca2c6d94a8a3c20e2cdf54d3ba649c2a7bfa632233faedbd2309be7a",
+    "zh-CN": "任务已归档"
+  },
+  "inbox.title": {
+    "en": "Inbox",
+    "reviewedEnglishHash": "94835ea2fcf775cd77cb9c9cee01b5cbd9bc515467aab1215f48a5ade9ca5274",
+    "zh-CN": "收件箱"
+  },
+  "inbox.updated": {
+    "en": "updated {{time}}",
+    "reviewedEnglishHash": "3f488b87847935d42852fbd1836c818aa0a2ce59dd3d68f1b7915779b0b2c348",
+    "zh-CN": "更新于 {{time}}"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "fastResponses.configureLink": {
+    "en": "Configure fast response",
+    "zh-CN": "配置快速响应",
+    "reviewedEnglishHash": "0213c40197ec74747e73415c02fd9df86bff3e29be60a28b5d61246ad51437aa"
+  },
+  "fastResponses.emptyInPeriod": {
+    "en": "No fast responses in this period.",
+    "zh-CN": "该时间段内暂无快速响应。",
+    "reviewedEnglishHash": "ec54a70a3828482e4c92b7b92e5eedd6e6673d5435f41dd9e9808c6ab5c0d473"
+  },
+  "fastResponses.enableExperimentalLink": {
+    "en": "Enable experimental fast responses",
+    "zh-CN": "启用实验性快速响应",
+    "reviewedEnglishHash": "9be2d155f914fadec739cabd316e0cf6ac9a1bd4569f236f88f30c2684e57fb4"
+  },
+  "fastResponses.tableAria": {
+    "en": "Fast responses",
+    "zh-CN": "快速响应",
+    "reviewedEnglishHash": "ddef68c517c7a2159931afef82bda6b9cd47f42373b071903431554e5d85b5ff"
+  },
+  "fastResponses.pluginDefaultNotice": {
+    "en": "Using an installed AI provider plugin by default. Enable or disable fast responses below, or select your own shared API connection.",
+    "reviewedEnglishHash": "040811d15516468cfcfbf992c829797064631d0c026a015a63aa9c82335a1738",
+    "zh-CN": "默认使用已安装的 AI 提供方插件。可在下方启用或禁用快速响应，或选择你自己的共享 API 连接。"
+  },
+  "fastResponses.sponsoredExternalHint": {
+    "en": "Covers accepted external messages from people without a linked Paperclip account.",
+    "reviewedEnglishHash": "451c2ba9210235a9cca5a26e8b2230b8a22da0880fd340d81e36468ef3ba0b68",
+    "zh-CN": "适用于已接受的、来自未关联 Paperclip 账号人员的消息。"
+  },
+  "fastResponses.cloudTrialDefaultNotice": {
+    "en": "Using Paperclip starter inference ({{model}}) by default. Disable fast responses below or select your own shared API connection.",
+    "reviewedEnglishHash": "1b1e1ee6877d37c80e4659018e3a69a10e5b201541582fca80bb86e998e62d4d",
+    "zh-CN": "默认使用 Paperclip 入门推理（{{model}}）。可在下方禁用快速响应，或选择你自己的共享 API 连接。"
+  },
+  "fastResponses.savedConnectionUnavailable": {
+    "en": "The saved connection is unavailable. Disable fast responses or choose another connection.",
+    "reviewedEnglishHash": "e3768aa1a68787790b56a790f82cd2caf5e99cdc28761d7f0be370e1319f3d2d",
+    "zh-CN": "已保存的连接不可用。请禁用快速响应或选择其他连接。"
+  },
+  "fastResponses.testUsageSummary": {
+    "en": "{{seconds}} seconds · {{input}} input / {{output}} output tokens · Usage recorded in Costs.",
+    "reviewedEnglishHash": "ebf9a0480794acce0b1e511133086e6fa5557f01218c8ce519ed57fecde8ec23",
+    "zh-CN": "{{seconds}} 秒 · {{input}} 输入 / {{output}} 输出词元 · 用量已记录到成本。"
+  },
+  "fastResponses.modelsLoadError": {
+    "en": "Could not load models. Enter a model ID or retry later.",
+    "reviewedEnglishHash": "2df647931bc1befa476da4956c8b6305af6db6edcd14b71eefac1bc8744702c4",
+    "zh-CN": "无法加载模型。请输入模型 ID 或稍后重试。"
+  }
+}

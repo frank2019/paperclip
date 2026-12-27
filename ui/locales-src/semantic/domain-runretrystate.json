@@ -1,0 +1,177 @@
+{
+  "runRetryState.automaticRetriesExhausted": {
+    "en": "Automatic retries exhausted",
+    "zh-CN": "自动重试已耗尽",
+    "reviewedEnglishHash": "7ae9dbd5a2f31c62cec02b08cfd648a98d154a9a66c06ca731dcfbd6b7221ec6"
+  },
+  "runRetryState.continuationExhausted": {
+    "en": "Continuation exhausted",
+    "zh-CN": "续跑次数已耗尽",
+    "reviewedEnglishHash": "f6423f8a55a0e3bdf09b2dd49369bc5f10e66d9fa046b95b39c167d740029e96"
+  },
+  "runRetryState.continuedRun": {
+    "en": "Continued run",
+    "zh-CN": "已继续运行",
+    "reviewedEnglishHash": "2cc367d6198e00850e19f37b047724e6e2f053c9b7fe64075334f64ad0a75254"
+  },
+  "runRetryState.manualInterventionRequired": {
+    "en": "{{reason}} Manual intervention required.",
+    "zh-CN": "{{reason}} 需要人工介入。",
+    "reviewedEnglishHash": "5942900eb7a9f084f05ccccfbdcc389b62d7d62806c0f686948787dedd226895"
+  },
+  "runRetryState.nextContinuationAt": {
+    "en": "Next continuation {{date}}",
+    "zh-CN": "下次续跑 {{date}}",
+    "reviewedEnglishHash": "a92e78a46671b22e26c32dd6b16d72d5602cec7311e8f47872c42f388a3bac7f"
+  },
+  "runRetryState.nextContinuationPending": {
+    "en": "Next continuation pending schedule",
+    "zh-CN": "下次续跑等待排期",
+    "reviewedEnglishHash": "7c29cb61202b6ed6773a742dada954f1046c7b8d17016f2925f0d2fa311a58fd"
+  },
+  "runRetryState.nextRetryAt": {
+    "en": "Next retry {{date}}",
+    "zh-CN": "下次重试 {{date}}",
+    "reviewedEnglishHash": "625778a9266b97442d8c88c2b3e46ced5174a2e61007aed229ef3178a7f8fbdd"
+  },
+  "runRetryState.nextRetryPending": {
+    "en": "Next retry pending schedule",
+    "zh-CN": "下次重试等待计划",
+    "reviewedEnglishHash": "633fc9ec4f9a19be94a9854f60f9a3f5dabc6e6480d94b61eb0a020ef3b152a0"
+  },
+  "runRetryState.reason.assignmentRecovery": {
+    "en": "Assignment recovery",
+    "zh-CN": "分配恢复",
+    "reviewedEnglishHash": "752368eb509879687e9a5fcedbc35a098980139823962549ce7bb326f7508d2a"
+  },
+  "runRetryState.reason.issueContinuationNeeded": {
+    "en": "Continuation needed",
+    "zh-CN": "需要续跑",
+    "reviewedEnglishHash": "1ce15e046a01251cbf09c6fc243c6e4a29d9a236deecff44f229aafab594b201"
+  },
+  "runRetryState.reason.maxTurnsContinuation": {
+    "en": "Max-turn continuation",
+    "zh-CN": "达到最大轮次后续跑",
+    "reviewedEnglishHash": "89ed52f09aa4f83cd068b0ef510dbf4e4082dcffcde05d6eb2692f10d06c33f9"
+  },
+  "runRetryState.reason.missingIssueComment": {
+    "en": "Missing task comment",
+    "zh-CN": "缺少任务评论",
+    "reviewedEnglishHash": "f5e2ea1f5a15c9abab68b1af9f5a7b4ee727504c2c70b26a4950eae3cf295f87"
+  },
+  "runRetryState.reason.processLost": {
+    "en": "Process lost",
+    "zh-CN": "进程丢失",
+    "reviewedEnglishHash": "670e8b322d3c89d42a4b2a8bc529ad2193568bfe6aca56f00332a3a6493866f5"
+  },
+  "runRetryState.reason.transientFailure": {
+    "en": "Transient failure",
+    "zh-CN": "暂时性失败",
+    "reviewedEnglishHash": "cd410c0281d30bd6a2e8f8ca1c5c8cb65f731c8bb030a78e4aefb7d2b6bb7429"
+  },
+  "runRetryState.retriedRun": {
+    "en": "Retried run",
+    "zh-CN": "已重试运行",
+    "reviewedEnglishHash": "a372c71bd954ea3b632c20a03efb6f79988d9cff0419ab4a41466ddb40634778"
+  },
+  "runRetryState.retryExhausted": {
+    "en": "Retry exhausted",
+    "zh-CN": "重试已耗尽",
+    "reviewedEnglishHash": "7dd6020901005fd72e97cc152096525645e564deccdd3302e565a684ca8581a5"
+  },
+  "runRetryState.attempt": {
+    "en": "Attempt {{attempt}}",
+    "zh-CN": "第 {{attempt}} 次尝试",
+    "reviewedEnglishHash": "03431a02ede1e10564f4c966a4f62ae6cd9f5ad0143d17ab6b4ffcb6952d1ac7"
+  },
+  "runRetryState.providerUsageLimit": {
+    "en": "Provider usage limit",
+    "zh-CN": "提供商用量限制",
+    "reviewedEnglishHash": "324be7442be8b272388e8709f8e6bae9ad138ebf49d117ad9129e4459c07cc29"
+  },
+  "runRetryState.poolExhausted": {
+    "en": "Pool exhausted",
+    "zh-CN": "连接池已耗尽",
+    "reviewedEnglishHash": "32acdd7d58223f22ac896d0dba873cdb33d1526a953f0d07c76ee686a379a2ab"
+  },
+  "runRetryState.retryScheduled": {
+    "en": "Retry scheduled",
+    "zh-CN": "已安排重试",
+    "reviewedEnglishHash": "5b6d7aa6820ca9cd329a749c87738767318bb54e787f0edbcdc9aedba4fade32"
+  },
+  "runRetryState.continuationScheduled": {
+    "en": "Continuation scheduled",
+    "zh-CN": "已安排续跑",
+    "reviewedEnglishHash": "b51d6ab8c06fa08133220503a36a41ec010a333fc7b702c46fd26a4660665f41"
+  },
+  "runRetryState.reason.nativeProviderOverloaded": {
+    "en": "Model at capacity",
+    "zh-CN": "模型容量已满",
+    "reviewedEnglishHash": "307aa2ae974dcf5f39a2996bbc9ec68bd322293a2d348b22a631a9323118c2ce"
+  },
+  "runRetryState.reason.aiConnectionPoolWait": {
+    "en": "Waiting for pool usage to recover",
+    "zh-CN": "等待连接池用量恢复",
+    "reviewedEnglishHash": "1734ee3db31428084a8a5d2e707d4a493e37879b353981dfff541df13b12fd88"
+  },
+  "runRetryState.reason.providerLimitWait": {
+    "en": "Waiting for provider usage to reset",
+    "zh-CN": "等待提供商用量重置",
+    "reviewedEnglishHash": "c699ade076fd2faa92acace968c1819ccf7db6538a2f61e5d8ec2f6cd1eb6d03"
+  },
+  "runRetryState.reason.interruptedPreparation": {
+    "en": "Interrupted setup",
+    "zh-CN": "准备被中断",
+    "reviewedEnglishHash": "cf59686aace490c92e69aa6c8b9c62b2a8097659fc34d05640747142dc736f6a"
+  },
+  "runRetryState.reason.serverRestart": {
+    "en": "Server update",
+    "zh-CN": "服务器更新",
+    "reviewedEnglishHash": "2ab07045df16e69e5ce96775daea26019c24781570017434786d80142277167d"
+  },
+  "runRetryState.reason.storageUnavailableWait": {
+    "en": "Waiting for storage",
+    "zh-CN": "等待存储",
+    "reviewedEnglishHash": "ab8528266ad7a9490f05fbd72f863d86e036b7de112c060770377de015a8b083"
+  },
+  "runRetryState.reason.aiConnectionBusy": {
+    "en": "Waiting for AI connection",
+    "zh-CN": "等待 AI 连接",
+    "reviewedEnglishHash": "564adc3190ae993d243c6a82245c003901ff4b06f88a3695c179608238fe1333"
+  },
+  "runRetryState.reason.agentDirectoryWait": {
+    "en": "Waiting for agent files",
+    "zh-CN": "等待智能体文件",
+    "reviewedEnglishHash": "6b6803874be531c6ffcedbb71450e08178bdb0f1840d645d2faf19221603a18c"
+  },
+  "runRetryState.reason.workspaceBusy": {
+    "en": "Waiting for workspace",
+    "zh-CN": "等待工作区",
+    "reviewedEnglishHash": "e682cb09e669c47785b8cb4b28fd43bc51c52636c3178e328477ce86f6a33aed"
+  },
+  "runRetryState.reason.runtimeUpdateWait": {
+    "en": "Waiting for computer update",
+    "zh-CN": "等待电脑更新",
+    "reviewedEnglishHash": "aaa09e3aaff18947997e10a4c5a320ef26d79bbfe8933a92419deb7e83d65b09"
+  },
+  "runRetryState.reason.runnerRevisionWait": {
+    "en": "Waiting for Runner update",
+    "zh-CN": "等待 Runner 更新",
+    "reviewedEnglishHash": "b31ef32d1d524412233b2ab514e0985ce06a810dfda68d032f1236a58829968a"
+  },
+  "runRetryState.reason.environmentProviderWait": {
+    "en": "Waiting for sandbox provider",
+    "zh-CN": "等待沙箱提供商",
+    "reviewedEnglishHash": "ea34fbd4f9cb83bc6baeb4fcd20e922409e871a69948414fde8a813488239563"
+  },
+  "runRetryState.reason.interactionContinuationInfraRetry": {
+    "en": "Temporary interruption",
+    "zh-CN": "临时中断",
+    "reviewedEnglishHash": "e5797d7090b4add9f7aeee8f9b1d6398a86211159e0b250e4a7be9a978f55d53"
+  },
+  "runRetryState.reason.nativeSafeReplacement": {
+    "en": "Fresh session continuation",
+    "zh-CN": "新会话续跑",
+    "reviewedEnglishHash": "9f30d343d39cf45338d7e85fb8b2322f43fa2fd43656753b7fccd1c3995dc301"
+  }
+}

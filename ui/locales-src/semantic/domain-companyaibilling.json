@@ -1,0 +1,77 @@
+{
+  "companyAiBilling.defaultSubscriptionSummary": {
+    "en": "Connected ChatGPT / Claude / Gemini subscriptions",
+    "reviewedEnglishHash": "b1dd848dd578bc561d947085008860e73691034d7ef0ac0fd44c78e861947d1b",
+    "zh-CN": "已连接的 ChatGPT / Claude / Gemini 订阅"
+  },
+  "companyAiBilling.title": {
+    "en": "AI billing policy",
+    "reviewedEnglishHash": "ef6ee3cb832052c2e2d37b7db81897bb77e9ef926347aff09581d1e1f0337873",
+    "zh-CN": "AI 计费策略"
+  },
+  "companyAiBilling.badgeLocked": {
+    "en": "Subscription-only · No paid fallback",
+    "reviewedEnglishHash": "e7eaa28a4dd322e6868acccb4754e4b2e7b03ddfc1c30ea81a5db0b42f65fc7b",
+    "zh-CN": "仅限订阅 · 无付费回退"
+  },
+  "companyAiBilling.badgePaid": {
+    "en": "Paid API keys & credits allowed",
+    "reviewedEnglishHash": "fc84c48a1ea367cd3866201070a539d39f70afd930fd7beb23c8a5c0980b1a28",
+    "zh-CN": "允许付费 API 密钥与额度"
+  },
+  "companyAiBilling.description": {
+    "en": "Controls which AI authentication and billing methods agents are allowed to bind or execute against. Enforced fail-closed at binding time and run admission.",
+    "reviewedEnglishHash": "9ab09b4899bca3e89838fa1d95344c4dc6683353ae0a14351846789330400102",
+    "zh-CN": "控制智能体可以绑定或执行哪些 AI 认证和计费方式。在绑定时和运行准入时采用故障关闭式强制校验。"
+  },
+  "companyAiBilling.subscriptionOnlyTitle": {
+    "en": "Subscription only",
+    "reviewedEnglishHash": "0156ad2f81442c7bc506e95a29dac85abc41bc91f7dbb8c4722e796251d851a7",
+    "zh-CN": "仅限订阅"
+  },
+  "companyAiBilling.subscriptionOnlyDescription": {
+    "en": "Agents may only run on connected ChatGPT / Claude subscriptions. Paid API keys, paid Google credits, and Cloud hosted / OpenRouter credits are blocked. If the subscription hits a limit, runs fail closed with zero overages.",
+    "reviewedEnglishHash": "87861f138ed7d5fb8428dc5551d24ab19e5d7db648752c6a0a283e65f2e9a7e0",
+    "zh-CN": "智能体只能使用已连接的 ChatGPT / Claude 订阅运行。付费 API 密钥、付费 Google 额度和 Cloud 托管 / OpenRouter 额度均被阻止。如果订阅达到上限，运行会以故障关闭方式失败，不产生超额费用。"
+  },
+  "companyAiBilling.allowPaidTitle": {
+    "en": "Allow API keys & hosted credits",
+    "reviewedEnglishHash": "5891282ae6ac09d92d1665c284999a31be7201d60189a852e7ce6383690e7f01",
+    "zh-CN": "允许 API 密钥与托管额度"
+  },
+  "companyAiBilling.allowPaidDescription": {
+    "en": "Permits BYOK API keys, Cloud hosted credits, and subscriptions. Usage-based spend is governed by dollar budget policies.",
+    "reviewedEnglishHash": "f3ee1d8c61dab527a94e1a77d21945bdb616959854375357fe0bfe7bd3ae9061",
+    "zh-CN": "允许自带 API 密钥、Cloud 托管额度和订阅。按使用量产生的费用由金额预算策略管理。"
+  },
+  "companyAiBilling.confirmRelax": {
+    "en": "Allowing paid API keys and hosted credits enables metered spend on this company. Continue?",
+    "reviewedEnglishHash": "7a1240538a38a73a6d99355c2105eecc31fb60296445bb92902d6e36e7954d93",
+    "zh-CN": "允许付费 API 密钥和托管额度将为此组织启用按量计费。是否继续？"
+  },
+  "companyAiBilling.allowPaidButton": {
+    "en": "Allow paid billing",
+    "reviewedEnglishHash": "602543bef127477565aad594bc4c2cdb1f189b3212b6591f361f01255b3f5749",
+    "zh-CN": "允许付费计费"
+  },
+  "companyAiBilling.keepLocked": {
+    "en": "Keep locked",
+    "reviewedEnglishHash": "6d4af35fe11994797fed8a7482f5efb6b4b229568562af6b1802421df27b09f7",
+    "zh-CN": "保持锁定"
+  },
+  "companyAiBilling.meteredKeys": {
+    "en": "Metered API keys (OpenAI, Anthropic, Gemini, xAI, DeepSeek)",
+    "reviewedEnglishHash": "9f0b6de0a5c44448e7eece19106fd32e62012642173bfd7cf71c6fb1266c857d",
+    "zh-CN": "按量计费 API 密钥（OpenAI、Anthropic、Gemini、xAI、DeepSeek）"
+  },
+  "companyAiBilling.cloudCredits": {
+    "en": "Cloud hosted / OpenRouter trial & paid Google credits",
+    "reviewedEnglishHash": "e7779f1e879208785193b036b237208f15b6c8ba1b939d4bddda6a0f23eb915e",
+    "zh-CN": "Cloud 托管 / OpenRouter 试用及付费 Google 额度"
+  },
+  "companyAiBilling.blockedByPolicy": {
+    "en": "Blocked by policy",
+    "reviewedEnglishHash": "dec64a50f39ebb108acfadb8bb5bf13ecfaf4ac1bf4c69eddd115ffeb1edece2",
+    "zh-CN": "被策略阻止"
+  }
+}

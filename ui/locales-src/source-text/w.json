@@ -1,0 +1,837 @@
+{
+  ". We searched": {
+    "en": ". We searched",
+    "reviewedEnglishHash": "adbd80d061f2e8f671594beac6d00b4c205364466946477406daae5c65ac3c10",
+    "zh-CN": "。我们已搜索"
+  },
+  "Wait timeout (ms)": {
+    "en": "Wait timeout (ms)",
+    "reviewedEnglishHash": "9e6598176b0ed3941e09902be90352b05f3afa42edbb718c74604b145c1eccb5",
+    "zh-CN": "等待超时（毫秒）"
+  },
+  "Wait until all": {
+    "en": "Wait until all",
+    "reviewedEnglishHash": "ee42205097eab80c0ef8987eaad7699bd4d7fed0885e888c1deddbdb48a81155",
+    "zh-CN": "等待所有"
+  },
+  "Waiting for Dot to read and confirm the harmless mailbox challenge.": {
+    "en": "Waiting for Dot to read and confirm the harmless mailbox challenge.",
+    "reviewedEnglishHash": "783cf6da77b775aaa1b164e9795960d7ba9b2ccb8b4f52fc2b16d111acb17bf2",
+    "zh-CN": "正在等待 Dot 读取并确认无害的邮箱验证请求。"
+  },
+  "Waiting for Dot…": {
+    "en": "Waiting for Dot…",
+    "reviewedEnglishHash": "356acc5e9e5ffb73796aacabc8d2934734e675e328c84fa0db7fca5c6bd8c922",
+    "zh-CN": "正在等待 Dot…"
+  },
+  "Waiting for GitHub installation or administrator approval…": {
+    "en": "Waiting for GitHub installation or administrator approval…",
+    "reviewedEnglishHash": "50fe30df3de661107a5be0e3c3701d57600ea3df8122bf1dabbcff178c8f4524",
+    "zh-CN": "正在等待 GitHub 安装或管理员批准…"
+  },
+  "Waiting for an authenticated reply to the new check.": {
+    "en": "Waiting for an authenticated reply to the new check.",
+    "reviewedEnglishHash": "fef25ceca38c17fb9a5e33a34b3da3427f2dfae59611782565fc53fb052a5c65",
+    "zh-CN": "正在等待对新检查的已认证回复。"
+  },
+  "Waiting for code": {
+    "en": "Waiting for code",
+    "reviewedEnglishHash": "f22b705c3b7ce68f30f6056bbefc696c593a34a6b942e21f42c5b3d580f06018",
+    "zh-CN": "正在等待验证码"
+  },
+  "Waiting for output...": {
+    "en": "Waiting for output...",
+    "reviewedEnglishHash": "0f90c2a1f7998681bbb23edf31ad171ac53767a64f31ce2ef6c440376da8792f",
+    "zh-CN": "正在等待输出…"
+  },
+  "Waiting for remaining file consent": {
+    "en": "Waiting for remaining file consent",
+    "reviewedEnglishHash": "15cf54330d2bc4b954d1b3126f25b3aac2131c49534ea8dc08e330ed8eaa12fd",
+    "zh-CN": "等待剩余文件同意"
+  },
+  "Waiting for reply…": {
+    "en": "Waiting for reply…",
+    "reviewedEnglishHash": "319831ee786d7cbb0b22909a3e6192d2b58eeed4e534f974ec2953835500a15b",
+    "zh-CN": "正在等待回复…"
+  },
+  "Waiting for result": {
+    "en": "Waiting for result",
+    "reviewedEnglishHash": "a21618dfe17b7421f37c3bb6dd982e195962297b8fff6f7e6bb0c00dda61551d",
+    "zh-CN": "等待结果"
+  },
+  "Waiting for result...": {
+    "en": "Waiting for result...",
+    "reviewedEnglishHash": "3baf0a61c565f0a4638c937dec8c8551dcc08f6143048cf7d68cdc78c0575610",
+    "zh-CN": "正在等待结果…"
+  },
+  "Waiting for run output...": {
+    "en": "Waiting for run output...",
+    "reviewedEnglishHash": "f38cf8a6ba74336fe629ad7821e7a90ad488aefb66dbc53e29ceaa92350804f3",
+    "zh-CN": "正在等待运行输出…"
+  },
+  "Waiting for sign-in": {
+    "en": "Waiting for sign-in",
+    "reviewedEnglishHash": "749a343a3a25c1df679ee6d6e74abb72e08ef956bfa15434407e61934dc054c9",
+    "zh-CN": "等待登录"
+  },
+  "Waiting for sign-in…": {
+    "en": "Waiting for sign-in…",
+    "reviewedEnglishHash": "20ff194db3253bd173e9add97ec20055a3ff3dd12129af58aa6d0f440b854785",
+    "zh-CN": "正在等待登录…"
+  },
+  "Waiting for transcript parsing...": {
+    "en": "Waiting for transcript parsing...",
+    "reviewedEnglishHash": "0a056b4ff466b91de44cd00fd66b9a39e8b3f5905f7ebd158566999c69820bee",
+    "zh-CN": "等待转录解析中..."
+  },
+  "Waiting for transcript...": {
+    "en": "Waiting for transcript...",
+    "reviewedEnglishHash": "8f7d4ad6562d888ca4ac59b2dbfcd59a69bb57c33d24ffac673cdb3082380362",
+    "zh-CN": "等待转录内容..."
+  },
+  "Waiting for upload to finish": {
+    "en": "Waiting for upload to finish",
+    "reviewedEnglishHash": "71fd6a43957e57db5cb8f33297fe786100b4e40731341ea1c314baff933ed474",
+    "zh-CN": "等待上传完成"
+  },
+  "Waiting for workspace": {
+    "en": "Waiting for workspace",
+    "reviewedEnglishHash": "e682cb09e669c47785b8cb4b28fd43bc51c52636c3178e328477ce86f6a33aed",
+    "zh-CN": "正在等待工作区"
+  },
+  "Waiting for your connect command…": {
+    "en": "Waiting for your connect command…",
+    "reviewedEnglishHash": "beec86add7a04479ef7c81eabb95dd11569930c4d3fef39c6a3468a9e3d4e30a",
+    "zh-CN": "正在等待您的连接命令…"
+  },
+  "Waiting to resume": {
+    "en": "Waiting to resume",
+    "reviewedEnglishHash": "16e29a3401c3516fbd68067987c3606ec64e462951234b5ad7ebf2f94a4e5cdb",
+    "zh-CN": "等待恢复"
+  },
+  "Wake affected agents (": {
+    "en": "Wake affected agents (",
+    "reviewedEnglishHash": "ba0ae69712daf3e3f318773b86431d712460876c12ffe6ae7bd756953a5c6cdc",
+    "zh-CN": "唤醒受影响的智能体（"
+  },
+  "Wake affected agents ({{count}})": {
+    "en": "Wake affected agents ({{count}})",
+    "reviewedEnglishHash": "eaaf504d393296a167fd066fd3819b47db3e71f3613f8a433fa46b603a2c7471",
+    "zh-CN": "唤醒受影响智能体（{{count}}）"
+  },
+  "Wake assigned agents after this operation completes.": {
+    "en": "Wake assigned agents after this operation completes.",
+    "reviewedEnglishHash": "35474e8965bfe8bd3fcc888ffd61b2f23762d60e48154a7e4ee07ae173868dad",
+    "zh-CN": "操作完成后唤醒已分配智能体。"
+  },
+  "Wake now": {
+    "en": "Wake now",
+    "reviewedEnglishHash": "b14d667b45ef586d8c03d5085e517f0615adaea994d10bc771006b89609b46ba",
+    "zh-CN": "立即唤醒"
+  },
+  "Want to test it? Turn it on for": {
+    "en": "Want to test it? Turn it on for",
+    "reviewedEnglishHash": "b2d4e90b93cd511091bc31dbccdd0648b47f7eddc44d69c25c9939392c410148",
+    "zh-CN": "要测试此操作，请先为以下智能体启用："
+  },
+  "Warm idle timeout (ms)": {
+    "en": "Warm idle timeout (ms)",
+    "reviewedEnglishHash": "bb04d4fdb77890b58587d94e3bc1e925af98414fb918de1021e79349ae44c7ab",
+    "zh-CN": "预热空闲超时（毫秒）"
+  },
+  "Warm session": {
+    "en": "Warm session",
+    "reviewedEnglishHash": "49ec8f8b3b6db1b918786aa5cce2ceee70f75ee04b4f87007b58260865371064",
+    "zh-CN": "预热会话"
+  },
+  "Warning": {
+    "en": "Warning",
+    "reviewedEnglishHash": "e981ddae45d8f4ca53f1ccbe613ad254a041dacf65a06026099a6302d332113b",
+    "zh-CN": "预警"
+  },
+  "Warning (75%)": {
+    "en": "Warning (75%)",
+    "reviewedEnglishHash": "92ca76cb48d6b452c745fd04c2ec64f7de4c979cff4b30f856edfa36bb0d3529",
+    "zh-CN": "预警（75%）"
+  },
+  "Warnings": {
+    "en": "Warnings",
+    "reviewedEnglishHash": "0e04cd10f9afd7e546e176b34b56a243d8c741198aa0bfee27d7661a370dc043",
+    "zh-CN": "警告"
+  },
+  "Warnings ·": {
+    "en": "Warnings ·",
+    "reviewedEnglishHash": "d7f83c75e9865a8325b520dff50dd0844d56342eb6663b0db00873c7cca12589",
+    "zh-CN": "警告 ·"
+  },
+  "Watch issue": {
+    "en": "Watch issue",
+    "reviewedEnglishHash": "3e773f12bbf4f598818a259543bff3472b8b985e702331b71ee97c6b6343e3c3",
+    "zh-CN": "关注任务"
+  },
+  "Watching for authorization. This connection works as the named agent.": {
+    "en": "Watching for authorization. This connection works as the named agent.",
+    "reviewedEnglishHash": "f6037a37fd9808fd240b7730569b427ab0e85a8e8c8ea0167cdca08cc5be52b7",
+    "zh-CN": "正在等待授权。此连接以该指定智能体身份工作。"
+  },
+  "We couldn't load the agents available for testing.": {
+    "en": "We couldn't load the agents available for testing.",
+    "reviewedEnglishHash": "30f10d0652771a18deeee1674a0cd48d2ea7922233bc3b234f6120c896c9d98a",
+    "zh-CN": "无法加载可用于测试的智能体。"
+  },
+  "We couldn't load who this connection acts as. Reload the page to try again.": {
+    "en": "We couldn't load who this connection acts as. Reload the page to try again.",
+    "reviewedEnglishHash": "8d0b5a1b9bc555c3e182fe99f091c88438bfda94869c2e8affd5aa2e5fa45768",
+    "zh-CN": "无法加载此连接使用的身份。请重新加载页面后重试。"
+  },
+  "We couldn’t confirm whether this comment was saved. It may already be in the conversation. Review it before starting another draft.": {
+    "en": "We couldn’t confirm whether this comment was saved. It may already be in the conversation. Review it before starting another draft.",
+    "reviewedEnglishHash": "d18cbb202d4f5c4235350a14e185ac9df998e42466aba8cb2d3a2219df2c7f20",
+    "zh-CN": "我们无法确认此评论是否已保存。它可能已经在对话中。在开始另一个草稿之前，请检查它。"
+  },
+  "We couldn’t find a match in": {
+    "en": "We couldn’t find a match in",
+    "reviewedEnglishHash": "ce36ccf82d1b336aa66ed51d791f7c35e6cb32f784de7e6c7e3387662ab7c704",
+    "zh-CN": "未找到匹配结果，搜索范围："
+  },
+  "We found": {
+    "en": "We found",
+    "reviewedEnglishHash": "1bd4e6c62284b4533abad093cdf33e2dc6885b8068a6dd1257fdbc2e31e8297c",
+    "zh-CN": "已发现"
+  },
+  "Webhook": {
+    "en": "Webhook",
+    "reviewedEnglishHash": "4814f62c108d82de42a65c515d56fc220b7fe8521510fd128919664daaa167bb",
+    "zh-CN": "Webhook"
+  },
+  "Webhook URL": {
+    "en": "Webhook URL",
+    "reviewedEnglishHash": "84805a7574a82052bdd5b3b98119cfd838d04036ec4bd3d667a95698e7097ad6",
+    "zh-CN": "Webhook 地址"
+  },
+  "Webhook authentication failed": {
+    "en": "Webhook authentication failed",
+    "reviewedEnglishHash": "912bfefc03f7e85297241e9d640f8eb115ea58d0874a39f030bf672b0ecfe6fb",
+    "zh-CN": "Webhook 身份验证失败"
+  },
+  "Webhook event received": {
+    "en": "Webhook event received",
+    "reviewedEnglishHash": "acc5410066d7742e4022a09e4691717e0145f80ed2cc3f3d46f4815e994b3f13",
+    "zh-CN": "已收到 Webhook 事件"
+  },
+  "Webhook key": {
+    "en": "Webhook key",
+    "reviewedEnglishHash": "f120a132ca1a727710420119b2cea86cc8ba1b8521697c47aac9ce8d85780565",
+    "zh-CN": "Webhook 密钥"
+  },
+  "Webhook key replaced": {
+    "en": "Webhook key replaced",
+    "reviewedEnglishHash": "404458cbd0c9d1d61453e245a1c1b762b2b20ceea22f8f7619feee3fd2267e4f",
+    "zh-CN": "Webhook 密钥已替换"
+  },
+  "Webhook secret rotated": {
+    "en": "Webhook secret rotated",
+    "reviewedEnglishHash": "7eeaca4f875d25847f0b9cf68b2c53a0d7bec8c4f5fb936c5336560985e1b1db",
+    "zh-CN": "已轮换 Webhook 密钥"
+  },
+  "Webhook setup": {
+    "en": "Webhook setup",
+    "reviewedEnglishHash": "25f5e2b7a326705b14c0487b3ece912c0b8996821a991415e4c0b927d279a0da",
+    "zh-CN": "Webhook 设置"
+  },
+  "Webhook setup finished": {
+    "en": "Webhook setup finished",
+    "reviewedEnglishHash": "64a3b5cd3ab152ec8262d164a56d1b4c854bc671d17954304f4f17d94965ba09",
+    "zh-CN": "Webhook 设置已完成"
+  },
+  "Webhook trigger created": {
+    "en": "Webhook trigger created",
+    "reviewedEnglishHash": "ef8b5535cac3f05496e348cf6c2ed3e111bdcecd9d9b7eccb6472b7bb679564d",
+    "zh-CN": "Webhook 触发器已创建"
+  },
+  "Webhooks · Active": {
+    "en": "Webhooks · Active",
+    "reviewedEnglishHash": "dde916ab71216beba095325da60ffad0cd16953500a0301e9ada13bb1112952a",
+    "zh-CN": "Webhooks · 启用"
+  },
+  "Weekdays (Monday–Friday)": {
+    "en": "Weekdays (Monday–Friday)",
+    "reviewedEnglishHash": "0ea2df5ff8ad04a2943e2a3c5f17b60c92409861853d3eeaf42a96126b131333",
+    "zh-CN": "工作日（周一至周五）"
+  },
+  "Welcome to Paperclip. Set up your first organization and agent to get started.": {
+    "en": "Welcome to Paperclip. Set up your first organization and agent to get started.",
+    "reviewedEnglishHash": "f0d4dd07eed6a5b61dea91066b28378199d26569715bddacbb4b62ae05460a0d",
+    "zh-CN": "欢迎使用 Paperclip。设置您的第一个组织和智能体即可开始。"
+  },
+  "What": {
+    "en": "What",
+    "reviewedEnglishHash": "f8cf83a76a98df2dd4799b4d0d4f6ffc9af9a3a72d8648f94ca7cdea4b52fde7",
+    "zh-CN": "什么"
+  },
+  "What each agent consumed in the selected period.": {
+    "en": "What each agent consumed in the selected period.",
+    "reviewedEnglishHash": "bea79d519a4c815b7d5cbf24475db9c731ba2457163a88cf6e053ada38e9429b",
+    "zh-CN": "各智能体在所选时段的消耗情况。"
+  },
+  "What errored": {
+    "en": "What errored",
+    "reviewedEnglishHash": "118242fa3c0d624561e80412065735edbbf6d3a06c5318519167b0b33c40b36c",
+    "zh-CN": "出错内容"
+  },
+  "What is this company trying to achieve?": {
+    "en": "What is this company trying to achieve?",
+    "reviewedEnglishHash": "1b8aba7699c4ec7c6e2a9e56d875d9f6514c9a780d4b5ab18b44b579c349b4b8",
+    "zh-CN": "这家公司想实现什么？"
+  },
+  "What should this": {
+    "en": "What should this",
+    "reviewedEnglishHash": "f17f11fbc96a16f23bc72a8d3236a924e51a8a74d11d9ed2fb8213639d34199d",
+    "zh-CN": "希望此"
+  },
+  "What should this agent do on GitHub?": {
+    "en": "What should this agent do on GitHub?",
+    "reviewedEnglishHash": "37c931cc2545462b816e8094f32629191e766a3229af4318d83d0294da53882f",
+    "zh-CN": "此智能体应在 GitHub 上做什么？"
+  },
+  "What’s sending the webhook?": {
+    "en": "What’s sending the webhook?",
+    "reviewedEnglishHash": "850bfd5b6f327d6101440126eedca82ec0e5fcfadeaa308a29d94c708c9a6eee",
+    "zh-CN": "发送 webhook 的内容是什么？"
+  },
+  "When an agent proposes a secret or an access binding, it shows up here for review.": {
+    "en": "When an agent proposes a secret or an access binding, it shows up here for review.",
+    "reviewedEnglishHash": "b7a0085401481343247a45b4a401a9de909e259c530f6aa39f91ea6ceb3c3076",
+    "zh-CN": "智能体提出密钥或访问绑定提案时，会显示在此处供您审核。"
+  },
+  "When another app sends a webhook": {
+    "en": "When another app sends a webhook",
+    "reviewedEnglishHash": "d7f97da161186fee62af01d61e30aad6d3c9e4f2f3378e0debfb1e1c99af92d1",
+    "zh-CN": "当另一个应用程序发送 webhook 时"
+  },
+  "When enabled, Paperclip persists a device key during onboarding so pairing approvals remain stable across runs.": {
+    "en": "When enabled, Paperclip persists a device key during onboarding so pairing approvals remain stable across runs.",
+    "reviewedEnglishHash": "cf3f004af76cd83603f59645ab01484d62fd4f837d3dbecf8faa975a3204ca5e",
+    "zh-CN": "启用后，Paperclip 会在引导期间持久化设备密钥，让配对批准在多次运行之间保持稳定。"
+  },
+  "When mentioned": {
+    "en": "When mentioned",
+    "reviewedEnglishHash": "f232a39041d7a106bd561398d965655b458d815af3727aa3ebb13f3f87fad112",
+    "zh-CN": "被提及时"
+  },
+  "When the user's first request is a single task, the chief of staff writes a short plan document and a checkbox card instead of a one-card confirmation. Applies to organizations created after the toggle is flipped.": {
+    "en": "When the user's first request is a single task, the chief of staff writes a short plan document and a checkbox card instead of a one-card confirmation. Applies to organizations created after the toggle is flipped.",
+    "reviewedEnglishHash": "d0e4f8997e6e50b38ddf78b277b3dbd7d0208fa66f639caf9405ebe0f9b9c33a",
+    "zh-CN": "当用户的首次请求为单个任务时，参谋长会编写简短的计划文档并生成复选框卡片，替代单卡片确认。此设置仅适用于切换开关后创建的组织。"
+  },
+  "When to decide": {
+    "en": "When to decide",
+    "reviewedEnglishHash": "0c240a7e8968ebe0d33c74eeea5b8d3f7d2978c84819e34d38cc94533c4521f0",
+    "zh-CN": "何时决定"
+  },
+  "When to run": {
+    "en": "When to run",
+    "reviewedEnglishHash": "650e508b0eb1cf8552c6d02477e36ff46cf7d11619199f164d704d952136f5ea",
+    "zh-CN": "运行时机"
+  },
+  "Whether to stop and later resume the sandbox across runs instead of deleting it on release.": {
+    "en": "Whether to stop and later resume the sandbox across runs instead of deleting it on release.",
+    "reviewedEnglishHash": "edf03198228f99c643aa1ada3870b22222d4779bde8ca3b0c48c36a7a755b806",
+    "zh-CN": "是否在多次运行之间停止并稍后恢复沙箱，而不是在释放时删除。"
+  },
+  "Which agent do you want to chat with?": {
+    "en": "Which agent do you want to chat with?",
+    "reviewedEnglishHash": "14eb4b2e20d36233a0898bb0fcfb78039e16c2f629a4a84a4a45dbd9447c205a",
+    "zh-CN": "您想与哪个智能体聊天？"
+  },
+  "Which agents can use this connection?": {
+    "en": "Which agents can use this connection?",
+    "reviewedEnglishHash": "a315e64c5835cd33f358e134b496f5bd9670957e65bb5170f97fccabbc1b51e7",
+    "zh-CN": "哪些智能体可以使用此连接？"
+  },
+  "Which humans can use this credential?": {
+    "en": "Which humans can use this credential?",
+    "reviewedEnglishHash": "df3c5fa3fb9fdb3113b94d5b8290cba9b7decc3078a1b8dbecd24ca5e5bd663c",
+    "zh-CN": "哪些人可以使用此凭据？"
+  },
+  "Who can access this task": {
+    "en": "Who can access this task",
+    "reviewedEnglishHash": "d0f35a7fdd6bda606018997dc2e28ed934289fd0f0af497970732c97f3b75772",
+    "zh-CN": "谁可以访问此任务"
+  },
+  "Who can act:": {
+    "en": "Who can act:",
+    "reviewedEnglishHash": "0a595201a6468c5d62c6a70939739031d32a39c5d87066a832aacbe58fa92184",
+    "zh-CN": "谁可以采取行动："
+  },
+  "Who can use this connection": {
+    "en": "Who can use this connection",
+    "reviewedEnglishHash": "ba7dda12f0732fc77d59732c9f6853ba54df19700dc3ac1f4dd252dd64d7d3fc",
+    "zh-CN": "谁可以使用此连接"
+  },
+  "Who can use this identity": {
+    "en": "Who can use this identity",
+    "reviewedEnglishHash": "c43b59226e59bb48acbec5e65b29b795e8a5794cecd7b8f6d9b3ae7cf4f9ee7b",
+    "zh-CN": "哪些人可以使用此身份"
+  },
+  "Who this endpoint is for.": {
+    "en": "Who this endpoint is for.",
+    "reviewedEnglishHash": "5e66484a4c2dfba8ec17c46206f9eb4b105a096196f5cdc450cbab3674701f03",
+    "zh-CN": "此端点面向的使用者。"
+  },
+  "Who uses this token or why it exists": {
+    "en": "Who uses this token or why it exists",
+    "reviewedEnglishHash": "cbea111f14f8e1a8a1c27c25cb4dd06b77b7558b55e43dedfe52b9ff6676646f",
+    "zh-CN": "此令牌的使用者或用途"
+  },
+  "Who would you like to talk to?": {
+    "en": "Who would you like to talk to?",
+    "reviewedEnglishHash": "1e2a57896d26b3187d7659f9c5f03d70ced0c418c2426cd31b18ac7d6de5727d",
+    "zh-CN": "你想和谁聊聊？"
+  },
+  "Why": {
+    "en": "Why",
+    "reviewedEnglishHash": "d3ae14a50bfe463f804c73c9fd16e88c36bf5a0bf4a56f98ae696a91eb2de149",
+    "zh-CN": "为什么"
+  },
+  "Why is this being rejected?": {
+    "en": "Why is this being rejected?",
+    "reviewedEnglishHash": "1fa2a42938c56711b2fa387fda341938a7e0f0cc50be0e4228ecc67d7d37c519",
+    "zh-CN": "为什么拒绝此提案？"
+  },
+  "Why isn’t this visible?": {
+    "en": "Why isn’t this visible?",
+    "reviewedEnglishHash": "79081f4612c8fe635ebeaf212eff547f6c59228aca7c0b08e0422730641aa953",
+    "zh-CN": "为什么这不可见？"
+  },
+  "Why it stopped": {
+    "en": "Why it stopped",
+    "reviewedEnglishHash": "ba4d9dcedc52deee4dfab8854a801d657d027e0cadb6b8dee49c32ae29412891",
+    "zh-CN": "为什么停止了"
+  },
+  "Why should these tasks change? (optional)": {
+    "en": "Why should these tasks change? (optional)",
+    "reviewedEnglishHash": "cdac7ad621af061b283243432e796a09d18dfee190c87d4f4a2c086d0b29b9d5",
+    "zh-CN": "为什么要更改这些任务？（可选）"
+  },
+  "Will be materialized into the stable Paperclip-managed Claude prompt bundle on the next run.": {
+    "en": "Will be materialized into the stable Paperclip-managed Claude prompt bundle on the next run.",
+    "reviewedEnglishHash": "8244edc7e9a56b106f5172d7c223d7e2180345daeb1991843f3a052bad1b043a",
+    "zh-CN": "将在下次运行时写入 Paperclip 管理的稳定 Claude 提示词包。"
+  },
+  "Window": {
+    "en": "Window",
+    "reviewedEnglishHash": "19734a1b58cabc22cae1f88493289ee94f40ff2b350f7f1b9f7011ea84096916",
+    "zh-CN": "窗口"
+  },
+  "With icons": {
+    "en": "With icons",
+    "reviewedEnglishHash": "1f71f4bc7203e22d5af86ac80c85fc2925aed9fdf5e0a38bde235df6b39c2271",
+    "zh-CN": "带图标"
+  },
+  "Withdrawn": {
+    "en": "Withdrawn",
+    "reviewedEnglishHash": "00c0b03fcfa2ac02fc0be8f640ccb282dc899197395335c38f2051f36f25d98b",
+    "zh-CN": "已撤回"
+  },
+  "Withdrawn by": {
+    "en": "Withdrawn by",
+    "reviewedEnglishHash": "305109dc492182d2521c122a8d19e850886db55458f65323a5656db1fa528de3",
+    "zh-CN": "撤回人："
+  },
+  "Withheld paths:": {
+    "en": "Withheld paths:",
+    "reviewedEnglishHash": "a8fad72e092e48ded15495ef5ade8a82c0eac80fd6f6480be9ae1f223b7a4483",
+    "zh-CN": "已隐藏路径："
+  },
+  "Within-turn checklist": {
+    "en": "Within-turn checklist",
+    "reviewedEnglishHash": "985ce887b9e9205b866e9216e703bc975ab441890d7088d5880ee8bcbd4c3400",
+    "zh-CN": "轮内检查表"
+  },
+  "Work": {
+    "en": "Work",
+    "reviewedEnglishHash": "104ab9213e28e4ff5ba0b4086457503e8a4656815cfec7bcf2799d76a3db081d",
+    "zh-CN": "工作"
+  },
+  "Work on current branch": {
+    "en": "Work on current branch",
+    "reviewedEnglishHash": "9885b4b2f56e08bfb0c693a8e3f9ef04418934d7ac3918921453c7ede1bbfe74",
+    "zh-CN": "在当前分支工作"
+  },
+  "Work paused": {
+    "en": "Work paused",
+    "reviewedEnglishHash": "bbd449c39d1c8b65da80a571ea607ecabbdb440446d2aebc608e2bce5aa979a6",
+    "zh-CN": "工作已暂停"
+  },
+  "Work paused. This issue is held until resume.": {
+    "en": "Work paused. This issue is held until resume.",
+    "reviewedEnglishHash": "bac7cb402c24a3211a4b72a6a0e22bc96465378327b9b7e97cb67aec736c4d3b",
+    "zh-CN": "工作已暂停。此任务会保持暂停，直到恢复。"
+  },
+  "Work paused. {{count}} run cancelled.": {
+    "en": "Work paused. {{count}} run cancelled.",
+    "reviewedEnglishHash": "236ac2b7b2767225c3f9795f349b62c36898f299713eaf5a40a623585fa8f836",
+    "zh-CN": "工作已暂停，已取消 {{count}} 个运行。"
+  },
+  "Work paused. {{count}} runs cancelled.": {
+    "en": "Work paused. {{count}} runs cancelled.",
+    "reviewedEnglishHash": "3bcaaae9ff1cb5adfd8ca861da3eafa491e121ba6b8712e7d16ff774b5bd69b4",
+    "zh-CN": "工作已暂停，已取消 {{count}} 个运行。"
+  },
+  "Work resumed": {
+    "en": "Work resumed",
+    "reviewedEnglishHash": "7968cdee4d6bd1f28b11b5d88ae95792957528be276f935271bf6be4ea839d87",
+    "zh-CN": "工作已恢复"
+  },
+  "Worked": {
+    "en": "Worked",
+    "reviewedEnglishHash": "e7f93aad5026eeaf437ab765ac7ed441766985593f80c1f132919cdbac57834a",
+    "zh-CN": "已处理"
+  },
+  "Worked for {{duration}}": {
+    "en": "Worked for {{duration}}",
+    "reviewedEnglishHash": "31464f8cfd9b58d7f88d098bf52c573c9b77565182eedf588248a51223646b04",
+    "zh-CN": "已工作 {{duration}}"
+  },
+  "Worker Process": {
+    "en": "Worker Process",
+    "reviewedEnglishHash": "ecc4d8b5df3c62d343ab93c481d9dda525f82cf21f78b937537db4580b57c70e",
+    "zh-CN": "工作进程"
+  },
+  "Worker process, scheduled jobs, and webhook deliveries": {
+    "en": "Worker process, scheduled jobs, and webhook deliveries",
+    "reviewedEnglishHash": "bb8c401dcbfd7e059a5ba3dbb1d27325cd43a3ae4358f92f9bd2d342a5e47daa",
+    "zh-CN": "工作进程、定时任务与 Webhook 投递情况。"
+  },
+  "Workflow": {
+    "en": "Workflow",
+    "reviewedEnglishHash": "2e2d5c5649b718b542fae80e72768b9cfcfea9bcfa51ecc25bf6f3ce532eb5b3",
+    "zh-CN": "工作流"
+  },
+  "Working": {
+    "en": "Working",
+    "reviewedEnglishHash": "a92f0449a9f7235bf69dc2e8ff7070bfae3f00ec8f8f26e5457a9beac53466ac",
+    "zh-CN": "处理中"
+  },
+  "Working dir": {
+    "en": "Working dir",
+    "reviewedEnglishHash": "33f4ce8558353a9c6bb50028655820ea91242fe698a1c170abaa6bbe75e3f931",
+    "zh-CN": "工作目录"
+  },
+  "Working directory (deprecated)": {
+    "en": "Working directory (deprecated)",
+    "reviewedEnglishHash": "e3519a0e608f5754e99d84461983e762777fe052252ef33ad9c9b39caaf12ce2",
+    "zh-CN": "工作目录（已弃用）"
+  },
+  "Working now": {
+    "en": "Working now",
+    "reviewedEnglishHash": "50e0bc4d12aebba5b7aa40165c1f8611b11246548d72e7f692825ca6074ba5dd",
+    "zh-CN": "现在工作"
+  },
+  "Working...": {
+    "en": "Working...",
+    "reviewedEnglishHash": "b93900bded315d0407c83ebc9631745e17bcdbb7d4932723ee6e24a2b422c151",
+    "zh-CN": "处理中..."
+  },
+  "Workspace": {
+    "en": "Workspace",
+    "reviewedEnglishHash": "87bb59ba2f92f2a5a9f13e021fd58dd14ae5c065b1046146875e6e68d5ebc8b7",
+    "zh-CN": "工作区"
+  },
+  "Workspace ({{count}})": {
+    "en": "Workspace ({{count}})",
+    "reviewedEnglishHash": "2956ee837fd44b18ad299956308b75eaf7eb81062fe1be36aaf6e6da18ef80d8",
+    "zh-CN": "工作区（{{count}}）"
+  },
+  "Workspace changes": {
+    "en": "Workspace changes",
+    "reviewedEnglishHash": "1ac656d5ef1eac07ede2cb8f8add6810507a37e02602b6996002d864ea0b4a9d",
+    "zh-CN": "工作区变化"
+  },
+  "Workspace export needs repair": {
+    "en": "Workspace export needs repair",
+    "reviewedEnglishHash": "46f1e4d7d63de221af000977295e874a79055cde7a8519ee778c2231cdd985e2",
+    "zh-CN": "工作区导出需要修复"
+  },
+  "Workspace export repair": {
+    "en": "Workspace export repair",
+    "reviewedEnglishHash": "3d5f2d271206d95c13b58bdfaf244402d8c344d5b52c7119a5269d76112314fa",
+    "zh-CN": "工作区导出修复"
+  },
+  "Workspace files and commands": {
+    "en": "Workspace files and commands",
+    "reviewedEnglishHash": "75395e7abb76e10abdd553f17b49eb453f75775653513f5357897c4dd366d0f8",
+    "zh-CN": "工作区文件和命令"
+  },
+  "Workspace mode": {
+    "en": "Workspace mode",
+    "reviewedEnglishHash": "36e8bba4734df221038d4b9e6855626f9b46cd33277fc437f6d83d26b3f4134d",
+    "zh-CN": "工作区模式"
+  },
+  "Workspace restore failed": {
+    "en": "Workspace restore failed",
+    "reviewedEnglishHash": "3c718ed7cad4be2de300fdfcceee94817dc4213491a3128873be56f280893246",
+    "zh-CN": "工作区恢复失败"
+  },
+  "Workspace setup failed before the agent started.": {
+    "en": "Workspace setup failed before the agent started.",
+    "reviewedEnglishHash": "619a14c668b1b1336eac60969c2659df14da439480b2a06d5321b18bf6a9bce3",
+    "zh-CN": "智能体启动前工作区设置失败。"
+  },
+  "Workspaces": {
+    "en": "Workspaces",
+    "reviewedEnglishHash": "1377264ba3b0a7172621971b49ac3e82e33b64b14328d9275d02807e67ea8460",
+    "zh-CN": "工作区"
+  },
+  "Worktree": {
+    "en": "Worktree",
+    "reviewedEnglishHash": "c893ba3003855aabfee294479c03266349e97e1675ade569b480e56ce4c2bde3",
+    "zh-CN": "工作树"
+  },
+  "Worktree cleanup": {
+    "en": "Worktree cleanup",
+    "reviewedEnglishHash": "2a0930d8050cf484aa2bd1be8a8dd3041c016dfe2862aef2565f72a41c76f141",
+    "zh-CN": "工作树清理"
+  },
+  "Worktree setup": {
+    "en": "Worktree setup",
+    "reviewedEnglishHash": "550db5f21cb4afa0af0ebc30dc709d67c37b0d0ea81326910538972569b4f6f3",
+    "zh-CN": "工作树准备"
+  },
+  "Worktrees": {
+    "en": "Worktrees",
+    "reviewedEnglishHash": "aec2f93d67b7c4c5fd9b94042f33299f7a0e55cdcb7e8e35feb9d0f6da697f3d",
+    "zh-CN": "工作树"
+  },
+  "Worktrees ·": {
+    "en": "Worktrees ·",
+    "reviewedEnglishHash": "0b4b48f7b678f72f055acd447d6fe1bc350673bc58842c96273f450b10331dbb",
+    "zh-CN": "工作树 ·"
+  },
+  "Wrap lines": {
+    "en": "Wrap lines",
+    "reviewedEnglishHash": "6727132ac799a2564bfae0065fed0ce09ed99e4e1ecee7b954d4d38892ff7590",
+    "zh-CN": "自动换行"
+  },
+  "Writable": {
+    "en": "Writable",
+    "reviewedEnglishHash": "18685c640b42ed54e3eca84e35bc1d89b948017d66f2de3b42c76fa6e86f00c9",
+    "zh-CN": "可写"
+  },
+  "Write API documentation": {
+    "en": "Write API documentation",
+    "reviewedEnglishHash": "7ffde9f0129f0b9bf8b1b7dd7e7f5c3b3e20acd92a92a310d696d59a449c273a",
+    "zh-CN": "编写 API 文档"
+  },
+  "Write a comment…": {
+    "en": "Write a comment…",
+    "reviewedEnglishHash": "d21c3e2f61407ea0ccb817239d644b1150380a97a627f1f6f664cb84413dd46f",
+    "zh-CN": "写个评论"
+  },
+  "Write all of your Paperclip data": {
+    "en": "Write all of your Paperclip data",
+    "reviewedEnglishHash": "7c0c8f3ea22d8a2b5d9ea6518dfe1203e5780c722aeabc6659d716646af96fb6",
+    "zh-CN": "写入您的所有 Paperclip 数据"
+  },
+  "Write an answer": {
+    "en": "Write an answer",
+    "reviewedEnglishHash": "dd394ad8bf24c881cab9089ec0e8ea2bd72a1d35f04f7a0a5deb2b40a2245b84",
+    "zh-CN": "写一个答案"
+  },
+  "Write only what should be visible in the provider conversation.": {
+    "en": "Write only what should be visible in the provider conversation.",
+    "reviewedEnglishHash": "c5a8ffd5cb40311852f5a0466bffa5b424a26572289f57390cc1d93b745a3fd3",
+    "zh-CN": "只写应在提供方对话中显示的内容。"
+  },
+  "Write something...": {
+    "en": "Write something...",
+    "reviewedEnglishHash": "ff2fd355e960a31c6de1faf192566438cfb3d2262f8486e388120e6db674934c",
+    "zh-CN": "写点什么…"
+  },
+  "Write your answer": {
+    "en": "Write your answer",
+    "reviewedEnglishHash": "a2639bd01faffe137686d94aa7de93100bb3567856e2c33fe230c50b2cd59aee",
+    "zh-CN": "写下你的答案"
+  },
+  "Writing to": {
+    "en": "Writing to",
+    "reviewedEnglishHash": "78c876aec6a25d77ae6c9897ab6316477a020767332420ab3dcade9115430644",
+    "zh-CN": "正在写入"
+  },
+  "Wrong account?": {
+    "en": "Wrong account?",
+    "reviewedEnglishHash": "18c5fd3feb7ac3d333d63b0619d5c6d0fdf833e4305899117b8349ffe6b41220",
+    "zh-CN": "账号不对？"
+  },
+  "waiting for recovery.": {
+    "en": "waiting for recovery.",
+    "reviewedEnglishHash": "f1b938908789b3d1ce1f27a683c14c63ff8dc881bcf53b35fa7c06a9f7cbb20a",
+    "zh-CN": "等待恢复。"
+  },
+  "was denied issue file content access": {
+    "en": "was denied issue file content access",
+    "reviewedEnglishHash": "e2c697e37f0dc12a9a698dc7b9e5da57e06b55de1ab3b235a14164b8052dfc78",
+    "zh-CN": "被拒绝访问任务文件内容"
+  },
+  "was denied issue file content access for": {
+    "en": "was denied issue file content access for",
+    "reviewedEnglishHash": "69852ae7de32f300dab3b8492e6cd537f893f3227ac296f6a5a9ca9af7e04a5f",
+    "zh-CN": "被拒绝访问文件内容："
+  },
+  "was denied issue file download access": {
+    "en": "was denied issue file download access",
+    "reviewedEnglishHash": "004fcff92f0c9038d84112c6e6f16061b409461d3cdfb6402e17890fa241ae6f",
+    "zh-CN": "被拒绝下载任务文件"
+  },
+  "was denied issue file download access for": {
+    "en": "was denied issue file download access for",
+    "reviewedEnglishHash": "f5a0178d0b3d400bfae63da0adad8b40d0b522a6b798e51faef77505ffc5df73",
+    "zh-CN": "被拒绝下载任务文件："
+  },
+  "was denied issue file list access": {
+    "en": "was denied issue file list access",
+    "reviewedEnglishHash": "a4e683b5b442dab44065ff90e44dca07de2d30789a9810954cfd9a0150c18678",
+    "zh-CN": "被拒绝访问任务文件列表"
+  },
+  "was denied issue file list access for": {
+    "en": "was denied issue file list access for",
+    "reviewedEnglishHash": "ecf8e63b315cfae7a6ad3d58dae78dcc6c0b5a3964d7a433bc4934b7e917697b",
+    "zh-CN": "被拒绝访问文件列表："
+  },
+  "was denied issue file reference access": {
+    "en": "was denied issue file reference access",
+    "reviewedEnglishHash": "9f298cbfdc2d5c4818a48f68a7baf6ba3af533d0e2c12e3db81a815f80114c6d",
+    "zh-CN": "被拒绝解析任务文件引用"
+  },
+  "was denied issue file reference access for": {
+    "en": "was denied issue file reference access for",
+    "reviewedEnglishHash": "3cbf2e4cd87f9e2db5241c90a8dc2170ea2a1b0da32b48b34094ada4242c0011",
+    "zh-CN": "被拒绝解析文件引用："
+  },
+  "was imported into your organization. Imported entities are stamped with catalog provenance.": {
+    "en": "was imported into your organization. Imported entities are stamped with catalog provenance.",
+    "reviewedEnglishHash": "0848f4a7725ff1d12cd6330d9b1183065c5b132e277f467bd7f42b759ffd9ea8",
+    "zh-CN": "已导入您的组织。导入的实体已标记其目录来源。"
+  },
+  "was model-authored tool payload data, not a Codex app-server event. It was normalized into a non-blocking verification caveat.": {
+    "en": "was model-authored tool payload data, not a Codex app-server event. It was normalized into a non-blocking verification caveat.",
+    "reviewedEnglishHash": "bbbb960eb545a039d72ce9ae362a4bab91b7c3b1e719fcedd7d2141a4bcdd8a7",
+    "zh-CN": "是模型生成的工具负载数据，并非 Codex app-server 事件。它已规范化为非阻塞验证说明。"
+  },
+  "was not found": {
+    "en": "was not found",
+    "reviewedEnglishHash": "786d3325dc463d2e8b5f2dd8e0b4b267be7178a26ec2cf2fdcbfaf7dfcd42f50",
+    "zh-CN": "没有找到"
+  },
+  "were pulled in by a wildcard, application, connection, or risk selector rather than named explicitly — review them when the catalog changes.": {
+    "en": "were pulled in by a wildcard, application, connection, or risk selector rather than named explicitly — review them when the catalog changes.",
+    "reviewedEnglishHash": "d60b9fb013b5f18856efcb26b403d105332917e6a7ba4fa5f52a4896f82538d1",
+    "zh-CN": "的工具通过通配符、应用、连接或风险选择器引入，并非显式指定。目录变化时，请重新审核这些工具。"
+  },
+  "will be on": {
+    "en": "will be on",
+    "reviewedEnglishHash": "fc51aab7209a3c63df1495c79a4a6c5f6a3ca29d14a31fc011986c95904cb077",
+    "zh-CN": "将被启用"
+  },
+  "will be skipped if you accept this interaction.": {
+    "en": "will be skipped if you accept this interaction.",
+    "reviewedEnglishHash": "7088fd3a515677b27385452e6fbd8d0c32ff38d574d4785cdd242d8d287f8c46",
+    "zh-CN": "若接受此交互，以下内容将被跳过。"
+  },
+  "will stop receiving new work from": {
+    "en": "will stop receiving new work from",
+    "reviewedEnglishHash": "b875c1b5c98b9152027710ca15f2867614c03b960d1c6d30c999be8b7aa9b85d",
+    "zh-CN": "将不再接收来自"
+  },
+  "with": {
+    "en": "with",
+    "reviewedEnglishHash": "0695b563acde461fc2f8d9aebccf35c7596ac458b8d8e067c602fb7b4e5f1578",
+    "zh-CN": "由"
+  },
+  "with {{name}}": {
+    "en": "with {{name}}",
+    "reviewedEnglishHash": "7f571327aff7207d2c4acdd6459a1def563fed063905bc8a2e398edbf969639d",
+    "zh-CN": "与 {{name}}"
+  },
+  "— won't run. Change it in": {
+    "en": "— won't run. Change it in",
+    "reviewedEnglishHash": "3fcad1363750bf619a0dfa1414b242cba9bdbfe55ed4a88999d0160bd4394f05",
+    "zh-CN": "— 不会执行。请前往以下位置更改："
+  },
+  "Working for {{duration}}": {
+    "en": "Working for {{duration}}",
+    "zh-CN": "正在工作，已用时 {{duration}}",
+    "reviewedEnglishHash": "135b0fe1e728072db65eec2e892dcdba6e454e5a399e6fe39efc7812d84daa68"
+  },
+  "Working on it": {
+    "en": "Working on it",
+    "zh-CN": "正在处理",
+    "reviewedEnglishHash": "d55b6d1bbd56f5bfe03ec5ada5709ee9e06661755c40c233642416875be1b0e5"
+  },
+  "Workspace: {{from}} -> {{to}}": {
+    "en": "Workspace: {{from}} -> {{to}}",
+    "zh-CN": "工作区：{{from}} → {{to}}",
+    "reviewedEnglishHash": "8de00c61cf3fec8f6868069f34935aeb5d864c33f01ac2c4456ece6653b47556"
+  },
+  "Workspace validation failed": {
+    "en": "Workspace validation failed",
+    "zh-CN": "工作区验证失败",
+    "reviewedEnglishHash": "ed8a22a9bc0b16662c39d831ec81aa4b52da3474cd1de0ec59e850394cbd360e"
+  },
+  "Workspace scan timed out": {
+    "en": "Workspace scan timed out",
+    "zh-CN": "工作区扫描超时",
+    "reviewedEnglishHash": "7281333b5c467e9542ec134db489445b0cd8b7e06997bfc22feef18673f2ae53"
+  },
+  "Workspace setup timed out": {
+    "en": "Workspace setup timed out",
+    "zh-CN": "工作区设置超时",
+    "reviewedEnglishHash": "6a72b93b0dae49942f68976b1ea48896c1a48f28cfffbbc00221653d699ab3a0"
+  },
+  "Workspace storage operation did not finish": {
+    "en": "Workspace storage operation did not finish",
+    "zh-CN": "工作区存储操作未完成",
+    "reviewedEnglishHash": "a5f1d0793a1fda4d53aaed8a855924c8ed7ca008da1b6f05418fb8b1616e3b53"
+  },
+  "Workspace scan queue is full": {
+    "en": "Workspace scan queue is full",
+    "zh-CN": "工作区扫描队列已满",
+    "reviewedEnglishHash": "2df82be52c5f56629b1c5e0f316b3556154c60168034fb8774db166c685eaf9e"
+  },
+  "Workspace scan exceeded its limit": {
+    "en": "Workspace scan exceeded its limit",
+    "zh-CN": "工作区扫描超出限制",
+    "reviewedEnglishHash": "72c43439d2a659eb27349c5d4ef4465fb7d67035f03d97a56d058de395c597de"
+  },
+  "Workspace scan failed": {
+    "en": "Workspace scan failed",
+    "zh-CN": "工作区扫描失败",
+    "reviewedEnglishHash": "df38b812659c35ba76b041d23394f3bfe6054d541e2dd6cf15447bda8f037fea"
+  },
+  "Workspace scan was cancelled": {
+    "en": "Workspace scan was cancelled",
+    "zh-CN": "工作区扫描已取消",
+    "reviewedEnglishHash": "3b956ff86513fdb3e6d3bc7833d33e6e68e03cb9af6949c6828a34daa667a8b0"
+  },
+  "Workspace base ref unavailable": {
+    "en": "Workspace base ref unavailable",
+    "zh-CN": "工作区基础引用不可用",
+    "reviewedEnglishHash": "487f28ddbec41b2add5c5c1cb140d5fa9a405d7695b02a484ee8561b8dd30429"
+  },
+  "Workspace storage unavailable": {
+    "en": "Workspace storage unavailable",
+    "zh-CN": "工作区存储不可用",
+    "reviewedEnglishHash": "6cbf5a45a7aaded3e4de983c7bab2da4009893ce31cbaebb8bcd0635dafa052b"
+  },
+  "Waiting for the current request to be unblocked": {
+    "en": "Waiting for the current request to be unblocked",
+    "zh-CN": "等待当前请求解除阻塞",
+    "reviewedEnglishHash": "c7feff57000acdc57ab0e1a132fe384352cbd2dee2ae38c8b15a2e4a73a6dbf5"
+  },
+  "Waiting for you": {
+    "en": "Waiting for you",
+    "zh-CN": "等待你处理",
+    "reviewedEnglishHash": "9f760ab207394414e76655e20267a56573691f5c5df523dd663ae13420656378"
+  }
+}

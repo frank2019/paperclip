@@ -1,0 +1,47 @@
+{
+  "projects.noSearchMatches": {
+    "en": "No projects match your search.",
+    "zh-CN": "没有符合搜索条件的项目。",
+    "reviewedEnglishHash": "d87821ba1a366b1b796b106333174db360d1568598bef3bb3eed3c6318d4c3e5"
+  },
+  "projects.projectCount": {
+    "en": "{{count}} projects",
+    "zh-CN": "{{count}} 个项目",
+    "reviewedEnglishHash": "019c0e9d9d1c1e9ee9ab047de4ef6ddac2eeecf4d3a524cdf8730b37b16dad42"
+  },
+  "projects.projectCount_one": {
+    "en": "{{count}} project",
+    "zh-CN": "{{count}} 个项目",
+    "reviewedEnglishHash": "b057cb2960f8ba44d190c0462886de10977067d9b5f17f78766ec3306e4999b9"
+  },
+  "projects.projectCount_other": {
+    "en": "{{count}} projects",
+    "zh-CN": "{{count}} 个项目",
+    "reviewedEnglishHash": "019c0e9d9d1c1e9ee9ab047de4ef6ddac2eeecf4d3a524cdf8730b37b16dad42"
+  },
+  "projects.taskCount": {
+    "en": "{{formattedCount}} tasks",
+    "zh-CN": "{{formattedCount}} 个任务",
+    "reviewedEnglishHash": "a6742bee8b10ccd3a46b76db7c9dce0ec985c5552c760e2980aaef5be6233e81"
+  },
+  "projects.taskCount_one": {
+    "en": "{{formattedCount}} task",
+    "zh-CN": "{{formattedCount}} 个任务",
+    "reviewedEnglishHash": "75f42636b3f290a0826a5c2235a439035ba7b84e1e169f5dfb9e0041adcf8687"
+  },
+  "projects.taskCount_other": {
+    "en": "{{formattedCount}} tasks",
+    "zh-CN": "{{formattedCount}} 个任务",
+    "reviewedEnglishHash": "a6742bee8b10ccd3a46b76db7c9dce0ec985c5552c760e2980aaef5be6233e81"
+  },
+  "projects.sortByName": {
+    "en": "Sort: Name",
+    "reviewedEnglishHash": "d26f440741bf9411cf605ebefd7561d8045c4363581bbc1bf57464f98423ae41",
+    "zh-CN": "排序：名称"
+  },
+  "projects.sortPrefix": {
+    "en": "Sort: {{label}}",
+    "reviewedEnglishHash": "123d8ad9107fdd748c401812ea416c73d5f6ee371092eacd2fd8c7ffeec65a88",
+    "zh-CN": "排序：{{label}}"
+  }
+}

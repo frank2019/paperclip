@@ -1,0 +1,132 @@
+{
+  "interactionResolver.human_only": {
+    "en": "Human only",
+    "zh-CN": "仅限人工",
+    "reviewedEnglishHash": "de7c8fff477b3cb88fd9766dfabbf8a4dce99f25d942322201926f3516f6a476"
+  },
+  "interactionResolver.not_creator": {
+    "en": "Anyone except the creator",
+    "zh-CN": "创建者以外的任何人",
+    "reviewedEnglishHash": "93f16c0585d5368d1a781b1b176b77c96e8f8e21e290d8d1c3ead40a28ae236b"
+  },
+  "interactionResolver.anyone": {
+    "en": "Anyone",
+    "reviewedEnglishHash": "8d486bb2d3f85d1bc3526ca2c0c5d7aa8f7a0e45806ed049ee4aed16539c73fa",
+    "zh-CN": "任何人"
+  },
+  "interactionResolver.anyoneExceptCreator": {
+    "en": "Anyone except creator",
+    "reviewedEnglishHash": "23c0899b543cf0738fc49fdb57858195c27cd4b76370a428a3622a7eef261047",
+    "zh-CN": "创建者以外的任何人"
+  },
+  "interactionResolver.addressed": {
+    "en": "Addressed",
+    "reviewedEnglishHash": "6a9a603cf119cada50719b957e5c9fd769ec912722cd5a79df4394f07725995e",
+    "zh-CN": "已指定回复对象"
+  },
+  "interactionResolver.addressedUser": {
+    "en": "the addressed user",
+    "reviewedEnglishHash": "20ee1b5eb304e94fcefeb9a21181880e53bcf1bb0c4f4e81950786d32c32585a",
+    "zh-CN": "指定的用户"
+  },
+  "interactionResolver.addressedAgent": {
+    "en": "the addressed agent",
+    "reviewedEnglishHash": "2de05deee36ffec0da493b31ffe4d7d3a7a9078cb52120cfc38a5404ffca032c",
+    "zh-CN": "指定的智能体"
+  },
+  "interactionResolver.creatorFallback": {
+    "en": "the agent that created it",
+    "reviewedEnglishHash": "02ffca47a5d61d3617b66391b6501c6e465c41fff99fb68dac25330ec58aeb6e",
+    "zh-CN": "创建该交互的智能体"
+  },
+  "interactionResolver.effect.anyone": {
+    "en": "Any user or agent in the organization can respond, including the agent that asked.",
+    "reviewedEnglishHash": "a4b8c4f62556831c5301c8a9e4c660ef2ad6f0b4657790b9e104008789d9717e",
+    "zh-CN": "组织内的任何用户或智能体都可以回复，包括发起请求的智能体。"
+  },
+  "interactionResolver.effect.not_creator": {
+    "en": "Anyone in the organization except the agent that created the card, and its run. Use this when the answer has to come from someone else.",
+    "reviewedEnglishHash": "cf2197fbe7413bfb1b87eb67c761444a8830188d3f299bddb6441a96bd1a8c3a",
+    "zh-CN": "组织内除创建该卡片的智能体及其运行之外的任何人都可以回复。当答案必须来自其他人时使用。"
+  },
+  "interactionResolver.effect.human_only": {
+    "en": "Only users in the organization can respond.",
+    "reviewedEnglishHash": "b6172b4c78bc7bd731803ac33b775f138436d67c33ee2293f51ff3b1ba228229",
+    "zh-CN": "只有组织内的用户可以回复。"
+  },
+  "interactionResolver.summary.onlyAddressee": {
+    "en": "Only {{addressee}} can respond.",
+    "reviewedEnglishHash": "9eababa84f8308f089c0a6080721277eaa8916c4122d3625b85c4ddfffbfd43c",
+    "zh-CN": "只有 {{addressee}} 可以回复。"
+  },
+  "interactionResolver.summary.assignedHumanOnly": {
+    "en": "Assigned to {{addressee}}. Only users in the organization can respond.",
+    "reviewedEnglishHash": "4852a574fc28d7b0bfe8b164999173d863b541036a457898e1e2dc1c716180a9",
+    "zh-CN": "已指派给 {{addressee}}。只有组织内的用户可以回复。"
+  },
+  "interactionResolver.summary.humanOnly": {
+    "en": "Only users in the organization can respond.",
+    "reviewedEnglishHash": "b6172b4c78bc7bd731803ac33b775f138436d67c33ee2293f51ff3b1ba228229",
+    "zh-CN": "只有组织内的用户可以回复。"
+  },
+  "interactionResolver.summary.addresseeOrUser": {
+    "en": "Only {{addressee}} or a user in the organization can respond.",
+    "reviewedEnglishHash": "e6f99f655b23a7c37a484f4be314a712260e9580d57fe9d41ef4f293b8747e86",
+    "zh-CN": "只有 {{addressee}} 或组织内的用户可以回复。"
+  },
+  "interactionResolver.summary.notCreator": {
+    "en": "Anyone in the organization except {{creator}} can respond.",
+    "reviewedEnglishHash": "e763d60af243ab34b93b348783a4b1fd9cd01499bf8459d79b51bd159192d80d",
+    "zh-CN": "除 {{creator}} 外，组织内的任何人都可以回复。"
+  },
+  "interactionResolver.summary.anyone": {
+    "en": "Any user or agent in the organization can respond, including the agent that asked.",
+    "reviewedEnglishHash": "a4b8c4f62556831c5301c8a9e4c660ef2ad6f0b4657790b9e104008789d9717e",
+    "zh-CN": "组织内的任何用户或智能体都可以回复，包括发起请求的智能体。"
+  },
+  "interactionResolver.short.onlyAddressee": {
+    "en": "Only {{addressee}} can respond",
+    "reviewedEnglishHash": "73cdac1ed8cbb9b0af3452392043c793751c3f1f31e4fe61feade66c56eb9b85",
+    "zh-CN": "只有 {{addressee}} 可以回复"
+  },
+  "interactionResolver.short.assignedHumanOnly": {
+    "en": "Assigned to {{addressee}} · users only",
+    "reviewedEnglishHash": "5e23e847007a6adad6487e9df3896b35aad2dd3bfc058ba48d6d5a7527d32f5a",
+    "zh-CN": "已指派给 {{addressee}} · 仅限用户"
+  },
+  "interactionResolver.short.humanOnly": {
+    "en": "Only users can respond",
+    "reviewedEnglishHash": "7c270558c635c31a061bd68f65357cd89a458a497406d9e5d2f498d767517d4b",
+    "zh-CN": "只有用户可以回复"
+  },
+  "interactionResolver.short.addresseeOrUser": {
+    "en": "Only {{addressee}} or a user can respond",
+    "reviewedEnglishHash": "1a5a93595651808de58d6071f915b27d7c41ae13d89ad9a539c2f49b8c94aa6e",
+    "zh-CN": "只有 {{addressee}} 或用户可以回复"
+  },
+  "interactionResolver.short.notCreator": {
+    "en": "Anyone except {{creator}} can respond",
+    "reviewedEnglishHash": "f9ed64489b4d09ed743a5d4296013eb28665436e13b8eae26249ef2bf33b5df3",
+    "zh-CN": "除 {{creator}} 外任何人都可以回复"
+  },
+  "interactionResolver.short.anyone": {
+    "en": "Anyone can respond",
+    "reviewedEnglishHash": "aa246ded917086a5b4162ae4cc8fb147d1e36a9e715121621d8ebd36011f941b",
+    "zh-CN": "任何人都可以回复"
+  },
+  "interactionResolver.note.governedAction": {
+    "en": "This card runs a governed action, so it stays human-only whatever audience was requested.",
+    "reviewedEnglishHash": "35abde1adc66c82572d96122419e20b9ebd20092e7fddd8ce5045ae9c3281074",
+    "zh-CN": "此卡片执行受治理的操作，因此无论请求的受众是谁，都仅限人工处理。"
+  },
+  "interactionResolver.note.companyCap": {
+    "en": "Organization interaction governance narrowed this from {{requested}} to {{effective}}.",
+    "reviewedEnglishHash": "b81faf2260ea445c704adf958dcfd7b241f8c252384457f6c1b4632f271853d2",
+    "zh-CN": "组织交互治理将其从“{{requested}}”收窄为“{{effective}}”。"
+  },
+  "interactionResolver.note.legacy": {
+    "en": "Created before Anyone became the default, so it stays restricted. A new card would be open.",
+    "reviewedEnglishHash": "c46355af6f718a8051c1f71ea8d47909539af982258b7447963389a65be906ab",
+    "zh-CN": "创建于“任何人”成为默认范围之前，因此仍保持受限。新卡片将会开放。"
+  }
+}

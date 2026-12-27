@@ -1,0 +1,42 @@
+{
+  "access.inviteRoles.operatorAccess": {
+    "en": "Full editing and audit access. Cannot approve join requests or manage member permissions.",
+    "zh-CN": "拥有完整的编辑和审计权限，无法审批加入申请或管理成员权限。",
+    "reviewedEnglishHash": "92466f464fa9643d9b546391995e029449e4cc0cbb52a264dcfd98e87fb97cfa"
+  },
+  "access.inviteRoles.operatorDescription": {
+    "en": "Can edit organization work and invite people.",
+    "zh-CN": "可编辑组织工作并邀请成员。",
+    "reviewedEnglishHash": "ae45d4c0935f02171ff14ee8efc13057d882159c65466f19ce5d46995c299be8"
+  },
+  "access.inviteRoles.ownerDescription": {
+    "en": "Full organization access, including membership management.",
+    "zh-CN": "拥有组织的全部权限，包括成员管理。",
+    "reviewedEnglishHash": "050eacd9817fac0705602598022629d79786e14e47db0d547ee1ccae533abd4e"
+  },
+  "access.inviteRoles.viewerAccess": {
+    "en": "View-only organization membership.",
+    "zh-CN": "仅拥有组织内容的查看权限。",
+    "reviewedEnglishHash": "f5ae52ac73578bc8160dd12258d6461c55783da4f85daa302c57ade60a551c03"
+  },
+  "access.inviteRoles.viewerDescription": {
+    "en": "Can view organization work and follow along.",
+    "zh-CN": "可查看组织工作并了解进展。",
+    "reviewedEnglishHash": "c0074ebb95a9e2a04a3c1082a3328fe93e727fed91866e4694ea3ddba1ab583c"
+  },
+  "access.inviteRoles.adminDescription": {
+    "en": "Recommended for operators who need to invite people, create agents, and approve joins.",
+    "reviewedEnglishHash": "508b27fb468c1743b0330463dac8feed70ec0b12c76c47ea0a15eb7cdcb191ac",
+    "zh-CN": "推荐给需要邀请成员、创建智能体和审批加入请求的操作员。"
+  },
+  "access.inviteRoles.adminAccess": {
+    "en": "Can create agents, invite users, assign tasks, and approve join requests.",
+    "reviewedEnglishHash": "21f5dfbbe4ba54d4a8ee82319056f38aabd5702f1941a650e1524c1ae968302c",
+    "zh-CN": "可以创建智能体、邀请用户、分配任务并审批加入请求。"
+  },
+  "access.inviteRoles.ownerAccess": {
+    "en": "Everything in Admin, plus managing members.",
+    "reviewedEnglishHash": "0064ba822fdd540e08433b6ba9c05e3a24eb72201d9686f28f08161cf08a7ef7",
+    "zh-CN": "拥有管理员的全部权限，并可管理成员。"
+  }
+}

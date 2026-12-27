@@ -1,0 +1,7 @@
+{
+  "aiConnection.legacyDescription": {
+    "en": "This agent keeps its current authentication until you choose a managed connection and save.",
+    "reviewedEnglishHash": "f013492f3f57a241af4b082a6395fa2e6041d852a80f0b415681c5fbf4f17629",
+    "zh-CN": "在你选择托管连接并保存之前，此智能体会保留当前身份验证。"
+  }
+}

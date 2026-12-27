@@ -1,0 +1,292 @@
+{
+  "executionLabel.queued": {
+    "en": "Queued",
+    "zh-CN": "排队中",
+    "reviewedEnglishHash": "661ff40a07e037bbd5f7d4ec97a4df1503096ca910e7c9e2d7a4e9abd4e4e1a0"
+  },
+  "executionLabel.completed": {
+    "en": "Completed",
+    "zh-CN": "已完成",
+    "reviewedEnglishHash": "22a970d2e5b1cc233e462be7c7b64e135a275bb09d83d87683bf4236c43113a1"
+  },
+  "executionLabel.continuedInAnotherRun": {
+    "en": "Continued in another run",
+    "zh-CN": "已在另一次运行中继续",
+    "reviewedEnglishHash": "11fcdb39abbb69a083f2566dd69968cb3d8ae5916a021d60038fb41a08e94af4"
+  },
+  "executionLabel.stopped": {
+    "en": "Stopped",
+    "zh-CN": "已停止",
+    "reviewedEnglishHash": "1a4f630ac1b69fd00728fa8a672ded71d0eae8516cb23e78f94529113399b79b"
+  },
+  "executionLabel.continuationCancelled": {
+    "en": "Continuation cancelled",
+    "zh-CN": "续跑已取消",
+    "reviewedEnglishHash": "69f4cc6e7bb9698eacc3c7b8e20a8e52cfbbb78a98ac958a3089ff179231cb92"
+  },
+  "executionLabel.continuingAutomatically": {
+    "en": "Continuing automatically",
+    "zh-CN": "正在自动继续",
+    "reviewedEnglishHash": "0fc4c3e4b08164871cf37d89f61842349a64c36160787574820c6374d78f6849"
+  },
+  "executionLabel.executionContained": {
+    "en": "Execution contained",
+    "zh-CN": "执行已隔离处理",
+    "reviewedEnglishHash": "a70fbacb31006c50266402b9fdcccbf667b6fdee1166ac5e1c6beccb8b52c365"
+  },
+  "executionLabel.continuationQueued": {
+    "en": "Continuation queued",
+    "zh-CN": "续跑已排队",
+    "reviewedEnglishHash": "6a3c9c9d09559a2399e851a2fd50795b8a75404b02e8d05b03736a517788b520"
+  },
+  "executionLabel.finishing": {
+    "en": "Finishing",
+    "zh-CN": "正在收尾",
+    "reviewedEnglishHash": "0052205c862f09bf0aada647c8e91ef6941f33675fc615954fd4d2c55a5cf057"
+  },
+  "executionLabel.waitingForAiSubscription": {
+    "en": "Waiting for AI subscription",
+    "zh-CN": "等待 AI 订阅",
+    "reviewedEnglishHash": "e62dcaa70726e0ac2baa4a9a4e73d71c6c7747290ac0f84c10e26f8bafe7a8e8"
+  },
+  "executionLabel.waitingForProviderUsage": {
+    "en": "Waiting for provider usage",
+    "zh-CN": "等待提供方用量恢复",
+    "reviewedEnglishHash": "5f81dc7fd598d79b6a113579e6c0fd80ae116c39b9f2563d4cafd5a11fcbaf3a"
+  },
+  "executionLabel.waitingForAgentFiles": {
+    "en": "Waiting for agent files",
+    "zh-CN": "等待智能体文件",
+    "reviewedEnglishHash": "6b6803874be531c6ffcedbb71450e08178bdb0f1840d645d2faf19221603a18c"
+  },
+  "executionLabel.waitingForWorkspace": {
+    "en": "Waiting for workspace",
+    "zh-CN": "等待工作区",
+    "reviewedEnglishHash": "e682cb09e669c47785b8cb4b28fd43bc51c52636c3178e328477ce86f6a33aed"
+  },
+  "executionLabel.finishingShutdown": {
+    "en": "Finishing shutdown",
+    "zh-CN": "正在完成关闭",
+    "reviewedEnglishHash": "b5cc7916900731f96133f014ec7fc0e2fb8f537559f8f1544e73ff8841250240"
+  },
+  "executionLabel.retryScheduled": {
+    "en": "Retry scheduled",
+    "zh-CN": "已计划重试",
+    "reviewedEnglishHash": "5b6d7aa6820ca9cd329a749c87738767318bb54e787f0edbcdc9aedba4fade32"
+  },
+  "executionLabel.reconnecting": {
+    "en": "Reconnecting",
+    "zh-CN": "正在重新连接",
+    "reviewedEnglishHash": "afb118fcb16c3727d83bb343ea009c7367ed3c0e6de14a5dcdb3fff5bab6edf5"
+  },
+  "executionLabel.checkingRecovery": {
+    "en": "Checking recovery",
+    "zh-CN": "正在检查恢复",
+    "reviewedEnglishHash": "af3001575a881cbe2ca10e7bff7d267aa738fd4a16b507f52fd6c46b12b41655"
+  },
+  "executionLabel.recoveryNeeded": {
+    "en": "Recovery needed",
+    "zh-CN": "需要恢复",
+    "reviewedEnglishHash": "1ffe056fff955d2e2cc8eddfb7b0a6e191c9fd56dd36f6f38a2cb1edc080c6a2"
+  },
+  "executionLabel.waitingForAccess": {
+    "en": "Waiting for access",
+    "zh-CN": "等待访问权限",
+    "reviewedEnglishHash": "f1216fe60272aff3bcfb441ebf5cc3502bd0f91b9da06e9032dc28488746adb3"
+  },
+  "executionLabel.waitingForAnswer": {
+    "en": "Waiting for answer",
+    "zh-CN": "等待回复",
+    "reviewedEnglishHash": "eadc9653035e942cccd5b6458fd4fb41f1531be35f5488457cb0213f577058fe"
+  },
+  "executionLabel.waitingForReply": {
+    "en": "Waiting for a reply",
+    "zh-CN": "等待回复",
+    "reviewedEnglishHash": "b55c4b4242fc92bb99d569c981bbbb7d82195328f9ee2c515b5d707214134c50"
+  },
+  "executionLabel.cancelled": {
+    "en": "Cancelled",
+    "zh-CN": "已取消",
+    "reviewedEnglishHash": "d353a99eb4556847ceeb3c306ac886cf6b4fa13043eb1864b9aeb0607fd5f2cc"
+  },
+  "executionLabel.failed": {
+    "en": "Failed",
+    "zh-CN": "失败",
+    "reviewedEnglishHash": "031a8f0f659df890dfd53c92e45295b0f14c997185bae46e168831e403b273f7"
+  },
+  "executionLabel.working": {
+    "en": "Working",
+    "zh-CN": "正在工作",
+    "reviewedEnglishHash": "a92f0449a9f7235bf69dc2e8ff7070bfae3f00ec8f8f26e5457a9beac53466ac"
+  },
+  "executionLabel.confirmingExecution": {
+    "en": "Confirming execution",
+    "zh-CN": "正在确认执行状态",
+    "reviewedEnglishHash": "da65d6194eb2143be842c72645714a9bb6e0e69e09b1489d6e444d461acb8302"
+  },
+  "executionLabel.agentSetupNeedsAttention": {
+    "en": "Agent setup needs attention",
+    "zh-CN": "智能体设置需要处理",
+    "reviewedEnglishHash": "854ef78302455aa5ca6b529573bd25600e2fc5f0d107621198d0c6865fdbf0ae"
+  },
+  "executionLabel.waitingForAgentSetup": {
+    "en": "Waiting for agent setup",
+    "zh-CN": "等待智能体设置完成",
+    "reviewedEnglishHash": "701f46efa6d1cbb13e6ed0b85f2d36b2ed74faf3c523e485020f10655ad62acc"
+  },
+  "executionLabel.waitingForMaintenance": {
+    "en": "Waiting for maintenance",
+    "zh-CN": "等待维护完成",
+    "reviewedEnglishHash": "f5fd3f39c8b31ea4504d5f742477e569f82457a1687ced9ba68fcf1a2c78e8f0"
+  },
+  "executionLabel.waitingForServerRestart": {
+    "en": "Waiting for server restart",
+    "zh-CN": "等待服务器重启",
+    "reviewedEnglishHash": "062526be704c75f8b3f8af43b6b719d909e0f45cdf21eee1fdd1b5ce03ae9052"
+  },
+  "executionLabel.previousRunCleanupNeedsAttention": {
+    "en": "Previous run cleanup needs attention",
+    "zh-CN": "上次运行清理需要处理",
+    "reviewedEnglishHash": "a767ec6a20b6fb54e2aa7adb10671033af5d2402f00ed9c79fe9d975f657a276"
+  },
+  "executionLabel.waitingForPreviousRunToStop": {
+    "en": "Waiting for previous run to stop",
+    "zh-CN": "等待上次运行停止",
+    "reviewedEnglishHash": "913b05de9d736f9b0c67b0378b87f1622778c80ea8b8b35d623c28461b7c76fb"
+  },
+  "executionLabel.waitingFor": {
+    "en": "Waiting for {{name}}",
+    "zh-CN": "等待 {{name}}",
+    "reviewedEnglishHash": "0779eb54172c32cc1088d838a9e955e4e64b68c64397a64f46e345e3e3cc5740"
+  },
+  "executionLabel.copy.continuationInvalidated": {
+    "en": "The task changed before this continuation started, so it was not started.",
+    "zh-CN": "任务在本次续跑开始前已发生变更，因此未启动续跑。",
+    "reviewedEnglishHash": "cab86c0e49369413283d9982a9462f32faae7580d49dbcb25aa0a3508465a960"
+  },
+  "executionLabel.copy.freshRunFromSavedWork": {
+    "en": "Paperclip continues the task in a fresh run from its saved work.",
+    "zh-CN": "Paperclip 会基于已保存的工作，在新的运行中继续此任务。",
+    "reviewedEnglishHash": "88b261e528869add88b39d72a892d7b15308b762a72cf3abd0e3499184d8c1a9"
+  },
+  "executionLabel.copy.containedOutcomesReviewed": {
+    "en": "The original execution was contained and its action outcomes reviewed. Use Retry to request another attempt.",
+    "zh-CN": "原始执行已被隔离处理，其操作结果也已审核。使用“重试”请求再次尝试。",
+    "reviewedEnglishHash": "891d9d15da04bf6d8dae70786bc1f25fd91c99ba6d9e502fba2297b59c2e7d6e"
+  },
+  "executionLabel.copy.previousExecutionReconciled": {
+    "en": "The previous execution is reconciled. Its continuation is queued for delivery.",
+    "zh-CN": "上次执行已协调完成。其续跑已排队等待交付。",
+    "reviewedEnglishHash": "fe3aced84674966827c05d03e9b62e08cd913a8efedf455d117419144afdf8d3"
+  },
+  "executionLabel.copy.waitingForAiSubscription": {
+    "en": "Waiting for the AI subscription's current execution to finish; the scheduled check will revalidate access.",
+    "zh-CN": "等待 AI 订阅的当前执行完成；计划检查将重新验证访问权限。",
+    "reviewedEnglishHash": "504f15374a0687d627c26ea64c5adbe67ea0677275f44161a729f9b5f5a322b3"
+  },
+  "executionLabel.copy.providerRecheckAt": {
+    "en": "Paperclip will recheck the agent's provider usage limit at {{time}} before starting work. The provider may still refuse it. To continue sooner, restore the provider allowance or change the agent's AI connection, then start a manual run.",
+    "zh-CN": "Paperclip 将在开始工作前于 {{time}} 重新检查智能体的提供方用量限制。提供方仍可能拒绝请求。若要更早继续，请恢复提供方额度或更改智能体的 AI 连接，然后手动运行。",
+    "reviewedEnglishHash": "b398e3ffb6713c5cb4c9d9bb37ed3b59bbf601cd5dda3c196542b97a7c8bf16f"
+  },
+  "executionLabel.copy.providerRecheckDue": {
+    "en": "Paperclip will recheck the agent's provider usage limit when its scheduled check is due before starting work. The provider may still refuse it. To continue sooner, restore the provider allowance or change the agent's AI connection, then start a manual run.",
+    "zh-CN": "Paperclip 将在计划检查到期时重新检查智能体的提供方用量限制，然后再开始工作。提供方仍可能拒绝请求。若要更早继续，请恢复提供方额度或更改智能体的 AI 连接，然后手动运行。",
+    "reviewedEnglishHash": "0dc0b4a9d0270ad5b738b1364e2d3811129dc2a2d3096aefc75729a5eb901d55"
+  },
+  "executionLabel.copy.waitingForAgentFiles": {
+    "en": "Waiting for another run of this agent to finish with its files; this task continues automatically.",
+    "zh-CN": "正在等待此智能体的另一次运行完成并释放文件；此任务将自动继续。",
+    "reviewedEnglishHash": "d11d18d85be8a2b9cd5b80b66673a1d2b33904adbe02ee6ffb76356636097686"
+  },
+  "executionLabel.copy.waitingForWorkspace": {
+    "en": "Waiting for the live workspace holder to finish; the scheduled check will revalidate ownership.",
+    "zh-CN": "正在等待当前工作区持有者完成；计划检查将重新验证所有权。",
+    "reviewedEnglishHash": "1cd5688add86b2cdf92dd7d37311f6855d480c38b92c3127374e0596bd214ca9"
+  },
+  "executionLabel.copy.confirmingShutdown": {
+    "en": "The work and waiting state are saved. Paperclip is confirming shutdown before continuing.",
+    "zh-CN": "工作和等待状态已保存。Paperclip 正在确认关闭，然后再继续。",
+    "reviewedEnglishHash": "f71c84b6b0094ace14d3c9400761e3e5c163741393dbebca2167276178b49f17"
+  },
+  "executionLabel.copy.checkingPreviousProvider": {
+    "en": "Checking that the previous provider stopped and its action outcomes are known before continuing.",
+    "zh-CN": "正在确认上一提供方已停止且其操作结果已知，然后再继续。",
+    "reviewedEnglishHash": "f2d3951f2589de7ad801668d57664136d1d21a16734bcbd44157daba15adbd98"
+  },
+  "executionLabel.copy.verifyStoppedSession": {
+    "en": "Verify the stopped session and its saved work before starting a new attempt.",
+    "zh-CN": "在开始新的尝试前，请验证已停止的会话及其已保存的工作。",
+    "reviewedEnglishHash": "b94b48f8923ea4e796458132b6fa348732ef87bdcffa738d7ebfb8d7fd21f64a"
+  },
+  "executionLabel.copy.finishedTurnWaitingForReply": {
+    "en": "The agent finished its turn and is waiting for a reply. Comment on the task or change its status to continue.",
+    "zh-CN": "智能体已完成本轮并等待回复。请在任务上发表评论或更改状态以继续。",
+    "reviewedEnglishHash": "79b1f53723635a489cc08298ce6f40d953b675ec0a02e5ceca514582556bdb11"
+  },
+  "executionLabel.copy.sendNewMessage": {
+    "en": "Send a new message to continue from saved work.",
+    "zh-CN": "发送新消息以基于已保存的工作继续。",
+    "reviewedEnglishHash": "5ce83527692f263b8335ac086027a7660936be2362f00e004e324d513269542b"
+  },
+  "executionLabel.copy.museNotAccepted": {
+    "en": "Muse has not accepted this assignment yet.",
+    "zh-CN": "Muse 尚未接受此任务分配。",
+    "reviewedEnglishHash": "5e43a43c57eaccc696b09488f8868f53ec211be7a94b1ad7e451b89f4eb780bb"
+  },
+  "executionLabel.copy.assignmentOffered": {
+    "en": "The assignment is offered. Waiting for the external agent to accept it.",
+    "zh-CN": "任务分配已发出。正在等待外部智能体接受。",
+    "reviewedEnglishHash": "3696cec2651cbf6091a60ae34e69713538cd0859cd7632918d01c2141cf3ebd7"
+  },
+  "executionLabel.copy.repairAgentSetup": {
+    "en": "Open the agent's Harness / Runtime settings to repair its configuration, then retry verification.",
+    "zh-CN": "打开智能体的 Harness / Runtime 设置以修复其配置，然后重试验证。",
+    "reviewedEnglishHash": "af01376fa9bc96f44f9fc6a06bb1a1debfb7f6fdc36e9576b9814c401917dc9f"
+  },
+  "executionLabel.copy.startsAfterSetup": {
+    "en": "This turn starts automatically after the agent finishes setup and verification.",
+    "zh-CN": "智能体完成设置和验证后，本轮将自动开始。",
+    "reviewedEnglishHash": "9cfe766fd21f969e5d05841dda34cf10f7bacaedb26695aefb21a98b54384e06"
+  },
+  "executionLabel.copy.startsAfterMaintenance": {
+    "en": "This turn will start automatically when maintenance finishes.",
+    "zh-CN": "维护完成后，本轮将自动开始。",
+    "reviewedEnglishHash": "b1ac297a5c2c2319c25af2eddf170988f67105deac3527a9f864ec653ebee1e7"
+  },
+  "executionLabel.copy.serverRestartingForUpdate": {
+    "en": "The server is restarting for an update. This turn starts automatically on the replacement server.",
+    "zh-CN": "服务器正在因更新而重启。本轮将在替换服务器上自动开始。",
+    "reviewedEnglishHash": "441412925f5373daebd7ed61ee5febb05b2d34e99ced6c3c2388bf7769489fb8"
+  },
+  "executionLabel.copy.serverRestartedRecovering": {
+    "en": "The server restarted and is finishing recovery. This turn starts automatically when recovery completes.",
+    "zh-CN": "服务器已重启，正在完成恢复。恢复完成后，本轮将自动开始。",
+    "reviewedEnglishHash": "9b5c7f09b4a011d0e6fa7ab24162a94567670dd826fd1c0f95ebbc24102c5d30"
+  },
+  "executionLabel.copy.previousRunCleanupIncomplete": {
+    "en": "The previous run's cleanup did not finish automatically. Inspect or reconcile the previous run before this turn can start.",
+    "zh-CN": "上次运行的清理未自动完成。在此轮开始前，请检查或协调上次运行。",
+    "reviewedEnglishHash": "1ad81a4a9704a7e026003c48c517a53352203caeb03825ce090e1550d30bb5f3"
+  },
+  "executionLabel.copy.previousRunReleasingRunner": {
+    "en": "The previous run on this task is still releasing its runner. This turn starts automatically when it settles.",
+    "zh-CN": "此任务的上次运行仍在释放其执行器。待其稳定后，本轮将自动开始。",
+    "reviewedEnglishHash": "9505f61e2a7159cf50fa9a7c6dcce545dada6789f6f6c2b0e45c74b358e7b05f"
+  },
+  "executionLabel.copy.routineOtherTask": {
+    "en": "This routine runs one task at a time and another of its tasks is still open with its run. This task starts automatically when that one finishes.",
+    "zh-CN": "此例程一次只运行一个任务，而它的另一个任务仍处于未结束运行状态。该任务完成后，此任务将自动开始。",
+    "reviewedEnglishHash": "d8fce32d8ef9557d3c288db7e5c6f86532c0d08c27f0e8ca6046d348478bea2c"
+  },
+  "executionLabel.copy.routineHolder": {
+    "en": "This routine runs one task at a time and {{holder}} is still open with its run. This task starts automatically when that one finishes.",
+    "zh-CN": "此例程一次只运行一个任务，而 {{holder}} 仍处于未结束运行状态。该任务完成后，此任务将自动开始。",
+    "reviewedEnglishHash": "60f195e1132870ece791133abb9ced65493ab7ff2f075d41ef0d9ec288a453d1"
+  },
+  "executionLabel.copy.agentQueue": {
+    "en": "{{agentName}} is running {{running}} of {{max}} tasks at once. This task is {{position}} of {{queued}} in line and starts automatically when a slot frees.",
+    "zh-CN": "{{agentName}} 正在同时运行 {{running}}/{{max}} 个任务。此任务排队第 {{position}} 位，共 {{queued}} 位，有空闲槽位时会自动开始。",
+    "reviewedEnglishHash": "67699b8f1a54117c9e4da751251e2b5d4b84a6bb159f62b00154d6e8fe81178e"
+  }
+}

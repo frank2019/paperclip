@@ -1,0 +1,1327 @@
+{
+  "skillStudio.actions.back": {
+    "en": "Back",
+    "reviewedEnglishHash": "76900f1bfd16c8d4dd3d25e6f46638d7165aee23883ccea6bfe071c514421769",
+    "zh-CN": "返回"
+  },
+  "skillStudio.actions.cancel": {
+    "en": "Cancel",
+    "reviewedEnglishHash": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+    "zh-CN": "取消"
+  },
+  "skillStudio.actions.create": {
+    "en": "Create",
+    "reviewedEnglishHash": "4759498ac2a719c619e2c8cf8ee60af2d2407425e95d308eb208425b2a6d427a",
+    "zh-CN": "创建"
+  },
+  "skillStudio.actions.delete": {
+    "en": "Delete",
+    "reviewedEnglishHash": "e2d0a54968ead24efc0dffa6ac78fc606dceec34a0f586177a74a54cc2272cf8",
+    "zh-CN": "删除"
+  },
+  "skillStudio.actions.revert": {
+    "en": "Revert",
+    "reviewedEnglishHash": "0026c505347863ae188a99df6946e16ac83262585044660440699346d24784e7",
+    "zh-CN": "撤销更改"
+  },
+  "skillStudio.actions.save": {
+    "en": "Save",
+    "reviewedEnglishHash": "1509f561f2416598629b886ad7d3c05a7e221e4e0675c84bbff4ee6d9e03913d",
+    "zh-CN": "保存"
+  },
+  "skillStudio.actions.saveChanges": {
+    "en": "Save changes",
+    "reviewedEnglishHash": "dd0ae7a5cbcf233968657563dce34639e681861e2df6d3f845c08d49981c0999",
+    "zh-CN": "保存更改"
+  },
+  "skillStudio.actions.saving": {
+    "en": "Saving…",
+    "reviewedEnglishHash": "23e39291d6135814ed7c936e278974544b0df5fbf0eb0427b6700979b7472a93",
+    "zh-CN": "正在保存…"
+  },
+  "skillStudio.actions.savingDots": {
+    "en": "Saving...",
+    "reviewedEnglishHash": "dc85af8f2b1d0d6756547cd5f79557466e25e682b882f68d277bd7f125851321",
+    "zh-CN": "正在保存..."
+  },
+  "skillStudio.agentsUsing.addAgent": {
+    "en": "Add agent…",
+    "reviewedEnglishHash": "51189bf03b3a84f3f10e03573c956fb15d4d028de13bcdfbe00968dee88756b7",
+    "zh-CN": "添加智能体…"
+  },
+  "skillStudio.agentsUsing.addAgentHint": {
+    "en": "Add an agent below to assign this skill.",
+    "reviewedEnglishHash": "4d7a74467bf2135b2d986be82f9c057c25b77e248fa59140806af0c17c474047",
+    "zh-CN": "在下方添加智能体并为其分配此技能。"
+  },
+  "skillStudio.agentsUsing.agentVersionAria": {
+    "en": "{{name}} version",
+    "reviewedEnglishHash": "38dfecb82ada8c79543eb530b1f3a076311c2e3507adb56b415f6be3959cdf56",
+    "zh-CN": "{{name}} 的版本"
+  },
+  "skillStudio.agentsUsing.allEligibleAssigned": {
+    "en": "All eligible agents already have this skill.",
+    "reviewedEnglishHash": "e8e90b54634e2f11bb6cfe0aad7adab2104466c66ac467b182e8d43ffd6717d3",
+    "zh-CN": "所有符合条件的智能体都已拥有此技能。"
+  },
+  "skillStudio.agentsUsing.badgeAria_one": {
+    "en": "{{count}} agent uses this skill",
+    "reviewedEnglishHash": "f83cc05e8db6b877c1e8d337e5b828c4aedd8f85153f4c238ea571408b4e3418",
+    "zh-CN": "{{count}} 个智能体正在使用此技能"
+  },
+  "skillStudio.agentsUsing.badgeAria_other": {
+    "en": "{{count}} agents use this skill",
+    "reviewedEnglishHash": "4bf3a32cb9cd48b9f3ac32f217b12dd4d795476af5324863dd195ea34acc5d4e",
+    "zh-CN": "{{count}} 个智能体正在使用此技能"
+  },
+  "skillStudio.agentsUsing.behindLatest_one": {
+    "en": "{{count}} version behind latest",
+    "reviewedEnglishHash": "e608098eec84bb3a5a54ce9157c87471b672be5800261d74dac1091bcdd186d1",
+    "zh-CN": "落后最新版 {{count}} 个版本"
+  },
+  "skillStudio.agentsUsing.behindLatest_other": {
+    "en": "{{count}} versions behind latest",
+    "reviewedEnglishHash": "263c62d6678cfbdff517da993db7b62b2c824395dad91b63d27cb1dafa2bcd94",
+    "zh-CN": "落后最新版 {{count}} 个版本"
+  },
+  "skillStudio.agentsUsing.confirmRemoveAria": {
+    "en": "Confirm removing this skill from {{name}}",
+    "reviewedEnglishHash": "daa2563b6e575e17650f8adae8940acafceee9f29ec87507b08613bc6abc0c32",
+    "zh-CN": "确认从 {{name}} 移除此技能"
+  },
+  "skillStudio.agentsUsing.count_one": {
+    "en": "{{count}} agent",
+    "reviewedEnglishHash": "fbddbb9eca4b3148dfd4a959da033c74fd47246f4f6cdd2a17be7fba5ddf5645",
+    "zh-CN": "{{count}} 个智能体"
+  },
+  "skillStudio.agentsUsing.count_other": {
+    "en": "{{count}} agents",
+    "reviewedEnglishHash": "977a7422900b40a5ade4526c98653a1b04619b8ff81240ead3699dea1b7df70e",
+    "zh-CN": "{{count}} 个智能体"
+  },
+  "skillStudio.agentsUsing.description_one": {
+    "en": "{{count}} agent has this skill in its desired set.",
+    "reviewedEnglishHash": "81bc54d441c27eecd00a484d6df98aa208df490197e4cd5fc0c3528ac9b979e4",
+    "zh-CN": "{{count}} 个智能体的期望技能中包含此技能。"
+  },
+  "skillStudio.agentsUsing.description_other": {
+    "en": "{{count}} agents have this skill in their desired sets.",
+    "reviewedEnglishHash": "cd813689dda73a7fdbfd339db0c7fe50e360180f362d18e57eeaaf0b6bbb9acc",
+    "zh-CN": "{{count}} 个智能体的期望技能中包含此技能。"
+  },
+  "skillStudio.agentsUsing.latest": {
+    "en": "Latest",
+    "reviewedEnglishHash": "8730d3c2022abf1f9665e4ca1da43e4d068843482053675af19176b0f6f51a3e",
+    "zh-CN": "最新版"
+  },
+  "skillStudio.agentsUsing.latestVersion": {
+    "en": "Latest (v{{revision}})",
+    "reviewedEnglishHash": "765d70189f5f2ee9678cc7936b193b751a11f95028757850036fbc4d8ea8d750",
+    "zh-CN": "最新版 (v{{revision}})"
+  },
+  "skillStudio.agentsUsing.loadingAgents": {
+    "en": "Loading agents...",
+    "reviewedEnglishHash": "a4e0608f9963b61351cc3c10d40f1d7344cd741a69f9e3b2b637623f4b36d4d4",
+    "zh-CN": "正在加载智能体..."
+  },
+  "skillStudio.agentsUsing.noneAssigned": {
+    "en": "No agents have this skill assigned yet.",
+    "reviewedEnglishHash": "765a266e6b0682c74acc68fe31b430d3c1cffff494dd1fc17cd24e558181265f",
+    "zh-CN": "尚未为任何智能体分配此技能。"
+  },
+  "skillStudio.agentsUsing.permissionDenied": {
+    "en": "You don't have permission to change this agent's skills.",
+    "reviewedEnglishHash": "ac98e751c8a21584e4f5bb2d8ea3185875d06d306381a4ab1bdf786ad99947c8",
+    "zh-CN": "你没有权限更改此智能体的技能。"
+  },
+  "skillStudio.agentsUsing.removeAria": {
+    "en": "Remove this skill from {{name}}",
+    "reviewedEnglishHash": "88b191fd334c21a9f8b2d32289ff20e7e605fe12efdeb0d9fdfa9186b8d7fc49",
+    "zh-CN": "从 {{name}} 移除此技能"
+  },
+  "skillStudio.agentsUsing.searchAgents": {
+    "en": "Search agents...",
+    "reviewedEnglishHash": "32f4468b0b6f9410941a7940ea86374fa42a3e6846896c361c465680dca0c7ba",
+    "zh-CN": "搜索智能体..."
+  },
+  "skillStudio.agentsUsing.skillVersionAria": {
+    "en": "{{name}} skill version",
+    "reviewedEnglishHash": "99d260520839ab3a100ebfb18e3756fd210c5fc0d814f88dfb7ac12fcd724fb4",
+    "zh-CN": "{{name}} 的技能版本"
+  },
+  "skillStudio.agentsUsing.title": {
+    "en": "Agents using {{name}}",
+    "reviewedEnglishHash": "87ce74c1b62ede76252b2d8ef07568bc2de0be938d696095bf8e39d8c3d63149",
+    "zh-CN": "使用 {{name}} 的智能体"
+  },
+  "skillStudio.agentsUsing.unassigned": {
+    "en": "This skill isn't assigned to any agents.",
+    "reviewedEnglishHash": "c4ac8bbf11678039b8005de01861e953033a4ed2690f97a99ccacc8e6b40dd3c",
+    "zh-CN": "此技能未分配给任何智能体。"
+  },
+  "skillStudio.agentsUsing.updateFailedBody": {
+    "en": "Failed to update agent skills.",
+    "reviewedEnglishHash": "f491569a7cec22f8f4ac012454714cdcac61c54cbdd67bcecd7c17478ac4bc62",
+    "zh-CN": "更新智能体技能失败。"
+  },
+  "skillStudio.agentsUsing.updateFailedTitle": {
+    "en": "Update failed",
+    "reviewedEnglishHash": "e58282fd73fb8580874eef14682a44e6d0054908d7a1b925de6f64ad303afe03",
+    "zh-CN": "更新失败"
+  },
+  "skillStudio.breadcrumbs.newSkill": {
+    "en": "New skill",
+    "reviewedEnglishHash": "9bf06a86c934b7de42a4b6afbda51b543723dd4d4b8dc747ee32cacd58281195",
+    "zh-CN": "新建技能"
+  },
+  "skillStudio.breadcrumbs.skills": {
+    "en": "Skills",
+    "reviewedEnglishHash": "66d0f523a379b2de6f8d5fba3a817ebc395f7bcaa54cc132ca9dfa665d1e9378",
+    "zh-CN": "技能"
+  },
+  "skillStudio.breadcrumbs.studio": {
+    "en": "Studio",
+    "reviewedEnglishHash": "0aa91af2ec4c1fd761cc39b838088c06ef2190a5f72ab1e4f6fe7e7487bce5b7",
+    "zh-CN": "工作室"
+  },
+  "skillStudio.create.appearanceDescription": {
+    "en": "Tune how the skill appears in the store and Studio switcher.",
+    "reviewedEnglishHash": "b87e0c2d950f3d456eaffad6b93240e0f2fccf836081cf9f00fd6ecc11d6b499",
+    "zh-CN": "调整技能在商店和工作室切换器中的显示方式。"
+  },
+  "skillStudio.create.appearanceTitle": {
+    "en": "Appearance",
+    "reviewedEnglishHash": "3907fa7f80722a6fc58cd8c1bd30abf7638095d6774f183b6e831b7093957d1b",
+    "zh-CN": "外观"
+  },
+  "skillStudio.create.basicsDescription": {
+    "en": "Name the skill and set the route-safe slug.",
+    "reviewedEnglishHash": "0701145e12e7a307a3e6389dd8b2357bdc882a892d5ea014ba081943ffeae707",
+    "zh-CN": "为技能命名并设置可安全用于路由的 Slug。"
+  },
+  "skillStudio.create.basicsTitle": {
+    "en": "Basics",
+    "reviewedEnglishHash": "8fdd2ee8475e29bcb7acc41b731a943957e4dc3d07012c23f8b7b028de620267",
+    "zh-CN": "基本信息"
+  },
+  "skillStudio.create.categoriesPlaceholder": {
+    "en": "engineering, review, memory",
+    "reviewedEnglishHash": "60bdd3ca934986f7a5a8565fb2ffe2000fe816a14f763482455e7d9c320c1f32",
+    "zh-CN": "engineering, review, memory"
+  },
+  "skillStudio.create.comingLater": {
+    "en": "Coming later.",
+    "reviewedEnglishHash": "3ff09ef158dc5fa2a419f8d47003b342b90f0155d988672f0bf61a74ec944347",
+    "zh-CN": "即将推出。"
+  },
+  "skillStudio.create.createFork": {
+    "en": "Create fork",
+    "reviewedEnglishHash": "d217b73b9ff2c7400e80132208bc3d579137fccaa7fff78a4192276864e70454",
+    "zh-CN": "创建副本"
+  },
+  "skillStudio.create.createSkill": {
+    "en": "Create skill",
+    "reviewedEnglishHash": "1a9030082a20b6d99a9cbd4c7ca4a8ffd0768520f223b866fa34204f18c0bf64",
+    "zh-CN": "创建技能"
+  },
+  "skillStudio.create.creating": {
+    "en": "Creating...",
+    "reviewedEnglishHash": "def70944c9bb9c3b77129e6fc48cfcd043031a86ae747060a3e97985d254c4f2",
+    "zh-CN": "正在创建..."
+  },
+  "skillStudio.create.description": {
+    "en": "Create an editable company skill and open it directly in Studio.",
+    "reviewedEnglishHash": "ab7c5c6620957983eba8faafa43afd96cdd5c324ce0f5a7c9aea5d75829ea8ac",
+    "zh-CN": "创建可编辑的公司技能，并直接在工作室中打开。"
+  },
+  "skillStudio.create.failedBody": {
+    "en": "Failed to create skill.",
+    "reviewedEnglishHash": "993d12daccdd2de05519ad8f5219f833748726ac21130661f880ee25f677d995",
+    "zh-CN": "创建技能失败。"
+  },
+  "skillStudio.create.failedTitle": {
+    "en": "Skill creation failed",
+    "reviewedEnglishHash": "bb3edc7034fe7d133d5cca103739233f34d01fc206212432205e349eec53706d",
+    "zh-CN": "技能创建失败"
+  },
+  "skillStudio.create.forkCreated": {
+    "en": "Skill fork created",
+    "reviewedEnglishHash": "7806f0fc7194ca33abd839eecd7d40361ee138e204278c0279a7452138d3db5c",
+    "zh-CN": "技能副本已创建"
+  },
+  "skillStudio.create.forkSourceNotFound": {
+    "en": "Fork source not found. You can still create a blank skill.",
+    "reviewedEnglishHash": "e993a0331e068b6ee75f530b3e8acb7817f47e9990cbe0139e0c89fde813f3b0",
+    "zh-CN": "找不到复制来源。你仍可创建空白技能。"
+  },
+  "skillStudio.create.forkTitle": {
+    "en": "Fork skill",
+    "reviewedEnglishHash": "fa941eb0ebcedd633dbd2aecba409f587bbdb65c35a3370621a8f7500f9e2714",
+    "zh-CN": "复制技能"
+  },
+  "skillStudio.create.forking": {
+    "en": "Forking {{name}}",
+    "reviewedEnglishHash": "1c73cfb0673c2c9071bfa82e08f1c30a97b089d4012b9311f1791c7275a58f43",
+    "zh-CN": "正在复制 {{name}}"
+  },
+  "skillStudio.create.hexColor": {
+    "en": "Hex color",
+    "reviewedEnglishHash": "91f4e4b13e5701e3a41161e89938efbcc7f72bc1a09b7b535bfc7bf017b76c2b",
+    "zh-CN": "十六进制颜色"
+  },
+  "skillStudio.create.loadingForkSource": {
+    "en": "Loading fork source...",
+    "reviewedEnglishHash": "1604c13e4409daa0632931764a993e9f2d408fb0b6a50e36a675777883c5449a",
+    "zh-CN": "正在加载复制来源..."
+  },
+  "skillStudio.create.namePlaceholder": {
+    "en": "Code review",
+    "reviewedEnglishHash": "3d2006711d4cf0010ce16f31a49a5a2fc2e47bc87bf4e5f48ca49098411a7055",
+    "zh-CN": "代码审查"
+  },
+  "skillStudio.create.noTagline": {
+    "en": "No tagline yet.",
+    "reviewedEnglishHash": "8e4cf121c0a33902804d8b8e77a19a432f3711ec63553fcf8bb1c636899ed7c1",
+    "zh-CN": "尚无简介。"
+  },
+  "skillStudio.create.previewAuthor": {
+    "en": "you",
+    "reviewedEnglishHash": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2",
+    "zh-CN": "你"
+  },
+  "skillStudio.create.previewName": {
+    "en": "New Skill",
+    "reviewedEnglishHash": "7fe2a91dd45375d4c0ad3e6bf7d65410dc6bbc8639c5c11f93e0fdad49989055",
+    "zh-CN": "新技能"
+  },
+  "skillStudio.create.scopeCompany": {
+    "en": "Company",
+    "reviewedEnglishHash": "de4743c879734dc38cb3e270ecefcae077c3c2e626f9298115d5a03c8613f89b",
+    "zh-CN": "公司"
+  },
+  "skillStudio.create.scopeCompanyDescription": {
+    "en": "Visible inside this company.",
+    "reviewedEnglishHash": "ab5f5c605e288fa3c438b35c17397e0788450733ac96e72dd669bf8e11856923",
+    "zh-CN": "公司内所有成员可见。"
+  },
+  "skillStudio.create.scopePrivate": {
+    "en": "Private",
+    "reviewedEnglishHash": "c63eb6720c6e88493897548d3620d45e539d18574465f7b26fdddcbade044ee2",
+    "zh-CN": "私有"
+  },
+  "skillStudio.create.scopePrivateDescription": {
+    "en": "Only visible in your library.",
+    "reviewedEnglishHash": "efbca2276ff1f738498bab1e90e4836e6e2528b53d914bc6f99057c8e23f0790",
+    "zh-CN": "仅在你的技能库中可见。"
+  },
+  "skillStudio.create.scopePublic": {
+    "en": "Public",
+    "reviewedEnglishHash": "591935b15b1c88e2d5f6be0a054604fcf36f0585a6f51098fa3803826fff278c",
+    "zh-CN": "公开"
+  },
+  "skillStudio.create.sharingTitle": {
+    "en": "Sharing",
+    "reviewedEnglishHash": "bbedc70e985fe0b6b32c173bf2676cab7d103138c05397f2835d821715b48a89",
+    "zh-CN": "共享范围"
+  },
+  "skillStudio.create.skillCreated": {
+    "en": "Skill created",
+    "reviewedEnglishHash": "b25ab5d5e2a5af58dd832b1ef11c91c333e857bdcfaed5d140af826e0630a8ce",
+    "zh-CN": "技能已创建"
+  },
+  "skillStudio.create.slugPlaceholder": {
+    "en": "code-review",
+    "reviewedEnglishHash": "717d32bb32dbbc160a16199742dea33a0f51d557381f7c5fefa452be9ebdf9ce",
+    "zh-CN": "code-review"
+  },
+  "skillStudio.create.starterContent": {
+    "en": "Starter content",
+    "reviewedEnglishHash": "237b19788583e3fbb416348805284a1d6a08d17ec9f2d2c2b1152a4eac9b639b",
+    "zh-CN": "初始内容"
+  },
+  "skillStudio.create.taglinePlaceholder": {
+    "en": "Review repository changes for correctness, tests, and maintainability.",
+    "reviewedEnglishHash": "1ca7c5025827d11315d9f9445669e6f7e6b40bde7122f855802df6faf77cba53",
+    "zh-CN": "审查仓库变更的正确性、测试情况和可维护性。"
+  },
+  "skillStudio.create.title": {
+    "en": "Create a new skill",
+    "reviewedEnglishHash": "334c7dd95ab433ad83541f61e995b2da07b9065bb9f8d7db74e241d2bf8e0ebc",
+    "zh-CN": "创建新技能"
+  },
+  "skillStudio.create.useColor": {
+    "en": "Use {{color}}",
+    "reviewedEnglishHash": "b7b3b27e3f3e49277f18ac7c0820613f1e53f2023d891a741b73f5c81606fd26",
+    "zh-CN": "使用 {{color}}"
+  },
+  "skillStudio.errors.cancelRun": {
+    "en": "Couldn't cancel run",
+    "reviewedEnglishHash": "0d6c4ea0238e4680d1971674ac43ad5de78e152a86626aab231fd4dbcc292bc7",
+    "zh-CN": "无法取消运行"
+  },
+  "skillStudio.errors.createFile": {
+    "en": "Couldn't create file",
+    "reviewedEnglishHash": "3aaf994784d53235ee46c08ac42a08382b46baab4ff6e4e4bc117277e4638f02",
+    "zh-CN": "无法创建文件"
+  },
+  "skillStudio.errors.deleteFile": {
+    "en": "Couldn't delete file",
+    "reviewedEnglishHash": "90bc051ff51657739fc47f6e6e5b305cb4d1693e445f38795cca8def7ddb7c90",
+    "zh-CN": "无法删除文件"
+  },
+  "skillStudio.errors.deleteInput": {
+    "en": "Couldn't delete input",
+    "reviewedEnglishHash": "ca18ad6f4d281d6a2a1772fad6771eeb29c6030528e8b310496125cb86efce3e",
+    "zh-CN": "无法删除输入"
+  },
+  "skillStudio.errors.deleteRun": {
+    "en": "Couldn't delete run",
+    "reviewedEnglishHash": "97a1ea214d8a0a00a37b46eae53f4642e5aa766933948c329b16ce4b6f2a29e1",
+    "zh-CN": "无法删除运行"
+  },
+  "skillStudio.errors.deleteTemplate": {
+    "en": "Couldn't delete template",
+    "reviewedEnglishHash": "34ab19c89c1bc38333c0d9e59e96cda39148bcd6ac1c6a0b7f3e87003d8a0b5c",
+    "zh-CN": "无法删除模板"
+  },
+  "skillStudio.errors.rerun": {
+    "en": "Couldn't re-run",
+    "reviewedEnglishHash": "e1191c018530ebe3809c584057ba542777eaf2b4e39c3cba3308e429595fece5",
+    "zh-CN": "无法重新运行"
+  },
+  "skillStudio.errors.saveFile": {
+    "en": "Couldn't save file",
+    "reviewedEnglishHash": "3594c90631d78f43cabce5e03099b990816976307ef6e50bb7fbbf05717c3267",
+    "zh-CN": "无法保存文件"
+  },
+  "skillStudio.errors.saveInput": {
+    "en": "Couldn't save input",
+    "reviewedEnglishHash": "3fdbffd0ed4477aa9e1493faaeb1a51521d5d5884cbc168f132af7edd19d14ff",
+    "zh-CN": "无法保存输入"
+  },
+  "skillStudio.errors.saveTemplate": {
+    "en": "Couldn't save template",
+    "reviewedEnglishHash": "62758540969d7cb18bb465c0d1088e0d0008f8e35dc4bc1dcd2f37664bc13cd0",
+    "zh-CN": "无法保存模板"
+  },
+  "skillStudio.errors.startRun": {
+    "en": "Couldn't start run",
+    "reviewedEnglishHash": "9fa364d20cc5cb35f21ea3b073f76d0259e274cc77bae3896dbd7572465d97d6",
+    "zh-CN": "无法启动运行"
+  },
+  "skillStudio.errors.tryAgain": {
+    "en": "Please try again.",
+    "reviewedEnglishHash": "eea4fb33efd382834952e3e7ab52f8dc41ccc2c3f5c3f246f0505235e0e962aa",
+    "zh-CN": "请重试。"
+  },
+  "skillStudio.errors.updateTemplate": {
+    "en": "Couldn't update template",
+    "reviewedEnglishHash": "4471951bc6e54f6fbe4013d140986d7c75445ab91cf68e39e08f29c2bf188d91",
+    "zh-CN": "无法更新模板"
+  },
+  "skillStudio.fields.body": {
+    "en": "Body",
+    "reviewedEnglishHash": "6ccaa6415b5ee449e3c5c716f57b4608ebe3b780f5aa6b077bc5d8eee5d961f9",
+    "zh-CN": "正文"
+  },
+  "skillStudio.fields.categories": {
+    "en": "Categories",
+    "reviewedEnglishHash": "b8b1d894c683725260dcd78f8ed64f979331a1ab61fc8311e9ccfc300fd5de20",
+    "zh-CN": "分类"
+  },
+  "skillStudio.fields.color": {
+    "en": "Color",
+    "reviewedEnglishHash": "6b73191a0a4b67420e61d51c9f207c35277eaf18fbbf5beb52a320a23fe09653",
+    "zh-CN": "颜色"
+  },
+  "skillStudio.fields.content": {
+    "en": "Content",
+    "reviewedEnglishHash": "47bd29075f8b8019f0beec6d86beda7c9bf67aaf05053dcbe0b3bcb63968517f",
+    "zh-CN": "内容"
+  },
+  "skillStudio.fields.description": {
+    "en": "Description",
+    "reviewedEnglishHash": "526e0087cc3f254d9f86f6c7d8e23d954c4dfda2b312efc29194ae8a860106ba",
+    "zh-CN": "说明"
+  },
+  "skillStudio.fields.name": {
+    "en": "Name",
+    "reviewedEnglishHash": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+    "zh-CN": "名称"
+  },
+  "skillStudio.fields.slug": {
+    "en": "Slug",
+    "reviewedEnglishHash": "d15387ecc6c5e22dee4fb57610138e155c1c84cc8c1a187ff7fa2f1edb3beff6",
+    "zh-CN": "Slug"
+  },
+  "skillStudio.fields.tagline": {
+    "en": "Tagline",
+    "reviewedEnglishHash": "fdab2c2f2be28eaff200bf5121b1b60a4b58890652fdc50609a8649a55d8b314",
+    "zh-CN": "简介"
+  },
+  "skillStudio.files.addFile": {
+    "en": "Add file",
+    "reviewedEnglishHash": "2c83c00f0e83b39c456f29fba21070cb968056429046300b97673e0fed68c639",
+    "zh-CN": "添加文件"
+  },
+  "skillStudio.files.addFolder": {
+    "en": "Add folder",
+    "reviewedEnglishHash": "5bbfc5a69b25b49c3281037127900ce3f2fe9a8024c4d586fff34a1d58d89197",
+    "zh-CN": "添加文件夹"
+  },
+  "skillStudio.files.confirmDeleteFile": {
+    "en": "Delete {{path}}?",
+    "reviewedEnglishHash": "5b88fa0b0b5a0d5a0d88b2ab817c22e142cb13b1149ed91d8fa15708924a5d46",
+    "zh-CN": "删除 {{path}}？"
+  },
+  "skillStudio.files.confirmDiscard": {
+    "en": "Discard unsaved edits and switch files?",
+    "reviewedEnglishHash": "8f639fa507ef75afd74d374195b072440fa5ecc532a354ff7dbe4a0cc101160d",
+    "zh-CN": "放弃未保存的编辑并切换文件？"
+  },
+  "skillStudio.files.createDescription": {
+    "en": "Saved changes create a new version immediately. External sources are not updated until you publish or install an update.",
+    "reviewedEnglishHash": "083269633fb9f8ed94d949390b3172cb2fe9ebb692b6d6307c540dfdd2e4f9e6",
+    "zh-CN": "保存更改后会立即创建新版本。发布或安装更新前，外部来源不会同步更新。"
+  },
+  "skillStudio.files.deleteFile": {
+    "en": "Delete file",
+    "reviewedEnglishHash": "28e18dc9db382d81d5c2e056abe2655575404a55828822b0757419101a346de2",
+    "zh-CN": "删除文件"
+  },
+  "skillStudio.files.deleteFolder": {
+    "en": "Delete folder",
+    "reviewedEnglishHash": "39f35f2d44d6115225998ed9765a26b85e46143761a8563262ad48b63e17f1ff",
+    "zh-CN": "删除文件夹"
+  },
+  "skillStudio.files.deleteFolderDescription": {
+    "en": "This removes every skill file under the folder and saves the result as the next version.",
+    "reviewedEnglishHash": "2055145168d1205e3f5a33786720922843724dd9652efcf6188ca5e70756768a",
+    "zh-CN": "此操作会移除该文件夹下的所有技能文件，并将结果保存为下一个版本。"
+  },
+  "skillStudio.files.editCopy": {
+    "en": "Edit a copy",
+    "reviewedEnglishHash": "10b8272192c2bffcdd6a03e02b62d0bda7875d0ac7509deeb7edf3840a0416a0",
+    "zh-CN": "编辑副本"
+  },
+  "skillStudio.files.editCopyDescription": {
+    "en": "Make an editable copy to change it — the original stays untouched.",
+    "reviewedEnglishHash": "12741dd950f49823482f28aecb1f79683179a38225bc06a1b1d16f5a5caa8018",
+    "zh-CN": "创建可编辑副本后再修改，原始技能将保持不变。"
+  },
+  "skillStudio.files.empty": {
+    "en": "This skill has no files yet.",
+    "reviewedEnglishHash": "f677a0f2d473e1f5fec05245bf412827eacea1b09c6555805b5b16c0ebfa69c6",
+    "zh-CN": "此技能尚无文件。"
+  },
+  "skillStudio.files.fileExists": {
+    "en": "A file already exists at that path.",
+    "reviewedEnglishHash": "036ff1df1f6187ce933686d4d90b9b8ab2d9c15029e62f59c6b5ee09e5aa6db6",
+    "zh-CN": "该路径下已存在文件。"
+  },
+  "skillStudio.files.filePath": {
+    "en": "File path",
+    "reviewedEnglishHash": "2fb6d38632ea2c0625dce0f2e881d8a50f51ce503f89c9b35c11dba08800ce9f",
+    "zh-CN": "文件路径"
+  },
+  "skillStudio.files.folderEmpty": {
+    "en": "No files exist under that folder.",
+    "reviewedEnglishHash": "358bb187bc3a82f809eb3b5be97165f9f315ac3aa73f94965d44ae523e7764f4",
+    "zh-CN": "该文件夹下没有文件。"
+  },
+  "skillStudio.files.folderExists": {
+    "en": "A folder already exists at that path.",
+    "reviewedEnglishHash": "df1b81d8ee950e1e3bfa2c469c53c55d05b21bf0fd02820bcd9706aa5bbd41f8",
+    "zh-CN": "该路径下已存在文件夹。"
+  },
+  "skillStudio.files.folderPath": {
+    "en": "Folder path",
+    "reviewedEnglishHash": "98bca2fab915abe0541e612db447c6cf9ad18d1aaa595f052c5d1bf6a697995b",
+    "zh-CN": "文件夹路径"
+  },
+  "skillStudio.files.folderPathRequired": {
+    "en": "Folder path is required.",
+    "reviewedEnglishHash": "91bac2fff87c1d86e973f0a0ac03fb074b61d6bb287f13b846031f12a53b63fe",
+    "zh-CN": "文件夹路径为必填项。"
+  },
+  "skillStudio.files.folderSeedDescription": {
+    "en": "A README.md seed file is created so the folder appears in the file tree.",
+    "reviewedEnglishHash": "07f10711eadb62e3eaaca8844e7315e9d05b560cbc1e4f2956d3e8b4e2b11932",
+    "zh-CN": "系统会创建一个 README.md 初始文件，使该文件夹显示在文件树中。"
+  },
+  "skillStudio.files.pathRequired": {
+    "en": "{{label}} is required.",
+    "reviewedEnglishHash": "3b6621ddb5fc80569f52f5b1c6e3b555671e52734f8bf8db3ba4ec62824ecc6d",
+    "zh-CN": "{{label}}为必填项。"
+  },
+  "skillStudio.files.readOnlyReason": {
+    "en": "This skill is read-only because it comes from an external source.",
+    "reviewedEnglishHash": "cc235b680b7fcaca33a0840ce47b6d695eb1d0d118202f3d35fb006da832afe0",
+    "zh-CN": "此技能来自外部来源，因此为只读。"
+  },
+  "skillStudio.files.skillMdCannotDelete": {
+    "en": "SKILL.md cannot be deleted",
+    "reviewedEnglishHash": "6d30e9630e4ae8ca8f9f2816aa8bbac349ad4a80bc815050bef587dd71b97e4d",
+    "zh-CN": "无法删除 SKILL.md"
+  },
+  "skillStudio.files.skillMdCannotDeleteSentence": {
+    "en": "SKILL.md cannot be deleted.",
+    "reviewedEnglishHash": "7504fb9255b8e81a9dc638933f9455a8e3af2b20ba6f0a23ad93befdf8ef8dc0",
+    "zh-CN": "无法删除 SKILL.md。"
+  },
+  "skillStudio.files.treeLabel": {
+    "en": "Skill files",
+    "reviewedEnglishHash": "9c95bd62313841471c345a0f0b190e8a8920f5c2f91aeac0a61e62231b8b37a5",
+    "zh-CN": "技能文件"
+  },
+  "skillStudio.files.unsavedWarning": {
+    "en": "Unsaved edits live only in this Studio session. Save to create the next version before running tests or switching files.",
+    "reviewedEnglishHash": "9484eaf86e613e5fdfbada26fe6be7995dbcff9650e712e54061f43b0b956e60",
+    "zh-CN": "未保存的编辑仅保留在当前工作室会话中。请先保存以创建新版本，再运行测试或切换文件。"
+  },
+  "skillStudio.fork.agentsUse_one": {
+    "en": "{{count}} agent currently uses this skill",
+    "reviewedEnglishHash": "ddd5ecb1b68319efd550c22292bc9026f4383bd66c6203c95f4fb810970970ed",
+    "zh-CN": "当前有 {{count}} 个智能体使用此技能"
+  },
+  "skillStudio.fork.agentsUse_other": {
+    "en": "{{count}} agents currently use this skill",
+    "reviewedEnglishHash": "01ba4e49e668ab5a90b282fc6013452c86aee8c1a8e1e09720d8b49b319743fd",
+    "zh-CN": "当前有 {{count}} 个智能体使用此技能"
+  },
+  "skillStudio.fork.createAndSwitch_one": {
+    "en": "Create copy & switch {{count}} agent",
+    "reviewedEnglishHash": "9249f5e62562fbc4d4b4640b6e0f4e7d1ac8f371501a3666fe8c6e79753f5758",
+    "zh-CN": "创建副本并切换 {{count}} 个智能体"
+  },
+  "skillStudio.fork.createAndSwitch_other": {
+    "en": "Create copy & switch {{count}} agents",
+    "reviewedEnglishHash": "2d887b0fd307fa18d85c3245b37cedfd0e1967aaca48cdb4aa407a614ee02c7d",
+    "zh-CN": "创建副本并切换 {{count}} 个智能体"
+  },
+  "skillStudio.fork.createAnotherCopy": {
+    "en": "Create another copy",
+    "reviewedEnglishHash": "87a01d3ca6e2508298aeb156583559dcc705901f427b5f660ae66b5fc0bb696b",
+    "zh-CN": "再创建一个副本"
+  },
+  "skillStudio.fork.createCopy": {
+    "en": "Create copy",
+    "reviewedEnglishHash": "982a7984a6a48773444135bec96b0472d06aca0440c6dc1fff82c75decc5ab72",
+    "zh-CN": "创建副本"
+  },
+  "skillStudio.fork.createFailedBody": {
+    "en": "The fork request failed.",
+    "reviewedEnglishHash": "aba25c0914266a3b2dc5dcdeb89a069d3d2e20a96dd95c14768523eb9061e565",
+    "zh-CN": "创建副本请求失败。"
+  },
+  "skillStudio.fork.createFailedTitle": {
+    "en": "Couldn't create a copy",
+    "reviewedEnglishHash": "310170f98646aaa3a4e408a09272bb820c8821f13c1ea238d43628fa5a5769fd",
+    "zh-CN": "无法创建副本"
+  },
+  "skillStudio.fork.createdAndSwitched_one": {
+    "en": "Created a copy of {{name}} and switched {{count}} agent to it.",
+    "reviewedEnglishHash": "7dbcc8899c78a0a8b732e54991228a8e9e70911dadedf1c1ad3514b06cb6c67b",
+    "zh-CN": "已创建 {{name}} 的副本，并将 {{count}} 个智能体切换到该副本。"
+  },
+  "skillStudio.fork.createdAndSwitched_other": {
+    "en": "Created a copy of {{name}} and switched {{count}} agents to it.",
+    "reviewedEnglishHash": "08324df36cb907193a28c51fd441e1223659e586b5619b117401b1f8e4d17b8e",
+    "zh-CN": "已创建 {{name}} 的副本，并将 {{count}} 个智能体切换到该副本。"
+  },
+  "skillStudio.fork.createdEditable": {
+    "en": "Created a copy of {{name}}. It's now editable.",
+    "reviewedEnglishHash": "029d04a49718faadf772b7b3602fbb7baee09e7197b6c76058fdd394aece20ce",
+    "zh-CN": "已创建 {{name}} 的副本，现在可以编辑。"
+  },
+  "skillStudio.fork.description": {
+    "en": "{{name}} is read-only because it comes from an external source. Creating a fully editable copy in your workspace leaves the original untouched and still updatable.",
+    "reviewedEnglishHash": "87052ad118613c7141c2dc20e9c55a6f991dcb65de4d2a0931de09b82fe227ee",
+    "zh-CN": "{{name}} 来自外部来源，因此为只读。在工作区中创建可完全编辑的副本不会改动原始技能，原始技能仍可继续更新。"
+  },
+  "skillStudio.fork.editingCopy": {
+    "en": "Editing a copy",
+    "reviewedEnglishHash": "a1502ebf5fe25dd9cb6ad16494c12a0c3e8318eead2c30e6a1bde43200795a93",
+    "zh-CN": "正在编辑副本"
+  },
+  "skillStudio.fork.existingCopyMessage": {
+    "en": "An unedited copy of this skill already exists. Open it instead of making another.",
+    "reviewedEnglishHash": "d79a6caa86e9e09fd9a4fb3d8d08dfa23f8f4f77489652e39140dd6d9af7a823",
+    "zh-CN": "此技能已有一个尚未编辑的副本。请打开该副本，而不是重复创建。"
+  },
+  "skillStudio.fork.existingCopyTitle": {
+    "en": "You already have a copy",
+    "reviewedEnglishHash": "b196859524376577887f07dc98c0c0f805dd85a51b944c9c64e411dfe48c6d47",
+    "zh-CN": "你已有一个副本"
+  },
+  "skillStudio.fork.noAgentsUse": {
+    "en": "No agents currently use this skill",
+    "reviewedEnglishHash": "56cecbbf17e59474edfd5d6477ae07b39f722a9fb6192e66dc66c7c026063e0e",
+    "zh-CN": "当前没有智能体使用此技能"
+  },
+  "skillStudio.fork.noAssignments": {
+    "en": "Nothing is assigned to it, so your copy won't change any agent's behavior.",
+    "reviewedEnglishHash": "38ad6e2c0e4d8eab9e8be13897d46903840ab50a6e0e328eac8171db5e52bad4",
+    "zh-CN": "此技能尚未分配给任何智能体，因此副本不会改变任何智能体的行为。"
+  },
+  "skillStudio.fork.openExistingCopy": {
+    "en": "Open your existing copy",
+    "reviewedEnglishHash": "b6026ce978b50e20497b45b7d136c5f56e0227d215ab24c132d8d832fe57cef7",
+    "zh-CN": "打开现有副本"
+  },
+  "skillStudio.fork.switchAgents": {
+    "en": "Switch these agents to the copy",
+    "reviewedEnglishHash": "d734b5ee6319f29fa8d2cc43856750181961d0b54f5c13b146a7f6c5058ffa80",
+    "zh-CN": "将这些智能体切换到副本"
+  },
+  "skillStudio.fork.switchAgentsOff": {
+    "en": "These agents keep running the original; your copy won't change what they do.",
+    "reviewedEnglishHash": "6cc4bcdd6c858998757e421766898887e6e1c69b66153cc33791ed51bfdf49e2",
+    "zh-CN": "这些智能体将继续使用原始技能；你的副本不会改变它们的行为。"
+  },
+  "skillStudio.fork.switchAgentsOn": {
+    "en": "These agents will run your copy instead of the original.",
+    "reviewedEnglishHash": "30dcfe512b5e69aca23913c4337649d7d01581bbba8b3d5be2ffdfcbfb1a8445",
+    "zh-CN": "这些智能体将改用你的副本，而不是原始技能。"
+  },
+  "skillStudio.fork.title": {
+    "en": "Edit a copy of {{name}}",
+    "reviewedEnglishHash": "186f21c58d9196201439beccce4dbe98cd3c443847e7fc5f7cd9ea5c0175d0c9",
+    "zh-CN": "编辑 {{name}} 的副本"
+  },
+  "skillStudio.header.menu": {
+    "en": "Studio menu",
+    "reviewedEnglishHash": "b7bc60e8f9c3844e89cb621741f50488cef9e148851fdf2a81314230213a9172",
+    "zh-CN": "工作室菜单"
+  },
+  "skillStudio.inputs.actionsFor": {
+    "en": "Input actions for {{name}}",
+    "reviewedEnglishHash": "3cffe1f9522277996d5896f738815d50104076bebc12a00415d574aeca274f89",
+    "zh-CN": "{{name}} 的输入操作"
+  },
+  "skillStudio.inputs.collapse": {
+    "en": "Collapse input",
+    "reviewedEnglishHash": "55720f6ca31fc250a04598de52b3d3b8f7b9d45192c416c372632db29170fd98",
+    "zh-CN": "折叠输入"
+  },
+  "skillStudio.inputs.confirmDiscard": {
+    "en": "Discard unsaved changes to this input?",
+    "reviewedEnglishHash": "f3dcc461481fa4fa048251d0ae4e3eccf3df1673d165a54e89191726cacda71d",
+    "zh-CN": "放弃对此输入的未保存更改？"
+  },
+  "skillStudio.inputs.copyContent": {
+    "en": "Copy content",
+    "reviewedEnglishHash": "4ad7ba818148fe2db9bb55b7ecb555e7832d5835920e94561c4f28c3516f2a89",
+    "zh-CN": "复制内容"
+  },
+  "skillStudio.inputs.editorLabel": {
+    "en": "Skill test input",
+    "reviewedEnglishHash": "b36f6be0a6f9ed5c81a6ab842a1381d7b3cf5c9682ac0563827c759bb957f137",
+    "zh-CN": "技能测试输入"
+  },
+  "skillStudio.inputs.editorPlaceholder": {
+    "en": "Paste text - treated as a new task description.",
+    "reviewedEnglishHash": "a8e9082dd78c6c103b63e01bbf0fc2aff1949c817367a691e790a4d1e4d80245",
+    "zh-CN": "粘贴文本，系统会将其作为新任务描述。"
+  },
+  "skillStudio.inputs.expand": {
+    "en": "Expand input",
+    "reviewedEnglishHash": "8999b91a9b7602e9c04223f83a80cb7e3f8ecb1af9a5c3b84b90e08501dfec1d",
+    "zh-CN": "展开输入"
+  },
+  "skillStudio.inputs.folded": {
+    "en": "Input folded",
+    "reviewedEnglishHash": "32c15719fd6c491f85b068312ef8cf5f038883ddb7a1ee2139f91b160437b7de",
+    "zh-CN": "输入已折叠"
+  },
+  "skillStudio.inputs.folderHint": {
+    "en": "Use “/” for folders, e.g. onboarding/happy-path",
+    "reviewedEnglishHash": "51b6a98f49e450267fc0bd0fecbe57ccb2f302006303cc5cac17db1404e2f7f3",
+    "zh-CN": "使用“/”表示文件夹，例如 onboarding/happy-path"
+  },
+  "skillStudio.inputs.loading": {
+    "en": "Loading inputs…",
+    "reviewedEnglishHash": "828e10622494186b4b4fcdee896e8a1fc15239ddcf75be30120c9f460a539511",
+    "zh-CN": "正在加载输入…"
+  },
+  "skillStudio.inputs.new": {
+    "en": "New input",
+    "reviewedEnglishHash": "6ab4b7742a1a35615ac7e7cd9c921b65fcc73bfc0622b43fb804765b326c55c7",
+    "zh-CN": "新建输入"
+  },
+  "skillStudio.inputs.newUnsaved": {
+    "en": "New input (not saved)",
+    "reviewedEnglishHash": "dfc15bd19b4d36605895eba16b63c95f97331478c8f1e02446057a45020468ad",
+    "zh-CN": "新建输入（未保存）"
+  },
+  "skillStudio.inputs.noneSelected": {
+    "en": "No input selected",
+    "reviewedEnglishHash": "60e878f72164d458381bda0c3739983c4c4359c027e82dc3ccc2f7b009b26027",
+    "zh-CN": "未选择输入"
+  },
+  "skillStudio.inputs.saveAs": {
+    "en": "Save as input",
+    "reviewedEnglishHash": "32f0265144e0e17dc76c0d5a1243abcd222047f942a5f72929c09a9c4170dac5",
+    "zh-CN": "另存为输入"
+  },
+  "skillStudio.inputs.saveDialogDescription": {
+    "en": "Runs snapshot input at run time — editing later won't change past runs.",
+    "reviewedEnglishHash": "66fb8b9b1165f72fd28cfb7883076e28ad97251ecd8f4236bb3405e7679d388c",
+    "zh-CN": "运行时会保存输入快照，之后的编辑不会影响过去的运行。"
+  },
+  "skillStudio.inputs.saveDialogTitle": {
+    "en": "Save test input",
+    "reviewedEnglishHash": "a94553cb633d28e29ebcb26f87be9990c94a5367a6dc6a0d7e0b51ac6fa346b5",
+    "zh-CN": "保存测试输入"
+  },
+  "skillStudio.inputs.title": {
+    "en": "Input",
+    "reviewedEnglishHash": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+    "zh-CN": "输入"
+  },
+  "skillStudio.inputs.treeLabel": {
+    "en": "Test inputs",
+    "reviewedEnglishHash": "0d2e939f653a98f82f58c25cd60a314c048ac131328598aafd101783856f64f4",
+    "zh-CN": "测试输入"
+  },
+  "skillStudio.landing.recentlyUpdated": {
+    "en": "Recently updated",
+    "reviewedEnglishHash": "474b2a869ac1477d2c174d764815230c13edb7a9d194d5aa8ea349c6d0c9dee2",
+    "zh-CN": "最近更新"
+  },
+  "skillStudio.landing.recentlyVisited": {
+    "en": "Recently visited",
+    "reviewedEnglishHash": "b3f3bc0459891f929c90627003c83706176458edabc08d0ffdabcd4744a6f3e6",
+    "zh-CN": "最近访问"
+  },
+  "skillStudio.landing.updated": {
+    "en": "updated {{time}}",
+    "reviewedEnglishHash": "3f488b87847935d42852fbd1836c818aa0a2ce59dd3d68f1b7915779b0b2c348",
+    "zh-CN": "更新于 {{time}}"
+  },
+  "skillStudio.provenance.editCopyInstead": {
+    "en": "Edit a copy instead",
+    "reviewedEnglishHash": "533010cfd540001f9a4196ac27d14b42111be0d2c610cfbb2810095310164c1b",
+    "zh-CN": "改为编辑副本"
+  },
+  "skillStudio.provenance.forkedFrom": {
+    "en": "Forked from {{source}}",
+    "reviewedEnglishHash": "f238aee6d5d3d003ed92bf31c2ce0895f9984ed1587b696a92260481cbb8a2f5",
+    "zh-CN": "派生自 {{source}}"
+  },
+  "skillStudio.provenance.forkedFromPrefix": {
+    "en": "Forked from",
+    "reviewedEnglishHash": "7ff4e6c3ca27241b33b094f7633b1b02bd4271384753874047e8b6807ac306b2",
+    "zh-CN": "派生自"
+  },
+  "skillStudio.provenance.originalSkill": {
+    "en": "the original skill",
+    "reviewedEnglishHash": "e217e7a4aa546264ff552ea72697da74f44be862e8e2c9fe9a54145640633fee",
+    "zh-CN": "原始技能"
+  },
+  "skillStudio.provenance.projectWorkingTree": {
+    "en": "the project working tree",
+    "reviewedEnglishHash": "4ef20d39d44fdf0c3035a96eafff166f7b85654416d3295208b1d8d2df0776b9",
+    "zh-CN": "项目工作树"
+  },
+  "skillStudio.provenance.skillLivesIn": {
+    "en": "This skill lives in",
+    "reviewedEnglishHash": "b5a0b6b200eadac0bc6cd19c1476745d6b8893794dfcfcfacec58d1fbc090e11",
+    "zh-CN": "此技能位于"
+  },
+  "skillStudio.provenance.uncommittedSaves": {
+    "en": "Saves write to the project working tree and are not committed.",
+    "reviewedEnglishHash": "2ee5553465765d876c076fe789f47d81dc6a848599201659859ca6e019f4effb",
+    "zh-CN": "保存内容会写入项目工作树，但不会自动提交。"
+  },
+  "skillStudio.runTemplates.advanced": {
+    "en": "Advanced",
+    "reviewedEnglishHash": "9f088dbebd6c3c70a5ddbc2c943b11e4ca9acea5757b0b4f2b32479f0dbb747e",
+    "zh-CN": "高级设置"
+  },
+  "skillStudio.runTemplates.builtIn": {
+    "en": "Built in",
+    "reviewedEnglishHash": "78a6a8fe9be5ec07665beecc3284374e1629c53a0df9f93ce41f9db742a6c576",
+    "zh-CN": "内置"
+  },
+  "skillStudio.runTemplates.confirmDelete": {
+    "en": "Delete run template “{{name}}”?",
+    "reviewedEnglishHash": "b701ee416aab017579ee6a6c31050c6f08344b9f04b2bbfbf8a29fa480a37be8",
+    "zh-CN": "删除运行模板“{{name}}”？"
+  },
+  "skillStudio.runTemplates.copyName": {
+    "en": "{{name}} copy",
+    "reviewedEnglishHash": "6305eb6721a4044505137484d97b1c7772ac20a3cac03279e8adc4c70f8e401d",
+    "zh-CN": "{{name}} 副本"
+  },
+  "skillStudio.runTemplates.create": {
+    "en": "Create run template",
+    "reviewedEnglishHash": "1306b1ea628075b99adba7890363d0fd52f185d12df93d0c39309d97c43f79a8",
+    "zh-CN": "创建运行模板"
+  },
+  "skillStudio.runTemplates.createDescription": {
+    "en": "Save reusable run instructions for Skill Studio.",
+    "reviewedEnglishHash": "29550dae60d92e3aac4998aa002399f5b9df811a296af72dabfac41d2c192d72",
+    "zh-CN": "为技能工作室保存可复用的运行说明。"
+  },
+  "skillStudio.runTemplates.custom": {
+    "en": "Custom",
+    "reviewedEnglishHash": "494ca78f7374e46fb2de9ad9f2dbd4aaae89b50b2ca044177a1566a59e06627e",
+    "zh-CN": "自定义"
+  },
+  "skillStudio.runTemplates.default": {
+    "en": "Default test template",
+    "reviewedEnglishHash": "06e2da91a6c5d54154f627138c1ad21c98cb1cb5f704c7834e2d5fd374ee7d09",
+    "zh-CN": "默认测试模板"
+  },
+  "skillStudio.runTemplates.delete": {
+    "en": "Delete run template",
+    "reviewedEnglishHash": "de584e70409231337888829d1e858f20f71da10563c6fafd51c5e11b41f206b3",
+    "zh-CN": "删除运行模板"
+  },
+  "skillStudio.runTemplates.deleteCustom": {
+    "en": "Delete custom template",
+    "reviewedEnglishHash": "08edc0924dda0d998cb5c9ab1f18fdad4bca466c71ba894274346d332fdadbb5",
+    "zh-CN": "删除自定义模板"
+  },
+  "skillStudio.runTemplates.deletedBody": {
+    "en": "{{name}} was removed from Skill Studio runs.",
+    "reviewedEnglishHash": "5dbfd4c6428f9a86dcaefe8f880af04a6b8d8ef89e61dbd0589f1eb7cb0cf192",
+    "zh-CN": "已从技能工作室运行中移除 {{name}}。"
+  },
+  "skillStudio.runTemplates.deletedTitle": {
+    "en": "Template deleted",
+    "reviewedEnglishHash": "8fa9d4a8b8272f3508d9c383fd45dbf2e63028d87251bf95f67b6082815eecfe",
+    "zh-CN": "模板已删除"
+  },
+  "skillStudio.runTemplates.descriptionPlaceholder": {
+    "en": "Short instructions for common skill checks",
+    "reviewedEnglishHash": "d03d6192cf93d6e54900597a036da79a48a9a866945fed7f15caf49168cac55b",
+    "zh-CN": "常用技能检查的简短说明"
+  },
+  "skillStudio.runTemplates.duplicate": {
+    "en": "Duplicate run template",
+    "reviewedEnglishHash": "d75ef08f8c129a788378ec78d918fe93d58e881182e621caa1c41ec9661e0269",
+    "zh-CN": "复制运行模板"
+  },
+  "skillStudio.runTemplates.duplicateBuiltIn": {
+    "en": "Duplicate built-in template",
+    "reviewedEnglishHash": "4b61c8e828540db57e3417980362275bd6dfecece831a7b5bd4b61a71007067c",
+    "zh-CN": "复制内置模板"
+  },
+  "skillStudio.runTemplates.duplicateShort": {
+    "en": "Duplicate template",
+    "reviewedEnglishHash": "b876040a89849eb5e1de4b18b5a31de1233cb0cd723ff4b23be61a63352be3fb",
+    "zh-CN": "复制模板"
+  },
+  "skillStudio.runTemplates.edit": {
+    "en": "Edit run template",
+    "reviewedEnglishHash": "2842f471425cfe0468246803bcc174a6eb6793e40ebd164dc0560bfe5cda7299",
+    "zh-CN": "编辑运行模板"
+  },
+  "skillStudio.runTemplates.editCustom": {
+    "en": "Edit custom template",
+    "reviewedEnglishHash": "72b92d094d8b176fd7638603a329ed34f686250015d748a5a863de8603b1d51d",
+    "zh-CN": "编辑自定义模板"
+  },
+  "skillStudio.runTemplates.editDescription": {
+    "en": "Update the custom run instructions used by Skill Studio.",
+    "reviewedEnglishHash": "73e4fa32c3d81cce359d788d9c73305013e277f776b8967b32137aa7582f9c6e",
+    "zh-CN": "更新技能工作室使用的自定义运行说明。"
+  },
+  "skillStudio.runTemplates.empty": {
+    "en": "No templates.",
+    "reviewedEnglishHash": "1c9dddadddb3b9fde548797ba4fc4d90ec030a9485cf36b8515bf0ad3bb23655",
+    "zh-CN": "没有模板。"
+  },
+  "skillStudio.runTemplates.label": {
+    "en": "Run template",
+    "reviewedEnglishHash": "b940a3fbe1da598bc04512a2322489875dee3d2e0027fdac206a5c41b6f944b7",
+    "zh-CN": "运行模板"
+  },
+  "skillStudio.runTemplates.loadFailed": {
+    "en": "Run templates couldn't load",
+    "reviewedEnglishHash": "a21f524a775a0f38ff3ea17b403d6d728361ef230b7c6c7af9d7aea60554cff6",
+    "zh-CN": "无法加载运行模板"
+  },
+  "skillStudio.runTemplates.loadFailedSentence": {
+    "en": "Run templates could not load.",
+    "reviewedEnglishHash": "b698b60fe284ee46a00f6171dba80c52aa31c7dce1b989343543c4b4fc6515b8",
+    "zh-CN": "无法加载运行模板。"
+  },
+  "skillStudio.runTemplates.loading": {
+    "en": "Loading run templates",
+    "reviewedEnglishHash": "e01bd301991df960c6f5d33d11f941587e3d69ebcd750c1a24d5242908268a0e",
+    "zh-CN": "正在加载运行模板"
+  },
+  "skillStudio.runTemplates.loadingDots": {
+    "en": "Loading templates...",
+    "reviewedEnglishHash": "8b31692427def1cac88f94f4b4bc78001770708bca09aab0e00decb4bac307ca",
+    "zh-CN": "正在加载模板..."
+  },
+  "skillStudio.runTemplates.loadingOne": {
+    "en": "Loading template...",
+    "reviewedEnglishHash": "f687834dd2b9e00a4bdda0b7a7d496e6f760e43d298a4d7e12f745ad2f2c479a",
+    "zh-CN": "正在加载模板..."
+  },
+  "skillStudio.runTemplates.namePlaceholder": {
+    "en": "Focused smoke",
+    "reviewedEnglishHash": "791d5c0fcd15c6ee89f5c1c0f2a3c72d6ddd8bf5d7c9b623eb4653118c994f99",
+    "zh-CN": "聚焦冒烟测试"
+  },
+  "skillStudio.runTemplates.none": {
+    "en": "No template",
+    "reviewedEnglishHash": "46b57ee92f038c976849af46defe76dce5b0d94bd5d5dd9aefd9c977168994d2",
+    "zh-CN": "无模板"
+  },
+  "skillStudio.runTemplates.noneDescription": {
+    "en": "Run only the input text.",
+    "reviewedEnglishHash": "f926120f6e82080c8720df2042c0359ec20275a1d2420dc3254f2eb66e408c7c",
+    "zh-CN": "仅运行输入文本。"
+  },
+  "skillStudio.runTemplates.notReady": {
+    "en": "Run templates are not ready.",
+    "reviewedEnglishHash": "63fe7d860d4753af550a8f2e5949ad4a18229bb322b4620e6da4be9be7096ee8",
+    "zh-CN": "运行模板尚未就绪。"
+  },
+  "skillStudio.runTemplates.placeholdersLabel": {
+    "en": "Placeholders:",
+    "reviewedEnglishHash": "f28f35e8ea6ebcf2d198b25614a7e1a0463d83d9e5f3d1b1e33ba90a3025b70e",
+    "zh-CN": "占位符："
+  },
+  "skillStudio.runTemplates.readyBody": {
+    "en": "{{name}} is ready for Skill Studio runs.",
+    "reviewedEnglishHash": "64681424ea9765c9ce71dbd8e56231f5b6ae95c86bb1ea4cdc95df2f62924cc6",
+    "zh-CN": "{{name}} 已可用于技能工作室运行。"
+  },
+  "skillStudio.runTemplates.resetBody": {
+    "en": "The saved run template is no longer available. Default test template is selected.",
+    "reviewedEnglishHash": "1424acb9eb6ab6055ee55c4017721c21db6e1cbb7570beabdbfed533e745e17d",
+    "zh-CN": "已保存的运行模板不再可用，现已选择默认测试模板。"
+  },
+  "skillStudio.runTemplates.resetTitle": {
+    "en": "Run template reset",
+    "reviewedEnglishHash": "e086416755d82c5af64e3abd107d09a5eb373286c61d6aef0bdfeba79c1f0355",
+    "zh-CN": "运行模板已重置"
+  },
+  "skillStudio.runTemplates.runsUseInputOnly": {
+    "en": "Runs will use only the input text.",
+    "reviewedEnglishHash": "dcda7d05f46bd40c3dec72bab852cad95831da33bc7b3a687198ddcfae00f628",
+    "zh-CN": "运行将仅使用输入文本。"
+  },
+  "skillStudio.runTemplates.save": {
+    "en": "Save template",
+    "reviewedEnglishHash": "47f72a2f3e91d32d2b5a6444a009e133b8b5233a0d6aff0655a36b450c1308ba",
+    "zh-CN": "保存模板"
+  },
+  "skillStudio.runTemplates.savedTitle": {
+    "en": "Template saved",
+    "reviewedEnglishHash": "1b34f8ff69d42e9b12239a5aa35ebe73b9be56be70fd8adc2ee9e2160c1e5de1",
+    "zh-CN": "模板已保存"
+  },
+  "skillStudio.runTemplates.search": {
+    "en": "Search templates...",
+    "reviewedEnglishHash": "79760c54dcedf91cd828e3a6078665d0c377d6afbe69264ebd65326db81d8f18",
+    "zh-CN": "搜索模板..."
+  },
+  "skillStudio.runTemplates.select": {
+    "en": "Select template",
+    "reviewedEnglishHash": "8e56330b72291e9222ce819e05bc30292979f842ed7d08bc76cab8595ba9da24",
+    "zh-CN": "选择模板"
+  },
+  "skillStudio.runTemplates.selectedMissing": {
+    "en": "Selected template is no longer available.",
+    "reviewedEnglishHash": "3fb121a0db47f7a66ad3c51523182984d5c0756d068b09214357a6436a787337",
+    "zh-CN": "所选模板不再可用。"
+  },
+  "skillStudio.runTemplates.selectionReset": {
+    "en": "Selected run template is no longer available. The selection was reset.",
+    "reviewedEnglishHash": "a69660211d1e049cf6896ce2d02b3a11cd2c07f6973f41cb1e4a661a4107f941",
+    "zh-CN": "所选运行模板不再可用，选择已重置。"
+  },
+  "skillStudio.runTemplates.shortLabel": {
+    "en": "Template",
+    "reviewedEnglishHash": "0575f29df888a27e85b607111bd2fca420fd47432231bab2b9de8b81204ca4f2",
+    "zh-CN": "模板"
+  },
+  "skillStudio.runTemplates.updatedTitle": {
+    "en": "Template updated",
+    "reviewedEnglishHash": "cc9213d2617d81c9299c81e4e1e93402a48a877716c4ce26f6a9e67080bfd7f6",
+    "zh-CN": "模板已更新"
+  },
+  "skillStudio.runs.adHocPaste": {
+    "en": "ad-hoc paste",
+    "reviewedEnglishHash": "97bf7fe5a1cff3ba7de76d803faca00fc3cdb2204795aae5734003766c5123e5",
+    "zh-CN": "临时粘贴"
+  },
+  "skillStudio.runs.agentPaused": {
+    "en": "Paused",
+    "reviewedEnglishHash": "e159b06187d369a0615f66ce577582b5c983d4ea59b3a62b702049f61753f0bf",
+    "zh-CN": "已暂停"
+  },
+  "skillStudio.runs.created": {
+    "en": "Created",
+    "reviewedEnglishHash": "d70b9e24bca26b409b9458ceca6c9e5c2b5c3171c37ff050c6f6a0d7a4420d2a",
+    "zh-CN": "创建时间"
+  },
+  "skillStudio.runs.detailsLoading": {
+    "en": "Run details are still loading.",
+    "reviewedEnglishHash": "6b7868608ae68fb40a3765191980ea363d4a0f6ea0b4f090372988fd0d92e839",
+    "zh-CN": "运行详情仍在加载。"
+  },
+  "skillStudio.runs.documents": {
+    "en": "Documents",
+    "reviewedEnglishHash": "b4e929d8bcfe04189801a8ed61496d177d9e30d1b2826f4c9c4d00b3e705fa8b",
+    "zh-CN": "文档"
+  },
+  "skillStudio.runs.draftAtFailure": {
+    "en": "Draft at failure",
+    "reviewedEnglishHash": "39d035d4476ea4e1fd5c0bf09b8cce27404c3d1de4adaafe116bb808177ff247",
+    "zh-CN": "失败时的草稿"
+  },
+  "skillStudio.runs.empty": {
+    "en": "No test runs yet. Pick an agent and Run.",
+    "reviewedEnglishHash": "b255891684153e37de8823b07dddc0bda8a220fa318b1621c73e5d69bbf8c561",
+    "zh-CN": "尚无测试运行。请选择智能体并运行。"
+  },
+  "skillStudio.runs.failed": {
+    "en": "Run failed",
+    "reviewedEnglishHash": "97fddf2d43e8dfc8e31d22f8ba3957b67b9109306346435f0172ba7439e4658a",
+    "zh-CN": "运行失败"
+  },
+  "skillStudio.runs.failedFallback": {
+    "en": "The test task ended with an error.",
+    "reviewedEnglishHash": "5c8600f3387cd371d0d15578a41097956990165d50fc050d0abed04af3ab602c",
+    "zh-CN": "测试任务因错误而结束。"
+  },
+  "skillStudio.runs.interactions": {
+    "en": "Interactions",
+    "reviewedEnglishHash": "9089e4b79eb7fd01b29300f8d1dd9321b9fdffce4f2d46f4475642c78dc6f1b9",
+    "zh-CN": "交互"
+  },
+  "skillStudio.runs.loading": {
+    "en": "Loading runs…",
+    "reviewedEnglishHash": "8438ea394d1520d98769e60d34cc254b28e0101bce6cbc0e0c1d14959ffb3909",
+    "zh-CN": "正在加载运行…"
+  },
+  "skillStudio.runs.loadingOne": {
+    "en": "Loading run…",
+    "reviewedEnglishHash": "ad8b3027693b8553675a92c106a51e969f12420409a136d054bb5714d8e9c0a3",
+    "zh-CN": "正在加载运行…"
+  },
+  "skillStudio.runs.noAgents": {
+    "en": "No agents.",
+    "reviewedEnglishHash": "04e3179bbc03e72c30b62c967df659d66062f78011a007097e4244e98849ef00",
+    "zh-CN": "没有智能体。"
+  },
+  "skillStudio.runs.noOutputMarkdown": {
+    "en": "_No output_",
+    "reviewedEnglishHash": "f136184631ca6d8320901a49d3c351895f5bbd1c5cd49144192382c0e90573aa",
+    "zh-CN": "_无输出_"
+  },
+  "skillStudio.runs.notFound": {
+    "en": "Run not found.",
+    "reviewedEnglishHash": "3e498fa2dc954e5328b2557b8ef0cfacc8675cfd6856ecaa800dbe0b39197673",
+    "zh-CN": "找不到运行。"
+  },
+  "skillStudio.runs.openTestTask": {
+    "en": "Open test task ↗",
+    "reviewedEnglishHash": "0c16eec1cfdd39b0848471c68067b6ff7c06673258f0af16695de931307df262",
+    "zh-CN": "打开测试任务 ↗"
+  },
+  "skillStudio.runs.outputSnapshot": {
+    "en": "Output snapshot",
+    "reviewedEnglishHash": "1a9c81c2637dd3a14638aea75ca9f3d95a2f2962581dbc28015609e7375e17d5",
+    "zh-CN": "输出快照"
+  },
+  "skillStudio.runs.pickAgent": {
+    "en": "Pick an agent",
+    "reviewedEnglishHash": "012c15d65531b096a0819031a762890f0c43f3af734fb3efaac1f32e14c08bed",
+    "zh-CN": "选择智能体"
+  },
+  "skillStudio.runs.removedAgent": {
+    "en": "{{name}} (removed)",
+    "reviewedEnglishHash": "d5318ff4180d59da3b0ffbf4665f80ed4b7e732743b3d56880f61b8b34f94f86",
+    "zh-CN": "{{name}}（已移除）"
+  },
+  "skillStudio.runs.rerun": {
+    "en": "Re-run",
+    "reviewedEnglishHash": "31e1d3ece08bf00578c31c9df4ff6412b4c2cec631c817f5670bba07424f5793",
+    "zh-CN": "重新运行"
+  },
+  "skillStudio.runs.run": {
+    "en": "Run",
+    "reviewedEnglishHash": "00d60e31a4e6b8344d4201f25a6a7dee770713107f6d097abb01559d32b17f26",
+    "zh-CN": "运行"
+  },
+  "skillStudio.runs.runTitle": {
+    "en": "Run",
+    "reviewedEnglishHash": "00d60e31a4e6b8344d4201f25a6a7dee770713107f6d097abb01559d32b17f26",
+    "zh-CN": "运行"
+  },
+  "skillStudio.runs.savedInput": {
+    "en": "saved input",
+    "reviewedEnglishHash": "d008102ca20bc12006f4cd1a39b5fd774c68191a82c77fc58e9bde3d72de978a",
+    "zh-CN": "已保存输入"
+  },
+  "skillStudio.runs.searchAgents": {
+    "en": "Search agents…",
+    "reviewedEnglishHash": "e05cb78e973da37232be8465b57995620a02d3cfa153ffe0c62cfdb6eb253494",
+    "zh-CN": "搜索智能体…"
+  },
+  "skillStudio.runs.skillVersion": {
+    "en": "Skill version",
+    "reviewedEnglishHash": "4ba072982170dfa705cc61afa38ddaa25a24b13a695693298ead6f8dfab05156",
+    "zh-CN": "技能版本"
+  },
+  "skillStudio.runs.title": {
+    "en": "Test runs",
+    "reviewedEnglishHash": "70b86f32d7b06f9293c42e7ca508783c07bb9cfaa191797f248f8a59695fa6f8",
+    "zh-CN": "测试运行"
+  },
+  "skillStudio.runs.unknownAgent": {
+    "en": "Agent",
+    "reviewedEnglishHash": "11b39c93777e8f1f3983bdba7c72b22fe68cfea20c677e9de53e17cb7dbfb19f",
+    "zh-CN": "智能体"
+  },
+  "skillStudio.runs.working": {
+    "en": "Working… output will appear here.",
+    "reviewedEnglishHash": "b716072fd3518b2716c711c3ee3af60e18dcc3521bc8b56651215472f44d061c",
+    "zh-CN": "正在运行…输出将显示在此处。"
+  },
+  "skillStudio.share.action": {
+    "en": "Share link",
+    "reviewedEnglishHash": "712a4823ccb996b066d3afb5cd01ccd1a62118a9f751d73a966dd55f6d0ab583",
+    "zh-CN": "分享链接"
+  },
+  "skillStudio.share.copiedBody": {
+    "en": "Skill Studio link copied to clipboard.",
+    "reviewedEnglishHash": "2ec2fa0ded4d2cf2531f3af111d511e25878cd108eea20babe7580c1976032fa",
+    "zh-CN": "技能工作室链接已复制到剪贴板。"
+  },
+  "skillStudio.share.copiedTitle": {
+    "en": "Link copied",
+    "reviewedEnglishHash": "d12860c21e78baa522ac743ecfbd77fb9cf4558e581e0e54afcace23b3ce1849",
+    "zh-CN": "链接已复制"
+  },
+  "skillStudio.share.failedBody": {
+    "en": "Could not copy the link.",
+    "reviewedEnglishHash": "f5e805d39112ad2ea889fb17a7fca8949d356f58e427ed807f8a27e5d3be3060",
+    "zh-CN": "无法复制链接。"
+  },
+  "skillStudio.share.failedTitle": {
+    "en": "Copy failed",
+    "reviewedEnglishHash": "5b50e7a693fee952b9ed0e7c240bf4cba69b1dbf02af718145b297e4110591f3",
+    "zh-CN": "复制失败"
+  },
+  "skillStudio.states.loadingSkill": {
+    "en": "Loading skill…",
+    "reviewedEnglishHash": "5c57e60fe4ca906b3e30ac595aa37683fbcca65c404b78bc7cb0e89843d1e43e",
+    "zh-CN": "正在加载技能…"
+  },
+  "skillStudio.states.loadingSkills": {
+    "en": "Loading skills...",
+    "reviewedEnglishHash": "7cf5fa27969286cfd187577d1e2cb8eb2c4ccfe1e6a16af92f15ca5e840a0910",
+    "zh-CN": "正在加载技能..."
+  },
+  "skillStudio.states.selectCompany": {
+    "en": "Select a company to open Skill Studio.",
+    "reviewedEnglishHash": "97ce0652aee21cc53c191cc846298624d2168a2b63cc681202837ad60b63d070",
+    "zh-CN": "请选择公司以打开技能工作室。"
+  },
+  "skillStudio.states.selectSkill": {
+    "en": "Select a skill to open Studio.",
+    "reviewedEnglishHash": "4173f6cd118861e0aec0022ba5ce26111e8e06c223b7f33262592d931393686c",
+    "zh-CN": "请选择技能以在工作室中打开。"
+  },
+  "skillStudio.states.skillNotFound": {
+    "en": "Skill not found.",
+    "reviewedEnglishHash": "97cd06e1a48e2a01578039f52aaf2236c9dcec1c70a386a9d00edfed7f624522",
+    "zh-CN": "找不到技能。"
+  },
+  "skillStudio.status.readOnly": {
+    "en": "Read-only",
+    "reviewedEnglishHash": "72bb90897ab1eadc924fa1358773c5949372c1f06d8dd53d730bbfa3b0c5b695",
+    "zh-CN": "只读"
+  },
+  "skillStudio.status.removed": {
+    "en": "removed",
+    "reviewedEnglishHash": "e1f79758cc42e6fe6037941205d1fbc37f5780f13aa077d0ba8287fd93cecd52",
+    "zh-CN": "已移除"
+  },
+  "skillStudio.status.unsaved": {
+    "en": "Unsaved",
+    "reviewedEnglishHash": "6250d5725dda6d9fa7aeab21eded4904a7dbbe66200b8035a03694217c7cb1b4",
+    "zh-CN": "未保存"
+  },
+  "skillStudio.status.unsavedEdits": {
+    "en": "Unsaved edits",
+    "reviewedEnglishHash": "4cea356a17a185109e9c19f555fa7ba3538c8e1e00703b3e8712a5bd63b8d434",
+    "zh-CN": "未保存的编辑"
+  },
+  "skillStudio.switcher.noMatches": {
+    "en": "No matching skills.",
+    "reviewedEnglishHash": "18f3ee30c2ff2bf647efac6f2b9bb6ae9a659ea4756a5e1a7e0937c6af569e5a",
+    "zh-CN": "没有匹配的技能。"
+  },
+  "skillStudio.switcher.search": {
+    "en": "Search skills...",
+    "reviewedEnglishHash": "65104bc415b313989de7206fb2d3fb2996bdae06591c8fd713aa57baa289295b",
+    "zh-CN": "搜索技能..."
+  },
+  "skillStudio.switcher.selectSkill": {
+    "en": "Select skill",
+    "reviewedEnglishHash": "4511ad1cfc1d13418a9d520a739f3eade31582edd2e91d5f4828b72684b4abb7",
+    "zh-CN": "选择技能"
+  },
+  "skillStudio.tabs.input": {
+    "en": "Input",
+    "reviewedEnglishHash": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+    "zh-CN": "输入"
+  },
+  "skillStudio.tabs.runs": {
+    "en": "Runs",
+    "reviewedEnglishHash": "848f54e89660cea4357644039ac5d7146f76c8e85df5c04076e08feb7e7547f0",
+    "zh-CN": "运行"
+  },
+  "skillStudio.tabs.skill": {
+    "en": "Skill",
+    "reviewedEnglishHash": "6df1bb18a59ab97df82e307b93fe4f3bbda34d531bcbb79ec573dda23ba64918",
+    "zh-CN": "技能"
+  },
+  "skillStudio.versions.diff": {
+    "en": "Diff v{{left}} → v{{right}}",
+    "reviewedEnglishHash": "da084c6aab87bd667b27e8c13e0a97dfc22adbec694ae001f51280c342f1f796",
+    "zh-CN": "比较 v{{left}} → v{{right}}"
+  },
+  "skillStudio.versions.empty": {
+    "en": "No versions yet. Save changes to create the first.",
+    "reviewedEnglishHash": "1fba7c480a664b6193b8b1dc4f8c04224faa11f15f7a35711dd95ae1a0cc077f",
+    "zh-CN": "尚无版本。保存更改以创建第一个版本。"
+  },
+  "skillStudio.versions.loading": {
+    "en": "Loading versions…",
+    "reviewedEnglishHash": "9780e2c99c1b82b2a7336512333a6310b086207783df2421f098bcc9e237027f",
+    "zh-CN": "正在加载版本…"
+  },
+  "skillStudio.versions.restoreAs": {
+    "en": "Restore as v{{version}}",
+    "reviewedEnglishHash": "c255df9796f7d48caf79fc918d61da6133fb6e307142268f877b5024b233e60e",
+    "zh-CN": "还原为 v{{version}}"
+  },
+  "skillStudio.versions.restoreLabel": {
+    "en": "Restore of v{{version}}",
+    "reviewedEnglishHash": "623a648d67ed7ae9f55c122de3409a806c2fb284ff9f75b44b5b92c1dfccdbad",
+    "zh-CN": "还原自 v{{version}}"
+  },
+  "skillStudio.versions.title": {
+    "en": "Version history",
+    "reviewedEnglishHash": "a6df11e706c514f13d6ff158dbf98e7ddcf822d7409790852b742268752867b3",
+    "zh-CN": "版本历史"
+  },
+  "skillStudio.versions.version": {
+    "en": "Version {{version}}",
+    "reviewedEnglishHash": "c6b6b4b58937ac03375604bd0a9252f6c1926496d870272ba68f78fb3497891a",
+    "zh-CN": "版本 {{version}}"
+  }
+}

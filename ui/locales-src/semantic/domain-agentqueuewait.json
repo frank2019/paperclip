@@ -1,0 +1,32 @@
+{
+  "agentQueueWait.waitingFor": {
+    "en": "Waiting for {{agentName}}",
+    "zh-CN": "等待 {{agentName}}",
+    "reviewedEnglishHash": "7740a5f24dba692255e66c20fa17b906127dec1a7a65d36d6e82e7c4b848ae61"
+  },
+  "agentQueueWait.slotsMax_one": {
+    "en": "{{count}} slot max",
+    "zh-CN": "最多 {{count}} 个并发槽位",
+    "reviewedEnglishHash": "6d3de3ca51702831e00cb0f30d2e638300836a3465edc4e94a677e9e7e616d8e"
+  },
+  "agentQueueWait.slotsMax_other": {
+    "en": "{{count}} slots max",
+    "zh-CN": "最多 {{count}} 个并发槽位",
+    "reviewedEnglishHash": "8e6ad1ece8f1e3a30d40da45b84e731d23266ab3edfd969ee2f9ceaf253a74a5"
+  },
+  "agentQueueWait.positionOfLine": {
+    "en": "{{position}} of {{count}} in line",
+    "zh-CN": "排队第 {{position}} 位，共 {{count}} 位",
+    "reviewedEnglishHash": "ebf3189a7bbc4dbfbd8f0b30eccc057f30844c2ae75273df4585421e007985d8"
+  },
+  "agentQueueWait.configureAria": {
+    "en": "Configure {{agentName}}'s concurrent run limit",
+    "zh-CN": "配置 {{agentName}} 的并发运行上限",
+    "reviewedEnglishHash": "bc16af1fa99c62e71197df924b95f80c9e304f6ad826e3f43ee2c1a959e52d1c"
+  },
+  "agentQueueWait.waitingToStart": {
+    "en": "Waiting to start",
+    "zh-CN": "等待开始",
+    "reviewedEnglishHash": "f5e5f81fd2567874402915699d24f77022e28cb1db332841895e424d18ba7472"
+  }
+}

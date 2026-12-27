@@ -1,0 +1,62 @@
+{
+  "auditRuns.showingRecentRoutineRun": {
+    "en": "Showing {{count}} most recent routine run.",
+    "zh-CN": "显示最近 {{count}} 次例行任务运行。",
+    "reviewedEnglishHash": "916b2c8dc9b81ed66b77e485dce0f4dd0605ad6ed6764b71faee029fdbba64f6"
+  },
+  "auditRuns.showingRecentRoutineRuns": {
+    "en": "Showing {{count}} most recent routine runs.",
+    "zh-CN": "显示最近 {{count}} 次例行任务运行。",
+    "reviewedEnglishHash": "5431bc8e1fa3c1d62f18350ca1547e98120b147f1f6b80fa6ecd5b65e310e812"
+  },
+  "auditRuns.showingRecentRun": {
+    "en": "Showing {{count}} most recent run.",
+    "zh-CN": "显示最近 {{count}} 次运行。",
+    "reviewedEnglishHash": "c6809991b5c32e7172020d22bbd21bd191d96b576fbaf8c16c6c8f7d5f86621f"
+  },
+  "auditRuns.showingRecentRuns": {
+    "en": "Showing {{count}} most recent runs.",
+    "zh-CN": "显示最近 {{count}} 次运行。",
+    "reviewedEnglishHash": "877aab964fefb48818e79e66843945c43d0a11a6ac4a0931b858a456cad4479e"
+  },
+  "auditRuns.sourceRunSummary": {
+    "en": "{{source}} run",
+    "zh-CN": "{{source}}运行",
+    "reviewedEnglishHash": "a3710e7b6982cc5d9e35379510a082c84c21330c90543d4893c3251db768d605"
+  },
+  "auditRuns.routineSource.schedule": {
+    "en": "schedule",
+    "zh-CN": "定时",
+    "reviewedEnglishHash": "5f72005e81c4ecbd5aa3588e80e3daf0df068ce0cf5638944508a0165fea609a"
+  },
+  "auditRuns.routineSource.manual": {
+    "en": "manual",
+    "zh-CN": "手动",
+    "reviewedEnglishHash": "36bde66f289a35683683b041c6d8f418a5f36607b547da25d00ad55891e80b88"
+  },
+  "auditRuns.routineSource.api": {
+    "en": "api",
+    "zh-CN": "API",
+    "reviewedEnglishHash": "14c2529eb4498c5d1ffd6915d05bf58a91bdda796af59f41d480d11c099d0479"
+  },
+  "auditRuns.routineSource.webhook": {
+    "en": "webhook",
+    "zh-CN": "Webhook",
+    "reviewedEnglishHash": "9fd09dc33545f9cc19b81ebd0b98c4fd8c66ed1e34de89f4c9a81e6b26dc0d54"
+  },
+  "auditRuns.routineSource.heartbeat": {
+    "en": "heartbeat",
+    "zh-CN": "心跳",
+    "reviewedEnglishHash": "6b20e9b742e448a5040d026ac2543b7e1901731b50790eea284f575bfccba943"
+  },
+  "auditRuns.runLabel": {
+    "en": "Run {{runId}}",
+    "zh-CN": "运行 {{runId}}",
+    "reviewedEnglishHash": "753c7b469ee50995d5784fb4436cdbf693842467b18cded60acef1a4c388e368"
+  },
+  "auditRuns.taskRunHeader": {
+    "en": "Task / run",
+    "zh-CN": "任务 / 运行",
+    "reviewedEnglishHash": "2b19a6cf58786dcbf7a558eaa325ccdeeab61a205f180bf8fa497e5b39bbc2ae"
+  }
+}

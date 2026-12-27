@@ -1,0 +1,592 @@
+{
+  "agents.bulk.actionsAria": {
+    "en": "Bulk actions",
+    "reviewedEnglishHash": "19f0dd9ac4068a49d3614f21c2c2cc9512f89aa4ba7df5bdea78e0d469f9aaf2",
+    "zh-CN": "批量操作"
+  },
+  "agents.bulk.chooseHarness": {
+    "en": "Choose a harness to edit",
+    "reviewedEnglishHash": "ae54863f70cdea73a36a9aff685e2d647206fa24499224716059d9077c12da99",
+    "zh-CN": "选择要编辑的运行环境"
+  },
+  "agents.bulk.clearSelection": {
+    "en": "Clear selection",
+    "reviewedEnglishHash": "cea4d2e010b8fd52bc28a66eca24ff0d616b2c7d982545757780c196c5cc04c7",
+    "zh-CN": "清除选择"
+  },
+  "agents.bulk.defaultModel": {
+    "en": "Default model",
+    "reviewedEnglishHash": "3840d9d29421c46ceb5d40081c30a489a8e8d8d3f65108bd923251fc5b9ed731",
+    "zh-CN": "默认模型"
+  },
+  "agents.bulk.editConnectionAndModel": {
+    "en": "Edit connection & model",
+    "reviewedEnglishHash": "57c1cec5663fd6fd226b5f305d426625d5652af18146a5d74167a2a3c168c7f9",
+    "zh-CN": "编辑连接与模型"
+  },
+  "agents.bulk.editHarnessGroup": {
+    "en": "Edit {{count}} {{harness}}",
+    "reviewedEnglishHash": "cf024a960dee5bfc1e593f3391773db8e3469ec8f89afd06315160b801aaa1d2",
+    "zh-CN": "编辑 {{count}} 个 {{harness}}"
+  },
+  "agents.bulk.hiddenByFilters": {
+    "en": "{{count}} hidden by filters",
+    "reviewedEnglishHash": "3b0d7a2663df8eff0421566316783acab0f83e9977eb0c063082aba20766eb55",
+    "zh-CN": "已由筛选条件隐藏 {{count}} 个"
+  },
+  "agents.bulk.loadingCurrentSettings": {
+    "en": "Loading current agent settings…",
+    "reviewedEnglishHash": "04d4f29579506bc0cf070e9cf30c2137b01ed573dbda0e0fa9cbc324f08f068f",
+    "zh-CN": "正在加载当前智能体设置…"
+  },
+  "agents.bulk.loadingEditor": {
+    "en": "Loading editor…",
+    "reviewedEnglishHash": "fafb50ef95a206809285e5bd2c1edf2ee5e2401250253b8f910c750cc6a79928",
+    "zh-CN": "正在加载编辑器…"
+  },
+  "agents.bulk.noMatches": {
+    "en": "No agents match these filters.",
+    "reviewedEnglishHash": "d077c9ec6c6a1bcf04df990a5956552ad2ec1761e5734331031d729317c898aa",
+    "zh-CN": "没有符合当前筛选条件的智能体。"
+  },
+  "agents.bulk.rosterAria": {
+    "en": "Agent roster",
+    "reviewedEnglishHash": "77a757014ef3ead5abbb1ea8b95c3ff86dd0d03e7f7a5ba66d55945a37023085",
+    "zh-CN": "智能体名录"
+  },
+  "agents.bulk.selectAgent": {
+    "en": "Select {{name}}",
+    "reviewedEnglishHash": "04d3c4b2571894ecd22cd7101bf513f57c7342f47a991fcac689fb94bc61393f",
+    "zh-CN": "选择 {{name}}"
+  },
+  "agents.bulk.selectAllVisible": {
+    "en": "Select all visible editable agents",
+    "reviewedEnglishHash": "9a0a5fdde41320c5dbb83fb1a3fda638430ba3bb71e5acdff93e0c6c5c04d228",
+    "zh-CN": "全选当前可见的可编辑智能体"
+  },
+  "agents.bulk.selectedCount": {
+    "en": "{{count}} selected",
+    "reviewedEnglishHash": "c7f761b38b197daa6b822be7397d8e2701c3dbb12b79b4a90eb1c37969bed5a6",
+    "zh-CN": "已选 {{count}} 项"
+  },
+  "agents.bulk.selectionChanged": {
+    "en": "The selected agents changed. Refresh the roster and select them again.",
+    "reviewedEnglishHash": "d16a96596fc2f865201e7a7b68b9cc503ddb1797eda0b5e0a43eeb974143dc67",
+    "zh-CN": "所选智能体已发生变化，请刷新列表后重新选择。"
+  },
+  "agents.bulk.updatedNotice_one": {
+    "en": "Updated {{count}} {{harness}} agent.",
+    "reviewedEnglishHash": "6bd26d6d02e2f8c738681f707b995a33d8373e80cdff6f6966412bdf0deac112",
+    "zh-CN": "已更新 {{count}} 个 {{harness}} 智能体。"
+  },
+  "agents.bulk.updatedNotice_other": {
+    "en": "Updated {{count}} {{harness}} agents.",
+    "reviewedEnglishHash": "edec968d933ef1eb34ec95c92e3fe51dd7a48ea15fc1db350892404373cf4e00",
+    "zh-CN": "已更新 {{count}} 个 {{harness}} 智能体。"
+  },
+  "agents.bulkSheet.agentCountLabel": {
+    "en": "{{count}} agents",
+    "reviewedEnglishHash": "977a7422900b40a5ade4526c98653a1b04619b8ff81240ead3699dea1b7df70e",
+    "zh-CN": "{{count}} 个智能体"
+  },
+  "agents.bulkSheet.agentsAria": {
+    "en": "Agents to update",
+    "reviewedEnglishHash": "6e0804b32f6acc863ce533e07e16926be93521edbc210ac6212ce823335f124b",
+    "zh-CN": "要更新的智能体"
+  },
+  "agents.bulkSheet.allAlreadyHaveSettings": {
+    "en": "All selected agents already have these settings.",
+    "reviewedEnglishHash": "17faa60b49b630cf3793b17ec26f890a402a1aa31625cf7c06aa265400747b18",
+    "zh-CN": "所有选中的智能体都已应用这些设置。"
+  },
+  "agents.bulkSheet.alreadyHaveSettingsCount": {
+    "en": "{{count}} already have these settings.",
+    "reviewedEnglishHash": "c09d2b5c52b8c3003c072490c91709e1cde4b3170a312a9067697b3f8fc9061e",
+    "zh-CN": "已有 {{count}} 个使用这些设置。"
+  },
+  "agents.bulkSheet.availableOnCurrentConnection": {
+    "en": "Available on every selected agent’s current connection.",
+    "reviewedEnglishHash": "fe369278d2c6f5b253fad57ef208e43cc3e6fabe7e4c320baa4d011075851291",
+    "zh-CN": "适用于所有选中智能体当前的连接。"
+  },
+  "agents.bulkSheet.availableOnNewConnection": {
+    "en": "Available on every selected agent’s new connection.",
+    "reviewedEnglishHash": "02b53b1c6744d8e185545e8d01f30134bcac68cbe2ae19e92f2f1c41f638a13e",
+    "zh-CN": "适用于所有选中智能体新的连接。"
+  },
+  "agents.bulkSheet.changeConnection": {
+    "en": "Change connection",
+    "reviewedEnglishHash": "286b1c9dc3f5b4aa3a095cd4bf7e2e94d5f93f2475c268f375ec09364c726ce2",
+    "zh-CN": "更改连接"
+  },
+  "agents.bulkSheet.changeModel": {
+    "en": "Change default model",
+    "reviewedEnglishHash": "8f5c1a6c401894628209097696b91f4dff06ad23ec3b86d61985dba6c7d74c17",
+    "zh-CN": "更改默认模型"
+  },
+  "agents.bulkSheet.changesToApply": {
+    "en": "Changes to apply",
+    "reviewedEnglishHash": "7a3c87a74c0579229b9b9acfe60b81c5a0a812a19d84ffd3468f0861c5c161b6",
+    "zh-CN": "将应用的更改"
+  },
+  "agents.bulkSheet.changesToApplyCaps": {
+    "en": "CHANGES TO APPLY",
+    "reviewedEnglishHash": "72e26f0c51456ca81043945ec5593cda97ad7f6d6c6e3efb788c9c77a7dda712",
+    "zh-CN": "将应用的更改"
+  },
+  "agents.bulkSheet.checkingOptions": {
+    "en": "Checking connections and models…",
+    "reviewedEnglishHash": "7eda642fe67ecb1c71c8a77eb79fdf7aa6fe5a3755d817ce4f4cdce5781853d5",
+    "zh-CN": "正在检查连接与模型…"
+  },
+  "agents.bulkSheet.description": {
+    "en": "Change their connection, default model, or both.",
+    "reviewedEnglishHash": "a8646b80e8b65a7a63bcf1a68bd330f1e37ee6a44dd84af5264875cae69551fb",
+    "zh-CN": "更改它们的连接、默认模型或同时更改两者。"
+  },
+  "agents.bulkSheet.differentConnections": {
+    "en": "{{count}} different connections",
+    "reviewedEnglishHash": "69c7229576538bde2f91a60122c1bd9d761b8b1a481d516cda3894c4b52a3693",
+    "zh-CN": "{{count}} 个不同连接"
+  },
+  "agents.bulkSheet.differentModels": {
+    "en": "{{count}} different models",
+    "reviewedEnglishHash": "d2d12caab9311191b01031f8bc8ad0799508062f7bfa80a42b702619deaa734a",
+    "zh-CN": "{{count}} 个不同模型"
+  },
+  "agents.bulkSheet.futureRunsNote": {
+    "en": "Applies to future runs. Running work keeps its current settings. Task-specific model overrides stay in place. A model change may start a fresh session; existing sessions may retain their connection until reset.",
+    "reviewedEnglishHash": "4c4989e48c49faccf9b76ef10593adae23a43ac10e4feed3ea2271a1c6add98f",
+    "zh-CN": "适用于后续运行。正在运行的工作将保持当前设置，任务级模型覆盖保持不变。更改模型可能会开启新会话；现有会话在重置前可能仍沿用原连接。"
+  },
+  "agents.bulkSheet.harnessDefault": {
+    "en": "Harness default",
+    "reviewedEnglishHash": "7760912abe8a12d7ad14c5344032d3365e80a8192b7e035bf5a54e12b5dd3596",
+    "zh-CN": "运行环境默认"
+  },
+  "agents.bulkSheet.incompatibleModel": {
+    "en": "Choose a model compatible with this connection.",
+    "reviewedEnglishHash": "d112bdf47adc37077fc4fb328e036fa749eb2595900b1f26895de3407b978425",
+    "zh-CN": "请选择与此连接兼容的模型。"
+  },
+  "agents.bulkSheet.keepCurrent": {
+    "en": "Keep current",
+    "reviewedEnglishHash": "1c215e3e8c7c07a3c9f0c810e2f1ac8f9cb57df80a6fdf5ab15c7bd5b5927dfb",
+    "zh-CN": "保持当前设置"
+  },
+  "agents.bulkSheet.loadError": {
+    "en": "Couldn’t load connections or models",
+    "reviewedEnglishHash": "c6626e83d35ed5bfc0c06dfffe983b4c31e4e6656604b8da29a9a480e3b9f150",
+    "zh-CN": "无法加载连接或模型"
+  },
+  "agents.bulkSheet.manualModelHint": {
+    "en": "Choose a suggested model or enter a model ID supported by your harness.",
+    "reviewedEnglishHash": "9703248c8ef5c3d0f0c114b0efd7756ae6a0a3ceccb7c525d9048e3ce60fb6ab",
+    "zh-CN": "选择推荐模型，或输入你的运行环境支持的模型 ID。"
+  },
+  "agents.bulkSheet.otherSelected_one": {
+    "en": "{{count}} other selected agent won’t change.",
+    "reviewedEnglishHash": "a9242bdd6f390d5886b7aa1f5a18c3821e8b48e9fcb086a97e671cd8d37dd724",
+    "zh-CN": "另外 {{count}} 个选中的智能体将保持不变。"
+  },
+  "agents.bulkSheet.otherSelected_other": {
+    "en": "{{count}} other selected agents won’t change.",
+    "reviewedEnglishHash": "55c694b2bc79e1b00e23a829ed343d74b1bf4a701eab6deb7bdeed4f2b62482f",
+    "zh-CN": "另外 {{count}} 个选中的智能体将保持不变。"
+  },
+  "agents.bulkSheet.partialSummary": {
+    "en": "{{updated}} updated · {{failed}} couldn’t be saved",
+    "reviewedEnglishHash": "8ed004807331a17ee0c49c0fa35454a32f4a056889b3435386c8f1d2b0ac8185",
+    "zh-CN": "已更新 {{updated}} 个 · {{failed}} 个未能保存"
+  },
+  "agents.bulkSheet.retryCount_one": {
+    "en": "Retry {{count}} agent",
+    "reviewedEnglishHash": "3d93c57f5c2592eace5be7b5271714c011ac5d00234987641aa27707311602e7",
+    "zh-CN": "重试 {{count}} 个智能体"
+  },
+  "agents.bulkSheet.retryCount_other": {
+    "en": "Retry {{count}} agents",
+    "reviewedEnglishHash": "89a761c4371ebe881dcd8a001723bc9a1441356fbae3d2fe0147b3055624324f",
+    "zh-CN": "重试 {{count}} 个智能体"
+  },
+  "agents.bulkSheet.retryHint": {
+    "en": "Retry updates only the remaining agents. Close and reopen to review changed settings.",
+    "reviewedEnglishHash": "fa4df758eebd13c0094ab1498d626c98e70e70f0260ca37747231f41ed1eff05",
+    "zh-CN": "重试只会更新剩余智能体。关闭并重新打开可查看已更改的设置。"
+  },
+  "agents.bulkSheet.retryLoadingOptions": {
+    "en": "Retry loading options",
+    "reviewedEnglishHash": "c5a231e3fd3918df88aba413c11585c527733dd2937c00199b1c18ca970b03ae",
+    "zh-CN": "重新加载选项"
+  },
+  "agents.bulkSheet.routerError": {
+    "en": "Configure connection pools on each agent’s configuration page.",
+    "reviewedEnglishHash": "ddd52af66b61d49f4ce729bfb3fd79a7086e6f532e10fe4d6c83df82e96a390e",
+    "zh-CN": "请在各智能体的配置页面单独配置连接池。"
+  },
+  "agents.bulkSheet.saveAgentError": {
+    "en": "Couldn’t save this agent. Try again.",
+    "reviewedEnglishHash": "6e1bf634e1ad2e10ebc5085bdf28006f3c670fca280b52f800da7fd445639972",
+    "zh-CN": "无法保存此智能体，请重试。"
+  },
+  "agents.bulkSheet.title_one": {
+    "en": "Update {{count}} {{harness}} agent",
+    "reviewedEnglishHash": "5e1e040016f8c51751c11f104677392e8d4c44d11827ef6ec2485ec71471b470",
+    "zh-CN": "更新 {{count}} 个 {{harness}} 智能体"
+  },
+  "agents.bulkSheet.title_other": {
+    "en": "Update {{count}} {{harness}} agents",
+    "reviewedEnglishHash": "7f81a87a2031858870afa2ac0ba312b6617dc711ce811659999603c0ea415d59",
+    "zh-CN": "更新 {{count}} 个 {{harness}} 智能体"
+  },
+  "agents.bulkSheet.toArrow": {
+    "en": "to",
+    "reviewedEnglishHash": "663ea1bfffe5038f3f0cf667f14c4257eff52d77ce7f2a218f72e9286616ea39",
+    "zh-CN": "为"
+  },
+  "agents.bulkSheet.unavailableModel": {
+    "en": "Harness default",
+    "reviewedEnglishHash": "7760912abe8a12d7ad14c5344032d3365e80a8192b7e035bf5a54e12b5dd3596",
+    "zh-CN": "运行环境默认"
+  },
+  "agents.bulkSheet.updateCount_one": {
+    "en": "Update {{count}} agent",
+    "reviewedEnglishHash": "8d57f997a6871c69c7c7eb9aade3bd70c13eb2249e3be2f084d4039915ace31d",
+    "zh-CN": "更新 {{count}} 个智能体"
+  },
+  "agents.bulkSheet.updateCount_other": {
+    "en": "Update {{count}} agents",
+    "reviewedEnglishHash": "8e78eb6d3c58e81ab2fe2d7d8d16769cc428a9ad9abd7143254be4aa9c907709",
+    "zh-CN": "更新 {{count}} 个智能体"
+  },
+  "agents.bulkSheet.updating": {
+    "en": "Updating…",
+    "reviewedEnglishHash": "dfe40efe921fe88e332575a3516f4e8cd6bbb71437cf260b2bb9b947c65d1484",
+    "zh-CN": "正在更新…"
+  },
+  "agents.chatTooltip": {
+    "en": "chat with this agent",
+    "reviewedEnglishHash": "2a6342f432052657f5e1a5a5d8d4a98c9cc20c607f7f802e5acc8328f61d7f9e",
+    "zh-CN": "与该智能体对话"
+  },
+  "agents.chatWithAgent": {
+    "en": "Chat with {{name}}",
+    "reviewedEnglishHash": "64f5ef1ebe317077e073ab12d621cffe7e08cbc190b746a87de5819e19758b87",
+    "zh-CN": "与 {{name}} 对话"
+  },
+  "agents.count": {
+    "en": "{{count}} agents",
+    "reviewedEnglishHash": "977a7422900b40a5ade4526c98653a1b04619b8ff81240ead3699dea1b7df70e",
+    "zh-CN": "{{count}} 个智能体"
+  },
+  "agents.count_one": {
+    "en": "{{count}} agent",
+    "reviewedEnglishHash": "fbddbb9eca4b3148dfd4a959da033c74fd47246f4f6cdd2a17be7fba5ddf5645",
+    "zh-CN": "{{count}} 个智能体"
+  },
+  "agents.count_other": {
+    "en": "{{count}} agents",
+    "reviewedEnglishHash": "977a7422900b40a5ade4526c98653a1b04619b8ff81240ead3699dea1b7df70e",
+    "zh-CN": "{{count}} 个智能体"
+  },
+  "agents.env.loading": {
+    "en": "Loading environment",
+    "reviewedEnglishHash": "07bae8d39556bb5efae04b2ed5ab6cba9021964214700ebfe40588a4034b6a98",
+    "zh-CN": "正在加载环境"
+  },
+  "agents.env.managedByPaperclip": {
+    "en": "Managed by Paperclip",
+    "reviewedEnglishHash": "eca360585456c302efe580a00b0c64b9afa0701b9ddb59a3f90e2130ef435e80",
+    "zh-CN": "由 Paperclip 托管"
+  },
+  "agents.env.paperclipHost": {
+    "en": "Paperclip host",
+    "reviewedEnglishHash": "e5b9978dd00580db2252c74eac22ea5d0e87b107f80c755a28777b0d9784d2cb",
+    "zh-CN": "Paperclip 主机"
+  },
+  "agents.env.sandboxProvider": {
+    "en": "{{provider}} sandbox provider",
+    "reviewedEnglishHash": "cab3cfa42d6a0c7243fdf3d541e7f1d5fde038224a74240d1289af9ae70f0a88",
+    "zh-CN": "{{provider}} 沙箱提供方"
+  },
+  "agents.env.unknown": {
+    "en": "Unknown environment",
+    "reviewedEnglishHash": "ea7edbd56b1ce88c891f26eae2931fd2d5128c35ec1417693ea0d118340c8667",
+    "zh-CN": "未知环境"
+  },
+  "agents.env.unknownTitle": {
+    "en": "Unknown environment - {{id}}",
+    "reviewedEnglishHash": "0522631fb0c24222d1a172240f2ad523200afafbffc263fb9de05972f2174eb3",
+    "zh-CN": "未知环境 - {{id}}"
+  },
+  "agents.filters.allConnections": {
+    "en": "All connections",
+    "reviewedEnglishHash": "72038b8426ddc9e34ab31fc8f64ef68b2058693511b3a12695414ed8154f2ea7",
+    "zh-CN": "全部连接"
+  },
+  "agents.filters.allHarnesses": {
+    "en": "All harnesses",
+    "reviewedEnglishHash": "6f5450ea7cf0aedeeac7327109ab902c8c72feab3bfe381da170b9db2dfb2984",
+    "zh-CN": "全部运行器"
+  },
+  "agents.filters.allModels": {
+    "en": "All models",
+    "reviewedEnglishHash": "0f589c19cd5c9c86865b547983f930def3de25b40775a5d7b964ec1dec2ffa87",
+    "zh-CN": "全部模型"
+  },
+  "agents.filters.allStatuses": {
+    "en": "All statuses",
+    "reviewedEnglishHash": "8ee57323a6f24cc7a5e2395cc0bec1eafc76799ef0e0f31c7a81ddb87faf7a2b",
+    "zh-CN": "全部状态"
+  },
+  "agents.filters.assignedConnection": {
+    "en": "Assigned connection",
+    "reviewedEnglishHash": "44e638cf4f04d4ef67334cee82783c7c89e8695efb4ca131fbad9aab597defd2",
+    "zh-CN": "已分配的连接"
+  },
+  "agents.filters.choices": {
+    "en": "Agent filter choices",
+    "reviewedEnglishHash": "0a1c1d8d283a7d5d0da932e47a0691e335ab05c5d3224285bfe077c518047c73",
+    "zh-CN": "智能体筛选选项"
+  },
+  "agents.filters.clear": {
+    "en": "Clear filters",
+    "reviewedEnglishHash": "7179ea0035fca783ec62b7185659b68c75f2a7c12b909306a57183dc9b3fa44b",
+    "zh-CN": "清除筛选"
+  },
+  "agents.filters.connection": {
+    "en": "Connection",
+    "reviewedEnglishHash": "639a40e82b9a96f0cbeed5f006cf5634c8d1b990b3c83753c00a910fc268d2a6",
+    "zh-CN": "连接"
+  },
+  "agents.filters.connectionNamesLoadFailed": {
+    "en": "Connection names couldn’t be loaded.",
+    "reviewedEnglishHash": "26f6fa18daf8604c5dd2b26f575c282ef8a61b8dc875e112b89b2620af9afcaf",
+    "zh-CN": "无法加载连接名称。"
+  },
+  "agents.filters.connectionPool": {
+    "en": "Connection pool",
+    "reviewedEnglishHash": "420161ab02e0aa03be725843c3f2a19dbbc72b6ece95d967527bbc870b1945ff",
+    "zh-CN": "连接池"
+  },
+  "agents.filters.count": {
+    "en": "Filters: {{count}}",
+    "reviewedEnglishHash": "1893a93fd706ec63c51812e3ccc76ab528c1421f1012231f76ed5891bb732fe0",
+    "zh-CN": "已筛选：{{count}} 项"
+  },
+  "agents.filters.external": {
+    "en": "Managed externally",
+    "reviewedEnglishHash": "22684bdf15e55ad84596af19696df20adaef73eb70b56f0dce420781e5c6b74f",
+    "zh-CN": "由外部管理"
+  },
+  "agents.filters.filterAgents": {
+    "en": "Filter agents",
+    "reviewedEnglishHash": "2b2a8e180c4201f3f44724248ef46e2b1e36cb048fb5a4a8e77981751c918c1d",
+    "zh-CN": "筛选智能体"
+  },
+  "agents.filters.harness": {
+    "en": "Harness",
+    "reviewedEnglishHash": "e3b5b45953d79a150092df37922ee6261a81040f5fb3c084fa00efffe8b98589",
+    "zh-CN": "运行器"
+  },
+  "agents.filters.harnessDefault": {
+    "en": "Harness default",
+    "reviewedEnglishHash": "7760912abe8a12d7ad14c5344032d3365e80a8192b7e035bf5a54e12b5dd3596",
+    "zh-CN": "运行器默认值"
+  },
+  "agents.filters.localCredentials": {
+    "en": "Local credentials",
+    "reviewedEnglishHash": "881c6ec9da25e939c0a1842d6728b3d5c4fef3737a74392cf5444c4dfaacd3a9",
+    "zh-CN": "本地凭据"
+  },
+  "agents.filters.model": {
+    "en": "Model",
+    "reviewedEnglishHash": "5e2c614c23f02239bc03c6c04fcb681950f9e72bf8fdff6be79c79841cbb10c0",
+    "zh-CN": "模型"
+  },
+  "agents.filters.notAvailableYet": {
+    "en": "Not available yet",
+    "reviewedEnglishHash": "787406ddea2a10a482aadb0a7af672d2621eef25af4aba9af33d4ae4ed135509",
+    "zh-CN": "暂不可用"
+  },
+  "agents.filters.previouslySelected": {
+    "en": "Previously selected {{field}}",
+    "reviewedEnglishHash": "db8b3cae48df75c10b6d453a4c72acf30547e8d908b4027b975d738431af8398",
+    "zh-CN": "此前选择的{{field}}"
+  },
+  "agents.filters.responsibleUserDefault": {
+    "en": "Responsible user's default",
+    "reviewedEnglishHash": "9e65636072ab47d77dce3ff116744bd9e0a747bbdcddb2a5e66d6b6fabf91821",
+    "zh-CN": "负责人默认连接"
+  },
+  "agents.filters.status": {
+    "en": "Status",
+    "reviewedEnglishHash": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+    "zh-CN": "状态"
+  },
+  "agents.filters.title": {
+    "en": "Filters",
+    "reviewedEnglishHash": "546ebb8eb993ea561029d9febd84c363bdb09010bb2cb915a8287762b76b9a64",
+    "zh-CN": "筛选"
+  },
+  "agents.filters.toolbar": {
+    "en": "Agent filters",
+    "reviewedEnglishHash": "c2c5a93941683b9e768b625d10f913f49121355e3fbf4d801e57b81c12e44354",
+    "zh-CN": "智能体筛选"
+  },
+  "agents.filters.unconfigured": {
+    "en": "Not configured",
+    "reviewedEnglishHash": "dd1841d295024256e8884cb898d863cb17333ef927fefae59368238e401c6ef0",
+    "zh-CN": "未配置"
+  },
+  "agents.invalidReportingChain": {
+    "en": "Invalid reporting chain",
+    "reviewedEnglishHash": "bf9c6d9dc8a902fc2e58f3e4ca9c5c63b48f9fb5fd1fcbe7a2bddd592f85af1b",
+    "zh-CN": "汇报链无效"
+  },
+  "agents.lastHeartbeat": {
+    "en": "Last heartbeat",
+    "reviewedEnglishHash": "40f7951c09dbc025eec26f753c21f5bd6a5dc65a2192d6a788594479b1437207",
+    "zh-CN": "最近心跳"
+  },
+  "agents.noFilterMatches": {
+    "en": "No agents match these filters.",
+    "reviewedEnglishHash": "d077c9ec6c6a1bcf04df990a5956552ad2ec1761e5734331031d729317c898aa",
+    "zh-CN": "没有智能体符合当前筛选条件。"
+  },
+  "agents.noStatusMatches": {
+    "en": "No agents match the selected status.",
+    "reviewedEnglishHash": "8b96d18f0736141992add9e70d7d59c0a038f78280a77cef13e5c1cf4b122b37",
+    "zh-CN": "没有智能体符合当前状态筛选。"
+  },
+  "agents.orgChartView": {
+    "en": "Org chart view",
+    "reviewedEnglishHash": "a33c82404434fb9d0cf1f51e65ce733cb0452899d70a081962647c32b247a1b4",
+    "zh-CN": "组织图视图"
+  },
+  "agents.pin.pin": {
+    "en": "Pin {{name}}",
+    "reviewedEnglishHash": "2ea586c444fddfff30bb51b08e6fa37e7ff7a809e5a0e4505f925c3131ee15ed",
+    "zh-CN": "固定 {{name}}"
+  },
+  "agents.pin.unpin": {
+    "en": "Unpin {{name}}",
+    "reviewedEnglishHash": "f62fb5da7859ee4d09b4b923046389bf072d59271b0348c0bb849bafee58aa1a",
+    "zh-CN": "取消固定 {{name}}"
+  },
+  "agents.retryWelcome": {
+    "en": "Retry welcome",
+    "reviewedEnglishHash": "fa609da0124f6a2e99679437be5f19705e9ad48b08e77f042bc693475e93bd36",
+    "zh-CN": "重试欢迎消息"
+  },
+  "agents.starAgentToPin": {
+    "en": "Star agent to pin",
+    "reviewedEnglishHash": "28d20be60a21a827660b3719ec3d4bb7581506766a1c895f39badd9ae8a8f996",
+    "zh-CN": "收藏以置顶智能体"
+  },
+  "agents.toolbar.ariaLabel": {
+    "en": "Agents controls",
+    "reviewedEnglishHash": "e13f828b2f4513832b2a46cc99478184fe20b406a2e9aa58431838633e02ac17",
+    "zh-CN": "智能体控制栏"
+  },
+  "agents.toolbar.listView": {
+    "en": "List view",
+    "reviewedEnglishHash": "5d8c3e1b635eed6f3475260c63650062958ebd2f2e2cddd8abc59de76bea7f72",
+    "zh-CN": "列表视图"
+  },
+  "agents.toolbar.orgView": {
+    "en": "Org chart view",
+    "reviewedEnglishHash": "a33c82404434fb9d0cf1f51e65ce733cb0452899d70a081962647c32b247a1b4",
+    "zh-CN": "组织架构视图"
+  },
+  "agents.toolbar.searchLabel": {
+    "en": "Search agents",
+    "reviewedEnglishHash": "212fd04a1d202b4f0258c0c8b959ed0cfd3871b322197fe58122f9f153ac7eab",
+    "zh-CN": "搜索智能体"
+  },
+  "agents.toolbar.searchPlaceholder": {
+    "en": "Search agents…",
+    "reviewedEnglishHash": "e05cb78e973da37232be8465b57995620a02d3cfa153ffe0c62cfdb6eb253494",
+    "zh-CN": "搜索智能体…"
+  },
+  "agents.toolbar.viewGroup": {
+    "en": "Agent view",
+    "reviewedEnglishHash": "c26e47e839f072c8a66517a40cf3b9a892fff400438b7a6f7f93f65355e3d4c7",
+    "zh-CN": "智能体视图"
+  },
+  "agents.unstarAgent": {
+    "en": "Unstar agent",
+    "reviewedEnglishHash": "87f2a385a20f0cda7efee5ea107082bb0564641ab63ab728a734ef08a35d96c1",
+    "zh-CN": "取消收藏智能体"
+  },
+  "agents.welcomeStartFailed": {
+    "en": "The welcome could not start.",
+    "reviewedEnglishHash": "72e23746be67a0518b7423cd9cdc3cb3839901ec3e431e8ee2aa856af496a4ba",
+    "zh-CN": "无法启动欢迎消息。"
+  },
+  "agents.filters.createdBy": {
+    "en": "Created by",
+    "reviewedEnglishHash": "374cd9d220fbeb7a793416ff812502e11f49c06070d2e730676daccd2b6a6b87",
+    "zh-CN": "创建者"
+  },
+  "agents.filters.managed": {
+    "en": "Managed",
+    "reviewedEnglishHash": "8f2de600bf940a26c63a7ac23984a12ca8970fcf1a85947aa5566c34e23eea07",
+    "zh-CN": "托管"
+  },
+  "agents.filters.unknown": {
+    "en": "Unknown",
+    "reviewedEnglishHash": "b764cdc0eab7137467211272fa539f1260d1bf2e71bcf6ff3bdc960f5c16aa14",
+    "zh-CN": "未知"
+  },
+  "agents.filters.searchModels": {
+    "en": "models",
+    "reviewedEnglishHash": "8edcc26c0f6c7256a71a8ede6b954ad9ec8dabf88f127c5e9d34f13cadefe11a",
+    "zh-CN": "模型"
+  },
+  "agents.filters.searchStatuses": {
+    "en": "statuses",
+    "reviewedEnglishHash": "145a211dae5f8b4ba30d0d7829fa1bade430724f97635bb01417c52b6a0731f2",
+    "zh-CN": "状态"
+  },
+  "agents.filters.searchHarnesses": {
+    "en": "harnesses",
+    "reviewedEnglishHash": "95c6907fbae5a860dcba56688a5aeee680b9fb663bf2fbc43af24a8bcfa4232e",
+    "zh-CN": "运行器"
+  },
+  "agents.filters.searchConnections": {
+    "en": "connections",
+    "reviewedEnglishHash": "1e5fac867454a4fec29be85eea63d308abd770e42b169632817b0643b508877d",
+    "zh-CN": "连接"
+  },
+  "agents.filters.searchCreators": {
+    "en": "creators",
+    "reviewedEnglishHash": "20f9ac62a0279206734c206eab38019a6aec36757ad10d5c2a9f5c4306498a86",
+    "zh-CN": "创建者"
+  },
+  "agents.filters.noMatches": {
+    "en": "No {{field}} match.",
+    "reviewedEnglishHash": "1c4bbe9f722d9b3b2e6d5369b2d97e8c846452ee442166da0e307b0a5667efcd",
+    "zh-CN": "没有匹配的{{field}}。"
+  },
+  "agents.filters.noneAvailable": {
+    "en": "No {{field}} available.",
+    "reviewedEnglishHash": "496f906b48790514c8034fe249e0ab89bf67bfd26d1d6d873aee6cb9dedd2e0b",
+    "zh-CN": "没有可用的{{field}}。"
+  },
+  "agents.filters.creatorNamesLoadFailed": {
+    "en": "Creator names couldn’t be loaded.",
+    "reviewedEnglishHash": "9df7178f3bc890a0de7a9362f4abfb7fad6e74d64aaaa14a064f28f9340e71db",
+    "zh-CN": "无法加载创建者名称。"
+  },
+  "agents.bulk.loadCreatorDetails": {
+    "en": "load creator details",
+    "reviewedEnglishHash": "11ca22dab2fd406a953adc03cf5caf328eebb975b8134f431e936aaee37ea09a",
+    "zh-CN": "加载创建者详情"
+  },
+  "agents.bulk.couldNotLoadCreator": {
+    "en": "Could not load",
+    "reviewedEnglishHash": "81bc72e54792e9fc4917c5ddd1bdfb2c9bb3811fbaceb6a46683a9f6b5d96e75",
+    "zh-CN": "无法加载"
+  }
+}

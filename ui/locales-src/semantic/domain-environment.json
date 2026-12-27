@@ -1,0 +1,42 @@
+{
+  "environment.localName": {
+    "en": "Local",
+    "reviewedEnglishHash": "8c31e6e7223097e2e4847773c47a4efab6aaf79deeecc92a7759891c74976dde",
+    "zh-CN": "本地"
+  },
+  "environment.localDescription": {
+    "en": "Default execution environment for Paperclip runs on this machine.",
+    "reviewedEnglishHash": "fd9a8480eb53392b5ebf89bf8012aec5a50b7e4fd412ccdf0891759de80afc25",
+    "zh-CN": "此机器上 Paperclip 运行的默认执行环境。"
+  },
+  "environment.deleteBlockManagedLocal": {
+    "en": "Cannot delete the managed local environment.",
+    "reviewedEnglishHash": "f0697250015804c82b6fa05804495405bf1edde3da7c8f78d96cf9daf6284301",
+    "zh-CN": "无法删除托管的本地环境。"
+  },
+  "environment.deleteBlockInstanceDefault": {
+    "en": "Cannot delete the current instance default environment. Set a new default environment before deleting this one.",
+    "reviewedEnglishHash": "029dab52e1d7926a7de28aa83e9de071d2ad82457d699ac27043f7fe5415f4e4",
+    "zh-CN": "无法删除当前的实例默认环境。请先设置新的默认环境，再删除此环境。"
+  },
+  "environment.deleteBlockPendingCleanup": {
+    "en": "Cannot delete this environment while a sandbox cleanup is pending. Wait for the cleanup sweep to destroy the orphan sandbox, then retry.",
+    "reviewedEnglishHash": "d82dd1d88b783bb2ce34e66a8b8aa4e6dd58f69edcbb3ea48125849bf3aed416",
+    "zh-CN": "存在待处理的沙箱清理任务时无法删除此环境。请等待清理扫描销毁孤立沙箱后重试。"
+  },
+  "environment.deleteBlockRetainedWorkspace": {
+    "en": "Cannot delete this environment while it keeps a failed run's workspace copy (a stopped sandbox kept for file recovery). Deleting the environment with consent destroys that sandbox and the files only it holds.",
+    "reviewedEnglishHash": "50133bbe94679bebe57e01a13b6a380b8a8e078c8331fc0304587f85d30606e8",
+    "zh-CN": "此环境保留失败运行的工作区副本（为恢复文件而保留的已停止沙箱）时无法删除。同意后删除环境会销毁该沙箱以及仅存于其中的文件。"
+  },
+  "environment.deleteBlockReusableLease": {
+    "en": "Cannot delete this environment while it has a reusable sandbox lease. Remove the associated execution workspace or issue so Paperclip can destroy the sandbox, then retry.",
+    "reviewedEnglishHash": "9c9c1e0e89a37eb786c2ff8b077eb4ab56cafb51139b39aeb98aeb9c84ffdac7",
+    "zh-CN": "此环境存在可复用沙箱租约时无法删除。请移除关联的执行工作区或任务，以便 Paperclip 销毁沙箱后重试。"
+  },
+  "environment.loadAction": {
+    "en": "load environments",
+    "reviewedEnglishHash": "9b8671471aebfb84947f27795fdafb7bf181e90cb4ee7ec4450661644094430f",
+    "zh-CN": "加载环境"
+  }
+}

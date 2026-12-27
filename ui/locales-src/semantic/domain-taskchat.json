@@ -1,0 +1,547 @@
+{
+  "taskChat.activity.calledTools_one": {
+    "en": "Called {{count}} tool",
+    "reviewedEnglishHash": "92f42668f87d4c2f706bd47f51ddd37bba7dfd8398588f5f0243d559cfc615f3",
+    "zh-CN": "调用了 {{count}} 个工具"
+  },
+  "taskChat.activity.calledTools_other": {
+    "en": "Called {{count}} tools",
+    "reviewedEnglishHash": "72c035232b777db1efd5a7cc616b8459d8a2f6daa295cbe5440e4e0e210f1f52",
+    "zh-CN": "调用了 {{count}} 个工具"
+  },
+  "taskChat.activity.collapseAria": {
+    "en": "Collapse activity: {{summary}}",
+    "reviewedEnglishHash": "ccd2c4f17ce2dd99639ec22b3c52da22a6f16406fe46f9004882a88a6cc5e3f6",
+    "zh-CN": "折叠活动：{{summary}}"
+  },
+  "taskChat.activity.edited_one": {
+    "en": "Edited {{count}} file",
+    "reviewedEnglishHash": "1bfc1e276c2677675a23fdfe77af1a61935d035bfa506d7a59ccacabf2a8dfe8",
+    "zh-CN": "编辑了 {{count}} 个文件"
+  },
+  "taskChat.activity.edited_other": {
+    "en": "Edited {{count}} files",
+    "reviewedEnglishHash": "b8a57b820f91331363ddd862b34bb71e2d0e24232cb6cd994853962657b8897f",
+    "zh-CN": "编辑了 {{count}} 个文件"
+  },
+  "taskChat.activity.expandAria": {
+    "en": "Expand activity: {{summary}}",
+    "reviewedEnglishHash": "a7bf1ba88496965e522790cb0a14553cd50594572d2659f2a5b1f1759603e477",
+    "zh-CN": "展开活动：{{summary}}"
+  },
+  "taskChat.activity.none": {
+    "en": "No tool activity",
+    "reviewedEnglishHash": "afb6077d95410862e832065e42f04d5108b4cb0202167a874bd135337669d010",
+    "zh-CN": "无工具活动"
+  },
+  "taskChat.activity.ranCommands_one": {
+    "en": "Ran {{count}} command",
+    "reviewedEnglishHash": "0b84ad9e385a995252b3ea9bc317ffae523773217e63b53afdb2bfeb150fafbe",
+    "zh-CN": "运行了 {{count}} 条命令"
+  },
+  "taskChat.activity.ranCommands_other": {
+    "en": "Ran {{count}} commands",
+    "reviewedEnglishHash": "dbe1b07cf5a0f9f991f0dc78c1610bb2e2b9f33e303fc4de9e7c47848c3d6428",
+    "zh-CN": "运行了 {{count}} 条命令"
+  },
+  "taskChat.activity.read_one": {
+    "en": "Read {{count}} file",
+    "reviewedEnglishHash": "25b779edd7dab39dfa3c3fbe7e56f4f0fa655c1e1db4d8b6ff3d7e32e3ca4e11",
+    "zh-CN": "读取了 {{count}} 个文件"
+  },
+  "taskChat.activity.read_other": {
+    "en": "Read {{count}} files",
+    "reviewedEnglishHash": "979752f5e6406d5e211c1b992247aa8aecc3858e519fe3220372106542bb45a2",
+    "zh-CN": "读取了 {{count}} 个文件"
+  },
+  "taskChat.activity.searched_one": {
+    "en": "Searched {{count}} time",
+    "reviewedEnglishHash": "090286b956b9273c5aeed5bc2a76b0c34ea5cec4c8bcd77f678dae689724aee4",
+    "zh-CN": "搜索了 {{count}} 次"
+  },
+  "taskChat.activity.searched_other": {
+    "en": "Searched {{count}} times",
+    "reviewedEnglishHash": "c92458d3d3791bfd4eea2ab172ca6822a711869607b46870c32d098bd826ec7e",
+    "zh-CN": "搜索了 {{count}} 次"
+  },
+  "taskChat.activity.separator": {
+    "en": ", ",
+    "reviewedEnglishHash": "0a07f659461970d8d8dcefe4fff96a1745599810dc7d47391e95c803b7b2072c",
+    "zh-CN": "，"
+  },
+  "taskChat.blockedWithReason": {
+    "en": "Blocked: {{reason}}",
+    "reviewedEnglishHash": "6a35ad51e64d3a4da7fabfc29fef3b9f2980ddc297491e43facb88eca5055574",
+    "zh-CN": "已阻塞：{{reason}}"
+  },
+  "taskChat.blocker.nowRunning": {
+    "en": "Now running",
+    "reviewedEnglishHash": "44cdf35701cdac026f9b24306b9b9ad70bb9c45413aba514cec6fa79fd6f54c6",
+    "zh-CN": "正在运行"
+  },
+  "taskChat.browserLabel": {
+    "en": "Browser {{index}}",
+    "reviewedEnglishHash": "dc9f9424ef215739fa7d0ade3feb39acba262d5ffe7d5e373678b799658b68c9",
+    "zh-CN": "浏览器 {{index}}"
+  },
+  "taskChat.checkProviderConnection": {
+    "en": "Check {{provider}} connection",
+    "reviewedEnglishHash": "1375c61ed0aaec18a8a80a213ef165c93007f6733f45cd9f32645a5b3a844ce3",
+    "zh-CN": "检查{{provider}}连接"
+  },
+  "taskChat.collapseActivityAria": {
+    "en": "Collapse {{detail}}",
+    "reviewedEnglishHash": "dd7e831d2ac61d41585c085cdcdf54351c73e19bcfa27eed1826b9103375d9eb",
+    "zh-CN": "折叠 {{detail}}"
+  },
+  "taskChat.composer.modeDescription.ask": {
+    "en": "Answer questions only, no changes",
+    "reviewedEnglishHash": "ce3635f1f7971327d1c98982f42e278d10ef4239be48d01a467e75776011cb5e",
+    "zh-CN": "只回答问题，不执行变更"
+  },
+  "taskChat.composer.modeDescription.planning": {
+    "en": "Draft a plan before acting",
+    "reviewedEnglishHash": "764bc5e19f9062d79d2d4022d558ec2431ce166c6a9f96b9f0d8402049e00b43",
+    "zh-CN": "先起草计划，再执行操作"
+  },
+  "taskChat.composer.modeDescription.standard": {
+    "en": "Make changes and run work",
+    "reviewedEnglishHash": "c38553aeec41369ae8ec0ae338f28eb74bf76d154b3fb70fda0d339a81fc0de6",
+    "zh-CN": "执行变更并推进工作"
+  },
+  "taskChat.composer.placeholder.ask": {
+    "en": "Ask {{agent}} a question — read-only, nothing runs…",
+    "reviewedEnglishHash": "7de704414341f4188847298f442181105b073c0594a573c24fafda302ac86c64",
+    "zh-CN": "向 {{agent}} 提问 — 只读，不会执行操作…"
+  },
+  "taskChat.composer.placeholder.planning": {
+    "en": "Plan with {{agent}} — shapes the plan document, no code changes…",
+    "reviewedEnglishHash": "220cd7b00d57d7e4965f23f0cebfa1caa07eb6747d61f0a7bb8622da89a4ce1a",
+    "zh-CN": "与 {{agent}} 制定计划 — 只完善计划文档，不改代码…"
+  },
+  "taskChat.composer.placeholder.standard": {
+    "en": "Message {{agent}} — describe what you want done…",
+    "reviewedEnglishHash": "aeee2e198fa6a13b5073f24c88620a3739e202b6e00943b7faf2db7f690a90cd",
+    "zh-CN": "给 {{agent}} 留言 — 描述你希望完成的工作…"
+  },
+  "taskChat.continuedAfterSteering": {
+    "en": "Continued after steering ·",
+    "reviewedEnglishHash": "d964b95eda2602c2a68fb7b80293eefb83b4cb4a326388fdac8839f7d2d04760",
+    "zh-CN": "引导后继续 ·"
+  },
+  "taskChat.copyFailed": {
+    "en": "Couldn’t copy message",
+    "reviewedEnglishHash": "41fff2fdba95e1a286e9eb3668f02d99ac484525a609813fa7802282e3676962",
+    "zh-CN": "复制消息失败"
+  },
+  "taskChat.durableInput.proposeAutomation": {
+    "en": "Proposed automation",
+    "reviewedEnglishHash": "55bd69bcbff774f0e8b8b6a54e46e341d3c6b95ce28b7711f4782327388d31bf",
+    "zh-CN": "提议的自动化"
+  },
+  "taskChat.durableInput.proposeDashboardChanges": {
+    "en": "Proposed dashboard changes",
+    "reviewedEnglishHash": "42d3c7a849800e9fc09e7f12e10d3b8ec2b8c4bb47d8a66064e067b8c4e15ccf",
+    "zh-CN": "提议的仪表盘变更"
+  },
+  "taskChat.durableInput.proposeResponsibilityBar": {
+    "en": "Proposed bar",
+    "reviewedEnglishHash": "92d3ffef9966923e1f55fa59808492a5e276cbc57355dd93827a77c27b4f9e5a",
+    "zh-CN": "建议的职责栏"
+  },
+  "taskChat.durableInput.proposeRoutine": {
+    "en": "Routine offer",
+    "reviewedEnglishHash": "54ba8a3e0c16e2943ec76e428e496da6b165aa203901c5edcced3045f58db3f2",
+    "zh-CN": "例行任务建议"
+  },
+  "taskChat.durableInput.suggestRoutine": {
+    "en": "Routine offer",
+    "reviewedEnglishHash": "54ba8a3e0c16e2943ec76e428e496da6b165aa203901c5edcced3045f58db3f2",
+    "zh-CN": "例行任务建议"
+  },
+  "taskChat.error.diskFull": {
+    "en": "Disk full",
+    "reviewedEnglishHash": "dc301aee29819d4795e137e85575b03e3a41004b604f2e41bc57eda244ea1442",
+    "zh-CN": "磁盘空间已满"
+  },
+  "taskChat.error.diskFullDetail": {
+    "en": "The agent filled the disk of its computer, so the run stopped. Ask the agent to use less disk space, then retry.",
+    "reviewedEnglishHash": "fde83eb6b477e04f0501392b855221c812a5e6361151ed0722a96eb8856b626f",
+    "zh-CN": "智能体占满了其运行环境的磁盘空间，运行已停止。请让智能体减少磁盘占用后重试。"
+  },
+  "taskChat.error.modelRejectedNamed": {
+    "en": "The provider rejected the model \"{{model}}\".",
+    "reviewedEnglishHash": "74dd8aa9da8c8ed43b9532a646269341570fe54781ad46e5f69744dc89436277",
+    "zh-CN": "提供方拒绝了模型“{{model}}”。"
+  },
+  "taskChat.expandActivityAria": {
+    "en": "Expand {{detail}}",
+    "reviewedEnglishHash": "1fa79e2c075d681f3e1da2b317970548aec7b8bcf2b1c1ac18fae67f5daf2e71",
+    "zh-CN": "展开 {{detail}}"
+  },
+  "taskChat.filesReadAria": {
+    "en": "Files read",
+    "reviewedEnglishHash": "83480f5656275bfff67ea3790da1c07f947a848b0e1e721f417b0b83b8d00e86",
+    "zh-CN": "已读取文件"
+  },
+  "taskChat.forDuration": {
+    "en": "for {{duration}}",
+    "reviewedEnglishHash": "f25e2940477b1892a44a0b586a17ec646284dd5bb9e6342c95a12ca149b7b925",
+    "zh-CN": "用时 {{duration}}"
+  },
+  "taskChat.history.loadFailed": {
+    "en": "Earlier messages couldn’t load.",
+    "reviewedEnglishHash": "11aa16c5ba93b4f791773fb28eaa791bd289f40d81fb98003843432df6169536",
+    "zh-CN": "无法加载更早的消息。"
+  },
+  "taskChat.imageFallback": {
+    "en": "image {{index}}",
+    "reviewedEnglishHash": "4ee0abd8b60716d4f94a8bfbe842251165562d811955295626a9fa0d293602e5",
+    "zh-CN": "图片 {{index}}"
+  },
+  "taskChat.interaction.unansweredQuestion": {
+    "en": "Unanswered question",
+    "reviewedEnglishHash": "a36c3c6b4b6b799623b5131974e7e2e14c6cb95e7382f8bb72ccc981b4f87d1b",
+    "zh-CN": "待回答问题"
+  },
+  "taskChat.interrupted.afterFinalResponse": {
+    "en": " after returning a final response",
+    "reviewedEnglishHash": "e9a6e88ee82719d7fb33a95052a4fe56168a60a27ed3115acf0b87786d57ca9c",
+    "zh-CN": "（在返回最终回复之后）"
+  },
+  "taskChat.interrupted.approvalRequired": {
+    "en": "Approval required",
+    "reviewedEnglishHash": "ef677f59f01b2a51731f0cb0af349d7fa718b787d4cc8db79d7f3cc306e97869",
+    "zh-CN": "需要审批"
+  },
+  "taskChat.interrupted.approvalRequiredDetail": {
+    "en": "This operation requires approval, but this runner has no interactive approval handler. Review the operation and update the agent's permission setting before retrying.",
+    "reviewedEnglishHash": "30893d78d66914135ec36cf3ed1e52898fc6ed445d3d6512b745d5743797e351",
+    "zh-CN": "此操作需要审批，但当前运行器没有交互式审批处理器。请检查该操作并更新智能体权限设置后再重试。"
+  },
+  "taskChat.interrupted.cancelledDetail": {
+    "en": "The run was cancelled{{boundary}}.",
+    "reviewedEnglishHash": "24c11eff7e2928fbb65e1891c3ec8b797950891c40948415cec5ebb86e7243fd",
+    "zh-CN": "运行已取消{{boundary}}。"
+  },
+  "taskChat.interrupted.frameTooLargeDetail": {
+    "en": "Provider output exceeded the safe limit.",
+    "reviewedEnglishHash": "d2978bf261dc89b9cd25926863aba5b1ff6d177052d444d0303067507dfc40df",
+    "zh-CN": "服务方输出超出了安全限制。"
+  },
+  "taskChat.interrupted.interruptedDetail": {
+    "en": "The run was interrupted{{boundary}}.",
+    "reviewedEnglishHash": "17792b4d5ae327fb17e834389f0749ab57e76e09bb575bc20d1a3f0e3c28d6aa",
+    "zh-CN": "运行已中断{{boundary}}。"
+  },
+  "taskChat.interrupted.modelRejectedDetail": {
+    "en": "{{reason}} Choose a supported model or clear the task's model override, then retry.",
+    "reviewedEnglishHash": "46a0ebbe86784d5606390d3166b5a2335f64d2363fe8014abbacf172a4efe9b9",
+    "zh-CN": "{{reason}} 请选择受支持的模型或清除任务的模型覆盖设置，然后重试。"
+  },
+  "taskChat.interrupted.modelRejectedFallback": {
+    "en": "The provider rejected the selected model.",
+    "reviewedEnglishHash": "fa0c54f6e90701ec124d2bba4422a6d91ac9db0c197021f3d1692dcd323c5878",
+    "zh-CN": "服务方拒绝了所选模型。"
+  },
+  "taskChat.interrupted.modelUnavailable": {
+    "en": "Model unavailable",
+    "reviewedEnglishHash": "10bf737619e5e135ebccd185a0f63839a85143265fbeee62b92aea4680087a9f",
+    "zh-CN": "模型不可用"
+  },
+  "taskChat.interrupted.runCancelled": {
+    "en": "Run cancelled",
+    "reviewedEnglishHash": "2d34c9f19f5402b3cea5939062e28fe738ed9c8470cdfee78f84ef9c8f0c937c",
+    "zh-CN": "运行已取消"
+  },
+  "taskChat.interrupted.runFailed": {
+    "en": "Run failed",
+    "reviewedEnglishHash": "97fddf2d43e8dfc8e31d22f8ba3957b67b9109306346435f0172ba7439e4658a",
+    "zh-CN": "运行失败"
+  },
+  "taskChat.interrupted.runInterrupted": {
+    "en": "Run interrupted",
+    "reviewedEnglishHash": "6d527bebbeb51b1586027677a6d1121c2c166da5899a144f7c61060fc4925f6c",
+    "zh-CN": "运行已中断"
+  },
+  "taskChat.interrupted.runTimedOut": {
+    "en": "Run timed out",
+    "reviewedEnglishHash": "7b73d2f741cdb3ab8f598f5bda33b43fcfff05aebb159f2ba046eabc9f50938e",
+    "zh-CN": "运行超时"
+  },
+  "taskChat.interrupted.runtimeMissing": {
+    "en": "Runtime missing",
+    "reviewedEnglishHash": "7649ce735499884d48ec4eca9f52c8a1821dd353744090fab6ec617fa3a65a71",
+    "zh-CN": "缺少运行时"
+  },
+  "taskChat.interrupted.runtimeMissingDetail": {
+    "en": "The selected provider runtime is missing a required package. Reinstall or rebuild Paperclip with its bundled provider dependencies, restart the server, then test the agent's runtime before retrying.",
+    "reviewedEnglishHash": "6421fd8595d3e8a253708dc5a59b1445c63dab73c6aa7e5e0a6f9b14767af3ee",
+    "zh-CN": "所选服务方运行时缺少必需的依赖包。请重新安装或构建包含内置依赖的 Paperclip，重启服务端并测试智能体运行时后再重试。"
+  },
+  "taskChat.interrupted.stoppedDetail": {
+    "en": "The runner stopped{{boundary}} ({{code}}).",
+    "reviewedEnglishHash": "f19b71e75479ab5f3fa10d3b3faf7dd35d0f0d76d521192049560009c5d1a953",
+    "zh-CN": "运行器已停止{{boundary}}（{{code}}）。"
+  },
+  "taskChat.interrupted.timedOutDetail": {
+    "en": "The runner timed out{{boundary}} ({{code}}).",
+    "reviewedEnglishHash": "9aec5a583103defe5a98252b6ca8bc212f392d211798f1e476ec7ffff8ac4671",
+    "zh-CN": "运行器已超时{{boundary}}（{{code}}）。"
+  },
+  "taskChat.interrupted.usageLimitDetail": {
+    "en": "The model provider has reached its current usage limit. Try again after the limit resets.",
+    "reviewedEnglishHash": "14acaa2d8b2b5ff5927daf4ebcde8897da959334326ee86f42c6b0d7e3894759",
+    "zh-CN": "模型服务商已达到当前用量限制。请在额度重置后再试。"
+  },
+  "taskChat.interrupted.usageLimitReached": {
+    "en": "Usage limit reached",
+    "reviewedEnglishHash": "0e17661d8ed1301336701670113f303b05a4883aec6faeee1c84ede804fd8bdd",
+    "zh-CN": "已达用量限制"
+  },
+  "taskChat.live.calledTools_one": {
+    "en": "called {{count}} tool",
+    "reviewedEnglishHash": "9f5873655d1ca88773171704913e51042af7eaf07180cb53e13d72892673286c",
+    "zh-CN": "调用了 {{count}} 个工具"
+  },
+  "taskChat.live.calledTools_other": {
+    "en": "called {{count}} tools",
+    "reviewedEnglishHash": "51a65c6aee7106b92fe583e38213257597e61bb2d5b65e420053079bb56e4e53",
+    "zh-CN": "调用了 {{count}} 个工具"
+  },
+  "taskChat.live.ranCommands_one": {
+    "en": "ran {{count}} command",
+    "reviewedEnglishHash": "b9922e609a9f034d4eba6f1b8ee0cd5d7442f0ce69dd2487770762bdc0ce95e5",
+    "zh-CN": "运行了 {{count}} 条命令"
+  },
+  "taskChat.live.ranCommands_other": {
+    "en": "ran {{count}} commands",
+    "reviewedEnglishHash": "b2900611f4e71543021c2526bf4e1f4df9180a5b585aaeebbe8b545c06960dc4",
+    "zh-CN": "运行了 {{count}} 条命令"
+  },
+  "taskChat.marker.executionWaitDetail": {
+    "en": "The previous execution needs to be checked before work can continue. See the task’s execution hold for the next action. Individual checks remain in the run history.",
+    "reviewedEnglishHash": "af3cd30d7a604067d704d095a7258e342d62aa2873a44d7e89e57e89e2dd2d17",
+    "zh-CN": "需要先检查上一次执行才能继续工作。有关下一步操作，请查看任务的执行保持状态。各项检查仍保留在运行历史中。"
+  },
+  "taskChat.marker.noResponseDetail": {
+    "en": "The runner returned no user-facing response.",
+    "reviewedEnglishHash": "7d0ec57a618517db00c97f3a2c8e7a9d89072bd5d3b41f85258d0f3e4ec8ddd8",
+    "zh-CN": "运行器未返回面向用户的回复。"
+  },
+  "taskChat.marker.turnCancelledDetail": {
+    "en": "This turn was cancelled before it returned a response.",
+    "reviewedEnglishHash": "f88ba8add9848e8317128beda64b55a0b3fa1076f62498f5785ea15be6da3b41",
+    "zh-CN": "本轮在返回回复之前已被取消。"
+  },
+  "taskChat.noMessagesYet": {
+    "en": "No messages yet.",
+    "reviewedEnglishHash": "f0d5968f615ed7ab11fdf8f17586cfaeb2845eee5757459e804b4e9d663a3588",
+    "zh-CN": "暂无消息。"
+  },
+  "taskChat.open": {
+    "en": "Open",
+    "reviewedEnglishHash": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+    "zh-CN": "打开"
+  },
+  "taskChat.openAttachmentAria": {
+    "en": "Open {{name}}",
+    "reviewedEnglishHash": "e0f8c156c3df563d698eb036605a0db336b9a9778cfec39a8a77130c5cf0c60a",
+    "zh-CN": "打开 {{name}}"
+  },
+  "taskChat.openMoreScreenshotsAria": {
+    "en": "Open {{count}} more screenshots",
+    "reviewedEnglishHash": "a3c314b3cfeb65cb52a9b0fba4459d6002aa52e454e77c167b691533a6741552",
+    "zh-CN": "再打开 {{count}} 张截图"
+  },
+  "taskChat.pendingInputs_one": {
+    "en": "{{count}} pending input",
+    "reviewedEnglishHash": "d2b88b5f7e623c25d52cd791bb6d498d44b31f81ac8a1997909b9a3dad0e211d",
+    "zh-CN": "{{count}} 个待处理输入"
+  },
+  "taskChat.pendingInputs_other": {
+    "en": "{{count}} pending inputs",
+    "reviewedEnglishHash": "8fd8aa32f8bb9cd2fb034c2f09f147f1c733d1ddec0b8e2b95d164c526af1d2c",
+    "zh-CN": "{{count}} 个待处理输入"
+  },
+  "taskChat.plan.inSidebar": {
+    "en": " in the sidebar",
+    "reviewedEnglishHash": "7dff00fa5d5676e751bc3063c832094a202cfd822c7ff6cbb408a2b4f8b41571",
+    "zh-CN": "（在侧栏中）"
+  },
+  "taskChat.plan.writing": {
+    "en": "Writing plan",
+    "reviewedEnglishHash": "64c92e65a10a2d16b8908144ccfcdc3cc5e70725e0b06d231ea1bfabf18f9872",
+    "zh-CN": "正在编写计划"
+  },
+  "taskChat.planCreated": {
+    "en": "Plan created",
+    "reviewedEnglishHash": "14a8bc6240fe73f9e24e111ac7c3722fc3be8150a94fffe0a1cdc8427a4911c9",
+    "zh-CN": "计划已创建"
+  },
+  "taskChat.planRevisionDetail": {
+    "en": "Revision {{revision}} — see the Plan tab",
+    "reviewedEnglishHash": "c488d09ab8594a8cb3e637695c62364183332cb2d072ec640ca4b09e2d95cc5d",
+    "zh-CN": "修订 {{revision}} — 请查看“计划”页签"
+  },
+  "taskChat.planUpdated": {
+    "en": "Plan updated",
+    "reviewedEnglishHash": "670b64743d66cba15de8e393dbd58415c540361f2266f3843e56e920477ee972",
+    "zh-CN": "计划已更新"
+  },
+  "taskChat.questionForm.addContextPlaceholder": {
+    "en": "Add context for the agent…",
+    "reviewedEnglishHash": "e5f5ea00e250b1a5d28c11355a5a4b77ea48ad5ae9f67d9885da66554ed32b03",
+    "zh-CN": "为智能体补充上下文…"
+  },
+  "taskChat.questionForm.optional": {
+    "en": "Optional",
+    "reviewedEnglishHash": "59be71333c960fd08e7e4fe9862206d9355f0a9884121a5b50ef8b36efdfe4cf",
+    "zh-CN": "选填"
+  },
+  "taskChat.questionForm.required": {
+    "en": "Required",
+    "reviewedEnglishHash": "4850b174b713d88cfc63de107830d5388929020e78abc91fc19bba7a6821625f",
+    "zh-CN": "必填"
+  },
+  "taskChat.readFilesCount_one": {
+    "en": "Read {{count}} file",
+    "reviewedEnglishHash": "25b779edd7dab39dfa3c3fbe7e56f4f0fa655c1e1db4d8b6ff3d7e32e3ca4e11",
+    "zh-CN": "已读取 {{count}} 个文件"
+  },
+  "taskChat.readFilesCount_other": {
+    "en": "Read {{count}} files",
+    "reviewedEnglishHash": "979752f5e6406d5e211c1b992247aa8aecc3858e519fe3220372106542bb45a2",
+    "zh-CN": "已读取 {{count}} 个文件"
+  },
+  "taskChat.sessionStart.detail": {
+    "en": "Earlier messages and files are still available.",
+    "reviewedEnglishHash": "094c37d4a37e10750f7bb3f4c73a889d384c544b08a39c7cc869ae4b2057f8b1",
+    "zh-CN": "先前的消息和文件仍可查看。"
+  },
+  "taskChat.sessionStart.label": {
+    "en": "New session",
+    "reviewedEnglishHash": "cffdba22adf299e8fc6f937ef63ca4352ca9db3022d4634004c0a9bd10aa0dfe",
+    "zh-CN": "新会话"
+  },
+  "taskChat.showFewer": {
+    "en": "Show fewer",
+    "reviewedEnglishHash": "255beb6510e7827d37ec1cd22d080f910888ae00f29374dd9545c8b3d1fce43a",
+    "zh-CN": "收起部分内容"
+  },
+  "taskChat.stopped": {
+    "en": "Stopped",
+    "reviewedEnglishHash": "1a4f630ac1b69fd00728fa8a672ded71d0eae8516cb23e78f94529113399b79b",
+    "zh-CN": "已停止"
+  },
+  "taskChat.swarmDidNotFinish": {
+    "en": "Swarm did not finish",
+    "reviewedEnglishHash": "24118551669e14ef2025299a402427a1f715a499e67da88a0facf2eb39e5ac96",
+    "zh-CN": "Swarm 未能完成"
+  },
+  "taskChat.swarmDidNotStart": {
+    "en": "Swarm did not start",
+    "reviewedEnglishHash": "3edbeeb827d34369dd90e4661798b6e237a1f7377405543e115b50b0bd2cff43",
+    "zh-CN": "Swarm 未能启动"
+  },
+  "taskChat.swarmDidNotStartDetail": {
+    "en": "Swarm did not start, and nothing was changed. Send /swarm again to try once more.",
+    "reviewedEnglishHash": "d2258ed9e8080270c48e3d7c53a963f2ddc7d7657b8f12f7f2c6116ceda88c27",
+    "zh-CN": "Swarm 未能启动，且未做任何更改。请再次发送 /swarm 重试。"
+  },
+  "taskChat.thought": {
+    "en": "Thought",
+    "reviewedEnglishHash": "deb04a0d6701070379c7abf5d14e0f0c7afbc74a5be15398fc336168268d3c04",
+    "zh-CN": "已思考"
+  },
+  "taskChat.tool.changed": {
+    "en": "Changed",
+    "reviewedEnglishHash": "2a6141e43be0c2125e3b5d9f74b4ff1261a0b320ff927c83d4d9b1b65585bad7",
+    "zh-CN": "已更改"
+  },
+  "taskChat.toolCount_one": {
+    "en": "{{count}} tool",
+    "reviewedEnglishHash": "c2ce825c00366d503abbcf3fa6a8e1089360f4ce8bff74211df8c553f7199683",
+    "zh-CN": "{{count}} 个工具"
+  },
+  "taskChat.toolCount_other": {
+    "en": "{{count}} tools",
+    "reviewedEnglishHash": "f1b9324764c0a9c0633d57b1379cc777c4569958a3d59d097802a471fb08dba3",
+    "zh-CN": "{{count}} 个工具"
+  },
+  "taskChat.viewProviderConnection": {
+    "en": "View {{provider}} connection",
+    "reviewedEnglishHash": "6883d0b95e5547b409bc4b477ee97be43873f36fa57d55840a627080645876ae",
+    "zh-CN": "查看{{provider}}连接"
+  },
+  "taskChat.working": {
+    "en": "Working",
+    "reviewedEnglishHash": "a92f0449a9f7235bf69dc2e8ff7070bfae3f00ec8f8f26e5457a9beac53466ac",
+    "zh-CN": "正在工作"
+  },
+  "taskChat.taskConversationMessages": {
+    "en": "Task conversation messages",
+    "zh-CN": "任务对话消息",
+    "reviewedEnglishHash": "8576da12add228cdb58a8252fe80b9e621c31ea869a5a51795a607889d70b45d"
+  },
+  "taskChat.conversationMessages": {
+    "en": "Conversation messages",
+    "zh-CN": "对话消息",
+    "reviewedEnglishHash": "f5f8903fca4355cba1d7f6d354b8363acf8054e51948180a493644624dc94d6f"
+  },
+  "taskChat.waitingToStart": {
+    "en": "Waiting to start",
+    "zh-CN": "等待开始",
+    "reviewedEnglishHash": "f5e5f81fd2567874402915699d24f77022e28cb1db332841895e424d18ba7472"
+  },
+  "taskChat.worked": {
+    "en": "Worked",
+    "zh-CN": "已处理",
+    "reviewedEnglishHash": "e7f93aad5026eeaf437ab765ac7ed441766985593f80c1f132919cdbac57834a"
+  },
+  "taskChat.thinking": {
+    "en": "Thinking",
+    "zh-CN": "思考中",
+    "reviewedEnglishHash": "a20d12c5e9c428c398b9d25e4dded1d6d3e599184e38b4d37bcb9d2d595ff8f7"
+  },
+  "taskChat.afterDuration": {
+    "en": "after {{duration}}",
+    "zh-CN": "{{duration}} 后",
+    "reviewedEnglishHash": "6b9ab4384a0004fa6cb4b6adbc7135e94aa9e26b971b9fa46c19bba661c5edc5"
+  },
+  "taskChat.startup.gettingReady": {
+    "en": "Getting ready",
+    "zh-CN": "正在准备",
+    "reviewedEnglishHash": "9c508bc4807810179865403774a213fe7f3b2b141041dbb91e0f8a45ce893bef"
+  },
+  "taskChat.startup.wakingUp": {
+    "en": "Waking up",
+    "zh-CN": "正在唤醒",
+    "reviewedEnglishHash": "ba3179ca859283605dfb4bad946b33c7ad8e6a9040ef449dea157580e26a23a4"
+  },
+  "taskChat.startup.preparingWorkspace": {
+    "en": "Preparing workspace",
+    "zh-CN": "正在准备工作区",
+    "reviewedEnglishHash": "a9558a530537c93820b3ad1ac8f0343d8a328001c9128d5d1e190bd322432aab"
+  },
+  "taskChat.startup.restoringSession": {
+    "en": "Restoring session",
+    "zh-CN": "正在恢复会话",
+    "reviewedEnglishHash": "fe958bef9fdedb6b6b391f85a1e3d47a26f5d1f508940ee22e60fa572d7be202"
+  },
+  "taskChat.startup.connectingTools": {
+    "en": "Connecting tools",
+    "zh-CN": "正在连接工具",
+    "reviewedEnglishHash": "84b7e0029c160a47ce55e16ad163c42b2fe6a104b662c2e808783a5472f76aa2"
+  },
+  "taskChat.startup.startingAgent": {
+    "en": "Starting agent",
+    "zh-CN": "正在启动智能体",
+    "reviewedEnglishHash": "45b583b4990d637b30959a34b86461dfdd5f4b3c23da1b70f8b93b7180b0803e"
+  },
+  "taskChat.startup.resumingSession": {
+    "en": "Resuming session",
+    "zh-CN": "正在继续会话",
+    "reviewedEnglishHash": "2f9df301f731457902879feba2b4c584352c29a96fac2f5bab31ce2eac79e1b7"
+  }
+}

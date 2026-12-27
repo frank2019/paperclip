@@ -1,0 +1,47 @@
+{
+  "issuePaused.setupTitle": {
+    "en": "{{name}} is still being set up.",
+    "reviewedEnglishHash": "59fb81ec9f28ce3cf8dcae94c557e658d5a273c572f5b890b71bd1c3fa0cd8f5",
+    "zh-CN": "{{name}} 仍在设置中。"
+  },
+  "issuePaused.setupPreparingBody": {
+    "en": "Its computer is being prepared. Runs start automatically when setup finishes.",
+    "reviewedEnglishHash": "b2c57af8acd7f6d004eda13f111373c4966257f3bc1c7919dd2a4b887f1fa5d3",
+    "zh-CN": "其计算机正在准备中。设置完成后，运行会自动开始。"
+  },
+  "issuePaused.setupIncompleteBody": {
+    "en": "Its setup isn't finished yet. Finish setup to let it start runs.",
+    "reviewedEnglishHash": "228cf21b74e16a550c90b4980bf91aede3c0a4143f15bbef3bc48dce47371459",
+    "zh-CN": "其设置尚未完成。请完成设置以开始运行。"
+  },
+  "issuePaused.budgetTitle": {
+    "en": "{{name}} is paused (budget).",
+    "reviewedEnglishHash": "4907bd355b5910fa4e0ed74ff59abfa5ff5e4168cdf3cac0b73ee5b8dc1a270d",
+    "zh-CN": "{{name}} 已暂停（预算）。"
+  },
+  "issuePaused.budgetBody": {
+    "en": "Messages won’t get a reply until this is resolved.",
+    "reviewedEnglishHash": "12d0ce5e43d15172e07ffc032d87a895dfccdfef091c77c8fc8619e2b887b67f",
+    "zh-CN": "在解决此问题之前，消息不会收到回复。"
+  },
+  "issuePaused.archivedBody": {
+    "en": "Messages won’t get a reply while this company is archived.",
+    "reviewedEnglishHash": "5de2ada2b10d7ec1f16871d9ee1de2c4a855ea28175a5648a83803112123f626",
+    "zh-CN": "此公司归档期间，消息不会收到回复。"
+  },
+  "issuePaused.importedBody": {
+    "en": "Imported paused — resume to get replies.",
+    "reviewedEnglishHash": "677d4b58a4805a790bc982f211a74fec88a3126610f3c851d7389581b5bb67cf",
+    "zh-CN": "导入时处于暂停状态——恢复后即可收到回复。"
+  },
+  "issuePaused.pausedBody": {
+    "en": "Messages won’t get a reply until resumed.",
+    "reviewedEnglishHash": "f3c0982966293aa492d8ba66de3bb97a3a8cfdfa8f15114e658cf6929b006b70",
+    "zh-CN": "在恢复之前，消息不会收到回复。"
+  },
+  "issuePaused.reviewBudget": {
+    "en": "Review budget",
+    "reviewedEnglishHash": "8673c798b198b49d32f0369bd6139754fc1899b63bf353adf0f3928c375a8358",
+    "zh-CN": "查看预算"
+  }
+}

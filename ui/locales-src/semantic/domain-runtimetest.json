@@ -1,0 +1,162 @@
+{
+  "runtimeTest.copy.idle.title": {
+    "en": "Test your agent",
+    "reviewedEnglishHash": "bcf9391cef9abd0cfca62feb7a06348aad2859e11ed83434d5ab23066912c6ad",
+    "zh-CN": "测试你的智能体"
+  },
+  "runtimeTest.copy.idle.description": {
+    "en": "Check that your runtime and model can respond.",
+    "reviewedEnglishHash": "0325fd6d4e81471fe6de29fbd5357cff97a0cfbe3a7b668bc348a362b4cf3381",
+    "zh-CN": "检查运行时和模型是否可以响应。"
+  },
+  "runtimeTest.copy.idle.action": {
+    "en": "Run test",
+    "reviewedEnglishHash": "e031e0df30c9898faa84c644202443880eaa393fe5de8309c2090170f9badf65",
+    "zh-CN": "运行测试"
+  },
+  "runtimeTest.copy.running.title": {
+    "en": "Testing connection",
+    "reviewedEnglishHash": "04dfed9c1dcdcb4a75f3fbf982f07f6016c815cb63e2b05bf1fba9bc1c6a3ab5",
+    "zh-CN": "正在测试连接"
+  },
+  "runtimeTest.copy.running.description": {
+    "en": "Checking the runtime and waiting for a model response…",
+    "reviewedEnglishHash": "a1c61e0777f0a51ce1bfd42e9645f1ab47bb29f0d754f2fda0e836053c324091",
+    "zh-CN": "正在检查运行时并等待模型响应…"
+  },
+  "runtimeTest.copy.running.action": {
+    "en": "Testing…",
+    "reviewedEnglishHash": "407b7a04662f2aabdfb3f017054466068e8155fc44815f88d9530833f30f7ff1",
+    "zh-CN": "测试中…"
+  },
+  "runtimeTest.copy.pass.title": {
+    "en": "Connection successful",
+    "reviewedEnglishHash": "856dd8c8677b1f8fbe7d1094c78265495de0dc3bd60f391895837660d840eb03",
+    "zh-CN": "连接成功"
+  },
+  "runtimeTest.copy.pass.description": {
+    "en": "Your runtime checks passed. Review the details below.",
+    "reviewedEnglishHash": "4edd56668f3973355b60ee4cff554d9b98646e28cd085165c646e7b37247493f",
+    "zh-CN": "运行时检查已通过。请查看下方详情。"
+  },
+  "runtimeTest.copy.pass.action": {
+    "en": "Test again",
+    "reviewedEnglishHash": "022f6c3d06bfa8090fe52986f939cc13676c098cb6227ea3645ccc3d0de1f8d0",
+    "zh-CN": "再次测试"
+  },
+  "runtimeTest.copy.warn.title": {
+    "en": "Connection needs attention",
+    "reviewedEnglishHash": "4f1fc01dc19d3255fe30009c1b48d4ceb586b6ec5d6f43440f4148aa6cd1d905",
+    "zh-CN": "连接需要处理"
+  },
+  "runtimeTest.copy.warn.description": {
+    "en": "Review the test details before running your agent.",
+    "reviewedEnglishHash": "a186aaf27c8a0782d1416a3de0f32c8a95d1df69517056e0a68cd0adf84bc7f4",
+    "zh-CN": "请先查看测试详情，再运行智能体。"
+  },
+  "runtimeTest.copy.warn.action": {
+    "en": "Test again",
+    "reviewedEnglishHash": "022f6c3d06bfa8090fe52986f939cc13676c098cb6227ea3645ccc3d0de1f8d0",
+    "zh-CN": "再次测试"
+  },
+  "runtimeTest.copy.fail.title": {
+    "en": "Couldn't connect",
+    "reviewedEnglishHash": "babe5b3844e244f5eedbf81ff0a6e931eecae470e6b5bd5e2fa04ccefc395534",
+    "zh-CN": "无法连接"
+  },
+  "runtimeTest.copy.fail.description": {
+    "en": "Check your model and provider connection, then try again.",
+    "reviewedEnglishHash": "c7c75083b81f3cf22de88a8a8a90ba71cc6928008ab9fa746492f3df56790202",
+    "zh-CN": "请检查模型和提供方连接后再试。"
+  },
+  "runtimeTest.copy.fail.action": {
+    "en": "Retry test",
+    "reviewedEnglishHash": "1fa8f72fe8a0f01c606d8f742fe775987bc78daf9e96e586f26a780989c75698",
+    "zh-CN": "重新测试"
+  },
+  "runtimeTest.prerequisite.idle.title": {
+    "en": "Check prerequisites",
+    "reviewedEnglishHash": "4124f184582aee960d224a1604599f9c9dbf6be4554b853e56c4ed349f0e88d1",
+    "zh-CN": "检查前置条件"
+  },
+  "runtimeTest.prerequisite.idle.description": {
+    "en": "Check instance settings and public connection configuration.",
+    "reviewedEnglishHash": "14f52a048d00162567149ad38951ba3ed5bb720d141f399d48989709aa99f68b",
+    "zh-CN": "检查实例设置和公开连接配置。"
+  },
+  "runtimeTest.prerequisite.idle.action": {
+    "en": "Check setup",
+    "reviewedEnglishHash": "6cd8cd183c21312a9e7ce24c1bee9e0ffd433001dbd4561ee9c2c020bf88194f",
+    "zh-CN": "检查设置"
+  },
+  "runtimeTest.prerequisite.running.title": {
+    "en": "Checking prerequisites",
+    "reviewedEnglishHash": "bed2352ff59159c73b59736906b22bdd3d00395b9ab6fe9854a94e0b0ec3707c",
+    "zh-CN": "正在检查前置条件"
+  },
+  "runtimeTest.prerequisite.running.description": {
+    "en": "Checking instance settings and public connection configuration…",
+    "reviewedEnglishHash": "bfe563cc792498faa71cf9e919fffd7399777af4f04853dab05b99793365d9c5",
+    "zh-CN": "正在检查实例设置和公开连接配置…"
+  },
+  "runtimeTest.prerequisite.running.action": {
+    "en": "Checking…",
+    "reviewedEnglishHash": "ec963ffc911b840134fc738b41a8bb0493489c402a4a761efd36c16dea7d984b",
+    "zh-CN": "检查中…"
+  },
+  "runtimeTest.prerequisite.pass.title": {
+    "en": "Setup checks passed",
+    "reviewedEnglishHash": "a3a23e989143ee6076526a0b7b2057ccf55a5aa967f2b616275895f12783e929",
+    "zh-CN": "设置检查已通过"
+  },
+  "runtimeTest.prerequisite.pass.description": {
+    "en": "Review the setup details before assigning work.",
+    "reviewedEnglishHash": "a82920ef4bf40b7cd78c51e9bdfbb8eb8046d68417d86c7e6d300fa5556344d6",
+    "zh-CN": "请先查看设置详情，再分配工作。"
+  },
+  "runtimeTest.prerequisite.pass.action": {
+    "en": "Check again",
+    "reviewedEnglishHash": "fb7099ad8e818d42eceefe0d97c824fd54ddb0eeef54c263ec72c77d39198ac9",
+    "zh-CN": "再次检查"
+  },
+  "runtimeTest.prerequisite.warn.title": {
+    "en": "Pairing required",
+    "reviewedEnglishHash": "4fd15e653d606eafdf978c3c720e52c2a0c375aa6f2ffdc58b52b0db88e2758c",
+    "zh-CN": "需要配对"
+  },
+  "runtimeTest.prerequisite.warn.description": {
+    "en": "Create this agent, then pair it and verify event delivery.",
+    "reviewedEnglishHash": "ab95a97d7727adebad087d8fe7a5e65b54f163aacbb843eb93fe03d1d0e89d0b",
+    "zh-CN": "请先创建此智能体，再完成配对并验证事件投递。"
+  },
+  "runtimeTest.prerequisite.warn.action": {
+    "en": "Check again",
+    "reviewedEnglishHash": "fb7099ad8e818d42eceefe0d97c824fd54ddb0eeef54c263ec72c77d39198ac9",
+    "zh-CN": "再次检查"
+  },
+  "runtimeTest.prerequisite.fail.title": {
+    "en": "Prerequisite check failed",
+    "reviewedEnglishHash": "b9631792f7ddab6ef59ad9cc426dd256c0465fb4f0b732be5eb1e7e3ec10fa47",
+    "zh-CN": "前置条件检查失败"
+  },
+  "runtimeTest.prerequisite.fail.description": {
+    "en": "Review the setup details and retry.",
+    "reviewedEnglishHash": "61e8d3c97a82a8edf82b00ebf897ff518cb1e8fb4d7439cad90132ba44944155",
+    "zh-CN": "请查看设置详情后重试。"
+  },
+  "runtimeTest.prerequisite.fail.action": {
+    "en": "Retry check",
+    "reviewedEnglishHash": "f2ba6d4f225204b501b1fd799c1248a946d1a6d0c1c467b923bdee007d19245c",
+    "zh-CN": "重新检查"
+  },
+  "runtimeTest.metadataOnlyIdle": {
+    "en": "Verify your saved token, runtime installation, and selected model without sending a model prompt.",
+    "reviewedEnglishHash": "1618aa2b5136af0ccd911594776b5b4a0c55e1ae145c7b427cc7014b7338612a",
+    "zh-CN": "验证已保存的令牌、运行时安装和所选模型，无需发送模型提示词。"
+  },
+  "runtimeTest.metadataOnlyRunning": {
+    "en": "Checking the saved token, runtime, and selected model…",
+    "reviewedEnglishHash": "9df0383ae096f03b9533d622b1785ac2fd60a3f6ab1e08e11a2f8ea6294de802",
+    "zh-CN": "正在检查已保存的令牌、运行时和所选模型…"
+  }
+}

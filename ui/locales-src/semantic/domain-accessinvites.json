@@ -1,0 +1,52 @@
+{
+  "accessInvites.manageForbidden": {
+    "en": "You do not have permission to manage organization invites.",
+    "zh-CN": "你没有管理组织邀请的权限。",
+    "reviewedEnglishHash": "e61b97198c4be1b28dcc832ac03befec980272d03682a01f8a4774988f3ff5bc"
+  },
+  "accessInvites.pageDescription": {
+    "en": "Invite people to request access to this organization. New invite links are copied to your clipboard when they are generated.",
+    "reviewedEnglishHash": "b8b2979cab3cc59bb33dd8820e8beecd8d4c932889727e49704a49cdb3c69304",
+    "zh-CN": "邀请他人申请访问此组织。生成新的邀请链接后会自动复制到剪贴板。"
+  },
+  "accessInvites.copyUrlManual": {
+    "en": "The invite URL is selected. Copy it manually from the field.",
+    "reviewedEnglishHash": "a40a4f81835656898d79eb0b80aa04e37231ea03c101382c3ea7d3d6499ad8ab",
+    "zh-CN": "邀请 URL 已选中。请从字段中手动复制。"
+  },
+  "accessInvites.copyUrlManualBelow": {
+    "en": "Copy the invite URL manually from the field below.",
+    "reviewedEnglishHash": "33508044737e439c3ee972b84d150907f6ff6acc2a5b7b2f896c4deec32c03d3",
+    "zh-CN": "请从下方字段中手动复制邀请 URL。"
+  },
+  "accessInvites.loadAction": {
+    "en": "load invites",
+    "reviewedEnglishHash": "f8620a4cc37d3f0f90df7d9b7abbf9e7ad54bea5098870358abb453b78826168",
+    "zh-CN": "加载邀请"
+  },
+  "accessInvites.humanOrAgentWithRole": {
+    "en": "Human or agent · {{role}}",
+    "reviewedEnglishHash": "1545ed7f4287dd5f61b9a38e928642a721b683c44195bf822de17966ea28dd78",
+    "zh-CN": "人工或智能体 · {{role}}"
+  },
+  "accessInvites.state.active": {
+    "en": "Active",
+    "reviewedEnglishHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+    "zh-CN": "有效"
+  },
+  "accessInvites.state.accepted": {
+    "en": "Accepted",
+    "reviewedEnglishHash": "a00fb0c50741f81bb51d35b4475a4357f8039aabd896a21036bc516839401595",
+    "zh-CN": "已接受"
+  },
+  "accessInvites.state.expired": {
+    "en": "Expired",
+    "reviewedEnglishHash": "424a2551d356754c882d04ac16c63e6b50b80b159549d23231001f629455756e",
+    "zh-CN": "已过期"
+  },
+  "accessInvites.state.revoked": {
+    "en": "Revoked",
+    "reviewedEnglishHash": "f6f738d043929f59fe41b1a5b414b33ea28ca9a6ddc74e682bdb7167b5a6ac6e",
+    "zh-CN": "已撤销"
+  }
+}

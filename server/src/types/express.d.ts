@@ -1,10 +1,16 @@
 export {};
 
 import type { AgentApiKeyScope, ClientScopes } from "@paperclipai/shared";
+import type { UiLocale } from "@paperclipai/shared/ui-locale";
 
 declare global {
   namespace Express {
     interface Request {
+      locale: UiLocale;
+      t: (
+        key: string,
+        params?: Record<string, string | number | boolean | null | undefined>,
+      ) => string;
       actor: {
         type: "board" | "agent" | "none";
         userId?: string;

@@ -1,0 +1,62 @@
+{
+  "pendingSend.detail.replayable": {
+    "en": "Paperclip may already have received this {{noun}}. Cancel only stops retries. Check before sending again. {{storage}}",
+    "reviewedEnglishHash": "d75abc49d47a17055be9acea960d08f40d337c56bb255bb7a33c2e4fa3c140ed",
+    "zh-CN": "Paperclip 可能已收到此{{noun}}。取消只会停止重试。再次发送前请先检查。{{storage}}"
+  },
+  "pendingSend.detail.unknown": {
+    "en": "It may already be in the conversation. Check it before sending again; Cancel keeps your text.",
+    "reviewedEnglishHash": "cb18034a3ca063ac9f1a1acc511d2e44c497b1e8eeacd17a908e2ecc70b0bce5",
+    "zh-CN": "它可能已在对话中。再次发送前请先检查；取消会保留你的文本。"
+  },
+  "pendingSend.noun.comment": {
+    "en": "comment",
+    "reviewedEnglishHash": "c44bb2fd516909dab78ae0bfedcd5672b131b996c4b7a4328ee55fba170da776",
+    "zh-CN": "评论"
+  },
+  "pendingSend.noun.message": {
+    "en": "message",
+    "reviewedEnglishHash": "ab530a13e45914982b79f9b7e3fba994cfd1f3fb22f71cea1afbf02b460c6d1d",
+    "zh-CN": "消息"
+  },
+  "pendingSend.noun.task": {
+    "en": "task",
+    "reviewedEnglishHash": "0ebb429fa86d481c2630fac53db1c91cffed5d4d41d1021c179444eb67e7ee0b",
+    "zh-CN": "任务"
+  },
+  "pendingSend.noun.update": {
+    "en": "update",
+    "reviewedEnglishHash": "2937013f2181810606b2a799b05bda2849f3e369a20982a4138f0e0a55984ce4",
+    "zh-CN": "更新"
+  },
+  "pendingSend.resendNow": {
+    "en": "Resend now",
+    "reviewedEnglishHash": "a4fab5c81218e5b104548420f6d51df8dc7fd7b8c420114bb7273e42101dde18",
+    "zh-CN": "立即重发"
+  },
+  "pendingSend.storage.persisted": {
+    "en": "Your {{noun}} is saved on this device.",
+    "reviewedEnglishHash": "ceff1fcbe065ccafc79a8517b71bfefd6be2eb6010b9649e104a94478645220f",
+    "zh-CN": "你的{{noun}}已保存在此设备上。"
+  },
+  "pendingSend.storage.unavailable": {
+    "en": "Browser storage is unavailable. Keep this tab open or copy your text before leaving.",
+    "reviewedEnglishHash": "164d7a9ab87e1576c05fc4f14ed3be656d4500d88525ed19d65772da5ad63171",
+    "zh-CN": "浏览器存储不可用。请保持此标签页打开，或在离开前复制文本。"
+  },
+  "pendingSend.title.resending": {
+    "en": "Sending…",
+    "reviewedEnglishHash": "b8ed5279e897be5def6b902caa5121b3c1ee6957209f715187878a93ae0ca8be",
+    "zh-CN": "发送中…"
+  },
+  "pendingSend.title.unconfirmed": {
+    "en": "We couldn’t confirm whether this {{noun}} was sent.",
+    "reviewedEnglishHash": "485ffad7b4560efad7c83548ababdd0b77d404868b03d75477ab2811277bfb24",
+    "zh-CN": "我们无法确认此{{noun}}是否已发送。"
+  },
+  "pendingSend.title.whenReconnected": {
+    "en": "Sending when reconnected…",
+    "reviewedEnglishHash": "8639e646e6ceb392f820ab5bad22b7512e7e2db40a1e27f4e265b18cef5034df",
+    "zh-CN": "重新连接后发送…"
+  }
+}

@@ -1,0 +1,997 @@
+{
+  "issueDetail.acceptedDraftsSkipped_one": {
+    "en": "Accepted {{created}} draft and skipped {{skipped}}",
+    "reviewedEnglishHash": "dc2f860b209f2291d812c3914d2cb1cba73e29194ef1ef009ae8c8bf023a182c",
+    "zh-CN": "已接受 {{created}} 个草稿并跳过 {{skipped}} 个"
+  },
+  "issueDetail.acceptedDraftsSkipped_other": {
+    "en": "Accepted {{created}} drafts and skipped {{skipped}}",
+    "reviewedEnglishHash": "f0a26627dffaf14b68a5eb2ff1a566ba9c95b96d2470bd3d26a78bdb66e1634f",
+    "zh-CN": "已接受 {{created}} 个草稿并跳过 {{skipped}} 个"
+  },
+  "issueDetail.activeSubtreePauseReleased": {
+    "en": "Active subtree pause released.",
+    "reviewedEnglishHash": "91f270058aca15473cf2bd85e4ad8c9346a0c448aef65abfedea12596a8785d6",
+    "zh-CN": "已解除活动子树暂停。"
+  },
+  "issueDetail.activeTaskPauseReleased": {
+    "en": "Active task pause released.",
+    "reviewedEnglishHash": "0dd4348e78ff8f4415fd9de43176a623f025fcb94e792d02b40769d9e8417865",
+    "zh-CN": "已解除活动任务暂停。"
+  },
+  "issueDetail.addDescriptionPlaceholder": {
+    "en": "Add a description...",
+    "reviewedEnglishHash": "eed0f05bd942078d68a83ed8fce3f4ded530da32b24092842512234e395acab3",
+    "zh-CN": "添加描述..."
+  },
+  "issueDetail.agentChatDisabled": {
+    "en": "Agent Chat is disabled in Experimental settings.",
+    "reviewedEnglishHash": "349cfdb4506e759bc3d74e97f2fabdd112084927a7c39d01e0a75f7772362c6a",
+    "zh-CN": "实验性设置中已禁用智能体对话。"
+  },
+  "issueDetail.ancestorTasksAria": {
+    "en": "Ancestor tasks, root to parent",
+    "reviewedEnglishHash": "c9dab125ef465114cfc2f419dbaf3379f139b47c72b1bc75c30903a256b0db62",
+    "zh-CN": "上级任务（从根任务到父任务）"
+  },
+  "issueDetail.ancestors": {
+    "en": "Ancestors",
+    "reviewedEnglishHash": "a354517dc3dc846a2867421d923d2f3fe06ebf391f7eed26c7a4e0c1ec800b23",
+    "zh-CN": "上级任务"
+  },
+  "issueDetail.applying": {
+    "en": "Applying...",
+    "reviewedEnglishHash": "dba1ddefd778ad652f142fd4d77ad1b779de9dbcd36b4fa6fde8c2ab94b9218a",
+    "zh-CN": "正在应用..."
+  },
+  "issueDetail.approvedPlan": {
+    "en": "Approved plan",
+    "reviewedEnglishHash": "ca676168d46679a781abb819d303d1358ad9924e264ece71c27b99d6296e123b",
+    "zh-CN": "已批准方案"
+  },
+  "issueDetail.archiveFailed": {
+    "en": "Archive failed",
+    "reviewedEnglishHash": "a0d5f584981a8ba4995047269b58bcbf2315461548cf5a76e52869752144c60e",
+    "zh-CN": "归档失败"
+  },
+  "issueDetail.archiveFromInbox": {
+    "en": "Archive from inbox",
+    "reviewedEnglishHash": "67c88421778ecd8be4c0c9f758798c5e0e88edc6642b4f7c228818ab32c23be6",
+    "zh-CN": "从收件箱归档"
+  },
+  "issueDetail.archivedFromInbox": {
+    "en": "Task archived from inbox",
+    "reviewedEnglishHash": "ca9374d16da7e4088bdebabe1fbaa9b092eae41927bd4cf8451d646ee959a1da",
+    "zh-CN": "任务已从收件箱归档"
+  },
+  "issueDetail.attribution.accessibleVia": {
+    "en": "{{label}}: {{name}} · via {{via}}",
+    "reviewedEnglishHash": "5bfba3641d514d862824148a1a1a6bf081d3700ccb56285735b3f02c621bde2d",
+    "zh-CN": "{{label}}：{{name}} · 经由 {{via}}"
+  },
+  "issueDetail.attribution.assignee": {
+    "en": "Assignee",
+    "reviewedEnglishHash": "5e20d20e3978dcf8550bd758d863b782ac0d139d51be8034836ed21e35104567",
+    "zh-CN": "负责人"
+  },
+  "issueDetail.attribution.label": {
+    "en": "{{label}}: {{name}}",
+    "reviewedEnglishHash": "54378c5a2782899e65cc13fcddf0f6eba97b8d5d7035f10289dcc9d33c089e99",
+    "zh-CN": "{{label}}：{{name}}"
+  },
+  "issueDetail.attribution.originating": {
+    "en": "Originating",
+    "reviewedEnglishHash": "28d9df90dd1d4d9bf932ec401a0bc42ffc6a9c5696009a8cc64e5f5afd736a6e",
+    "zh-CN": "发起人"
+  },
+  "issueDetail.attribution.taskPeople": {
+    "en": "Task people",
+    "reviewedEnglishHash": "46ac7b2e5fe9a6f80c6043ceab8f517f41a41b9997ba98e77440b280f838c017",
+    "zh-CN": "任务相关人员"
+  },
+  "issueDetail.attribution.via": {
+    "en": "via {{via}}",
+    "reviewedEnglishHash": "2f0db642376746cfd8900d8091d72fcd4bc1aec440a4b37907a2de85ff43eb42",
+    "zh-CN": "通过 {{via}}"
+  },
+  "issueDetail.attribution.viaLabel": {
+    "en": "{{label}}: {{name}} · via {{via}}",
+    "reviewedEnglishHash": "5bfba3641d514d862824148a1a1a6bf081d3700ccb56285735b3f02c621bde2d",
+    "zh-CN": "{{label}}：{{name}} · 通过 {{via}}"
+  },
+  "issueDetail.backToInbox": {
+    "en": "Back to inbox",
+    "reviewedEnglishHash": "97555c45940cc4b1f6aa22c72c975c0471ea5562d934fbb3a60941bb70770efc",
+    "zh-CN": "返回收件箱"
+  },
+  "issueDetail.blockedByParkedWork": {
+    "en": "This task is blocked by parked work.",
+    "reviewedEnglishHash": "5e410050b9da5d2aadfdb40513d257b4f9193640afc1ce37a576b2f424a834c3",
+    "zh-CN": "此任务被已搁置的工作阻塞。"
+  },
+  "issueDetail.blockedByParkedWorkDescription": {
+    "en": "Blocked by parked work — at least one assigned blocker is in backlog and will not wake its assignee.",
+    "reviewedEnglishHash": "36e80d73a6384440a66b377467730976ac0a47b337c8490a259a098a8ccdf0c9",
+    "zh-CN": "被停放工作阻塞 - 至少一个已分配的阻塞项处于积压状态，不会唤醒其负责人。"
+  },
+  "issueDetail.blockedByParkedWorkTitle": {
+    "en": "Blocked by parked work",
+    "reviewedEnglishHash": "8b239473a30cf86f440d50499e9548d60436d13edaa2a31b21c7cf0ebd952e65",
+    "zh-CN": "被搁置工作阻塞"
+  },
+  "issueDetail.cancelIssueCount": {
+    "en": "Cancel {{count}} tasks",
+    "reviewedEnglishHash": "4543ad11c046362f31176a4ec1eb25295ac0c8cd66c9a34b39120d0f171f6b13",
+    "zh-CN": "取消 {{count}} 个任务"
+  },
+  "issueDetail.cancelSubtree": {
+    "en": "Cancel subtree",
+    "reviewedEnglishHash": "a16ebf3e0f9b0c3e7e88fb5d608b83d6ae944969b89034b49f0c3c46c5c02165",
+    "zh-CN": "取消子树"
+  },
+  "issueDetail.cancelSubtreeDescription": {
+    "en": "Cancelling a subtree is destructive. Non-terminal tasks will be marked cancelled, and running or queued work will be interrupted where possible.",
+    "reviewedEnglishHash": "e775264ac47f610619888c5214000a4ceb1795927d5090f4e3c1583b3453ef1f",
+    "zh-CN": "取消子树属于破坏性操作。未终止的任务会被标记为已取消，并会尽可能中断正在运行或排队的工作。"
+  },
+  "issueDetail.cancelSubtreeMenu": {
+    "en": "Cancel subtree...",
+    "reviewedEnglishHash": "fccd5115640dc89cd848555165688a0df86c78c526e85efde2e094f43f9a6c3a",
+    "zh-CN": "取消子树..."
+  },
+  "issueDetail.cancelSubtreeWarning": {
+    "en": "This will cancel non-terminal tasks in the selected subtree and stop queued or running work where possible.",
+    "reviewedEnglishHash": "08ba2bb47ddd5e8ac4906f6fe7dd8c76f2867a9041c2adfd3c64e75c061ddb57",
+    "zh-CN": "这会取消所选子树中尚未终止的任务，并尽可能停止已排队或正在运行的工作。"
+  },
+  "issueDetail.confirmCancelPrefix": {
+    "en": "I understand this will cancel",
+    "reviewedEnglishHash": "a885da76bffeedc811b23662ee07d993b1ab399daec46c4a79decc46afadc863",
+    "zh-CN": "我了解这将取消"
+  },
+  "issueDetail.confirmCancelSubtreeIssues": {
+    "en": "I understand this will cancel {{count}} issues.",
+    "reviewedEnglishHash": "e3b9c188c40318e88ab817d102f2b8c933eb6f2893870892b3d1473db04c5e95",
+    "zh-CN": "我了解这会取消 {{count}} 个任务。"
+  },
+  "issueDetail.confirmCancelSuffix": {
+    "en": "tasks.",
+    "reviewedEnglishHash": "5d04cc6caab4fbd541f3ffb5fbd80578c7f86279e73ec5d80830f97afb89fa6e",
+    "zh-CN": "个任务。"
+  },
+  "issueDetail.connectProviderToSend": {
+    "en": "Connect a model provider to send messages.",
+    "reviewedEnglishHash": "e67ac7eb6b4ca2e0670955f63a18a241e9d95bb2a4f024c7ca66f7b9341697c6",
+    "zh-CN": "连接模型提供方以发送消息。"
+  },
+  "issueDetail.copyAsMarkdown": {
+    "en": "Copy as markdown",
+    "reviewedEnglishHash": "fec6709d0f0a779bf2f20340b223675e55a6802d3e0461be1aca4c587ea3af51",
+    "zh-CN": "复制为 Markdown"
+  },
+  "issueDetail.copyIssueAsMarkdown": {
+    "en": "Copy task as markdown",
+    "reviewedEnglishHash": "a6e95a422aa766a5d3775d6d6b7b14d1baf10da8317698f48f1124a9a02d5b69",
+    "zh-CN": "将任务复制为 Markdown"
+  },
+  "issueDetail.cost.includingSubtasks": {
+    "en": "Including sub-tasks",
+    "reviewedEnglishHash": "7a7698025216bc1116cba98ed62ba77cff3657b68c2806232f0f7e5796c74dc3",
+    "zh-CN": "包含子任务"
+  },
+  "issueDetail.cost.runsOne": {
+    "en": "{{count}} run",
+    "reviewedEnglishHash": "d0e4b16000f73ccbbf97863bb97f4a7b43c8c88a746f954063c808ba3143a498",
+    "zh-CN": "{{count}} 次运行"
+  },
+  "issueDetail.cost.runsOther": {
+    "en": "{{count}} runs",
+    "reviewedEnglishHash": "8b3ce3003800f93b313030b8d36119a6d6649d37d4cbf2eeafdaf270f5d6dc3e",
+    "zh-CN": "{{count}} 次运行"
+  },
+  "issueDetail.cost.runtime": {
+    "en": "Runtime {{duration}}",
+    "reviewedEnglishHash": "006b99fc87d24606e240794d5c5d71b5eeefd24eb2fe20421615a138fc5652c5",
+    "zh-CN": "运行时间 {{duration}}"
+  },
+  "issueDetail.cost.tasksOne": {
+    "en": "{{count}} task",
+    "reviewedEnglishHash": "bb1003e86dac2fb761f00adb0beb4bc3b81f633af280d2041cd178cb39656184",
+    "zh-CN": "{{count}} 个任务"
+  },
+  "issueDetail.cost.tasksOther": {
+    "en": "{{count}} tasks",
+    "reviewedEnglishHash": "5fcbd88c033a36496c35e98e68cb4feae03bcc40428ddd9ef9a7b5e56927c9fe",
+    "zh-CN": "{{count}} 个任务"
+  },
+  "issueDetail.cost.tokenBreakdown": {
+    "en": "(in {{input}}, out {{output}})",
+    "reviewedEnglishHash": "1c1b4dda0d1e3b7b7bfa0d3c74718b2b3fcad6d6cb2c42717f10d8e591a3e968",
+    "zh-CN": "（输入 {{input}}，输出 {{output}}）"
+  },
+  "issueDetail.cost.tokenBreakdownWithCached": {
+    "en": "(in {{input}}, out {{output}}, cached {{cached}})",
+    "reviewedEnglishHash": "2c7ac002d056244a86f8f182b3a698c0026a685dabc43daf70f46ed4b2070142",
+    "zh-CN": "（输入 {{input}}，输出 {{output}}，缓存 {{cached}}）"
+  },
+  "issueDetail.cost.tokens": {
+    "en": "Tokens {{count}}",
+    "reviewedEnglishHash": "d0a8f5e7b585d9feb9938d722e404ff80fb614f00bfbc46a02b581b8e7e894a8",
+    "zh-CN": "Token {{count}}"
+  },
+  "issueDetail.costRunCount_one": {
+    "en": " ({{count}} run)",
+    "reviewedEnglishHash": "c8c1d8a9a260efa19413e547503a82ee746e9395f4fe91bb853faaad0f96609a",
+    "zh-CN": "（{{count}} 次运行）"
+  },
+  "issueDetail.costRunCount_other": {
+    "en": " ({{count}} runs)",
+    "reviewedEnglishHash": "e5b27da5a9eb388f67f12eec4ddf3be9de3ca0232054120e1702092cb6d4da81",
+    "zh-CN": "（{{count}} 次运行）"
+  },
+  "issueDetail.costSummary": {
+    "en": "Cost Summary",
+    "reviewedEnglishHash": "3ae4392d4840974aa1e35e857ef25adac6a8760a61608795452577d2a540cc18",
+    "zh-CN": "成本概览"
+  },
+  "issueDetail.costTokenBreakdown": {
+    "en": " (in {{input}}, out {{output}})",
+    "reviewedEnglishHash": "0f625c7ab49b39521a93eadb8a9269e4a83c3d842bed2fffca41d7a0345085f6",
+    "zh-CN": "（输入 {{input}}，输出 {{output}}）"
+  },
+  "issueDetail.costTokenBreakdownCached": {
+    "en": " (in {{input}}, out {{output}}, cached {{cached}})",
+    "reviewedEnglishHash": "d73f5ccb4337350448781fed4d8ffb973745635c9b2544b10239272bd87b4bbf",
+    "zh-CN": "（输入 {{input}}，输出 {{output}}，缓存 {{cached}}）"
+  },
+  "issueDetail.deleteAttachment": {
+    "en": "Delete attachment",
+    "reviewedEnglishHash": "fb45068b16d6c71feef9537fe83043b75b734781c79ac5aad41bf8c49dadf2c8",
+    "zh-CN": "删除附件"
+  },
+  "issueDetail.deleteAttachmentFailed": {
+    "en": "Delete failed",
+    "reviewedEnglishHash": "8727e2ba364c2c46192df0e1d0318d0cc82b0c1e6f7465e012ac59430254e170",
+    "zh-CN": "删除失败"
+  },
+  "issueDetail.descendantsHeld_one": {
+    "en": "{{count}} descendant held",
+    "reviewedEnglishHash": "e57e8415a12ea6e9f1108269b9f0384412ccf0d3c675187235a21b2cd4466acc",
+    "zh-CN": "{{count}} 个后代已暂停"
+  },
+  "issueDetail.descendantsHeld_other": {
+    "en": "{{count}} descendants held",
+    "reviewedEnglishHash": "19c5e7b6773958af98508d0d804f2bab376b8c2659eed1263b803ce25b8ecfca",
+    "zh-CN": "{{count}} 个后代已暂停"
+  },
+  "issueDetail.documentImportFailed": {
+    "en": "Document import failed",
+    "reviewedEnglishHash": "39d8367909850f2eb89586ea9f9489ad58b922b1a0dd57047fe566576f3c9ba1",
+    "zh-CN": "文档导入失败"
+  },
+  "issueDetail.goToProject": {
+    "en": "Go to {{name}} project",
+    "reviewedEnglishHash": "e58389b2ba07bc0abd7bf45157a072c2e5a92eef1d80acfc13ef96010bb85c06",
+    "zh-CN": "前往 {{name}} 项目"
+  },
+  "issueDetail.grokBotRunNotice": {
+    "en": "Runs in Grok Bot · Usage not reported. Stop Paperclip work revokes this session’s authority; remote execution may continue. Open the Grok Bot desktop app to inspect it.",
+    "reviewedEnglishHash": "735645cf4c4018c7b6d5d81f4085964f861fb3e47f0156b0c3f19c472e99c07c",
+    "zh-CN": "在 Grok Bot 中运行 · 不上报用量。“停止 Paperclip 工作”将撤销此会话的权限，远程执行仍可能继续。请打开 Grok Bot 桌面应用查看。"
+  },
+  "issueDetail.hidden": {
+    "en": "This task is hidden",
+    "reviewedEnglishHash": "99c389715b813cb7468ac1c1723f50ad20f190b2d17b5897bddd0d19a17e6f86",
+    "zh-CN": "此任务已隐藏"
+  },
+  "issueDetail.hideTask": {
+    "en": "Hide this task",
+    "reviewedEnglishHash": "429dbcbd26baf3662f1cbaff8318b99e3ab7591e008ce4848c751c0e4717b97b",
+    "zh-CN": "隐藏此任务"
+  },
+  "issueDetail.hideThisIssue": {
+    "en": "Hide this issue",
+    "reviewedEnglishHash": "45afbd7b482e97143e7ff8392b34e4a40cc9e6b8601872cad233f5d5fc6d93ce",
+    "zh-CN": "隐藏此任务"
+  },
+  "issueDetail.includingSubtasks": {
+    "en": "Including sub-tasks",
+    "reviewedEnglishHash": "7a7698025216bc1116cba98ed62ba77cff3657b68c2806232f0f7e5796c74dc3",
+    "zh-CN": "包含子任务"
+  },
+  "issueDetail.includingSubtasksCost": {
+    "en": "Including subtasks",
+    "reviewedEnglishHash": "916f1586f7f690a1827cf612ed37dc0bd95e13581c5976ace11969810c905ba0",
+    "zh-CN": "包含子任务"
+  },
+  "issueDetail.issueCount": {
+    "en": "{{count}} issues",
+    "reviewedEnglishHash": "30293c03a543ce241c75e76098aaca08f32f48225ccea58ecb56969d87a0e648",
+    "zh-CN": "{{count}} 个任务"
+  },
+  "issueDetail.live": {
+    "en": "Live",
+    "reviewedEnglishHash": "b64ac05f17e64d037db81a98f51e2688216e292ae9748f979f04dfbac49fd7fc",
+    "zh-CN": "实时"
+  },
+  "issueDetail.loadEarlierComments": {
+    "en": "Load earlier comments",
+    "reviewedEnglishHash": "a41f98dd82a1500e2e2f177702b32023de442e4af541e92fc6cff0cf7e994575",
+    "zh-CN": "加载更早的评论"
+  },
+  "issueDetail.loadingConversation": {
+    "en": "Loading conversation",
+    "reviewedEnglishHash": "9deef600048b62e9c39375b5c709325b1cb7d82605c7845d8400c19f79a8002d",
+    "zh-CN": "正在加载对话"
+  },
+  "issueDetail.loadingEarlierComments": {
+    "en": "Loading earlier comments...",
+    "reviewedEnglishHash": "aa9192a11cb5f23dd2f9e3189890e8da2dfbbe1805d234c26f687d7aa8b3bd8d",
+    "zh-CN": "正在加载更早的评论…"
+  },
+  "issueDetail.moreActions": {
+    "en": "More actions",
+    "reviewedEnglishHash": "f8d46c2570e70736d62beb6e2e8df321d7cb4842a2b894f2025c47b31871d9f1",
+    "zh-CN": "更多操作"
+  },
+  "issueDetail.moreIssueActions": {
+    "en": "More task actions",
+    "reviewedEnglishHash": "4fbf1e4ca386da9cb5257e12e71bc87c9ab97afe01d2d3c9deef8aa37687c2b5",
+    "zh-CN": "更多任务操作"
+  },
+  "issueDetail.moreMessages": {
+    "en": "More messages",
+    "reviewedEnglishHash": "9b4a407a035424a12e248df0ee89eab77b103700fb8b95ea0e7388fbfd5b5641",
+    "zh-CN": "更多消息"
+  },
+  "issueDetail.newSubIssue": {
+    "en": "New Sub-issue",
+    "reviewedEnglishHash": "4b80153e5ad634098fbe30950c46ef5739bec69a4137f6c8eeb0b6d5f492a534",
+    "zh-CN": "新建子任务"
+  },
+  "issueDetail.newSubtask": {
+    "en": "New Sub-task",
+    "reviewedEnglishHash": "2c89e3345cbe3b90e114f74b25faea5324d4ad92ca80c5b9257719e2b03e1f39",
+    "zh-CN": "新建子任务"
+  },
+  "issueDetail.noAgentsEligibleToWake": {
+    "en": "No assigned agents are eligible to wake from this preview.",
+    "reviewedEnglishHash": "42becd46460df764494a836b816817bda22434d1d6ca257ce152b8ae531a6b1d",
+    "zh-CN": "此预览中没有可唤醒的已分配智能体。"
+  },
+  "issueDetail.noCostDataYet": {
+    "en": "No cost data yet",
+    "reviewedEnglishHash": "1dd653fe69387e43f97d7b0cb0b0b2bb6cdd320b5d2bf51b3285b8b431b63919",
+    "zh-CN": "暂无成本数据"
+  },
+  "issueDetail.noDirectCostData": {
+    "en": "No direct cost data",
+    "reviewedEnglishHash": "fbf86573c80abfb2a8dc5cfcf255a516c671513be7951cc71657735e17d5c01f",
+    "zh-CN": "暂无直接成本数据"
+  },
+  "issueDetail.noProject": {
+    "en": "No project",
+    "reviewedEnglishHash": "f34c2be0d1c5f5622eb03be1f67e13dee2ce3dbb71201d909e76a761c29d8bcb",
+    "zh-CN": "无项目"
+  },
+  "issueDetail.oneTaskHeld": {
+    "en": "1 task held",
+    "reviewedEnglishHash": "2d1ffefa57dfe46bae59de03d15656b6060ee6bbdf0638f5d49487a4ef125a4c",
+    "zh-CN": "1 个任务已暂停"
+  },
+  "issueDetail.openFileInIssue": {
+    "en": "Open file in this issue",
+    "reviewedEnglishHash": "9ac0bbc6936cf693531ef492772e7428c7545eba09a534d32462ed530c696891",
+    "zh-CN": "在任务中打开文件"
+  },
+  "issueDetail.openFileShortcut": {
+    "en": "Open file",
+    "reviewedEnglishHash": "4190c0c7ec72706424419ed939851e81551f9536f2c96d0f2ce385934cbe1741",
+    "zh-CN": "打开文件"
+  },
+  "issueDetail.pauseAndStopWork": {
+    "en": "Pause and stop work",
+    "reviewedEnglishHash": "9716d0451777f7fe7a822bfbfa41f79c56c2504119032d5f630243ffb83ae220",
+    "zh-CN": "暂停并停止工作"
+  },
+  "issueDetail.pauseSubtree": {
+    "en": "Pause subtree",
+    "reviewedEnglishHash": "d44920538f70721af6eb217a0d3744a4b067bbc8cfcd0d86b32c902fb94fbd34",
+    "zh-CN": "暂停子树"
+  },
+  "issueDetail.pauseSubtreeMenu": {
+    "en": "Pause subtree...",
+    "reviewedEnglishHash": "c4df8b8ac40c9edeb065ea334b8c9be1c0ccc2e74639530d852771e23cd5951f",
+    "zh-CN": "暂停子树..."
+  },
+  "issueDetail.pauseWork": {
+    "en": "Pause work",
+    "reviewedEnglishHash": "0faaea9a215fb95ead85cb5a70e563fea87c301e8f146db121e124d464a4e8dc",
+    "zh-CN": "暂停工作"
+  },
+  "issueDetail.pauseWorkMenu": {
+    "en": "Pause work...",
+    "reviewedEnglishHash": "6b93e631e07b9f6a6935547a9741c02ddb7ee8383227d29bedca14665bf02d68",
+    "zh-CN": "暂停工作..."
+  },
+  "issueDetail.paused": {
+    "en": "Paused",
+    "reviewedEnglishHash": "e159b06187d369a0615f66ce577582b5c983d4ea59b3a62b702049f61753f0bf",
+    "zh-CN": "已暂停"
+  },
+  "issueDetail.pausedByAncestor": {
+    "en": "This task is paused by ancestor",
+    "reviewedEnglishHash": "19f3d979420f1cd66796416040308aa58cfa8547342ec72c94d4ecc62ea7630b",
+    "zh-CN": "此任务因上级任务而暂停"
+  },
+  "issueDetail.pausedByAncestorPrefix": {
+    "en": "Paused by",
+    "reviewedEnglishHash": "9405b157c46e918535ad768017ef565747f4a7bf4ef4ffa18e724071636ac145",
+    "zh-CN": "由"
+  },
+  "issueDetail.pausedByAncestorSuffix": {
+    "en": "ancestor",
+    "reviewedEnglishHash": "d490151378f5fc99bba9237e594c251414df0b5a70d1297cc3c5f98ad5e0c5ea",
+    "zh-CN": "上级暂停"
+  },
+  "issueDetail.pausedByBoard": {
+    "en": "Paused by board.",
+    "reviewedEnglishHash": "a5187cc89625d322027ee47ed6dc01e2f1c0a25463a1ce743be3bc0282512258",
+    "zh-CN": "由看板暂停"
+  },
+  "issueDetail.pausedComposerAssignAgent": {
+    "en": "Assign an agent to wake this paused task.",
+    "reviewedEnglishHash": "2549e646fb35023b5d488c6d7b7bc494c3510106743688a33c210625bf134304",
+    "zh-CN": "分配智能体以唤醒这个已暂停任务。"
+  },
+  "issueDetail.pausedComposerWakeAssignee": {
+    "en": "Comment to wake {{name}} while this task is paused.",
+    "reviewedEnglishHash": "96da63d0081abd116256fe17c1cc114d53779b387b0e3970037413b8dcbdeafe",
+    "zh-CN": "评论即可在暂停期间唤醒 {{name}}。"
+  },
+  "issueDetail.pausedFromActiveRunControls": {
+    "en": "Paused from active run controls.",
+    "reviewedEnglishHash": "96934bb6b61b0cdb812da191971eca6cd71cefc487fab6b9f44184eef3480bc2",
+    "zh-CN": "已从活动运行控件暂停。"
+  },
+  "issueDetail.pausing": {
+    "en": "Pausing...",
+    "reviewedEnglishHash": "e7b385f534f8bccdb457a832eeca56917d5df16ea978661b0e8388295edb2107",
+    "zh-CN": "正在暂停..."
+  },
+  "issueDetail.permissionRepairWorkspace": {
+    "en": "You don’t have permission to repair this task’s workspace.",
+    "reviewedEnglishHash": "100ee33e7864d6d8ce0937035d8acedf7d8a9dacd530514826e3d31f32c17429",
+    "zh-CN": "你没有权限修复此任务的工作区。"
+  },
+  "issueDetail.permissionRetryTask": {
+    "en": "You don’t have permission to retry this task.",
+    "reviewedEnglishHash": "f693e81e98db29b84befca125b35953e066bb3c390d4a52a80fd6fb6c576eb9f",
+    "zh-CN": "你没有权限重试此任务。"
+  },
+  "issueDetail.planningModeTitle": {
+    "en": "This issue is in planning mode.",
+    "reviewedEnglishHash": "c5fe7860d05f0629c866c0e2b6cf477dbd209b1b777e4ec74a4e7639636c7431",
+    "zh-CN": "此任务处于规划模式。"
+  },
+  "issueDetail.previewUnavailable": {
+    "en": "Preview unavailable.",
+    "reviewedEnglishHash": "769469b525dc9989dea41cdd5090af83f5886d7c4e5218e3a2d8bdfb9aec027c",
+    "zh-CN": "预览不可用。"
+  },
+  "issueDetail.productivityReview": {
+    "en": "Productivity review",
+    "reviewedEnglishHash": "ea7d21e2add2f9969936ce7ec11cb0c07b245812166ac4a7033a85683c94ad7a",
+    "zh-CN": "生产力复查"
+  },
+  "issueDetail.productivityReviewTitle": {
+    "en": "Productivity review",
+    "reviewedEnglishHash": "ea7d21e2add2f9969936ce7ec11cb0c07b245812166ac4a7033a85683c94ad7a",
+    "zh-CN": "生产力复查"
+  },
+  "issueDetail.projectTasksAria": {
+    "en": "{{name}} tasks",
+    "reviewedEnglishHash": "1999c8e0ebfb2f86c1e32ea23938becce5aa8334a63f0a602662ec59ec99aaa1",
+    "zh-CN": "{{name}} 的任务"
+  },
+  "issueDetail.reasonOptional": {
+    "en": "Reason (optional)",
+    "reviewedEnglishHash": "0f7d4664a9bcd28a42dc2bf2f0ff04382a0613b887134145bc471e1f0ef34bde",
+    "zh-CN": "原因（可选）"
+  },
+  "issueDetail.requestedChanges": {
+    "en": "Requested changes",
+    "reviewedEnglishHash": "ff8b3fedc9973b2d945a45de7a8835296ed0680cd2d9ac8c578dcfe57b27ce66",
+    "zh-CN": "已请求修改"
+  },
+  "issueDetail.requestedChangesWithReason": {
+    "en": "Requested changes\n\n{{reason}}",
+    "reviewedEnglishHash": "9b4bdb1d4d21e1a0b8d78f7fa079f6af136e728aa391d426e5dd13475df7623c",
+    "zh-CN": "已请求修改\n\n{{reason}}"
+  },
+  "issueDetail.respondPendingBeforeRetry": {
+    "en": "Respond to the pending question or confirmation before retrying.",
+    "reviewedEnglishHash": "8ffb0d3f4658887c6311338ff19dd88489049799f9978b09f497bb8da9a2dde6",
+    "zh-CN": "重试前请先回应待处理的问题或确认。"
+  },
+  "issueDetail.restoreIssueCount": {
+    "en": "Restore {{count}} tasks",
+    "reviewedEnglishHash": "f19f740f25621177d332028b8fa59a114506c1cf6066676f780c5e9d71bf6edf",
+    "zh-CN": "恢复 {{count}} 个任务"
+  },
+  "issueDetail.restoreSubtree": {
+    "en": "Restore subtree",
+    "reviewedEnglishHash": "d824b6aa69a9be91bd71ca2a72efeb47a0a3c123f44a9ca318d475ae20397e06",
+    "zh-CN": "恢复子树"
+  },
+  "issueDetail.restoreSubtreeMenu": {
+    "en": "Restore subtree...",
+    "reviewedEnglishHash": "b42c304472894f0233ec66c9da18a665d84c8ea86662848dc886592e7c50b903",
+    "zh-CN": "恢复子树..."
+  },
+  "issueDetail.resumeFromRoot": {
+    "en": ". Resume from the root task to deliver deferred work.",
+    "reviewedEnglishHash": "2d83c08b77acf12c3b83d5d1804367b83fe40f293219045e3251ca403f3d6679",
+    "zh-CN": "。请从根任务恢复，以交付延后的工作。"
+  },
+  "issueDetail.resumeProjectBeforeRetry": {
+    "en": "Resume the project before retrying.",
+    "reviewedEnglishHash": "b68b2ea635615df7e6110ab7808ffe47332d2c6480d9b11bd2a677badb66b94c",
+    "zh-CN": "重试前请先恢复该项目。"
+  },
+  "issueDetail.resumeSubtree": {
+    "en": "Resume subtree",
+    "reviewedEnglishHash": "b38209885d3237c70ae4228a22dfcd9d4c1ee36a7054e0635afc07a8764ab195",
+    "zh-CN": "恢复子树"
+  },
+  "issueDetail.resumeTaskBeforeRetry": {
+    "en": "Resume the task before retrying.",
+    "reviewedEnglishHash": "af3f198b4b3f4b3813ba2f648a5e1c9ef4e85c4e3c5b2d64e60fddb80b16469d",
+    "zh-CN": "重试前请先恢复该任务。"
+  },
+  "issueDetail.resumeWork": {
+    "en": "Resume work",
+    "reviewedEnglishHash": "4c474b94554900a6d339cdfb1aaea082bc28f52769d656131aa789db6f5d33c1",
+    "zh-CN": "恢复工作"
+  },
+  "issueDetail.retryPreview": {
+    "en": "Retry preview",
+    "reviewedEnglishHash": "ceba352728693758d57c715a22131746666ad2acd27f8235f918356817c7465d",
+    "zh-CN": "重试预览"
+  },
+  "issueDetail.routineExecutionTitle": {
+    "en": "Routine execution from routine {{routine}}",
+    "reviewedEnglishHash": "a71ef5882a8ce03b71f7b24bb7090066f8fb6bd1ffb060a7b5077652fb042ae1",
+    "zh-CN": "例行任务 {{routine}} 的执行"
+  },
+  "issueDetail.runStoppedTaskCancelled": {
+    "en": "Run stopped and task cancelled",
+    "reviewedEnglishHash": "18448b85874afb4ed0d6808a011f3084c4bb4fdb094db220148a4dc4de085eba",
+    "zh-CN": "运行已停止，任务已取消"
+  },
+  "issueDetail.runStoppedTaskDone": {
+    "en": "Run stopped and task done",
+    "reviewedEnglishHash": "6116129545c3c0a83691d372bd3cd0e8f529a712c35bcd77e0d5c8d9892fcd2f",
+    "zh-CN": "运行已停止，任务已完成"
+  },
+  "issueDetail.runStoppedTaskUpdateFailed": {
+    "en": "Run was stopped, but updating the task failed. Retry the task status update.",
+    "reviewedEnglishHash": "dd8c5913e5f02ccdf906fe646011da060d96c282d2388493c19577da886c3dc5",
+    "zh-CN": "运行已停止，但更新任务失败。请重试任务状态更新。"
+  },
+  "issueDetail.runStoppedTaskUpdateFailedTitle": {
+    "en": "Run stopped; task update failed",
+    "reviewedEnglishHash": "5d6ff3151f46292830ee7e7a8026225ea467a737a7985618a52155e68dead889",
+    "zh-CN": "运行已停止，但任务更新失败"
+  },
+  "issueDetail.runStoppedTaskUpdateFailedWithError": {
+    "en": "Run was stopped, but updating the task failed: {{error}}",
+    "reviewedEnglishHash": "7f045c440d081419a16c8385d0dd7035f5e21b6617427917803a4b4e680ee5b1",
+    "zh-CN": "运行已停止，但更新任务失败：{{error}}"
+  },
+  "issueDetail.runtime": {
+    "en": "Runtime",
+    "reviewedEnglishHash": "1093115897879aa3ad9511a1dc2850929cfb60ba45ec741605f69f5d20203472",
+    "zh-CN": "运行时长"
+  },
+  "issueDetail.runtimeValue": {
+    "en": "{{value}} runtime",
+    "reviewedEnglishHash": "e01c9ef66ab0fb47f2227995deb89eda0fe23060742e37907bf18c962117eee4",
+    "zh-CN": "{{value}} 运行时间"
+  },
+  "issueDetail.showProperties": {
+    "en": "Show properties",
+    "reviewedEnglishHash": "ae4293fcd74259169c834b58f97bc86c67d3b1ce2c0c827abe1cf5bc564a09da",
+    "zh-CN": "显示属性"
+  },
+  "issueDetail.showTaskActivity": {
+    "en": "Show task activity",
+    "reviewedEnglishHash": "ba901d24b7597e6046ad91cbb823c360845551bd34c522a2618c487fe2ad7c7d",
+    "zh-CN": "显示任务活动"
+  },
+  "issueDetail.startedRelative": {
+    "en": "Started {{relative}}",
+    "reviewedEnglishHash": "21431ffd5c103eae6ec8196caea53156dc893667adbbc2712b0b4827d1771eaf",
+    "zh-CN": "{{relative}}开始"
+  },
+  "issueDetail.stopAndCancel": {
+    "en": "Stop and cancel",
+    "reviewedEnglishHash": "d1fcb8822c6fd34612e5955ec27b46514484d639fc74615f16d1795a749f30fb",
+    "zh-CN": "停止并取消"
+  },
+  "issueDetail.stopAndCancelFailed": {
+    "en": "Stop and cancel failed",
+    "reviewedEnglishHash": "3b957b736d23571a595375e836721fabab5b3ade160327ff795ac4c9e931b6a9",
+    "zh-CN": "停止运行并取消任务失败"
+  },
+  "issueDetail.stopAndDone": {
+    "en": "Stop and done",
+    "reviewedEnglishHash": "787e84f68bb49d4c4885ab2e206fa0bc6a70a79d476324b1ad5d556f840a0a2d",
+    "zh-CN": "停止并标记完成"
+  },
+  "issueDetail.stopAndDoneFailed": {
+    "en": "Stop and done failed",
+    "reviewedEnglishHash": "2f4e24e9f7ae0d85fb00893bb4eb79541456675cbbb8ed0d41f9580f6a6a0fc2",
+    "zh-CN": "停止运行并完成任务失败"
+  },
+  "issueDetail.stoppingAndCancelling": {
+    "en": "Stopping and cancelling...",
+    "reviewedEnglishHash": "ebb7f6cfc0461effab1987284d986451cc3bbbeaf88895556efdef391d0631e1",
+    "zh-CN": "正在停止并取消..."
+  },
+  "issueDetail.stoppingAndMarkingDone": {
+    "en": "Stopping and marking done...",
+    "reviewedEnglishHash": "c5703e269a6ac555c09c12acaa2337c17072b20d752fe8dbc116c8d729171b5f",
+    "zh-CN": "正在停止并标记完成..."
+  },
+  "issueDetail.subTasks": {
+    "en": "Sub-tasks",
+    "reviewedEnglishHash": "ede4f8886e7d356e8bf2eee5d30c8b948f91f24b9ce03c1739ca53608e8ec835",
+    "zh-CN": "子任务"
+  },
+  "issueDetail.subtasks": {
+    "en": "Subtasks",
+    "reviewedEnglishHash": "7eff0a1919b2f60ec6350f39093fcfeabe96591a8cb830be64a0e7044374d2e3",
+    "zh-CN": "子任务"
+  },
+  "issueDetail.subtreeControlApplied": {
+    "en": "Subtree control applied.",
+    "reviewedEnglishHash": "ea1136f3d4ba7da683030be499831ad1ed432273d959e67bf255980c1cf0bf0d",
+    "zh-CN": "子树控制已应用。"
+  },
+  "issueDetail.subtreeExecutionHeld": {
+    "en": "Subtree execution held",
+    "reviewedEnglishHash": "60c38be176aa84f17b4a98de03c89a7bdd46330dc75ce526476e415d353d36bd",
+    "zh-CN": "子树执行已暂停"
+  },
+  "issueDetail.subtreeExecutionHeldDescription": {
+    "en": "Root and descendant execution is held until resume. Human comments can still wake assignee agents for triage.",
+    "reviewedEnglishHash": "7c106ede4ee13756d5f0e39a11d64d3dac2f1dbc1751e9bad892bbada6818c61",
+    "zh-CN": "根任务及后代任务的执行已暂停，恢复前不会继续。人工评论仍可唤醒负责人智能体进行分诊。"
+  },
+  "issueDetail.subtreePauseActive": {
+    "en": "Subtree pause is active.",
+    "reviewedEnglishHash": "e9bbdd66d4025b0b6c94851823bf5674fea655c6339873c26f1031f6e9b6dc9e",
+    "zh-CN": "子树暂停中"
+  },
+  "issueDetail.subtreePaused": {
+    "en": "Subtree paused.",
+    "reviewedEnglishHash": "9771d03b4ac38f66eecffc7241f1c35837aaa0722c32035d06420d649bf50c3b",
+    "zh-CN": "子树已暂停。"
+  },
+  "issueDetail.subtreePausedRunsCancelled_one": {
+    "en": "{{count}} subtree run cancelled.",
+    "reviewedEnglishHash": "fdfcbf9ac738292659bb68c587bc47f90c821ff25d86a26378f8aafc233033ce",
+    "zh-CN": "已取消 {{count}} 个子树运行。"
+  },
+  "issueDetail.subtreePausedRunsCancelled_other": {
+    "en": "{{count}} subtree runs cancelled.",
+    "reviewedEnglishHash": "44aff47fc1fc9e45b248ee5192100ac8b6cdf0885c55b68a86b592ac77664b74",
+    "zh-CN": "已取消 {{count}} 个子树运行。"
+  },
+  "issueDetail.subtreeReasonPlaceholder": {
+    "en": "Explain why this subtree control is being applied...",
+    "reviewedEnglishHash": "44f59fecba2909de13af9618d89733d4b7278c48fff6c461b9aad9db4d4b1b66",
+    "zh-CN": "说明应用此子树控制的原因..."
+  },
+  "issueDetail.subtreeResumed": {
+    "en": "Subtree resumed",
+    "reviewedEnglishHash": "f618e96f63f64e005d04c0cd952cf6746f81b5deaf4e2eafec9b06eff82e9285",
+    "zh-CN": "子树已恢复。"
+  },
+  "issueDetail.task": {
+    "en": "task",
+    "reviewedEnglishHash": "0ebb429fa86d481c2630fac53db1c91cffed5d4d41d1021c179444eb67e7ee0b",
+    "zh-CN": "个任务"
+  },
+  "issueDetail.taskArchivedFromInbox": {
+    "en": "Task archived from inbox",
+    "reviewedEnglishHash": "ca9374d16da7e4088bdebabe1fbaa9b092eae41927bd4cf8451d646ee959a1da",
+    "zh-CN": "任务已从收件箱归档"
+  },
+  "issueDetail.taskExecutionHeld": {
+    "en": "Task execution held",
+    "reviewedEnglishHash": "1e602fd0f82800bbf2f4b9a724cdb80bd63675167431936e78fbbfbdb7d1894b",
+    "zh-CN": "任务执行已暂停"
+  },
+  "issueDetail.taskExecutionHeldDescription": {
+    "en": "Task execution is held until resume. Human comments can still wake the assignee for triage.",
+    "reviewedEnglishHash": "0ac8da3d5c17b218a74d399b4564da25bbe679f7f7f67492944f57e1a57e35b9",
+    "zh-CN": "任务执行已暂停，恢复前不会继续。人工评论仍可唤醒负责人进行分诊。"
+  },
+  "issueDetail.taskHeldUntilResume": {
+    "en": "Work paused. This task is held until resume.",
+    "reviewedEnglishHash": "6036334eac516c283190de9b38bd638d74ad0d549f98c52d7776662d58f2bb81",
+    "zh-CN": "工作已暂停。恢复前此任务将保持暂停。"
+  },
+  "issueDetail.taskHidden": {
+    "en": "Task hidden",
+    "reviewedEnglishHash": "6f2f5126ed07ea20d42c1296afc633b264a9e8edc1ad8843ae547277131d11ec",
+    "zh-CN": "任务已隐藏"
+  },
+  "issueDetail.taskPeople": {
+    "en": "Task people",
+    "reviewedEnglishHash": "46ac7b2e5fe9a6f80c6043ceab8f517f41a41b9997ba98e77440b280f838c017",
+    "zh-CN": "任务相关人员"
+  },
+  "issueDetail.taskRestoredToInbox": {
+    "en": "Task restored to inbox",
+    "reviewedEnglishHash": "a17ff0d06b96ce9921497bb1abe97bd9172a8c0bb6fa7afa9a3b42bb07aafa94",
+    "zh-CN": "任务已恢复到收件箱"
+  },
+  "issueDetail.taskUpdateFailed": {
+    "en": "Task update failed",
+    "reviewedEnglishHash": "c182c1dba44b61190f31b672f23f270ad68f7348847ebdd8f637586f5c069e87",
+    "zh-CN": "任务更新失败"
+  },
+  "issueDetail.tasksBreadcrumb": {
+    "en": "Tasks",
+    "reviewedEnglishHash": "b3a60e61a5233d0506ac737405a2a45280349683cac68722f18d0b73eb495ef4",
+    "zh-CN": "任务"
+  },
+  "issueDetail.theAssignee": {
+    "en": "the assignee",
+    "reviewedEnglishHash": "f584ae3a02bdc5200f51eaccf5cdbc770a9132a970182b79f099cbe1c1e3acee",
+    "zh-CN": "处理人"
+  },
+  "issueDetail.thisTask": {
+    "en": "This task",
+    "reviewedEnglishHash": "4f5b1b5d5083bfeece2ef027f36b037a75d75510fa17f75ab50045bac544f7fe",
+    "zh-CN": "此任务"
+  },
+  "issueDetail.tokens": {
+    "en": "Tokens",
+    "reviewedEnglishHash": "a039dfb9628b53ddaebcfe8ef0793e3fdf19867601295f00d192acef59050869",
+    "zh-CN": "词元"
+  },
+  "issueDetail.tokensValue": {
+    "en": "{{value}} tokens",
+    "reviewedEnglishHash": "67bacd403e2307c2f43426553ba7499ef4f501d7ea1b033c64bfd759db99aa1b",
+    "zh-CN": "{{value}} 词元"
+  },
+  "issueDetail.treeControl.leaf.cancel.help": {
+    "en": "Cancel this task and stop queued or running work where possible.",
+    "reviewedEnglishHash": "1d21a5eb42be612aefe356a2dc0beb3bc0753cf0d8d2afe48916dcf3449552b1",
+    "zh-CN": "取消此任务，并尽可能停止已排队或正在运行的工作。"
+  },
+  "issueDetail.treeControl.leaf.cancel.label": {
+    "en": "Cancel task",
+    "reviewedEnglishHash": "a1d26b85bf203c6cc58b516c61431eff81bcbb0dcd354fdceca61846673ab6d9",
+    "zh-CN": "取消任务"
+  },
+  "issueDetail.treeControl.leaf.pause.help": {
+    "en": "Pause active execution on this task until an explicit resume.",
+    "reviewedEnglishHash": "dc7602229eae4ee3518a1ad9e9411b87dabfbc09494a73fb1e08359742db2990",
+    "zh-CN": "暂停此任务上的活动执行，直到明确恢复。"
+  },
+  "issueDetail.treeControl.leaf.pause.label": {
+    "en": "Pause work",
+    "reviewedEnglishHash": "0faaea9a215fb95ead85cb5a70e563fea87c301e8f146db121e124d464a4e8dc",
+    "zh-CN": "暂停工作"
+  },
+  "issueDetail.treeControl.leaf.restore.help": {
+    "en": "Restore this task if it was cancelled by a tree operation.",
+    "reviewedEnglishHash": "534bed043dfc398ab26eb7c67262a8ae4df4047ace54270e485449a1a7938a5a",
+    "zh-CN": "如果此任务是由树操作取消的，则恢复此任务。"
+  },
+  "issueDetail.treeControl.leaf.restore.label": {
+    "en": "Restore task",
+    "reviewedEnglishHash": "745ccd1a6fbee98a1b1107ed3b9cd98d6b6071b818729139f9ef935f7c02d4bd",
+    "zh-CN": "恢复任务"
+  },
+  "issueDetail.treeControl.leaf.resume.help": {
+    "en": "Release the active pause hold so this task can continue.",
+    "reviewedEnglishHash": "aeb53e09b2b94fdf337e84f3d5282a5bfc971fe0e134d8b7ac7d9cd0d6ba47cf",
+    "zh-CN": "解除活动暂停锁，让此任务继续。"
+  },
+  "issueDetail.treeControl.leaf.resume.label": {
+    "en": "Resume work",
+    "reviewedEnglishHash": "4c474b94554900a6d339cdfb1aaea082bc28f52769d656131aa789db6f5d33c1",
+    "zh-CN": "恢复工作"
+  },
+  "issueDetail.treeControl.subtree.cancel.help": {
+    "en": "Cancel non-terminal tasks in this subtree and stop queued or running work where possible.",
+    "reviewedEnglishHash": "397c56d6ff7f67b4eb6b423fa387508968d46dcda722dc350c7119d0feb335a4",
+    "zh-CN": "取消此子树中尚未终止的任务，并尽可能停止已排队或正在运行的工作。"
+  },
+  "issueDetail.treeControl.subtree.cancel.label": {
+    "en": "Cancel subtree",
+    "reviewedEnglishHash": "a16ebf3e0f9b0c3e7e88fb5d608b83d6ae944969b89034b49f0c3c46c5c02165",
+    "zh-CN": "取消子树"
+  },
+  "issueDetail.treeControl.subtree.pause.help": {
+    "en": "Pause active execution in this task subtree until an explicit resume.",
+    "reviewedEnglishHash": "dd72f6207d701461b74219422bfc8bd3e41362255d124eb8d8f6ce51ce59220a",
+    "zh-CN": "暂停此任务子树中的活动执行，直到明确恢复。"
+  },
+  "issueDetail.treeControl.subtree.pause.label": {
+    "en": "Pause subtree",
+    "reviewedEnglishHash": "d44920538f70721af6eb217a0d3744a4b067bbc8cfcd0d86b32c902fb94fbd34",
+    "zh-CN": "暂停子树"
+  },
+  "issueDetail.treeControl.subtree.restore.help": {
+    "en": "Restore tasks cancelled by this subtree operation so work can resume.",
+    "reviewedEnglishHash": "5707eb14762f057377917b8c118865aee57be6b8513c876fef6524fd3b9f185e",
+    "zh-CN": "恢复由此次子树操作取消的任务，让工作可以继续。"
+  },
+  "issueDetail.treeControl.subtree.restore.label": {
+    "en": "Restore subtree",
+    "reviewedEnglishHash": "d824b6aa69a9be91bd71ca2a72efeb47a0a3c123f44a9ca318d475ae20397e06",
+    "zh-CN": "恢复子树"
+  },
+  "issueDetail.treeControl.subtree.resume.help": {
+    "en": "Release the active subtree pause hold so held work can continue.",
+    "reviewedEnglishHash": "6aae303e46acfb3100ff28a5dda47795059bfbdcd1925dd9a1fc1f6833de1ef6",
+    "zh-CN": "解除活动子树暂停锁，让被暂停的工作继续。"
+  },
+  "issueDetail.treeControl.subtree.resume.label": {
+    "en": "Resume subtree",
+    "reviewedEnglishHash": "b38209885d3237c70ae4228a22dfcd9d4c1ee36a7054e0635afc07a8764ab195",
+    "zh-CN": "恢复子树"
+  },
+  "issueDetail.treeControlApplied": {
+    "en": "{{label}} applied.",
+    "reviewedEnglishHash": "1407d6b2a24ef14a75c048845c77ea689337a4ba2c59fc8bcfe3d2de0884845f",
+    "zh-CN": "已应用 {{label}}。"
+  },
+  "issueDetail.treeControlReasonPlaceholder": {
+    "en": "Optional note for the activity log",
+    "reviewedEnglishHash": "b19182b01f0a24dd94cbc6bbd0041bbe7c8433c2db3129708a09b1ae29291b7b",
+    "zh-CN": "给活动日志添加可选备注"
+  },
+  "issueDetail.treePausedCheckFailed": {
+    "en": "Couldn’t check whether this task is paused. Refresh to try again.",
+    "reviewedEnglishHash": "6cbc0a60d379ca821049448c22279f6b7c66f43ef7027dac4021d2fda55fce89",
+    "zh-CN": "无法检查此任务是否已暂停。请刷新后重试。"
+  },
+  "issueDetail.treePreviewBoardOnly": {
+    "en": "Only board users can preview subtree controls.",
+    "reviewedEnglishHash": "0ff8e97de5e5c74ef250357b29fa42a663e4f3e7097bfbd0593665423e889b73",
+    "zh-CN": "只有看板用户可以预览子树控制。"
+  },
+  "issueDetail.treePreviewInvalid": {
+    "en": "This subtree action is currently invalid for the selected tasks.",
+    "reviewedEnglishHash": "218128d4c099816a6a221d908ae0a614c75c545bd10949b44f3c934e6b5a2a72",
+    "zh-CN": "当前所选任务无法执行此子树操作。"
+  },
+  "issueDetail.treePreviewLoadFailed": {
+    "en": "Unable to load preview.",
+    "reviewedEnglishHash": "c55adb9df6293c3f4b44e5277257b6b8a446fc6d4367dfdef33bc51efb57c575",
+    "zh-CN": "无法加载预览。"
+  },
+  "issueDetail.treePreviewStale": {
+    "en": "Preview is stale because subtree hold state changed. Retry to refresh.",
+    "reviewedEnglishHash": "13725708bc2a5f95623844b6ecd91923d38c34db467d7eaffa32418ed0f4f3cc",
+    "zh-CN": "子树暂停状态已变化，预览已过期。请重试刷新。"
+  },
+  "issueDetail.unableToArchiveFromInbox": {
+    "en": "Unable to archive this task from the inbox",
+    "reviewedEnglishHash": "86bc2d32925b6a1db2a158112650cf1d6dfc4eea47365d23f1b6bf749a6acd85",
+    "zh-CN": "无法从收件箱归档此任务"
+  },
+  "issueDetail.unableToCopyTaskMarkdown": {
+    "en": "Unable to copy task markdown",
+    "reviewedEnglishHash": "57705a28247b644b55744663eba791e953b13e0a9176dbf23c374300dc61ed10",
+    "zh-CN": "无法复制任务 Markdown"
+  },
+  "issueDetail.unableToRestoreToInbox": {
+    "en": "Unable to restore this task to the inbox",
+    "reviewedEnglishHash": "1e695f751cda5550d527afdb48125e7b33797cd8e756e13fc414407c10dbac3b",
+    "zh-CN": "无法将任务恢复到收件箱"
+  },
+  "issueDetail.unableToSaveSubtaskChanges": {
+    "en": "Unable to save sub-task changes",
+    "reviewedEnglishHash": "dfc9e1406a8afa154c0040bf159e7f85aeefe12615ace4c245cf91736c89e81c",
+    "zh-CN": "无法保存子任务更改"
+  },
+  "issueDetail.unableToSaveTaskChanges": {
+    "en": "Unable to save task changes",
+    "reviewedEnglishHash": "b1b8b57fab4c0e3a60efd33f12e5f25ddd1b11c8dedd60e515dd00f1195e0ffb",
+    "zh-CN": "无法保存任务更改"
+  },
+  "issueDetail.unableToStopRunAndUpdateTask": {
+    "en": "Unable to stop the run and update the task",
+    "reviewedEnglishHash": "128fb2b1d977a5823cc62719a97eaffeb9bc323b412a2887f3b400bdc757157d",
+    "zh-CN": "无法停止运行并更新任务"
+  },
+  "issueDetail.undoFailed": {
+    "en": "Undo failed",
+    "reviewedEnglishHash": "c7abe568e9629874020af79539411b9266eb0a60fcab5406b08ae91412f6c211",
+    "zh-CN": "撤销失败"
+  },
+  "issueDetail.upload": {
+    "en": "Upload",
+    "reviewedEnglishHash": "865e89de78d94c747184d6a7e6f5244b453d8062343c07e014ae698cfb0260e8",
+    "zh-CN": "上传"
+  },
+  "issueDetail.uploading": {
+    "en": "Uploading...",
+    "reviewedEnglishHash": "72cb29c90ccd8361ee82d02fabe81a3f01605c7b8fea4c9996fc01d84e3fbb48",
+    "zh-CN": "正在上传..."
+  },
+  "issueDetail.viewAffected": {
+    "en": "View affected",
+    "reviewedEnglishHash": "f6709b913dc8e6bdd7f9d94082c44900b2972c2edab1dc709203d5dd68b53611",
+    "zh-CN": "查看受影响项"
+  },
+  "issueDetail.viewAffectedCount": {
+    "en": "View affected ({{count}})",
+    "reviewedEnglishHash": "e0b3842640833dc8ff4c0ed7c47e49c46b20b32b2b14fd98503d780d3afd3125",
+    "zh-CN": "查看受影响项（{{count}}）"
+  },
+  "issueDetail.wakeAffectedAgents": {
+    "en": "Wake affected agents ({{count}})",
+    "reviewedEnglishHash": "eaaf504d393296a167fd066fd3819b47db3e71f3613f8a433fa46b603a2c7471",
+    "zh-CN": "唤醒受影响智能体（{{count}}）"
+  },
+  "issueDetail.wakeAgentsAfterOperation": {
+    "en": "Wake assigned agents after this operation completes.",
+    "reviewedEnglishHash": "35474e8965bfe8bd3fcc888ffd61b2f23762d60e48154a7e4ee07ae173868dad",
+    "zh-CN": "操作完成后唤醒已分配的智能体。"
+  },
+  "issueDetail.watchdog": {
+    "en": "Watchdog",
+    "reviewedEnglishHash": "da0ccfeab090c58a7936328bc08f32d2aec73c5b8ef92b4b414373dd7c5aea67",
+    "zh-CN": "看护"
+  },
+  "issueDetail.watchdogGeneratedDescription": {
+    "en": "This task is a generated watchdog task. It verifies whether stopped work in the watched task tree is legitimate.",
+    "reviewedEnglishHash": "2aeca021e90223c1c94296a730d942ce24260128fe8d96b357085acfad044448",
+    "zh-CN": "这是系统生成的看护任务，用于验证被看护任务树中已停止的工作是否合理。"
+  },
+  "issueDetail.watchdogTitle": {
+    "en": "Watchdog",
+    "reviewedEnglishHash": "da0ccfeab090c58a7936328bc08f32d2aec73c5b8ef92b4b414373dd7c5aea67",
+    "zh-CN": "看护"
+  },
+  "issueDetail.workModeDescription": {
+    "en": "This task is in {{mode}}.",
+    "reviewedEnglishHash": "794643c1405eb04a6aff411d5d18c8d9de818a3ab9d9b7f2a1fb903dcaecdb80",
+    "zh-CN": "此任务处于{{mode}}模式。"
+  },
+  "issueDetail.workModeTitle": {
+    "en": "This task is in {{mode}}.",
+    "reviewedEnglishHash": "794643c1405eb04a6aff411d5d18c8d9de818a3ab9d9b7f2a1fb903dcaecdb80",
+    "zh-CN": "此任务当前为{{mode}}。"
+  },
+  "issueDetail.workPaused": {
+    "en": "Work paused.",
+    "reviewedEnglishHash": "01dff0bf03d3694ab81a3ac7ba9d9f9a41358823a53f3b17ec3f0731891552d3",
+    "zh-CN": "工作已暂停。"
+  },
+  "issueDetail.workPausedRunsCancelled_one": {
+    "en": "{{count}} run cancelled.",
+    "reviewedEnglishHash": "8771c66d2e7f0f90d06d0f4278691599567e453deef26730b6bc3fab324ece22",
+    "zh-CN": "已取消 {{count}} 个运行。"
+  },
+  "issueDetail.workPausedRunsCancelled_other": {
+    "en": "{{count}} runs cancelled.",
+    "reviewedEnglishHash": "777c978c77b306c9d115a065977c45aebc38f2e7ea3fc2119e22555807706f1c",
+    "zh-CN": "已取消 {{count}} 个运行。"
+  },
+  "issueDetail.workResumed": {
+    "en": "Work resumed.",
+    "reviewedEnglishHash": "2d9f9bda605a53e5ffdde890bc65d7b31a28f4121e6cd5c54ee96a04939c7c9c",
+    "zh-CN": "工作已恢复。"
+  }
+}

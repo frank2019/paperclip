@@ -3,6 +3,7 @@ import type { Request, Response, NextFunction } from "express";
 import type { Db } from "@paperclipai/db";
 import { ZodError } from "zod";
 import { HttpError } from "../errors.js";
+import { translate as translateServer } from "../i18n.js";
 import { trackErrorHandlerCrash } from "@paperclipai/shared/telemetry";
 import { getTelemetryClient } from "../telemetry.js";
 import { reportServerError } from "../error-reporter.js";
@@ -193,7 +194,11 @@ export function errorHandler(
   _next: NextFunction,
 ) {
   const err = clientSecretProviderErrorAsHttpError(clientToolGatewayErrorAsHttpError(thrown));
-  if (err instanceof AgentLifecycleConflict) { res.status(409).json({ error: err.message }); return; }
+  const translate = typeof req.t === "function"
+    ? req.t
+    : ((key: string, params?: Record<string, string | number | boolean | null | undefined>) =>
+        translateServer("en", key, params));
+  if (err instanceof AgentLifecycleConflict) { res.status(409).json({ error: translate(err.message) }); return; }
   if (err instanceof HttpError) {
     const details =
       err.details &&
@@ -262,9 +267,9 @@ export function errorHandler(
       isSecretSensitiveHttpRequest(req.method, req.originalUrl);
     res.status(err.status).json(
       secretSensitiveServerError
-        ? { error: "Internal server error" }
+        ? { error: translate("errors.internalServer") }
         : {
-            error: sanitizeSecretSensitiveResponse(req, err.message),
+            error: sanitizeSecretSensitiveResponse(req, translate(err.message)),
             ...(typeof responseDetails?.code === "string"
               ? { code: responseDetails.code }
               : {}),
@@ -310,7 +315,7 @@ export function errorHandler(
   const zodIssues = readZodIssues(err);
   if (zodIssues) {
     res.status(400).json({
-      error: "Validation error",
+      error: translate("errors.validation"),
       details: sanitizeSecretSensitiveResponse(req, zodIssues),
     });
     return;
@@ -324,7 +329,7 @@ export function errorHandler(
     "status" in err && err.status === 400 &&
     "type" in err && err.type === "entity.parse.failed"
   ) {
-    res.status(400).json({ error: "Invalid JSON body" });
+    res.status(400).json({ error: translate("errors.invalidJsonBody") });
     return;
   }
 
@@ -467,7 +472,7 @@ export function errorHandler(
   reportCrash(reportableError, req);
 
   res.status(500).json({
-    error: "Internal server error",
+    error: translate("errors.internalServer"),
     ...(shouldExposeTrustedCloudTenantImportError(req)
       ? { message: rootError.message }
       : {}),

@@ -1,0 +1,2777 @@
+{
+  " · applies to ": {
+    "en": " · applies to ",
+    "reviewedEnglishHash": "74a2cf3421d3f520514bcba18a9debe075a26f8cb4349a1dd696e278ecb14177",
+    "zh-CN": "应用于"
+  },
+  "# Agent instructions": {
+    "en": "# Agent instructions",
+    "reviewedEnglishHash": "b4a3525f243e3a4dc3faea98b6b5463d599e1968e0e4ddb7f0ec99f26598ad4d",
+    "zh-CN": "# 智能体说明"
+  },
+  "), and an activity event is recorded for preview and install.": {
+    "en": "), and an activity event is recorded for preview and install.",
+    "reviewedEnglishHash": "fec691f8f58d7bfbdc123f52d1fd9f702cc3bf40463a031a1ac383eb1f9b1dcb",
+    "zh-CN": "），并为预览和安装操作记录活动事件。"
+  },
+  ", add an existing bot using the same Application ID; enable": {
+    "en": ", add an existing bot using the same Application ID; enable",
+    "reviewedEnglishHash": "84e44cfc4eb3b4774962fc0929972281241facd4170dc54fc6f346cf9bddb653",
+    "zh-CN": "，使用相同应用 ID 添加现有机器人；启用"
+  },
+  ", add the two RSC": {
+    "en": ", add the two RSC",
+    "reviewedEnglishHash": "d615211ffd206ade6d05884919f1048955d6c3c404151f45a803dba33b8c5ac3",
+    "zh-CN": "，添加下方显示的两项 RSC"
+  },
+  ", and enter the Application ID and Tenant ID above. After creation, open": {
+    "en": ", and enter the Application ID and Tenant ID above. After creation, open",
+    "reviewedEnglishHash": "6e689f279e25975fb9b887fbc776e0f4e89db6c36da16cf000c8ac4e5dde78d3",
+    "zh-CN": "，并输入上述应用 ID 和租户 ID。创建完成后，打开"
+  },
+  ". Agent-addressed interactions are owned by that agent and are kept out of the open organization attention feed.": {
+    "en": ". Agent-addressed interactions are owned by that agent and are kept out of the open organization attention feed.",
+    "reviewedEnglishHash": "6aabcb218e328c0b588aaab4d7c498e1f8192c31835d37078f07d8637e26d34b",
+    "zh-CN": "。定向给智能体的交互归该智能体所有，不会出现在组织待处理列表中。"
+  },
+  ". Authorized @mentions still work.": {
+    "en": ". Authorized @mentions still work.",
+    "reviewedEnglishHash": "2ad622becc59cbd9768d13a9836fbcaf55ced2f1a6017a18f3e16ff8645158cc",
+    "zh-CN": "。已授权的 @提及仍然有效。"
+  },
+  "1. Authorization URL": {
+    "en": "1. Authorization URL",
+    "reviewedEnglishHash": "5dafba3f9041d4dddc20a3a04952eb38f16616764f3f477441313fbeb7866a15",
+    "zh-CN": "1. 授权 URL"
+  },
+  "2. Adapter": {
+    "en": "2. Adapter",
+    "reviewedEnglishHash": "f692efe7c246d24c7d08629421160bd13348e88f8074d97dfbfbb6236be144d9",
+    "zh-CN": "2. 适配器"
+  },
+  "2. Authentication URL": {
+    "en": "2. Authentication URL",
+    "reviewedEnglishHash": "964992f45ce788f1d9fb82962073682bde4845287d918987703b95da0dda837c",
+    "zh-CN": "2. 身份验证 URL"
+  },
+  "A Paperclip plugin": {
+    "en": "A Paperclip plugin",
+    "reviewedEnglishHash": "151de897c9647437f47f1a53eccca17cc0a0a3969ca9f14177ec3a2596e4a535",
+    "zh-CN": "一个 Paperclip 插件"
+  },
+  "A board member with runtime access can retry this export after repair.": {
+    "en": "A board member with runtime access can retry this export after repair.",
+    "reviewedEnglishHash": "790275bddb82846d6b8344de0363598f993b222d648bc3a3eea737a4b5a89836",
+    "zh-CN": "具有运行时访问权限的董事会成员可以在修复后重试此导出。"
+  },
+  "A connection manager can edit this pool.": {
+    "en": "A connection manager can edit this pool.",
+    "reviewedEnglishHash": "e81f64e35380bf766104e9914f14c71838d0ad4b14080ab77bdc85aa6248c725",
+    "zh-CN": "连接管理器可以编辑此池。"
+  },
+  "A connection manager can view and edit connection pools.": {
+    "en": "A connection manager can view and edit connection pools.",
+    "reviewedEnglishHash": "2179a10b61bba733957a008d82f87e0904915f84a82714abf929b519975c0252",
+    "zh-CN": "连接管理器可以查看和编辑连接池。"
+  },
+  "A connection manager needs to configure your Slack app’s OAuth credentials first.": {
+    "en": "A connection manager needs to configure your Slack app’s OAuth credentials first.",
+    "reviewedEnglishHash": "c83c40760e295ea60c4ed585607446d44462791792ec820f7f11d55fb3764093",
+    "zh-CN": "连接管理员需先配置您的 Slack 应用 OAuth 凭据。"
+  },
+  "A correction run is in progress — the agent is working. This alert returns if the run stops without choosing a next step.": {
+    "en": "A correction run is in progress — the agent is working. This alert returns if the run stops without choosing a next step.",
+    "reviewedEnglishHash": "a5988eb12dbc1bc8c2aa368cf261b90800edb71bcdd362dd2056cad0c2cababe",
+    "zh-CN": "更正运行正在进行中—智能体正在工作。如果运行停止但未选择下一步，则返回此警报。"
+  },
+  "A custom connector configured for this organization.": {
+    "en": "A custom connector configured for this organization.",
+    "reviewedEnglishHash": "6802bba651f5f13ea5e5f6b3ada61be72ef0a936c606a163ea91926fb74a0d21",
+    "zh-CN": "为此组织配置的自定义连接器。"
+  },
+  "A file already attached to another comment was removed from this selection. Attach a new copy or share the task link; your message is unchanged.": {
+    "en": "A file already attached to another comment was removed from this selection. Attach a new copy or share the task link; your message is unchanged.",
+    "reviewedEnglishHash": "15717288157c263cd9780917391fcb682df16930eb28316f1ea0304ad3a7cf5e",
+    "zh-CN": "已附加到另一条评论的文件已从此选择中删除。附上新副本或分享任务链接；您的消息没有改变。"
+  },
+  "A later user comment superseded this question request. Create a fresh request if answers are still needed.": {
+    "en": "A later user comment superseded this question request. Create a fresh request if answers are still needed.",
+    "reviewedEnglishHash": "1592eaf41a093bbcd568b2f794df50bfc5a37a4c39469503d9a705c0183b351e",
+    "zh-CN": "后续用户评论已取代此问题请求。如仍需回答，请重新发起请求。"
+  },
+  "A local Paperclip CLI process is requesting board access to this instance.": {
+    "en": "A local Paperclip CLI process is requesting board access to this instance.",
+    "reviewedEnglishHash": "dc7992bf86e79007dd5cc946ac53fac59ffc904744360f6170c415047aae8882",
+    "zh-CN": "本地 Paperclip CLI 进程正在请求此实例的董事会访问权限。"
+  },
+  "A message won&rsquo;t restart this task yet — it stays blocked by": {
+    "en": "A message won&rsquo;t restart this task yet — it stays blocked by",
+    "reviewedEnglishHash": "a4e13c3c255fafcdf6776234ce520ea7af7e89834816e2b1a8908b187dacb3e4",
+    "zh-CN": "消息暂不会重新启动此任务，它仍被以下项阻塞："
+  },
+  "A reason is required to": {
+    "en": "A reason is required to",
+    "reviewedEnglishHash": "3301d901b1a57209aadb0f3798d8fd96e5721b36864ff9242e74cba6124dccaf",
+    "zh-CN": "必须填写理由才能"
+  },
+  "A selected file already belongs to another comment. This request was rejected before any channel message was queued. Your exact draft is kept.": {
+    "en": "A selected file already belongs to another comment. This request was rejected before any channel message was queued. Your exact draft is kept.",
+    "reviewedEnglishHash": "c22adf1551ecc38ca1ee364ee02b54d5f1914a41bc11a599a6ded9c2dc690994",
+    "zh-CN": "选定的文件已属于另一个评论。在任何通道消息排队之前，此请求被拒绝。您的确切草稿将被保留。"
+  },
+  "A user comment superseded this confirmation before it was resolved.": {
+    "en": "A user comment superseded this confirmation before it was resolved.",
+    "reviewedEnglishHash": "f55ac643f83089e8ee1c548093d88c22f449c3dc042d0c41e6649a00ebb749c1",
+    "zh-CN": "在解决前，一条用户评论已取代此确认。"
+  },
+  "A verified event round trip is required before assigning work.": {
+    "en": "A verified event round trip is required before assigning work.",
+    "reviewedEnglishHash": "ca4e929b2981e97d9c5c2c899ac1256253b24e76cd7d45a4897bb874c4b49f12",
+    "zh-CN": "分配工作前必须完成已验证的事件往返。"
+  },
+  "ACP agent": {
+    "en": "ACP agent",
+    "reviewedEnglishHash": "426eefea631e8285881608d3a634e4f49552633ffb16988e6ccf7ba687cd6ea8",
+    "zh-CN": "ACP 智能体"
+  },
+  "ACP non-interactive permissions": {
+    "en": "ACP non-interactive permissions",
+    "reviewedEnglishHash": "775568b9ccf2a0975792514d23cafd81582c487e51a27e50a3d647050e0f9a46",
+    "zh-CN": "ACP 非交互权限"
+  },
+  "ACP server command": {
+    "en": "ACP server command",
+    "reviewedEnglishHash": "3a0d4f5f95706435104b7f89adfaeea9561460b808a3627bfbd2649d3330b6da",
+    "zh-CN": "ACP 服务器命令"
+  },
+  "ACP session mode": {
+    "en": "ACP session mode",
+    "reviewedEnglishHash": "6b7415b4b77c69fc11b9f443445ddf213ebc954b7f2930e7c5cbd149ea3912da",
+    "zh-CN": "ACP 会话模式"
+  },
+  "ACP state directory": {
+    "en": "ACP state directory",
+    "reviewedEnglishHash": "519b9622e450f6329686726cbc7ad93cb93cf7ab0938943f550fed93c03c6cee",
+    "zh-CN": "ACP 状态目录"
+  },
+  "ACP warm process idle ms": {
+    "en": "ACP warm process idle ms",
+    "reviewedEnglishHash": "4d464a532c7fafdbbcafa809f51716a6a91726f26cf173344726755e5ef2ef83",
+    "zh-CN": "ACP 预热进程空闲时间（毫秒）"
+  },
+  "ACPX (retired)": {
+    "en": "ACPX (retired)",
+    "reviewedEnglishHash": "8b657a5385e370da16e1176c58c1862d6f3a32bad7f1cfa693d3c2ff042e6e30",
+    "zh-CN": "ACPX（已退役）"
+  },
+  "AI account settings": {
+    "en": "AI account settings",
+    "reviewedEnglishHash": "da99238211bc1c753a743b560177517d1e195f33563ffa002a9b3fde74f79e80",
+    "zh-CN": "人工智能账户设置"
+  },
+  "AI connection": {
+    "en": "AI connection",
+    "reviewedEnglishHash": "a991b2272b0c52e7b595ef98a56a42fa2546c21f6714082df0cdfedcf51ab875",
+    "zh-CN": "人工智能连接"
+  },
+  "AI connection needed": {
+    "en": "AI connection needed",
+    "reviewedEnglishHash": "32bf8295eeeadc3ff7e4706a931091e3f6cf9ba3a4289a5f374f265d11030ae7",
+    "zh-CN": "需要 AI 连接"
+  },
+  "API Keys": {
+    "en": "API Keys",
+    "reviewedEnglishHash": "c08f17eb9e11a353282ea8baf010aea1b95785e1523e02c04c6a95388eb80c3c",
+    "zh-CN": "API 密钥"
+  },
+  "API format": {
+    "en": "API format",
+    "reviewedEnglishHash": "f8cf8ce3dbeee90cb56be70b59a4054953aefdfec27db3261abab2159fc5c985",
+    "zh-CN": "API格式"
+  },
+  "API key": {
+    "en": "API key",
+    "reviewedEnglishHash": "16f0ee47f993d6270c9059450473eea493ca8ae037f8877782ae2bc176f24d18",
+    "zh-CN": "API 密钥"
+  },
+  "API key created — copy it now, it will not be shown again.": {
+    "en": "API key created — copy it now, it will not be shown again.",
+    "reviewedEnglishHash": "37fc2c91872607c4aafc0bf31f7e1e37fe65644dd91c10b502ebb2355f7bac1f",
+    "zh-CN": "API 密钥已创建，请立即复制，之后将不会再次显示。"
+  },
+  "API key provider": {
+    "en": "API key provider",
+    "reviewedEnglishHash": "d8551dcfa9b4cad2bf2b515329cd4142340ae19b3a6d60d488ba0a405243d38c",
+    "zh-CN": "API密钥提供者"
+  },
+  "API key saved. Finish creating the inbox.": {
+    "en": "API key saved. Finish creating the inbox.",
+    "reviewedEnglishHash": "270956952afab89cf5aaeab9ff681e52bd5f6a87fa9dfafb3741abb2c294827d",
+    "zh-CN": "API 密钥已保存，请完成收件箱创建。"
+  },
+  "API key · x-api-key": {
+    "en": "API key · x-api-key",
+    "reviewedEnglishHash": "89e130f28931913cc97cc65c5927d629009faffaa700291fb57d5eae04490ccb",
+    "zh-CN": "API 密钥 · x-api-key"
+  },
+  "API keys allow this agent to authenticate calls to the Paperclip server.": {
+    "en": "API keys allow this agent to authenticate calls to the Paperclip server.",
+    "reviewedEnglishHash": "aaab6905c91b2072b31ab6422011e72c6c184e1fa71c9ccd944bf089585de218",
+    "zh-CN": "API 密钥可让该智能体向 Paperclip 服务端发起认证请求。"
+  },
+  "API keys have been added to the vault. Please proceed.": {
+    "en": "API keys have been added to the vault. Please proceed.",
+    "reviewedEnglishHash": "ad6210e97b69fc1ec9e7eb84a831a3a0a94efcff26e6f367d7c68614b3891901",
+    "zh-CN": "API 密钥已加入密钥库，请继续。"
+  },
+  "API route not found": {
+    "en": "API route not found",
+    "reviewedEnglishHash": "5282bf8ede876944162a41747d6eb64f38b6d2c599cb1452aff09f115ca8ea95",
+    "zh-CN": "未找到 API 路由"
+  },
+  "API spend": {
+    "en": "API spend",
+    "reviewedEnglishHash": "89cee4ba00b65880d1b7daa7431b7e75461293bb2d594d9733f1996d2f30d424",
+    "zh-CN": "API 支出"
+  },
+  "API ·": {
+    "en": "API ·",
+    "reviewedEnglishHash": "70d845317160c9388801ce1f9d211eb0033dabcfed0b703d10566d237e6f5782",
+    "zh-CN": "API ·"
+  },
+  "About": {
+    "en": "About",
+    "reviewedEnglishHash": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+    "zh-CN": "关于"
+  },
+  "About client snippets": {
+    "en": "About client snippets",
+    "reviewedEnglishHash": "217e85ca455e22a497d2f3c9d57900c78ff290e0870801fd4b5de04b02daedba",
+    "zh-CN": "关于客户端配置片段"
+  },
+  "Accent": {
+    "en": "Accent",
+    "reviewedEnglishHash": "a5c6fb18c9af89b22a791ba484c9cbc622ffa2af4267d0067883cf6a78d685ac",
+    "zh-CN": "强调色"
+  },
+  "Accepted": {
+    "en": "Accepted",
+    "reviewedEnglishHash": "a00fb0c50741f81bb51d35b4475a4357f8039aabd896a21036bc516839401595",
+    "zh-CN": "已接受"
+  },
+  "Accepted range: 1-{{max}} MiB.": {
+    "en": "Accepted range: 1-{{max}} MiB.",
+    "reviewedEnglishHash": "58e903020688cbc12917c4d571a23042a952eff1cc382589cf07fccc3a96cd3e",
+    "zh-CN": "可接受范围：1-{{max}} MiB。"
+  },
+  "Accepts Linux, WSL, and Windows paths. Windows paths are auto-converted.": {
+    "en": "Accepts Linux, WSL, and Windows paths. Windows paths are auto-converted.",
+    "reviewedEnglishHash": "af412d3616694012d8bba358a173fa0ef81650c53cf3ac920fc07313c5e5868a",
+    "zh-CN": "支持 Linux、WSL 和 Windows 路径。Windows 路径会自动转换。"
+  },
+  "Access": {
+    "en": "Access",
+    "reviewedEnglishHash": "ec5ba0abb717da87aab2655bd4b4a40f93f2a591a0ade63611c42925c49c17e9",
+    "zh-CN": "访问"
+  },
+  "Access Token": {
+    "en": "Access Token",
+    "reviewedEnglishHash": "f9db72ced1ee8bb9564ea2dbc84def6a15af5072e43f1647910e8d777d53aa0f",
+    "zh-CN": "访问令牌"
+  },
+  "Access approved": {
+    "en": "Access approved",
+    "reviewedEnglishHash": "8759bb4f27739356715062d702f992b66bc282a2eefc05c07e60ce476a645963",
+    "zh-CN": "访问已批准"
+  },
+  "Access duration": {
+    "en": "Access duration",
+    "reviewedEnglishHash": "239c6683ef569d0fa85ce286de5d9122af3ddfd3d53ade356f352a739f7e780f",
+    "zh-CN": "访问期限"
+  },
+  "Access events are recorded on each member&apos;s stored value when runtime resolution occurs.": {
+    "en": "Access events are recorded on each member's stored value when runtime resolution occurs.",
+    "reviewedEnglishHash": "99bd4750c3c4fea6715842882fee531dcef904969e50ce90ea200833208b2f7d",
+    "zh-CN": "运行时解析时，会在每位成员存储的值上记录访问事件。"
+  },
+  "Access granted": {
+    "en": "Access granted",
+    "reviewedEnglishHash": "3a6a2dbef5819d65b000095c776bc4c1a52a5e55786b4f9f5d5a9a93eade0bee",
+    "zh-CN": "已授予访问权限"
+  },
+  "Access profiles decide which tools your agents can use. Ask a company editor to set these up, or head back to": {
+    "en": "Access profiles decide which tools your agents can use. Ask a company editor to set these up, or head back to",
+    "reviewedEnglishHash": "ed734014cdd2655363930705c5e6ffb48185e8565625af02556c840bd4a23e95",
+    "zh-CN": "访问配置决定智能体可以使用哪些工具。请联系公司编辑者完成设置，或返回"
+  },
+  "Access profiles require editing access": {
+    "en": "Access profiles require editing access",
+    "reviewedEnglishHash": "0057f208ce37bdc38eb18250de0b8b30a100143f9e7e1ff231981d58ab4da399",
+    "zh-CN": "访问配置档案需要编辑权限"
+  },
+  "Access removed": {
+    "en": "Access removed",
+    "reviewedEnglishHash": "dcdce51f07eba2b5e9d845b56b2d27436c2238855827a1312ed51ceddc362bca",
+    "zh-CN": "访问权限已移除"
+  },
+  "Access requested. An admin can approve it in Paperclip. After approval, return here to confirm; if this link expires, send the connect command in Slack again.": {
+    "en": "Access requested. An admin can approve it in Paperclip. After approval, return here to confirm; if this link expires, send the connect command in Slack again.",
+    "reviewedEnglishHash": "817b7731dd8bfc8e56b742c2fa061e0524139d82323f0a7d59eaebb8031bb30a",
+    "zh-CN": "访问申请已提交，管理员可在 Paperclip 中批准。批准后，请返回此处确认。如果链接过期，请在 Slack 中重新发送连接命令。"
+  },
+  "Access revoked": {
+    "en": "Access revoked",
+    "reviewedEnglishHash": "42849e0bea5947339d438e22544fbee11afed28d869bb2fada08e23ba48e4aa5",
+    "zh-CN": "已撤销访问权限"
+  },
+  "Accessible GitHub repositories": {
+    "en": "Accessible GitHub repositories",
+    "reviewedEnglishHash": "8aec55c7eb93dcbd0a9f7d9c8c80a3ae6aba089cc55960b974c414d1ee41d7b8",
+    "zh-CN": "可访问的 GitHub 仓库"
+  },
+  "Account": {
+    "en": "Account",
+    "reviewedEnglishHash": "7e1b0d5641f2640ce9a953ec231eea2c27a2a7633f7d3c273e5735e2b30c10b7",
+    "zh-CN": "账号"
+  },
+  "Account found upstream · Authorization not verified": {
+    "en": "Account found upstream · Authorization not verified",
+    "reviewedEnglishHash": "024adcbbda040a15fb578e90f3b730e37e478374bc8c358db9264c63c05521cc",
+    "zh-CN": "已在上游找到账户 · 授权尚未验证"
+  },
+  "Account identity is unconfirmed. Link duplicates if these connections use the same subscription.": {
+    "en": "Account identity is unconfirmed. Link duplicates if these connections use the same subscription.",
+    "reviewedEnglishHash": "bed366686e1b74a0c2f48dce3cb2682e124519099be4bbda5e0724e6ae9ebb6d",
+    "zh-CN": "账户身份尚未确认。如果这些连接使用同一订阅，请关联重复账户。"
+  },
+  "Account owner": {
+    "en": "Account owner",
+    "reviewedEnglishHash": "801ba134b137a76a53e1acb0f40a8d5fb72b25a297161cb06bd541ff3d647ee5",
+    "zh-CN": "账户所有者"
+  },
+  "Account usage limits": {
+    "en": "Account usage limits",
+    "reviewedEnglishHash": "4c36bace11749cbddfeedf7ec028b69b70f432741630e99e4dbbe6fdbbcc71b7",
+    "zh-CN": "账户使用限制"
+  },
+  "Account windows": {
+    "en": "Account windows",
+    "reviewedEnglishHash": "17b84055b27b483f65ac25667ccde7e18bbed10efb088fd6afc3a852cf86a88d",
+    "zh-CN": "账户窗口"
+  },
+  "Account-level charges grouped by event kind.": {
+    "en": "Account-level charges grouped by event kind.",
+    "reviewedEnglishHash": "61cc3a6edc93d2c33c5ea6370a40e7865319f5ebe07f4631bff22ece140492f6",
+    "zh-CN": "按事件类型汇总的平台级账务费用。"
+  },
+  "Account-level charges that do not map to a single inference request.": {
+    "en": "Account-level charges that do not map to a single inference request.",
+    "reviewedEnglishHash": "8ccd77355b45a380dfa80a00e76bca69f5d3684a283fe0a8e9e3af432ba63af4",
+    "zh-CN": "无法归属到单次推理请求的平台级账务费用。"
+  },
+  "Account-level financial events grouped by who charged or credited them.": {
+    "en": "Account-level financial events grouped by who charged or credited them.",
+    "reviewedEnglishHash": "cf37bd4e0396fe2a17e654f94ce81b6231b8a5fd037d0a3a636765c03cae6624",
+    "zh-CN": "按结算方汇总的平台级账务事件。"
+  },
+  "Accounting model": {
+    "en": "Accounting model",
+    "reviewedEnglishHash": "811f1fa2a5af2e68076786c02688300335b74b0d8128e65e46baa5573c922ce2",
+    "zh-CN": "会计模型"
+  },
+  "Accounts": {
+    "en": "Accounts",
+    "reviewedEnglishHash": "8a7c8b67fe8bde8bb31f62db5896a1cd8c7bfa29ff7b86554a1ad2958c166e92",
+    "zh-CN": "账户"
+  },
+  "Accounts and sign-in are managed in": {
+    "en": "Accounts and sign-in are managed in",
+    "reviewedEnglishHash": "8ff57d3359d01e40ceaa25408eb487a9eb2a47820b364e798c0381052d4d3cfd",
+    "zh-CN": "账户和登录由以下平台管理："
+  },
+  "Accounts and sign-in are managed in Composio.": {
+    "en": "Accounts and sign-in are managed in Composio.",
+    "reviewedEnglishHash": "ace5e91176d8ddb02d4c4b4ecd875704a6f2f85c406156bbb34a2968ad462281",
+    "zh-CN": "账户和登录由 Composio 管理。"
+  },
+  "Accounts in this organizational directory only (Single tenant)": {
+    "en": "Accounts in this organizational directory only (Single tenant)",
+    "reviewedEnglishHash": "5c39323e4cafee7383db4c4d71dcde29085046b24204b5cd9bbc38a2184a761d",
+    "zh-CN": "仅此组织目录中的账户（单租户）"
+  },
+  "Acknowledge 90-day Memory retention": {
+    "en": "Acknowledge 90-day Memory retention",
+    "reviewedEnglishHash": "e5f4c41fc0399cc50c58ed77f9c6c317845adebe158078b7fa2dd091e26cef2c",
+    "zh-CN": "确认 90 天 Memory 保留期"
+  },
+  "Acknowledge managed retention": {
+    "en": "Acknowledge managed retention",
+    "reviewedEnglishHash": "f2e4cbfecee108aa02053e7f183f015714643a704142a62db8f1e95fb7911bc1",
+    "zh-CN": "确认受管保留策略"
+  },
+  "Acme Corp": {
+    "en": "Acme Corp",
+    "reviewedEnglishHash": "a73cb4563ee2e72ce0ce805d444364ecca6bebe02d04917915d6481de184abe3",
+    "zh-CN": "示例公司"
+  },
+  "Act as": {
+    "en": "Act as",
+    "reviewedEnglishHash": "66ad5e25f51f864c2c635d92e646b02b788c122c8baf7b740972a039e5df9632",
+    "zh-CN": "执行身份"
+  },
+  "Action": {
+    "en": "Action",
+    "reviewedEnglishHash": "64cff1319d2fd2cbb7a1e84ccecf22c1cc07b24435cdb522f8c0aa525d6002a6",
+    "zh-CN": "操作"
+  },
+  "Action required": {
+    "en": "Action required",
+    "reviewedEnglishHash": "adf69e75cc7d3c9d383077336fd510c56f4d593d929ba7bba795ae089a754ad2",
+    "zh-CN": "需要操作"
+  },
+  "Actions": {
+    "en": "Actions",
+    "reviewedEnglishHash": "ff8059dc6752afdd30d275932b1d5031a2ec854b387a8c57ecc6689915293a43",
+    "zh-CN": "操作"
+  },
+  "Activate": {
+    "en": "Activate",
+    "reviewedEnglishHash": "24433c70eba5b15368fe2e1dda94fe3d61db2357aa144363b9ab487e60235ab2",
+    "zh-CN": "激活"
+  },
+  "Activate after the target stack has been smoke tested.": {
+    "en": "Activate after the target stack has been smoke tested.",
+    "reviewedEnglishHash": "d5e010f1e2723e9c0370da96d14979c8bfa70c19b97f6d7382bf050aa6a2badb",
+    "zh-CN": "目标栈冒烟测试完成后再激活。"
+  },
+  "Activated": {
+    "en": "Activated",
+    "reviewedEnglishHash": "7e7b3a01539b5dd82108fe0dc455a76294708bb782f8f7590b06f0975fdf93c1",
+    "zh-CN": "已激活"
+  },
+  "Activation checklist": {
+    "en": "Activation checklist",
+    "reviewedEnglishHash": "6bdf9541fedd8c4d050c4cd4383e95e4af422b5988ff2915622551128a713e24",
+    "zh-CN": "激活清单"
+  },
+  "Activation checklist updated.": {
+    "en": "Activation checklist updated.",
+    "reviewedEnglishHash": "67be5516942cbc3b7777ae5bd193f5843c3ac294ed5ecc418acf50d7f6babf75",
+    "zh-CN": "激活清单已更新。"
+  },
+  "Active": {
+    "en": "Active",
+    "reviewedEnglishHash": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+    "zh-CN": "活跃"
+  },
+  "Active Agents": {
+    "en": "Active Agents",
+    "reviewedEnglishHash": "86622a874660b4667328bd2b5ef3b02e6fc1b57d942899727a44f1c562c94a8d",
+    "zh-CN": "活跃智能体"
+  },
+  "Active Keys": {
+    "en": "Active Keys",
+    "reviewedEnglishHash": "140448ef2ac2ee190396f0ede715d635f17e6a5a514dedc0e1b19c73fa994689",
+    "zh-CN": "有效密钥"
+  },
+  "Active incidents": {
+    "en": "Active incidents",
+    "reviewedEnglishHash": "0d5b14c4855986926c199f8ce918628efb8a1d89d29024c014fe5546fff267c9",
+    "zh-CN": "待处理预算事件"
+  },
+  "Active issue pause released.": {
+    "en": "Active issue pause released.",
+    "reviewedEnglishHash": "3ef2a81e9a4ad1c4ac2d06c0d91bd67dae98d3f134809fdfc85fe5e79534b978",
+    "zh-CN": "任务暂停已解除。"
+  },
+  "Active subtree pause released.": {
+    "en": "Active subtree pause released.",
+    "reviewedEnglishHash": "91f270058aca15473cf2bd85e4ad8c9346a0c448aef65abfedea12596a8785d6",
+    "zh-CN": "子树暂停已解除。"
+  },
+  "Activity": {
+    "en": "Activity",
+    "reviewedEnglishHash": "38da1505ca8373288489495101b14f24ac95078f520ad64df18272aa6054f750",
+    "zh-CN": "活动"
+  },
+  "Activity history": {
+    "en": "Activity history",
+    "reviewedEnglishHash": "e46875181b6eb319e05f74d577a8233e675b212800918e449d108063ba1e3133",
+    "zh-CN": "活动历史"
+  },
+  "Activity pagination": {
+    "en": "Activity pagination",
+    "reviewedEnglishHash": "0275649337f89845cea20acc4a8d49e44322fcf693bedbc10464735c3f2e21d8",
+    "zh-CN": "活动分页"
+  },
+  "Adapter": {
+    "en": "Adapter",
+    "reviewedEnglishHash": "0252b84901033771a99fae063abde949b7f3298a78fa86238eb880ebe95b666c",
+    "zh-CN": "适配器"
+  },
+  "Adapter default": {
+    "en": "Adapter default",
+    "reviewedEnglishHash": "1e8a61973fe749eefa1468057b31934677ecdad775e86d96ca63cc0d594de60a",
+    "zh-CN": "适配器默认值"
+  },
+  "Adapter environment check": {
+    "en": "Adapter environment check",
+    "reviewedEnglishHash": "3f84811ec2f78fdbd55763034f0bd353f781a553c0c234680f7959a114b82138",
+    "zh-CN": "适配器环境检查"
+  },
+  "Adapter environment test failed": {
+    "en": "Adapter environment test failed",
+    "reviewedEnglishHash": "7effce27ad293483c40eb56b3c3ff4773b44688a8d286909762d7294912e5b8c",
+    "zh-CN": "适配器环境测试失败"
+  },
+  "Adapter installed": {
+    "en": "Adapter installed",
+    "reviewedEnglishHash": "c42ca698ddb6c78c24d06c152f979e8476a8e6422cfbc5c132605d38fc5afc64",
+    "zh-CN": "适配器已安装"
+  },
+  "Adapter reinstalled": {
+    "en": "Adapter reinstalled",
+    "reviewedEnglishHash": "90cebc5a87e1e0e9c537a681f8293c82e24542dbda5c5f3d24c797ea1b1c7f03",
+    "zh-CN": "适配器已重新安装"
+  },
+  "Adapter reloaded": {
+    "en": "Adapter reloaded",
+    "reviewedEnglishHash": "3a4c526d82054223f5bf2af50e70c5853bf8cc34775a00e290e4546ef1435c6f",
+    "zh-CN": "适配器已重新加载"
+  },
+  "Adapter removed": {
+    "en": "Adapter removed",
+    "reviewedEnglishHash": "dea8d71177aa99af2e2445fc55ea77456aaeb4fa55a5a55b63aae60a221c90de",
+    "zh-CN": "适配器已移除"
+  },
+  "Adapter type": {
+    "en": "Adapter type",
+    "reviewedEnglishHash": "03298f6641cee814d73463df62a98fb37838540b7084bacbc2f9d51cce0bb4b4",
+    "zh-CN": "适配器类型"
+  },
+  "Adapters": {
+    "en": "Adapters",
+    "reviewedEnglishHash": "d20547a8145f719f3b409dea95d7227ec37133072585d6fd9f2f13767166fe93",
+    "zh-CN": "适配器"
+  },
+  "Add": {
+    "en": "Add",
+    "reviewedEnglishHash": "9fd728c66c9a256b121472dabf32a34317aed01d8427d70ec830289cf23a7cc8",
+    "zh-CN": "添加"
+  },
+  "Add Company": {
+    "en": "Add Company",
+    "reviewedEnglishHash": "cf291af13fcf008ed2683ba66a705734a1b1c0ca2df3b8986b71feb0e381c24f",
+    "zh-CN": "新建公司"
+  },
+  "Add Composio MCP connection": {
+    "en": "Add Composio MCP connection",
+    "reviewedEnglishHash": "bbc2fe79f7e0e80701c82f09c32f0541d9406b166206a8b5329d32d4ef84a0d7",
+    "zh-CN": "添加 Composio MCP 连接"
+  },
+  "Add Goal": {
+    "en": "Add Goal",
+    "reviewedEnglishHash": "e1f0336042cd9e7e180338c8309f5df64863798bd7029724ca4ddeb63f6d8b35",
+    "zh-CN": "添加目标"
+  },
+  "Add More Repos on GitHub": {
+    "en": "Add More Repos on GitHub",
+    "reviewedEnglishHash": "c7c688ecfbfc91d97a43d8a6933d9bd8fe29481b1497f217fc8532e4fe6ab03c",
+    "zh-CN": "在 GitHub 上添加更多仓库"
+  },
+  "Add OpenAI Dot as a standalone agent choice. Pair your Dot and verify event delivery before assigning work.": {
+    "en": "Add OpenAI Dot as a standalone agent choice. Pair your Dot and verify event delivery before assigning work.",
+    "reviewedEnglishHash": "2201b9d7de60c8930b9af05942212573ab659fb6fb87e6b3fa43fa7293238e5c",
+    "zh-CN": "将 OpenAI Dot 添加为独立的智能体选项。分配工作前，请先配对您的 Dot 并验证事件能正常送达。"
+  },
+  "Add Project": {
+    "en": "Add Project",
+    "reviewedEnglishHash": "44b7ce21b9f2b32c0ef70ca93ecfa158feefada1d403635a950e30cd5ed3fa38",
+    "zh-CN": "添加项目"
+  },
+  "Add a comment...": {
+    "en": "Add a comment...",
+    "reviewedEnglishHash": "23c5f33170dc49e4a030f5e94f7eb361d753852465016adcbf793ed9bfb84bbc",
+    "zh-CN": "添加评论..."
+  },
+  "Add a connection pool": {
+    "en": "Add a connection pool",
+    "reviewedEnglishHash": "ba5039c26d08ba8444429a3913d5ace842631373b918f78c1c2d0f895d6473de",
+    "zh-CN": "添加连接池"
+  },
+  "Add a connection to get started.": {
+    "en": "Add a connection to get started.",
+    "reviewedEnglishHash": "20c3b90adbf187ff9676b5e54e555b980e3723b025ff15cb1efd79cd42d431e5",
+    "zh-CN": "添加连接即可开始。"
+  },
+  "Add a custom MCP server or paste an existing configuration.": {
+    "en": "Add a custom MCP server or paste an existing configuration.",
+    "reviewedEnglishHash": "b1e889797ceef5b5b117987a877a8b7ad67e5ab8fcff5841a394ace86000e3b7",
+    "zh-CN": "添加自定义 MCP 服务器，或粘贴现有配置。"
+  },
+  "Add a decision connection": {
+    "en": "Add a decision connection",
+    "reviewedEnglishHash": "7dcebe38f1fc60bb38febc412f21072ccabc395ce4a4e84efc2d57afba227dab",
+    "zh-CN": "添加决策连接"
+  },
+  "Add a decision note to record your decision for this stage.": {
+    "en": "Add a decision note to record your decision for this stage.",
+    "reviewedEnglishHash": "08a847818c27f9756c4f4b56f7b5f4caf3f18dbcd41e21725fe294d728384909",
+    "zh-CN": "添加决策备注以记录你对此阶段的决定。"
+  },
+  "Add a description...": {
+    "en": "Add a description...",
+    "reviewedEnglishHash": "eed0f05bd942078d68a83ed8fce3f4ded530da32b24092842512234e395acab3",
+    "zh-CN": "添加描述..."
+  },
+  "Add a fast response connection": {
+    "en": "Add a fast response connection",
+    "reviewedEnglishHash": "384f85519d0ae31142e9dba865b1a5bd32e5267bd1751fa686880645da8fc390",
+    "zh-CN": "添加快速响应连接"
+  },
+  "Add a message to send with your files.": {
+    "en": "Add a message to send with your files.",
+    "reviewedEnglishHash": "680f3ab6f7a02849c39860cb5a0036cfbdc78836a45f2713d54d80f48b45d081",
+    "zh-CN": "添加一条消息以与您的文件一起发送。"
+  },
+  "Add a note — required to request changes, optional otherwise…": {
+    "en": "Add a note — required to request changes, optional otherwise…",
+    "reviewedEnglishHash": "80f4b2f51f381f41874de2d0afc4a004a005c4749ac7a428e1d64129aec12df4",
+    "zh-CN": "添加注释 - 请求更改时必需的，否则可选......"
+  },
+  "Add a person or agent": {
+    "en": "Add a person or agent",
+    "reviewedEnglishHash": "1ac1ed51298bed211a38593d8ac4c6d87b84daff7f665b4ef5aad0802530beed",
+    "zh-CN": "添加人员或智能体"
+  },
+  "Add a personal GitHub connection, then return to this draft": {
+    "en": "Add a personal GitHub connection, then return to this draft",
+    "reviewedEnglishHash": "6e7851bffaf4f310c027d143ba7ff7d03146709f8126469201e0672f2573b55a",
+    "zh-CN": "添加个人 GitHub 连接，然后返回此草稿"
+  },
+  "Add a shared API connection in Apps to get started.": {
+    "en": "Add a shared API connection in Apps to get started.",
+    "reviewedEnglishHash": "971ac7f55973dfb2e2b4d2d935e8e46ff4a8ac7f94bc475398d2b25d088881d5",
+    "zh-CN": "在应用程序中添加共享 API 连接以开始使用。"
+  },
+  "Add a shared OpenAI or OpenRouter API connection to get started.": {
+    "en": "Add a shared OpenAI or OpenRouter API connection to get started.",
+    "reviewedEnglishHash": "f90264a46465b99e4e9a1def0c764fd56f2269dc11602f52903cf8446124d773",
+    "zh-CN": "添加共享 OpenAI 或 OpenRouter API 连接以开始使用。"
+  },
+  "Add a short reason": {
+    "en": "Add a short reason",
+    "reviewedEnglishHash": "9e6390b263aa1848cdf38b41c8eac0012288816d9c3ac929ada41bee2afcc5b1",
+    "zh-CN": "添加一个简短的理由"
+  },
+  "Add a skill source": {
+    "en": "Add a skill source",
+    "reviewedEnglishHash": "be6f02796c0e90a7353d54cf9628e500739e129440aad1965e9f97c2f659cb98",
+    "zh-CN": "添加技能来源"
+  },
+  "Add a tag…": {
+    "en": "Add a tag…",
+    "reviewedEnglishHash": "d0218e9140e482e5f5be2ed32bcce0b1c2c03d906f5c641c71c9b12352de3ecc",
+    "zh-CN": "添加标签…"
+  },
+  "Add a trigger": {
+    "en": "Add a trigger",
+    "reviewedEnglishHash": "07f32aa699ad7fb5dabcbd062c361c2fced9a63413b61e80e71dbeb0dc6dcb73",
+    "zh-CN": "添加触发器"
+  },
+  "Add account": {
+    "en": "Add account",
+    "reviewedEnglishHash": "ee7ee5830f091690030fed013c05a7073f6cb971891c3fc6f16e928bd6d69e61",
+    "zh-CN": "添加账户"
+  },
+  "Add agent file": {
+    "en": "Add agent file",
+    "reviewedEnglishHash": "3b7ca7b38167aa35d43d481c2a996f43d89910d293ddcc92a44f65fef034a83d",
+    "zh-CN": "添加智能体文件"
+  },
+  "Add an adapter from npm or a local path. The adapter package must export": {
+    "en": "Add an adapter from npm or a local path. The adapter package must export",
+    "reviewedEnglishHash": "1cb23d03ec8162a0cb85f9bd02fa61bf5129c2d5445ecc380e690438e71d28f1",
+    "zh-CN": "从 npm 或本地路径添加适配器。适配器包必须导出"
+  },
+  "Add an agent to start a conversation.": {
+    "en": "Add an agent to start a conversation.",
+    "reviewedEnglishHash": "4e48b86d122b321235c9cf7480bfd3cd416a4f9321aa02f77dfef486d24190b9",
+    "zh-CN": "添加一个智能体以开始对话。"
+  },
+  "Add another item": {
+    "en": "Add another item",
+    "reviewedEnglishHash": "a0e39727fcc0e87cb9f9465be5f3a5cf5f5c61d7c76c5a98679628cebdf21bf1",
+    "zh-CN": "再添加一个条目"
+  },
+  "Add blocker": {
+    "en": "Add blocker",
+    "reviewedEnglishHash": "61671f983691b76711ac1f6d24775781db83e592b15c900fac66adf281de58ec",
+    "zh-CN": "添加阻塞项"
+  },
+  "Add chat": {
+    "en": "Add chat",
+    "reviewedEnglishHash": "77135e500fc9e737b57662155361fd67b33a86397389cc9bab3c2cad327cb167",
+    "zh-CN": "添加聊天"
+  },
+  "Add company...": {
+    "en": "Add Company",
+    "reviewedEnglishHash": "cf291af13fcf008ed2683ba66a705734a1b1c0ca2df3b8986b71feb0e381c24f",
+    "zh-CN": "新建公司"
+  },
+  "Add connection": {
+    "en": "Add connection",
+    "reviewedEnglishHash": "685f88ae3db24ee15edd7e342447d933e018a46d99e8878c21ce3065d93c21a9",
+    "zh-CN": "添加连接"
+  },
+  "Add connection pool": {
+    "en": "Add connection pool",
+    "reviewedEnglishHash": "f45fe2287aab9670611e2d98bda7d0f216c6bdf610f55ef071139d0cee405c0b",
+    "zh-CN": "添加连接池"
+  },
+  "Add connections": {
+    "en": "Add connections",
+    "reviewedEnglishHash": "f58cf616050e22c9e4f012bc1166276c85f91097b31fab9e30f2ffac51d5f417",
+    "zh-CN": "添加连接"
+  },
+  "Add contributor": {
+    "en": "Add contributor",
+    "reviewedEnglishHash": "59d72a2a2a73c5e766d35eb3fd854241354ea88b703b1ecae8c391beb0a47c32",
+    "zh-CN": "添加贡献者"
+  },
+  "Add cost tracking dashboard": {
+    "en": "Add cost tracking dashboard",
+    "reviewedEnglishHash": "abd57cbb8de0a8d2473aa32a50ce1f29997fe2bb8e91e904dfa34fce4ec86c66",
+    "zh-CN": "添加成本追踪仪表盘"
+  },
+  "Add external contributor": {
+    "en": "Add external contributor",
+    "reviewedEnglishHash": "8556747ae82d565dab474ec4707612729d17e168c32bb0792f72749ac5aadd67",
+    "zh-CN": "添加外部贡献者"
+  },
+  "Add first stage": {
+    "en": "Add first stage",
+    "reviewedEnglishHash": "cae0676cf800b42e23b4505e2cfe67eb6725ccafeba1bcd4cade1b3b7060744c",
+    "zh-CN": "添加第一个阶段"
+  },
+  "Add instructions...": {
+    "en": "Add instructions...",
+    "reviewedEnglishHash": "d49e19c5685d2f96c0d5183139ae026295b48095b4e78dcc5d8fc735f5b8157b",
+    "zh-CN": "添加说明..."
+  },
+  "Add key": {
+    "en": "Add key",
+    "reviewedEnglishHash": "12626d65b219dd74ede3ad8e834b1ed810320ca311e3086ce9801666bcb2b7cc",
+    "zh-CN": "添加密钥"
+  },
+  "Add label": {
+    "en": "Add label",
+    "reviewedEnglishHash": "e3488b9096633f44715db32c920d4dca61461ac9030c4ca20da272a6472a46a6",
+    "zh-CN": "添加标签"
+  },
+  "Add more detail about what the agent should do...": {
+    "en": "Add more detail about what the agent should do...",
+    "reviewedEnglishHash": "3a3eae406a41ebef820d469a1bfe43f47556313340c4598d05aa1f855f3a1edc",
+    "zh-CN": "补充更多任务细节..."
+  },
+  "Add one from": {
+    "en": "Add one from",
+    "reviewedEnglishHash": "9be40f98050252225828af879ba98464865d742b9e5daaa69122656b0929f722",
+    "zh-CN": "请从以下页面添加连接："
+  },
+  "Add permissions to unlock more tools": {
+    "en": "Add permissions to unlock more tools",
+    "reviewedEnglishHash": "a716eb3e29fb06787efe9093f9e7e62a8e422b462f70566d859eb8007735de58",
+    "zh-CN": "添加权限以解锁更多工具"
+  },
+  "Add repos": {
+    "en": "Add repos",
+    "reviewedEnglishHash": "e919d052028485873a6634a498eb28d1a26d577e45244b7ea1c9eb5c7549ce9f",
+    "zh-CN": "添加仓库"
+  },
+  "Add schedule": {
+    "en": "Add schedule",
+    "reviewedEnglishHash": "79218735c2968a6e4b00ed697709a5a0f8a896c3051dd2389383cfb9e96ee191",
+    "zh-CN": "添加日程"
+  },
+  "Add skill": {
+    "en": "Add skill",
+    "reviewedEnglishHash": "bc4db5d337610b5bd5341efbad3729e89114c146970c4d4b74ea78f60675aa9a",
+    "zh-CN": "添加技能"
+  },
+  "Add someone": {
+    "en": "Add someone",
+    "reviewedEnglishHash": "d3d4644a91b176e389aedb06ec50950486d746ca190fb7267795ec70ab3de314",
+    "zh-CN": "添加用户"
+  },
+  "Add sub-issue": {
+    "en": "Add sub-issue",
+    "reviewedEnglishHash": "5a1559ea5f99720b8cd4736f06f202bb65f1ddb9b26947ba45b674466fa6aa33",
+    "zh-CN": "添加子任务"
+  },
+  "Add subtask": {
+    "en": "Add subtask",
+    "reviewedEnglishHash": "65db0c29ba4fffc38e9b38dea7af9ef94a81f575281ac88f886f99190001afca",
+    "zh-CN": "添加子任务"
+  },
+  "Add supported connection": {
+    "en": "Add supported connection",
+    "reviewedEnglishHash": "fa83864532817b24e834fdd1bf5d066ff7c883e47b21f48e9f9d626cf831d0bd",
+    "zh-CN": "添加受支持的连接"
+  },
+  "Add the first trigger to turn it into a live workflow.": {
+    "en": "Add the first trigger to turn it into a live workflow.",
+    "reviewedEnglishHash": "0dd3f88980b42a24b2a944234a586c5b0bc9a70e1c0109cfe13d1116815ab720",
+    "zh-CN": "添加第一个触发器后，它就会变成可运行的工作流。"
+  },
+  "Add to": {
+    "en": "Add to",
+    "reviewedEnglishHash": "82b9ffd3cec869998fe520c7ec09d1b558e3ddfdf4b4a3c2b22c463a0494593e",
+    "zh-CN": "添加到"
+  },
+  "Add to composer": {
+    "en": "Add to composer",
+    "reviewedEnglishHash": "423f6a56cd74f7a4c3e6b2b800466048b75eb18cda9e5845b7730a1e63a25ccf",
+    "zh-CN": "添加到输入栏"
+  },
+  "Add trigger": {
+    "en": "Add trigger",
+    "reviewedEnglishHash": "58fd308928ddaee36eb178a5b600160246b6c36f3f9b18fb2eb1c84ab80cc58a",
+    "zh-CN": "添加触发器"
+  },
+  "Added to the main instructions for this event. Type / to select a skill for the agent to use.": {
+    "en": "Added to the main instructions for this event. Type / to select a skill for the agent to use.",
+    "reviewedEnglishHash": "df8dbb51d63ef1b3c0858bb2f50ad45c98de5bf1700af1820eba6360a0567ed2",
+    "zh-CN": "在此事件发生时添加到主要指令中。输入 / 可选择智能体要使用的技能。"
+  },
+  "Adding...": {
+    "en": "Adding...",
+    "reviewedEnglishHash": "913a8849b60dd7527ed1d444ebb137ad18a7a5e014fefbb06ea55aab82b7dc68",
+    "zh-CN": "添加中..."
+  },
+  "Additional agent access": {
+    "en": "Additional agent access",
+    "reviewedEnglishHash": "40fcc4595f447685e4238ff476dba6fcd6075b43a1615cce7b8d125642f1f357",
+    "zh-CN": "智能体的额外访问权限"
+  },
+  "Additional communication instructions": {
+    "en": "Additional communication instructions",
+    "reviewedEnglishHash": "8bff4980cd59a6a3af33ea51433ed7fc7046fd6ec9189c0183a603297ca97fbf",
+    "zh-CN": "额外沟通说明"
+  },
+  "Additional legacy workspace records exist on this project. Paperclip is using the primary workspace as the codebase view.": {
+    "en": "Additional legacy workspace records exist on this project. Paperclip is using the primary workspace as the codebase view.",
+    "reviewedEnglishHash": "71b817a66cecfeafce44bc76f33c80f3f3c471729660079c39079cad4079b658",
+    "zh-CN": "此项目上存在其他旧版工作区记录。Paperclip使用主工作区作为代码库视图。"
+  },
+  "Additional provider output is available in Runner Inspector.": {
+    "en": "Additional provider output is available in Runner Inspector.",
+    "reviewedEnglishHash": "d70af4779b65d062c118bc50ef2e999d435aad23ec575b40907202cb70670738",
+    "zh-CN": "Runner Inspector 中提供了其他提供程序输出。"
+  },
+  "Adds a Changes tab to execution and project workspaces using plugin-local Git diff computation and @pierre/diffs.": {
+    "en": "Adds a Changes tab to execution and project workspaces using plugin-local Git diff computation and @pierre/diffs.",
+    "reviewedEnglishHash": "a2bb79e0ad345483bb58fed8b5a1d4b8b0c2f86fcb8d0da5b5c1fee7f688f0b5",
+    "zh-CN": "使用插件本地 Git diff 计算和 @pierre/diffs，为执行工作区和项目工作区添加“变更”标签页。"
+  },
+  "Admin": {
+    "en": "Admin",
+    "reviewedEnglishHash": "c1c224b03cd9bc7b6a86d77f5dace40191766c485cd55dc48caf9ac873335d6f",
+    "zh-CN": "管理员"
+  },
+  "Advanced": {
+    "en": "Advanced",
+    "reviewedEnglishHash": "9f088dbebd6c3c70a5ddbc2c943b11e4ca9acea5757b0b4f2b32479f0dbb747e",
+    "zh-CN": "高级"
+  },
+  "Advanced Permissions": {
+    "en": "Advanced Permissions",
+    "reviewedEnglishHash": "638876bfcb1314824d5dea3116243d016979c01cf6b42add7767623f84351997",
+    "zh-CN": "高级权限"
+  },
+  "Advanced Run Policy": {
+    "en": "Advanced Run Policy",
+    "reviewedEnglishHash": "aafc650021d568716bbaf04e202b14799c52e8492d8e914d6cd5bfada264e8c5",
+    "zh-CN": "高级运行策略"
+  },
+  "Advanced access, scoped assignment, and explicit grant controls are provided by installed company settings extensions.": {
+    "en": "Advanced access, scoped assignment, and explicit grant controls are provided by installed company settings extensions.",
+    "reviewedEnglishHash": "946c5efdb6c55c63c3604c0137ffc3c5fe7106cb9d54c107857d19a5de2886e1",
+    "zh-CN": "高级访问、范围化分配和显式授权控制由已安装的公司设置扩展提供。"
+  },
+  "Advanced access, scoped assignment, and explicit grant controls are provided by installed organization settings extensions.": {
+    "en": "Advanced access, scoped assignment, and explicit grant controls are provided by installed organization settings extensions.",
+    "reviewedEnglishHash": "a27c92d594591158b260e0536f734711e961da0c9ce949092637bb4f21cffe00",
+    "zh-CN": "高级访问权限、限定范围的任务分配及显式授权控制由已安装的组织设置扩展提供。"
+  },
+  "Advanced agent configuration": {
+    "en": "Advanced agent configuration",
+    "reviewedEnglishHash": "ad035bd3308d84dc526843e1336cc3d9261590a9a4c6c71bb2d621a790615ac6",
+    "zh-CN": "高级智能体配置"
+  },
+  "Advanced delivery settings": {
+    "en": "Advanced delivery settings",
+    "reviewedEnglishHash": "6fbfb2fa312aaddb3a69332d03dec9a22ebc32c10e95fa4398f619836e953fe7",
+    "zh-CN": "高级投递设置"
+  },
+  "Advanced permissions unavailable": {
+    "en": "Advanced permissions unavailable",
+    "reviewedEnglishHash": "fc13de47ac82858963872640e756387d45cc2775682e005aa553b56c4c726d23",
+    "zh-CN": "高级权限不可用"
+  },
+  "Advanced providers": {
+    "en": "Advanced providers",
+    "reviewedEnglishHash": "2eafb29b251e96d180f4954d0ce62f60b3cbcde79acda8a86970cbc52e9979f3",
+    "zh-CN": "高级提供方"
+  },
+  "Advanced settings": {
+    "en": "Advanced settings",
+    "reviewedEnglishHash": "7b0bd218a84eef9a8bf8983770d23764dc0c503f4a694742e0e64c190a2b612f",
+    "zh-CN": "高级设置"
+  },
+  "Advanced setup for developers.": {
+    "en": "Advanced setup for developers.",
+    "reviewedEnglishHash": "7ee7c5aabbc1b22030fb15c5ad5dd853e0bbbb88916911a5e54423ce8c5b93a9",
+    "zh-CN": "开发人员的高级设置。"
+  },
+  "Advanced setup requires editing access": {
+    "en": "Advanced setup requires editing access",
+    "reviewedEnglishHash": "478e00f3859b8139e93577f916a83cb5ef7484fa3ff6332e6d0cfe4f209300ca",
+    "zh-CN": "高级设置需要编辑权限"
+  },
+  "Affected:": {
+    "en": "Affected:",
+    "reviewedEnglishHash": "89178413aa0e834a3a88d941d7f8ca45c412381d29d943c6bef607370fd59b46",
+    "zh-CN": "受影响的对象："
+  },
+  "After": {
+    "en": "After",
+    "reviewedEnglishHash": "7b68fe5510851da3d89100c569d3265e044d8656d95750c376b7a0972dea7330",
+    "zh-CN": "变更后"
+  },
+  "After adoption, missing credentials block execution. Previous authentication will not be used as a fallback.": {
+    "en": "After adoption, missing credentials block execution. Previous authentication will not be used as a fallback.",
+    "reviewedEnglishHash": "f32239bbb475df56efe28c3955deb2076e46dbdd6417455238b579e98b46ab78",
+    "zh-CN": "采用后，缺少凭据会阻止执行。以前的身份验证将不会用作后备。"
+  },
+  "After authorizing, check the provider's result before using Run again. Paperclip will not repeat the call automatically.": {
+    "en": "After authorizing, check the provider's result before using Run again. Paperclip will not repeat the call automatically.",
+    "reviewedEnglishHash": "fda63e4f955b1acd76ede751f27291ffbb2d4f3c2fd6f35f1feb67539845d56a",
+    "zh-CN": "授权后，请先检查提供方结果再重新运行。Paperclip 不会自动重复调用。"
+  },
+  "After connecting this account, sign in to the app in Composio.": {
+    "en": "After connecting this account, sign in to the app in Composio.",
+    "reviewedEnglishHash": "dad3370c9d60c73763cdfc5624222d3b369e686b1d3475de1069e66b39bcf89c",
+    "zh-CN": "连接此账户后，请在 Composio 中登录该应用。"
+  },
+  "After creation, Paperclip takes you straight to trigger setup. Draft routines stay paused until you add a default agent.": {
+    "en": "After creation, Paperclip takes you straight to trigger setup. Draft routines stay paused until you add a default agent.",
+    "reviewedEnglishHash": "1ff03dde57cb6c51beee8fd1d4d7507a9d7ba905bb1d05771560f9f0c0315b91",
+    "zh-CN": "创建后，Paperclip 会直接进入触发器设置。草稿例行任务会保持暂停，直到添加默认智能体。"
+  },
+  "After this much inactivity, runnerd checkpoints and suspends the provider session. The maximum is 24 hours.": {
+    "en": "After this much inactivity, runnerd checkpoints and suspends the provider session. The maximum is 24 hours.",
+    "reviewedEnglishHash": "9ab8242407e4ad90ceba5d60c8472f49d692ee29744ce1abfea590aae1055334",
+    "zh-CN": "空闲达到此时长后，runnerd 会创建检查点并暂停提供方会话，最长为 24 小时。"
+  },
+  "Agent": {
+    "en": "Agent",
+    "reviewedEnglishHash": "11b39c93777e8f1f3983bdba7c72b22fe68cfea20c677e9de53e17cb7dbfb19f",
+    "zh-CN": "智能体"
+  },
+  "Agent Actions": {
+    "en": "Agent Actions",
+    "reviewedEnglishHash": "8d405c6e48273c258e0d83051c8d4656cd235de451d54dfd83f50f50bee76c98",
+    "zh-CN": "智能体操作"
+  },
+  "Agent Chat": {
+    "en": "Agent Chat",
+    "reviewedEnglishHash": "f085d2e840edaa34f7faedb228a0c7e298e6ff00d6156f1e3d9c0fae21b62608",
+    "zh-CN": "智能体聊天"
+  },
+  "Agent Chat is disabled. Enable it in Experimental settings.": {
+    "en": "Agent Chat is disabled. Enable it in Experimental settings.",
+    "reviewedEnglishHash": "5e2ad0bb9b6da71de00af6f1396b747a369d734b769b951bc305d58b79cf1f15",
+    "zh-CN": "智能体聊天已禁用。请在实验性设置中启用。"
+  },
+  "Agent Chat is disabled. Enable it in Experimental settings. Existing history remains available through task links.": {
+    "en": "Agent Chat is disabled. Enable it in Experimental settings. Existing history remains available through task links.",
+    "reviewedEnglishHash": "e43270aadcde2632b6297f58242eba473c2f159d263e4af97c1a3447639b95bb",
+    "zh-CN": "智能体聊天已禁用。请在实验性设置中启用。现有聊天记录仍可通过任务链接查看。"
+  },
+  "Agent ID": {
+    "en": "Agent ID",
+    "reviewedEnglishHash": "510bce732db77286d6622dfb5f99f59f346efd77c3746ab3474d6be2ab684c32",
+    "zh-CN": "智能体 ID"
+  },
+  "Agent access connected.": {
+    "en": "Agent access connected.",
+    "reviewedEnglishHash": "3e9cd5705e9eb122a0f4ca10d2691d7dfd7f548f35b979f8b87f3b8ae075b2e0",
+    "zh-CN": "智能体访问已连接。"
+  },
+  "Agent access ended. Save and exit, then open this agent’s Runtime settings to disconnect the old connection and set up access again.": {
+    "en": "Agent access ended. Save and exit, then open this agent’s Runtime settings to disconnect the old connection and set up access again.",
+    "reviewedEnglishHash": "bfa57e085cb85aa182cdc5dba8a335bd00a41e49888c26d05da715096d21b6c3",
+    "zh-CN": "智能体访问已结束。请保存并退出，然后打开此智能体的运行时设置，断开旧连接并重新设置访问。"
+  },
+  "Agent artifacts": {
+    "en": "Agent artifacts",
+    "reviewedEnglishHash": "1e85a350614fa511e518b4d7e951d14783cbe306e0901fbe3644e9f18ab310b0",
+    "zh-CN": "智能体工件"
+  },
+  "Agent attachment": {
+    "en": "Agent attachment",
+    "reviewedEnglishHash": "c3c46b916caeb25f9267986a44b373876f46603176b06ab4f3595ff6ca67eee5",
+    "zh-CN": "智能体附件"
+  },
+  "Agent attribution": {
+    "en": "Agent attribution",
+    "reviewedEnglishHash": "6329b1f94aba3be4a6e8ead82c774989019e46a9b5dbe7875be6b6ca9ca9a134",
+    "zh-CN": "智能体归因"
+  },
+  "Agent avatar": {
+    "en": "Agent avatar",
+    "reviewedEnglishHash": "fb65e8cf15fa45e311b17fde93f3bb36b36aa7305ee180419ed764e1eba9d526",
+    "zh-CN": "智能体头像"
+  },
+  "Agent bound to the signed-in account.": {
+    "en": "Agent bound to the signed-in account.",
+    "reviewedEnglishHash": "3ca06200396de3cb029ad50074240d813a2bad66b6f98181b32b7d42ef8d374f",
+    "zh-CN": "智能体已绑定到已登录账户。"
+  },
+  "Agent bubble": {
+    "en": "Agent bubble",
+    "reviewedEnglishHash": "5f9372eebcdf522ad3971eb722fd1ae4b44a8a3084df13c82430e18dfa99426a",
+    "zh-CN": "智能体气泡"
+  },
+  "Agent bubble treatment": {
+    "en": "Agent bubble treatment",
+    "reviewedEnglishHash": "5273d49985cbddf816578ad472cbe70b2ae48309443ff677a4dd25f9da9921aa",
+    "zh-CN": "智能体气泡样式"
+  },
+  "Agent budgets": {
+    "en": "Agent budgets",
+    "reviewedEnglishHash": "3e569fe705ccc01e1a9abc7aa04c0e58c1fbc8470cf88ff2d4ae7afc5b2afa44",
+    "zh-CN": "智能体预算"
+  },
+  "Agent conversations": {
+    "en": "Agent conversations",
+    "reviewedEnglishHash": "d0c27207bc7376b60d9649818f3272495cf9530a3370671f6b9be525a1c5e939",
+    "zh-CN": "智能体对话"
+  },
+  "Agent duplicated": {
+    "en": "Agent duplicated",
+    "reviewedEnglishHash": "eec8cfadc35432760d5d54281511461cd6976d6285c9b4525b416896808176e6",
+    "zh-CN": "智能体已复制"
+  },
+  "Agent file sync failed for this run": {
+    "en": "Agent file sync failed for this run",
+    "reviewedEnglishHash": "7a45d283b48966763b1b6dfb249d8e2cfa1d7130663c84d7a76de4d2a43dd8af",
+    "zh-CN": "本次运行的智能体文件同步失败"
+  },
+  "Agent heartbeat": {
+    "en": "Agent heartbeat",
+    "reviewedEnglishHash": "ed550be0a33790dd51798bde9656be3290794eef67d3289d80a906e847048247",
+    "zh-CN": "智能体心跳"
+  },
+  "Agent heartbeats blocked by budget": {
+    "en": "Agent heartbeats blocked by budget",
+    "reviewedEnglishHash": "49bd0807f5255fdb22e084923eb2073348e72d5acf81139905619529b833b48e",
+    "zh-CN": "因预算限制而暂停的智能体心跳"
+  },
+  "Agent instructions": {
+    "en": "Agent instructions",
+    "reviewedEnglishHash": "dc390e1824d45589eddbda2e946ba5a37ac4c3e4d6d3d2677541cf21e933f76b",
+    "zh-CN": "智能体须知"
+  },
+  "Agent instructions file": {
+    "en": "Agent instructions file",
+    "reviewedEnglishHash": "ce46e7f310ea3f645b0a845b158cdbe9ba9ce12fdfdc3233b378fb54543f14c4",
+    "zh-CN": "智能体指令文件"
+  },
+  "Agent is not ready to duplicate": {
+    "en": "Agent is not ready to duplicate",
+    "reviewedEnglishHash": "4ab0dbb396ca4d634135820e91480c4664587ad67ddc23fa0ea011594e2ad1d2",
+    "zh-CN": "智能体尚未准备好复制"
+  },
+  "Agent join request{{suffix}}": {
+    "en": "Agent join request{{suffix}}",
+    "reviewedEnglishHash": "1d69da6ccfb9eca51edbca230ee7026f7df38d0339191c04babdf438579be232",
+    "zh-CN": "智能体加入请求{{suffix}}"
+  },
+  "Agent list unavailable. Manage access from each agent&apos;s configuration instead.": {
+    "en": "Agent list unavailable. Manage access from each agent's configuration instead.",
+    "reviewedEnglishHash": "511ec120794fe0dbf1e0ef4ef7438215c65e076086d48b5a1a07ec84dc15bd21",
+    "zh-CN": "无法获取智能体列表。请从各智能体的配置中管理访问权限。"
+  },
+  "Agent name": {
+    "en": "Agent name",
+    "reviewedEnglishHash": "1cfb21871a035769dbfdfd53e759e840c44ef8723bcb71e4d721fecfb20de3de",
+    "zh-CN": "智能体名称"
+  },
+  "Agent not found": {
+    "en": "Agent not found",
+    "reviewedEnglishHash": "a50ba166a23ade64f5b0d84607799ea9147a1936d293afbef10b9f27fd3b5084",
+    "zh-CN": "未找到智能体"
+  },
+  "Agent not found.": {
+    "en": "Agent not found.",
+    "reviewedEnglishHash": "1392fa7fe29f149d31981ab9ec98e59c35c946b346c67e663ff1b02e0c6516ff",
+    "zh-CN": "未找到智能体。"
+  },
+  "Agent paused": {
+    "en": "Agent paused",
+    "reviewedEnglishHash": "ce663b910032c9f5bf53a7f55a6c4081cd722cc633212722ce3d3e5222cd24c7",
+    "zh-CN": "智能体已暂停"
+  },
+  "Agent paused by budget": {
+    "en": "Agent paused by budget",
+    "reviewedEnglishHash": "2a32d0ef07d1c0c2d176daeb1d1f9bab007ea1c7a0763ec36586e21c31ede453",
+    "zh-CN": "智能体因预算暂停"
+  },
+  "Agent resumed": {
+    "en": "Agent resumed",
+    "reviewedEnglishHash": "921b327661b3813e29cbb7df71d779daa36e8c301452534ba38c52fa74a4b208",
+    "zh-CN": "智能体已恢复"
+  },
+  "Agent run": {
+    "en": "Agent run",
+    "reviewedEnglishHash": "5b89ba1a2ec5426b6c932bcc1256824db5d15b608950243a1d9388c7331fc195",
+    "zh-CN": "智能体运行"
+  },
+  "Agent session goal": {
+    "en": "Agent session goal",
+    "reviewedEnglishHash": "ebce47ba5c62031d44329739b1882950755c7fc6e71c15a2cab19685a51004eb",
+    "zh-CN": "智能体会话目标"
+  },
+  "Agent setup steps": {
+    "en": "Agent setup steps",
+    "reviewedEnglishHash": "1f28c3a9138a01ad6f9279bbc34d7b045eb687b2124523b9c9fd4eeedfa0ae92",
+    "zh-CN": "智能体设置步骤"
+  },
+  "Agent sort": {
+    "en": "Agent sort",
+    "reviewedEnglishHash": "b8221cb6c72e3f56c94c09a87cffbf83d15d60139c9832ea8b58dc1850098f45",
+    "zh-CN": "智能体排序"
+  },
+  "Agent status dots": {
+    "en": "Agent status dots",
+    "reviewedEnglishHash": "5c9ee51cc3eeb084924e6082c78378d41468420db682bb250023d37ba76c7a03",
+    "zh-CN": "智能体状态圆点"
+  },
+  "Agent storage warning": {
+    "en": "Agent storage warning",
+    "reviewedEnglishHash": "9f70c0923a3c9533cefd458c78d9714b96ab6997920e0fea5e10123eaf071db9",
+    "zh-CN": "智能体存储警告"
+  },
+  "Agent tasks": {
+    "en": "Agent tasks",
+    "reviewedEnglishHash": "07fdbcd6fb73c653aa9e1b0100824bc6939925cd1fb2eafdb113aff4757c438a",
+    "zh-CN": "智能体任务"
+  },
+  "Agent view": {
+    "en": "Agent view",
+    "reviewedEnglishHash": "c26e47e839f072c8a66517a40cf3b9a892fff400438b7a6f7f93f65355e3d4c7",
+    "zh-CN": "智能体视图"
+  },
+  "Agent was paused by budget limits": {
+    "en": "Agent was paused by budget limits",
+    "reviewedEnglishHash": "242f981a7798565601a08d87e4083bcf4044250f11157c3ca265b8ae6a48d258",
+    "zh-CN": "智能体已因预算限制暂停"
+  },
+  "AgentCore profile": {
+    "en": "AgentCore profile",
+    "reviewedEnglishHash": "ae4289e2bc7709c0b7077385895428990e9d5e6fe7af60131d93e3c27c3f4054",
+    "zh-CN": "AgentCore 配置档案"
+  },
+  "AgentMail confirms availability when you create the address.": {
+    "en": "AgentMail confirms availability when you create the address.",
+    "reviewedEnglishHash": "5be518d9fb6ae2794d8f526bede23877143ec8ead39a7ad2b37a06c817d219a5",
+    "zh-CN": "创建地址时，AgentMail 会确认其是否可用。"
+  },
+  "Agents": {
+    "en": "Agents",
+    "reviewedEnglishHash": "279b44d2ab4b40c0fc132f8f3051293544cca91de9c8aa14f2cd29adb132b0ee",
+    "zh-CN": "智能体"
+  },
+  "Agents can still use this connection’s tools, but won’t receive these instructions.": {
+    "en": "Agents can still use this connection’s tools, but won’t receive these instructions.",
+    "reviewedEnglishHash": "8862cab70259c0dd46dc76b52bc181a8cd19ee7bc5618163565acf139c634f62",
+    "zh-CN": "智能体仍可使用此连接的工具，但不会收到这些说明。"
+  },
+  "Agents from an organization import arrive paused as a safety default. Resume them so assigned tasks can start.": {
+    "en": "Agents from an organization import arrive paused as a safety default. Resume them so assigned tasks can start.",
+    "reviewedEnglishHash": "c23636748a7780bc094264f269aab14cd181aeeb7b55346ef68d52f8e2f42d47",
+    "zh-CN": "导入组织时，智能体出于安全考虑默认处于暂停状态。恢复智能体后，已分配的任务才能开始执行。"
+  },
+  "Agents in this company that currently have this skill installed.": {
+    "en": "Agents in this company that currently have this skill installed.",
+    "reviewedEnglishHash": "295abab750ab254e0cd4c6e55e59c3c209d05a88d42aae84b0b1d90a037fa31c",
+    "zh-CN": "此公司中已安装该技能的智能体。"
+  },
+  "Agents in this organization that currently have this skill installed.": {
+    "en": "Agents in this organization that currently have this skill installed.",
+    "reviewedEnglishHash": "1af2431b38927164a1be7dab124c0c5205f326eaf76dc83134e1606a2ba84ebc",
+    "zh-CN": "此组织中已安装该技能的智能体。"
+  },
+  "Agents propose credentials and access bindings; you approve or reject them here. Proposed values are never shown — only a fingerprint and length.": {
+    "en": "Agents propose credentials and access bindings; you approve or reject them here. Proposed values are never shown — only a fingerprint and length.",
+    "reviewedEnglishHash": "c2e4adf3d0b407fbbdb8cb02bdb6cb20a9d9149856290dd7e196ca586d95193d",
+    "zh-CN": "智能体提出凭据和访问绑定提案，您可在此批准或拒绝。提案中的值不会显示，仅显示指纹和长度。"
+  },
+  "Agents section actions": {
+    "en": "Agents section actions",
+    "reviewedEnglishHash": "c825fa7a5a08547173d1e7f55f35a730dd4ea07349964d233cd6ba9acce6b256",
+    "zh-CN": "智能体分区操作"
+  },
+  "Agents with a timer heartbeat enabled across all of your companies.": {
+    "en": "Agents with a timer heartbeat enabled across all of your companies.",
+    "reviewedEnglishHash": "ffbcbc587ed513f1f61c2905885bdd545ffdb40fa78037d5e36727a984eeddf9",
+    "zh-CN": "这里会显示你所有公司中启用了定时心跳的智能体。"
+  },
+  "Alerts": {
+    "en": "Alerts",
+    "reviewedEnglishHash": "f62e9267d196c761f503dbffb17b9a52c4134de48b9959754c4bd78a9ad053b8",
+    "zh-CN": "警报"
+  },
+  "All": {
+    "en": "All",
+    "reviewedEnglishHash": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+    "zh-CN": "全部"
+  },
+  "All (": {
+    "en": "All (",
+    "reviewedEnglishHash": "6ddbebadc0708eba84d9e317d1413ec39cc9cb2001433218799c2264604f026d",
+    "zh-CN": "全部（"
+  },
+  "All GitHub connections you can use.": {
+    "en": "All GitHub connections you can use.",
+    "reviewedEnglishHash": "94f6e4eb84d87ef4c322e52458e4b7ab5a34b45818c7026f7c2ceb481427a31e",
+    "zh-CN": "您可以使用的所有 GitHub 连接。"
+  },
+  "All PRP types": {
+    "en": "All PRP types",
+    "reviewedEnglishHash": "3cc13cd24bc561e9615c019a9edf4b39a02be974f5d9ed30a09f0c0f629d1689",
+    "zh-CN": "所有 PRP 类型"
+  },
+  "All Time": {
+    "en": "All Time",
+    "reviewedEnglishHash": "476adfac4cd9494eb2dc13f0159c513952f744900979aa4f8807494947bf04e8",
+    "zh-CN": "全部时间"
+  },
+  "All agents": {
+    "en": "All agents",
+    "reviewedEnglishHash": "54c32d3e2cfa1cc879f746643e6b41360541692fc0a163f3793595510398e6f5",
+    "zh-CN": "全部智能体"
+  },
+  "All agents are paused. Resume agents from the sidebar to see activity.": {
+    "en": "All agents are paused. Resume agents from the sidebar to see activity.",
+    "reviewedEnglishHash": "470990f75ea3c2e10b12c72edd6fe68c20a51a5f621c90ec3fcfc725b0960d14",
+    "zh-CN": "所有智能体均已暂停。请从侧边栏恢复智能体以查看活动。"
+  },
+  "All agents in this organization are paused — nothing will run.": {
+    "en": "All agents in this organization are paused — nothing will run.",
+    "reviewedEnglishHash": "b048943699134a76d67d41a3be371ecd8b990a249e88f1405a3d72d6531e7392",
+    "zh-CN": "此组织中的所有智能体均已暂停，工作将不会运行。"
+  },
+  "All approval statuses": {
+    "en": "All approval statuses",
+    "reviewedEnglishHash": "eadb0e28eb2711236996b1c2b19e85720d5d30a08eeb8484b66df23c951952d8",
+    "zh-CN": "全部审批状态"
+  },
+  "All billers": {
+    "en": "All billers",
+    "reviewedEnglishHash": "b11f799538a14d783c60607d8324b29cf8478c3b790b1a06681eef3632001c94",
+    "zh-CN": "全部结算方"
+  },
+  "All categories": {
+    "en": "All categories",
+    "reviewedEnglishHash": "9d5097a837102a179a2d08a921a260c5058495e78469c3f1bad37a1b4bf59053",
+    "zh-CN": "全部分类"
+  },
+  "All connectors": {
+    "en": "All connectors",
+    "reviewedEnglishHash": "d83250185d41bb18387c6deae1dda37684e7421fe25bbe9ab1dac5ec987b2542",
+    "zh-CN": "全部连接器"
+  },
+  "All directions": {
+    "en": "All directions",
+    "reviewedEnglishHash": "6cc0f99954b86927b318b3a7edfe87e01446f74f9c2004824d3238ca8f513a41",
+    "zh-CN": "所有方向"
+  },
+  "All mappings": {
+    "en": "All mappings",
+    "reviewedEnglishHash": "e1ff97d8a88c6a5b31451371ee6a5b1c5c3508870a6127fcbd2f59a0782d3f63",
+    "zh-CN": "所有映射"
+  },
+  "All native methods": {
+    "en": "All native methods",
+    "reviewedEnglishHash": "217fc4c51e3521d9a9916b3f3707bb32c6ceb5528fe2987882e77c25c7df59b2",
+    "zh-CN": "所有本机方法"
+  },
+  "All organization members": {
+    "en": "All organization members",
+    "reviewedEnglishHash": "eac0894ea8e40b816a21594c3fc874c190cb5bb4eec9b226298071c84167f31e",
+    "zh-CN": "所有组织成员"
+  },
+  "All projects": {
+    "en": "All projects",
+    "reviewedEnglishHash": "4b87271b6b8170d4578c23a03f0b338c34fad2341178a4702795519056a2ab18",
+    "zh-CN": "全部项目"
+  },
+  "All providers": {
+    "en": "All providers",
+    "reviewedEnglishHash": "20e56db7dfc7e08d5b6eda6c35c92a57881922c0bc29e8536913bcfa85d9c8b7",
+    "zh-CN": "全部提供方"
+  },
+  "All reviews": {
+    "en": "All reviews",
+    "reviewedEnglishHash": "ab84bf98f2592226c9ca2f196627fb414da92a285d578aa38ff109c61f5733ae",
+    "zh-CN": "全部审查"
+  },
+  "All time": {
+    "en": "All time",
+    "reviewedEnglishHash": "9755c8d7d44a62589c873ca19a4119a594b98fbf3744cda4eb14b87a199765cb",
+    "zh-CN": "全部时间"
+  },
+  "All types": {
+    "en": "All types",
+    "reviewedEnglishHash": "f10988e79e8d9a49f45a71ecf3f4ebe143a96eb9d83272156ab54101b3777046",
+    "zh-CN": "全部类型"
+  },
+  "All-time tokens": {
+    "en": "All-time tokens",
+    "reviewedEnglishHash": "da0e808b9adae1273afeaab5bfcfed530ad84fd0a3388573c367c11306738522",
+    "zh-CN": "累计词元"
+  },
+  "Allow Cursor to automatically create a pull request for the work.": {
+    "en": "Allow Cursor to automatically create a pull request for the work.",
+    "reviewedEnglishHash": "7495aeddb235a67980bbaee901d4691e951caa597064387defdc6a57c1023c6a",
+    "zh-CN": "允许 Cursor 为本次工作自动创建 PR。"
+  },
+  "Allow all agents in this company to use this account for my tasks": {
+    "en": "Allow all agents in this company to use this account for my tasks",
+    "reviewedEnglishHash": "56090f4bc6b74c5376f214a71923bbb00796b3a996f0f407014674386d883444",
+    "zh-CN": "允许该公司的所有智能体使用此账户执行我的任务"
+  },
+  "Allow approvals": {
+    "en": "Allow approvals",
+    "reviewedEnglishHash": "95e18ee9853b68b3cb5ea14043907cbdd16a4057aa8fd4529e78baabbf9e4d78",
+    "zh-CN": "允许批准"
+  },
+  "Allow automatic runs for external contributors": {
+    "en": "Allow automatic runs for external contributors",
+    "reviewedEnglishHash": "9c5e69057fc9797868951b87f01e1ec5332f4a01ab8b7037ec53f63ebfdc4614",
+    "zh-CN": "允许外部贡献者自动运行"
+  },
+  "Allow company-sponsored background decisions": {
+    "en": "Allow company-sponsored background decisions",
+    "reviewedEnglishHash": "30f80d0771712ec415aa4e8b42e08ac7e1452ebb3bb26b748efc08e31b28a07c",
+    "zh-CN": "允许公司赞助的后台决策"
+  },
+  "Allow company-sponsored fast responses": {
+    "en": "Allow company-sponsored fast responses",
+    "reviewedEnglishHash": "08376e1e3163e8d992c810236f26d7cdb05a1406761b0bf4a6a556f9a5674d79",
+    "zh-CN": "允许公司赞助的快速响应"
+  },
+  "Allow direct messages": {
+    "en": "Allow direct messages",
+    "reviewedEnglishHash": "e2f7f14dd8ad3c024c1002e64700c7acad61ccd0d200dab1e7ead1f4dc9da5bc",
+    "zh-CN": "允许私信"
+  },
+  "Allow externally billed provider": {
+    "en": "Allow externally billed provider",
+    "reviewedEnglishHash": "ffe83aa97b3fae59defbd34d2ef24715b192fcbaf9d0b6a0e1e892e289e9a6d6",
+    "zh-CN": "允许外部计费提供方"
+  },
+  "Allow group chats": {
+    "en": "Allow group chats",
+    "reviewedEnglishHash": "5fabb08f65b4672e3e4661c408888c63a3c4b4dae7eeb22be29b7673aaaa57cf",
+    "zh-CN": "允许群聊"
+  },
+  "Allow mentions from all linked members": {
+    "en": "Allow mentions from all linked members",
+    "reviewedEnglishHash": "d89b20ef9f47df3f88f97c165cf52172940c7c6be4bd7f8f3eb5f4c22f155f7d",
+    "zh-CN": "允许所有已关联成员的提及"
+  },
+  "Allow new Codex agents to select the experimental Rust Paperclip Runner, including authenticated runner ingress when a sandbox requires it. Onboarding continues to use legacy adapters. Turning this off hides the choice without affecting existing native runs.": {
+    "en": "Allow new Codex agents to select the experimental Rust Paperclip Runner, including authenticated runner ingress when a sandbox requires it. Onboarding continues to use legacy adapters. Turning this off hides the choice without affecting existing native runs.",
+    "reviewedEnglishHash": "813b44bc193fdeb6817e3010b88b96b792f83236872e1e3a671cfc9106484c58",
+    "zh-CN": "允许新建 Codex 智能体选择实验性的 Rust Paperclip Runner，并在沙盒需要时使用经过身份验证的运行器接入。初始设置仍使用旧版适配器。关闭此选项会隐藏该选项，但不会影响现有的原生运行。"
+  },
+  "Allow request changes": {
+    "en": "Allow request changes",
+    "reviewedEnglishHash": "dd7b049b64b7247ee19342f564e1b4fca16d024f3f4235032b70e12d48c63344",
+    "zh-CN": "允许请求更改"
+  },
+  "Allow specific GitHub users with a member as their sponsor. They receive restricted access, without company membership or the sponsor’s personal credentials.": {
+    "en": "Allow specific GitHub users with a member as their sponsor. They receive restricted access, without company membership or the sponsor’s personal credentials.",
+    "reviewedEnglishHash": "296b5f570e4ac64fa1630929317daa1ffb50c53c578254746677466550104e98",
+    "zh-CN": "允许指定 GitHub 用户访问，并由一位成员为其担保。外部用户仅获得受限访问权限，不会成为公司成员，也无法访问担保成员的个人凭据。"
+  },
+  "Allow the resume action in Permissions before continuing.": {
+    "en": "Allow the resume action in Permissions before continuing.",
+    "reviewedEnglishHash": "7f7e0ef9e03fd21a175cf54abaab65256c0629727897b5c5d30409ec4f545bfa",
+    "zh-CN": "请在权限设置中允许恢复执行操作，然后继续。"
+  },
+  "Allow unlinked people": {
+    "en": "Allow unlinked people",
+    "reviewedEnglishHash": "b61e32fc710b1caa3543539b2fda6bf245a01f40737a1fb6de51c04074f511bd",
+    "zh-CN": "允许未关联账户的人员访问"
+  },
+  "Allowed": {
+    "en": "Allowed",
+    "reviewedEnglishHash": "1bb201d188352e9b4633f85e4fb8a31ea93fd14dec702443fd3e2713d657fd2d",
+    "zh-CN": "允许"
+  },
+  "Allowed saved profiles": {
+    "en": "Allowed saved profiles",
+    "reviewedEnglishHash": "f8d4da6e87cf4887d8f31e7b6345d8aaf6bf88053f487fc81b4e30ce08078328",
+    "zh-CN": "允许使用的已保存浏览器配置"
+  },
+  "Alpha": {
+    "en": "Alpha",
+    "reviewedEnglishHash": "b1a96dd646bccaa24cef7a3db22a6f995f05658f4f1c3272913e258c03e6fb24",
+    "zh-CN": "Alpha"
+  },
+  "Alphabetical": {
+    "en": "Alphabetical",
+    "reviewedEnglishHash": "a49d631f8c6cf6fb1660fb5229dfa0c08b55727549c0e48cc0cef1f7770ba0e2",
+    "zh-CN": "按字母"
+  },
+  "Already archived": {
+    "en": "Already archived",
+    "reviewedEnglishHash": "ca88c0193c1079de168248dfe0b423acec342c78b73a4000046adb391797befc",
+    "zh-CN": "已归档"
+  },
+  "Already on the latest version.": {
+    "en": "Already on the latest version.",
+    "reviewedEnglishHash": "2a171a61859e10d66cc6274ad14946e2a63a2808dfc688ba334a969981c7da8e",
+    "zh-CN": "已经是最新版本。"
+  },
+  "Already open": {
+    "en": "Already open",
+    "reviewedEnglishHash": "390a958f3b46f6a96604c0cff1022d7b5cba9ec2a8450b81f04df4b9a87c98aa",
+    "zh-CN": "已经开放"
+  },
+  "Also approve the proposed secret": {
+    "en": "Also approve the proposed secret",
+    "reviewedEnglishHash": "1ef5afe2320abaaacfd789a03d9ba5c38f1d4d56b218d80e24a7d1bafafc73ee",
+    "zh-CN": "同时批准提议的密钥"
+  },
+  "Also used as the client label.": {
+    "en": "Also used as the client label.",
+    "reviewedEnglishHash": "980b27835412143932e5e78927e75308b9fe7b5105a01a2f2acdb752ce8c2108",
+    "zh-CN": "也用作客户端标签。"
+  },
+  "Alternative card title example": {
+    "en": "Alternative card title example",
+    "reviewedEnglishHash": "d0bd5cad4a3b1c0367e6689d2ca50402db9d49b189c70f56e2e1e65d11ad6925",
+    "zh-CN": "备用卡片标题示例"
+  },
+  "Always allow lets this agent use this action with different arguments on this connection, within the current project when present.": {
+    "en": "Always allow lets this agent use this action with different arguments on this connection, within the current project when present.",
+    "reviewedEnglishHash": "5976077f4f8f7cb49087d99fd5061845e31d39c1bc9f523285386a9fb8fb3777",
+    "zh-CN": "“始终允许”将允许此智能体在该连接上使用不同参数执行此操作；若指定了当前项目，则授权仅限于该项目。"
+  },
+  "Always enabled for gateway agents. Paperclip persists a device key during onboarding so pairing approvals remain stable across runs.": {
+    "en": "Always enabled for gateway agents. Paperclip persists a device key during onboarding so pairing approvals remain stable across runs.",
+    "reviewedEnglishHash": "3fcdc32d2f84115d10c757b23c34622fbb85e2ebad517977675d260f1a1b58d1",
+    "zh-CN": "网关智能体始终启用设备认证。Paperclip 会在 onboarding 期间持久化设备密钥，以便配对授权在多次运行之间保持稳定。"
+  },
+  "An agent": {
+    "en": "An agent",
+    "reviewedEnglishHash": "ea6a03636c62be3ae0671ef47fe39ce34318f24540c7c9bb958c3a253a2a8f32",
+    "zh-CN": "智能体"
+  },
+  "An agent wants to run this action. Your connection policy requires approval first.": {
+    "en": "An agent wants to run this action. Your connection policy requires approval first.",
+    "reviewedEnglishHash": "397162eb511a90539a98fa84f175d3dbed03ab3295c9fc676ca8240ac930e53d",
+    "zh-CN": "一个智能体想要执行此操作。您的连接策略要求先获得批准。"
+  },
+  "An authorized user must approve each hire before the agent can run.": {
+    "en": "An authorized user must approve each hire before the agent can run.",
+    "reviewedEnglishHash": "6ed28ebcbd529d4eaadb0854ef8ba78b01f72d231963aec335316d01c890c076",
+    "zh-CN": "智能体运行前必须由授权用户批准每次雇佣。"
+  },
+  "An estimate held before each run starts. Zero disables the estimate. Actual provider charges may exceed it.": {
+    "en": "An estimate held before each run starts. Zero disables the estimate. Actual provider charges may exceed it.",
+    "reviewedEnglishHash": "b3958261f08188d9f90c4142f11a8ad14ee74e9d21394e576511749381f55dc2",
+    "zh-CN": "每次运行开始前预留的估算金额。设为零可停用估算；实际提供方费用可能更高。"
+  },
+  "An existing provider connection is available.": {
+    "en": "An existing provider connection is available.",
+    "reviewedEnglishHash": "e34ff189bffb6e8f947e6b8e0841a9f98317858466cb9a22aac2ee651883c5f5",
+    "zh-CN": "现有提供方连接可用。"
+  },
+  "An existing skill with key": {
+    "en": "An existing skill with key",
+    "reviewedEnglishHash": "c59ea33519c60f8e24dc6be08ab951aa1d99bf2f10b0871fd5cfd4a013e4de4e",
+    "zh-CN": "标识为"
+  },
+  "An instance administrator must turn on Assistant connections (MCP) in Experimental settings. Then return here to connect your assistant.": {
+    "en": "An instance administrator must turn on Assistant connections (MCP) in Experimental settings. Then return here to connect your assistant.",
+    "reviewedEnglishHash": "b63437f09541847d6fb1950aede66221b817a7caafe9cd6a86680c8af0995f6b",
+    "zh-CN": "实例管理员须在实验性设置中开启助手连接（MCP）。随后请返回此处连接您的助手。"
+  },
+  "An organization admin needs to approve this agent before": {
+    "en": "An organization admin needs to approve this agent before",
+    "reviewedEnglishHash": "b1040a6de0f90ce3d30e26b340b0b4b2b12bc890a1e70843ebd3755b69295b76",
+    "zh-CN": "组织管理员需要先批准此智能体，然后"
+  },
+  "An organization admin needs to approve this agent before Dot can connect. This page will update after approval.": {
+    "en": "An organization admin needs to approve this agent before Dot can connect. This page will update after approval.",
+    "reviewedEnglishHash": "b699fa8c523b6008e4278c27e57cc0b9e16a2f5b77db137d3aedeab1e8b6692e",
+    "zh-CN": "组织管理员需要批准此智能体，然后 Dot 才能连接。此页面将在批准后更新。"
+  },
+  "An organization admin needs to approve this agent. Setup is saved and will resume after approval.": {
+    "en": "An organization admin needs to approve this agent. Setup is saved and will resume after approval.",
+    "reviewedEnglishHash": "cef234deef3b635bd9c7e2c0ee3d761a8c9791c61d950741f9a76c7d3d52e5f5",
+    "zh-CN": "组织管理员需要批准此智能体。设置已保存，批准后将继续。"
+  },
+  "Annually": {
+    "en": "Annually",
+    "reviewedEnglishHash": "1ec9d1d50f14584d3c69fa315875cbd158949b4ff9d8bc5b8cb8a24bf402d205",
+    "zh-CN": "每年"
+  },
+  "Another app or script": {
+    "en": "Another app or script",
+    "reviewedEnglishHash": "3368721465f9495b12cbe5c775ce10fc1e6052844782d8b9abd15f983562e24b",
+    "zh-CN": "另一个应用程序或脚本"
+  },
+  "Another organization": {
+    "en": "Another organization",
+    "reviewedEnglishHash": "70f80d0ff681e5d9137d9921972bedfdcd15ffcd1d5ddbd7b4e66164aabe6945",
+    "zh-CN": "其他组织"
+  },
+  "Another tab changed the saved draft. This draft is kept separately in this tab.": {
+    "en": "Another tab changed the saved draft. This draft is kept separately in this tab.",
+    "reviewedEnglishHash": "5d1053fd442a15571f84ead503a6f2dddcf0e1e7780f964a969fc1395240afcf",
+    "zh-CN": "另一个选项卡更改了保存的草稿。此草稿单独保存在此选项卡中。"
+  },
+  "Another task is using this workspace. Work starts automatically when it is available.": {
+    "en": "Another task is using this workspace. Work starts automatically when it is available.",
+    "reviewedEnglishHash": "db345acc39877205f4119b5a63aece8b264c9504a98ccdd9fba99d2b196a12a7",
+    "zh-CN": "另一个任务正在使用此工作区。工作在可用时自动开始。"
+  },
+  "Answer": {
+    "en": "Answer",
+    "reviewedEnglishHash": "b2a3aa602762a782e47a4f8e93bb5ae1b8819d1b92b7e6ceb3ef46a3c7077eb0",
+    "zh-CN": "答案"
+  },
+  "Answer:": {
+    "en": "Answer:",
+    "reviewedEnglishHash": "64f89cf423ee1a167e9c8142a340d7aaef3605a56c73d30275fbdd94d098e36c",
+    "zh-CN": "回答："
+  },
+  "Anthropic Messages · Claude": {
+    "en": "Anthropic Messages · Claude",
+    "reviewedEnglishHash": "136a636bf50dcd0b2f896c4827a5a324f9a59766611910d0e3bc76a73734aea3",
+    "zh-CN": "Anthropic Messages · Claude"
+  },
+  "Anthropic subscription": {
+    "en": "Anthropic subscription",
+    "reviewedEnglishHash": "62da3e89de6b3b79942511db5f8804b47c5fb1aee536922c2bab175b10c29cf7",
+    "zh-CN": "Anthropic订阅"
+  },
+  "Any": {
+    "en": "Any",
+    "reviewedEnglishHash": "2b505597daa736f13c2910c260e8deb1af3b20ffe375eb5e01a003e92f541db9",
+    "zh-CN": "任意"
+  },
+  "Any agent": {
+    "en": "Any agent",
+    "reviewedEnglishHash": "ee3e7690173b4911009847e38a74c97769e4e7b816cf1690370223231259da94",
+    "zh-CN": "任何智能体"
+  },
+  "Any agent can use this connection.": {
+    "en": "Any agent can use this connection.",
+    "reviewedEnglishHash": "8f6ff97fb71ed9a8cdc72af1b900ed9ecb1ed61ecb7375e24a38844d21e83e0e",
+    "zh-CN": "任何智能体都可以使用此连接。"
+  },
+  "Any human in the company": {
+    "en": "Any human in the company",
+    "reviewedEnglishHash": "4b9236197c0d3a67b4ff1e46927d3f358a7f0a30a8e56e5b874d88ab64c8b41c",
+    "zh-CN": "公司中的任何人类成员"
+  },
+  "Any tool an app adds later becomes usable right away.": {
+    "en": "Any tool an app adds later becomes usable right away.",
+    "reviewedEnglishHash": "3655ea7791f6ac19960cb8c33532acd79fa80ecbb8bf4afb248dd482fb2479dc",
+    "zh-CN": "应用日后新增的任何工具都会立即可用。"
+  },
+  "Anyone": {
+    "en": "Anyone",
+    "reviewedEnglishHash": "8d486bb2d3f85d1bc3526ca2c0c5d7aa8f7a0e45806ed049ee4aed16539c73fa",
+    "zh-CN": "任何人"
+  },
+  "Anyone can email an unrestricted inbox": {
+    "en": "Anyone can email an unrestricted inbox",
+    "reviewedEnglishHash": "850d77abd7ec6462578f480a92467ece1565f02fc65278c59ac95e61b2394799",
+    "zh-CN": "任何人都可以通过电子邮件发送不受限制的收件箱"
+  },
+  "Anyone in this organization can have work use this identity.": {
+    "en": "Anyone in this organization can have work use this identity.",
+    "reviewedEnglishHash": "eb19683e03ed5dc0bd3fb4911fb9bc44f67ba3b2ed1a814a690b8a44ff886139",
+    "zh-CN": "此组织中的任何人都可以让自己的工作使用此身份。"
+  },
+  "Anyone in your company can use this connection.": {
+    "en": "Anyone in your company can use this connection.",
+    "reviewedEnglishHash": "06637667e43f918560a8501193c75586b27a28747f39b671e67b8c9a1dde708e",
+    "zh-CN": "公司中的任何人都可以使用此连接。"
+  },
+  "Anything left paused here stays visible on the company's Agents and Routines pages, which offer the same resume actions — nothing is lost if you leave this page.": {
+    "en": "Anything left paused here stays visible on the company's Agents and Routines pages, which offer the same resume actions — nothing is lost if you leave this page.",
+    "reviewedEnglishHash": "dcc6f3f9e8a2783ff34d1dd7d3b00fac9fc8e7ec235643f1c2f7ea7d2890557c",
+    "zh-CN": "此处仍处于暂停状态的智能体和例行任务会继续显示在公司的“智能体”和“例行任务”页面中，你也可以在那里执行相同的恢复操作。离开此页面不会丢失任何内容。"
+  },
+  "App": {
+    "en": "App",
+    "reviewedEnglishHash": "0d04bfeb7d64b71c74fc925cca93d683154e8cc7e6e5838faced498e34c9984d",
+    "zh-CN": "应用"
+  },
+  "App ID": {
+    "en": "App ID",
+    "reviewedEnglishHash": "3c2f1e20ab37389239e917ad63d911d7d663ed0e0eab04efc542ebe44ad6bed5",
+    "zh-CN": "App ID"
+  },
+  "App components": {
+    "en": "App components",
+    "reviewedEnglishHash": "3513abbd3ffdf8d91879cf060842dfe01f9d3501dc14fdd70761aa3112e1b716",
+    "zh-CN": "应用组件"
+  },
+  "App configuration access token": {
+    "en": "App configuration access token",
+    "reviewedEnglishHash": "c6fb13a641ba91df42676d8556313208eba38527c08ab07a4887ff111cbc7a38",
+    "zh-CN": "应用配置访问令牌"
+  },
+  "App filters": {
+    "en": "App filters",
+    "reviewedEnglishHash": "8a51c45b2fc09ae46d1086e330dd81e83af16717dcdf9f469d04dae3863468db",
+    "zh-CN": "应用筛选条件"
+  },
+  "App icon &amp; Preview": {
+    "en": "App icon & Preview",
+    "reviewedEnglishHash": "22ef051d0b8431b50e973957aaf0268e37013f473ce199d57a29b9eeca948062",
+    "zh-CN": "应用图标 & 预览"
+  },
+  "Appearance": {
+    "en": "Appearance",
+    "reviewedEnglishHash": "3907fa7f80722a6fc58cd8c1bd30abf7638095d6774f183b6e831b7093957d1b",
+    "zh-CN": "外观"
+  },
+  "Application (client) ID": {
+    "en": "Application (client) ID",
+    "reviewedEnglishHash": "576111a7aee1dceb26cea96a10ff916ffb087796f8a5c1b6e97bcb16f47b01c3",
+    "zh-CN": "应用（客户端）ID"
+  },
+  "Application extensions": {
+    "en": "Application extensions",
+    "reviewedEnglishHash": "25543191f2448c2cf944bfb98f8837e6bff083f3955bf8a39b0895b94cda8355",
+    "zh-CN": "应用程序扩展"
+  },
+  "Applies to new conversations.": {
+    "en": "Applies to new conversations.",
+    "reviewedEnglishHash": "939ff8dff6f3d85ce79ded4a6d1024ef6cdb6af4825e21a4e6d509d289ef783b",
+    "zh-CN": "适用于新对话。"
+  },
+  "Applying...": {
+    "en": "Applying...",
+    "reviewedEnglishHash": "dba1ddefd778ad652f142fd4d77ad1b779de9dbcd36b4fa6fde8c2ab94b9218a",
+    "zh-CN": "应用中..."
+  },
+  "Approval": {
+    "en": "Approval",
+    "reviewedEnglishHash": "147fb813a2515718ef6121c61c9636d6ffbcb055bcdb45dbb483af667aa94c8b",
+    "zh-CN": "审批"
+  },
+  "Approval approved": {
+    "en": "Approval approved",
+    "reviewedEnglishHash": "013f5619222bfcf0c558951a75a56bef910c9ed72287f9e0e7a405414d6ffd87",
+    "zh-CN": "审批已批准"
+  },
+  "Approval confirmed": {
+    "en": "Approval confirmed",
+    "reviewedEnglishHash": "711153b2f78f2db513cc49134667e7b4a184d0a38b50f3f10e589eaaf93f06d7",
+    "zh-CN": "审批已确认"
+  },
+  "Approval expires": {
+    "en": "Approval expires",
+    "reviewedEnglishHash": "c1c99fa715f0083ce2ce8eceb90c877e926e0b06fb68f25abf145b4f87c2774f",
+    "zh-CN": "批准到期时间"
+  },
+  "Approval failed": {
+    "en": "Approval failed",
+    "reviewedEnglishHash": "8246891f03714c673529f2ad5fccc43095526abebda4349d2673955ade127b96",
+    "zh-CN": "审批失败"
+  },
+  "Approval needed": {
+    "en": "Approval needed",
+    "reviewedEnglishHash": "9928dd82f38fb09386ed14b4251ee6ee10e4d7c45a366d3a98ef2a34fc6453a2",
+    "zh-CN": "需要批准"
+  },
+  "Approval not found.": {
+    "en": "Approval not found.",
+    "reviewedEnglishHash": "4b9044f660343a8065f16b5c48d269171e563a3f112ecf797fcbc12f25cf7238",
+    "zh-CN": "未找到审批。"
+  },
+  "Approval options": {
+    "en": "Approval options",
+    "reviewedEnglishHash": "b8cd0e4b744cdfb793347dced6d28d72df225a41f0ff07d9b237ed122cdfe8fa",
+    "zh-CN": "审批选项"
+  },
+  "Approval rejected": {
+    "en": "Approval rejected",
+    "reviewedEnglishHash": "64b0e7abe9cde15792207814f2721ed28470182b6a23395a9b43afb2f9cda7b6",
+    "zh-CN": "审批已驳回"
+  },
+  "Approval request created": {
+    "en": "Approval request created",
+    "reviewedEnglishHash": "b647d39415cd1db03ba6626c166cbe503129f0cf48dece035a5cab23cadff69b",
+    "zh-CN": "已创建审批请求"
+  },
+  "Approval status": {
+    "en": "Approval status",
+    "reviewedEnglishHash": "5a66175a2ba3931a1b078892ef7eed48697cb573a51486317e36a4209d8d68e6",
+    "zh-CN": "审批状态"
+  },
+  "Approvals": {
+    "en": "Approvals",
+    "reviewedEnglishHash": "2bfc3471571e5c008cb26bd839b0d4cbcb1132fc9d6c8206bb595fa26e83a45b",
+    "zh-CN": "审批"
+  },
+  "Approvals and change requests": {
+    "en": "Approvals and change requests",
+    "reviewedEnglishHash": "c107ba95a7dd7190fc5f05be29734c60dbb64d2b05288d6b8fee2fc295422823",
+    "zh-CN": "批准与更改请求"
+  },
+  "Approve": {
+    "en": "Approve",
+    "reviewedEnglishHash": "6007acbe30b2cd98703e83350ea665c06009fcd51f26dd73b309294235f45f21",
+    "zh-CN": "批准"
+  },
+  "Approve & run": {
+    "en": "Approve & run",
+    "reviewedEnglishHash": "e31adde562aa347070a32f9e398b57e0eac61b3ce6e4650852611cbd27bcbc0d",
+    "zh-CN": "批准并运行"
+  },
+  "Approve Paperclip CLI access": {
+    "en": "Approve Paperclip CLI access",
+    "reviewedEnglishHash": "4b83de726cedf85d087de27d0ca82afffcb1e5064c4f1ccb1c2ec0369b4c58ed",
+    "zh-CN": "批准 Paperclip CLI 访问"
+  },
+  "Approve agent": {
+    "en": "Approve agent",
+    "reviewedEnglishHash": "65b17eebf5ba677a4f9d26e81473ece59d6854069ed2b8f77acdc4ab05b2f496",
+    "zh-CN": "批准智能体"
+  },
+  "Approve failed": {
+    "en": "Approve failed",
+    "reviewedEnglishHash": "22b795bf136b7dc646586e4fcbaaf4b4395084e185ad2439ef1a4ff165c67fe2",
+    "zh-CN": "批准失败"
+  },
+  "Approve human": {
+    "en": "Approve human",
+    "reviewedEnglishHash": "e3db02e87489c379cca92be0c68cc5e9f38cc5dc923e22cca4aaee42832a96e7",
+    "zh-CN": "批准人类成员"
+  },
+  "Approve join requests": {
+    "en": "Approve join requests",
+    "reviewedEnglishHash": "6e9a1cc1818ed1d033c5d53e46a1ca17988541c02e28a26efa820ffadbb05285",
+    "zh-CN": "批准加入请求"
+  },
+  "Approve request": {
+    "en": "Approve request",
+    "reviewedEnglishHash": "9ed200aeb78c5b9b70da66f07ed48c545ad9261e06a29e4b3a3a2936a9454294",
+    "zh-CN": "批准请求"
+  },
+  "Approved": {
+    "en": "Approved",
+    "reviewedEnglishHash": "87b42e40c2a290e01d87b721bf381c3c5e259d1eb0a4660e41fdbf8bc73f7ddd",
+    "zh-CN": "已批准"
+  },
+  "Approved by": {
+    "en": "Approved by",
+    "reviewedEnglishHash": "8e838c460986340d7b2bdeea53d75148770598789f763f5f36861efe45420a28",
+    "zh-CN": "批准者"
+  },
+  "Approver": {
+    "en": "Approver",
+    "reviewedEnglishHash": "3ebb5648c8bcb2934590555c69356e279c2e677846fd48cb8a6a4fcc8a6b8dc3",
+    "zh-CN": "审批人"
+  },
+  "Approvers": {
+    "en": "Approvers",
+    "reviewedEnglishHash": "97ecaec16a965f318327711ac796a28bd3e52a0fc9af5bed95d21ce7453d3d20",
+    "zh-CN": "审批人"
+  },
+  "Approving...": {
+    "en": "Approving...",
+    "reviewedEnglishHash": "cee0e61bdf8c8bdad542041d29fc84e32bfcb4180606f71f8754954f1db0ff48",
+    "zh-CN": "正在批准..."
+  },
+  "Apps refreshed.": {
+    "en": "Apps refreshed.",
+    "reviewedEnglishHash": "3d1a63906a392e17778881390eca712456a5cd748000b8f6c734a08019a769d5",
+    "zh-CN": "应用已刷新。"
+  },
+  "Arcade": {
+    "en": "Arcade",
+    "reviewedEnglishHash": "df79c0f30f3a459aaf81628c53a8dc33412a5a28e2c103ea6de47681815bd3a0",
+    "zh-CN": "Arcade"
+  },
+  "Arcade user ID": {
+    "en": "Arcade user ID",
+    "reviewedEnglishHash": "d06ee405ceb666c965c721160e507f3b4f8ddb264280c9981c255ce3a062027c",
+    "zh-CN": "Arcade 用户 ID"
+  },
+  "Archive": {
+    "en": "Archive",
+    "reviewedEnglishHash": "66f4804ee23ddc092d1bae43cb88186aa541187fff7c1cc8a4aa17e59a9f4123",
+    "zh-CN": "归档"
+  },
+  "Archive company": {
+    "en": "Archive company",
+    "reviewedEnglishHash": "e6d96ffe0165d17373d1e3cb1a383523971b38a2af1ab02f22e7a02688a45387",
+    "zh-CN": "归档公司"
+  },
+  "Archive company \"{{name}}\"? It will be hidden from the sidebar.": {
+    "en": "Archive company \"{{name}}\"? It will be hidden from the sidebar.",
+    "reviewedEnglishHash": "df1c29283709bf7edc7959646b5fa13516c3120bccaa9d39ed44f8ee328661d8",
+    "zh-CN": "要归档公司“{{name}}”吗？它将从侧边栏隐藏。"
+  },
+  "Archive failed": {
+    "en": "Archive failed",
+    "reviewedEnglishHash": "a0d5f584981a8ba4995047269b58bcbf2315461548cf5a76e52869752144c60e",
+    "zh-CN": "归档失败"
+  },
+  "Archive from inbox": {
+    "en": "Archive from inbox",
+    "reviewedEnglishHash": "67c88421778ecd8be4c0c9f758798c5e0e88edc6642b4f7c228818ab32c23be6",
+    "zh-CN": "从收件箱归档"
+  },
+  "Archive item": {
+    "en": "Archive item",
+    "reviewedEnglishHash": "0fd57cea79115d493b96a483d87524408e6915f0a01a97e89574382c19000878",
+    "zh-CN": "归档项目"
+  },
+  "Archive this company to hide it from the sidebar. This persists in the database.": {
+    "en": "Archive this company to hide it from the sidebar. This persists in the database.",
+    "reviewedEnglishHash": "f63a242ce8b3889aac8f1c11d079551f1bbb342f3eeca431771919fef94952fe",
+    "zh-CN": "归档此公司以从侧边栏隐藏。此操作会保存在数据库中。"
+  },
+  "Archive this organization to hide it from the sidebar. This persists in the database.": {
+    "en": "Archive this organization to hide it from the sidebar. This persists in the database.",
+    "reviewedEnglishHash": "490473488c7a476a3b09ac253bf139acba74d933bf6da5126274e97dc6dd83cd",
+    "zh-CN": "归档此组织可将其从侧边栏隐藏。此设置会保存到数据库。"
+  },
+  "Archive {{name}} and move active assignments before hiding this user from assignment fields.": {
+    "en": "Archive {{name}} and move active assignments before hiding this user from assignment fields.",
+    "reviewedEnglishHash": "550ca759e05f67a73cb80a3e8a7cb1abc8eb77601bc2098e542243b0140235a8",
+    "zh-CN": "归档 {{name}}，并在从分配字段隐藏此用户前转移活跃分配。"
+  },
+  "Archived": {
+    "en": "Archived",
+    "reviewedEnglishHash": "bdb86505f8062d15f152cef71dd4ca89609d5bf8e98771dcd2c9f70d247403da",
+    "zh-CN": "已归档"
+  },
+  "Archiving...": {
+    "en": "Archiving...",
+    "reviewedEnglishHash": "6f3407113f0774306d3a84816d877cf68fdd406af7a31dc17e65660ef78db7b4",
+    "zh-CN": "归档中..."
+  },
+  "Are you sure you want to remove the": {
+    "en": "Are you sure you want to remove the",
+    "reviewedEnglishHash": "dfcc174348e835c915119381b9f3052cb1529069ad9384e875bf05632a743c3d",
+    "zh-CN": "确认移除"
+  },
+  "Are you sure you want to uninstall": {
+    "en": "Are you sure you want to uninstall",
+    "reviewedEnglishHash": "c091b1c640e256921b2faa788d7a93e6a2bd75dc95f0fc7b8c37d4e4b8228947",
+    "zh-CN": "确定要卸载"
+  },
+  "Arguments (redacted)": {
+    "en": "Arguments (redacted)",
+    "reviewedEnglishHash": "1965f782698f963c75aec46e206c2217a5c373910ccf3e6ca7c15bd4663760f1",
+    "zh-CN": "参数（已脱敏）"
+  },
+  "Arguments and audit hash": {
+    "en": "Arguments and audit hash",
+    "reviewedEnglishHash": "0e1e0bc9405ff173990504b9a163db9e254d093738fde4f2ef87d6c521b41f91",
+    "zh-CN": "参数和审计哈希"
+  },
+  "Artifacts": {
+    "en": "Artifacts",
+    "reviewedEnglishHash": "314ae71b8c8dc9c952f0ffc58e35e6d9a41b5cf4756471c7cab0c9476cd5d20b",
+    "zh-CN": "产物"
+  },
+  "Asc": {
+    "en": "Asc",
+    "reviewedEnglishHash": "cddeba5cfc9a05ad4415f0d25b1c9be2d44103e5b12352a2a811f0c7ebffffe7",
+    "zh-CN": "升序"
+  },
+  "Ascending": {
+    "en": "Ascending",
+    "reviewedEnglishHash": "77184595bde3befc7f5a20efc97caea43f4858e4c97cd2ee406af2c61db3266c",
+    "zh-CN": "升序"
+  },
+  "Ask a question, think through an idea, or plan the next step with your team.": {
+    "en": "Ask a question, think through an idea, or plan the next step with your team.",
+    "reviewedEnglishHash": "905d39ad7574b66e26baa40cb8b86cfb53f245e202667cc1473aa342b69a69a8",
+    "zh-CN": "向团队提问、一起梳理想法，或规划下一步。"
+  },
+  "Ask agent for recommendation": {
+    "en": "Ask agent for recommendation",
+    "reviewedEnglishHash": "100f13522b6a0d3b9c43fb3d83356e66b7fde85d068a7c5c6ffb8b3297a6248c",
+    "zh-CN": "向智能体寻求推荐"
+  },
+  "Ask an agent for an MCP config": {
+    "en": "Ask an agent for an MCP config",
+    "reviewedEnglishHash": "fd679cf37003a3aa5ff55f3f555cd539790ab58f1570b6e96de16b6cf2b7ee2a",
+    "zh-CN": "请智能体生成 MCP 配置"
+  },
+  "Ask anything about your organization...": {
+    "en": "Ask anything about your organization...",
+    "reviewedEnglishHash": "815abb1bf8dbe84f18575ff7b3fd275a1672021b6844bc148afb01c914ff8351",
+    "zh-CN": "询问有关组织的任何问题…"
+  },
+  "Ask first": {
+    "en": "Ask first",
+    "reviewedEnglishHash": "4a9e8cf39abb59f1792cd4332a1dbc88491ebb708b83d6f6190ff6216afe7985",
+    "zh-CN": "先询问"
+  },
+  "Ask them to visit": {
+    "en": "Ask them to visit",
+    "reviewedEnglishHash": "1806bd356371208e26ac820a0a17163f4d2792728582f1b727ebf0e3524116e0",
+    "zh-CN": "请让他们前往"
+  },
+  "Ask your Bot to create a webhook-only routine, then open its Webhook panel in the desktop app.": {
+    "en": "Ask your Bot to create a webhook-only routine, then open its Webhook panel in the desktop app.",
+    "reviewedEnglishHash": "815bf70a1ffde7bc7d5a705b7866f45f7862cc04e3dbb5411c1e4d257683453c",
+    "zh-CN": "让你的 Bot 创建一个仅 Webhook 例程，然后在桌面应用中打开其 Webhook 面板。"
+  },
+  "Assign": {
+    "en": "Assign",
+    "reviewedEnglishHash": "8ece895c9b32c6436d34b0384ae9f8555c8abccd31541f722f27e45e72a85bff",
+    "zh-CN": "分配"
+  },
+  "Assign Task": {
+    "en": "Assign Task",
+    "reviewedEnglishHash": "5dcdad5a47f7716b78e05ca1f38cfecee202e99db17025cad4b6b1f019a18417",
+    "zh-CN": "分配任务"
+  },
+  "Assign an agent to wake them for triage while the subtree remains paused.": {
+    "en": "Assign an agent to wake them for triage while the subtree remains paused.",
+    "reviewedEnglishHash": "87ceb80aa23c0a723e22dc3fd9358ccbab3375b1795bf77643d0cacfefc2b4c5",
+    "zh-CN": "分配智能体后，可在子树保持暂停时唤醒其进行分流。"
+  },
+  "Assign scoped tasks": {
+    "en": "Assign scoped tasks",
+    "reviewedEnglishHash": "07eadb914946b6e6ed485dcaa40d75602a5ac5f34c83c76a6b96b5918a13b709",
+    "zh-CN": "分配限定范围的任务"
+  },
+  "Assign tasks": {
+    "en": "Assign tasks",
+    "reviewedEnglishHash": "e29ce82a129869ccbde8da86e631c458eb85bb92c12eaff9afa5735e5c49be8f",
+    "zh-CN": "分配任务"
+  },
+  "Assign to me": {
+    "en": "Assign to me",
+    "reviewedEnglishHash": "9dd977a40985e4cf2e6ecabcd3d40a86b8e43cef901c08d01947a313c01ea1ac",
+    "zh-CN": "分配给我"
+  },
+  "Assign to requester": {
+    "en": "Assign to requester",
+    "reviewedEnglishHash": "448a740a8ab2d1a996e0ff07b3ad78ec425f2a33f8940ef2fcd6bed09ef5491b",
+    "zh-CN": "分配给请求者"
+  },
+  "Assign to {{name}}": {
+    "en": "Assign to {{name}}",
+    "reviewedEnglishHash": "1a5bc7468d2e3aece9b4d8beeaf2641b2d31c26d640a41a6282756025eeb36a3",
+    "zh-CN": "分配给 {{name}}"
+  },
+  "Assigned agent": {
+    "en": "Assigned agent",
+    "reviewedEnglishHash": "f96135acf40c4751f3574e73a164a1bf81f19e30466305e12f299234928746d0",
+    "zh-CN": "已分配的智能体"
+  },
+  "Assigned agent or board user.": {
+    "en": "Assigned agent or board user.",
+    "reviewedEnglishHash": "7c9704a5048f915cf0086ab734300f01af75551c3a9ac679309c55d0079571a9",
+    "zh-CN": "已分配的智能体或董事会用户。"
+  },
+  "Assigned team": {
+    "en": "Assigned team",
+    "reviewedEnglishHash": "0dacf019b5332929b2b9cad8db528b1ec6515a8152c21a905f5e4ea7cfa13e9c",
+    "zh-CN": "分配的团队"
+  },
+  "Assigned to Agent Alpha": {
+    "en": "Assigned to Agent Alpha",
+    "reviewedEnglishHash": "696f55810407fa584c9c77ba23b1b2e48eb78aaf28fcbca5d69854dcd90f4e71",
+    "zh-CN": "分配给 Agent Alpha"
+  },
+  "Assigned to me": {
+    "en": "Assigned to me",
+    "reviewedEnglishHash": "82adb506e0a78ebb2192cdfbbad5c71fafa87d1ac58a0934eb66c46f914ebb92",
+    "zh-CN": "分配给我"
+  },
+  "Assigned when recovery stopped": {
+    "en": "Assigned when recovery stopped",
+    "reviewedEnglishHash": "38214f4d01624225fe59ede8bd64830d51487a9a56f9270dff80ebf1e67e3e14",
+    "zh-CN": "恢复停止时分配"
+  },
+  "Assignee": {
+    "en": "Assignee",
+    "reviewedEnglishHash": "5e20d20e3978dcf8550bd758d863b782ac0d139d51be8034836ed21e35104567",
+    "zh-CN": "负责人"
+  },
+  "Assignees": {
+    "en": "Assignees",
+    "reviewedEnglishHash": "9bbf8c4b3c61f7d184d8326fdafb1aca0b31934bab71e01dc5af2dd695643b0b",
+    "zh-CN": "受让人"
+  },
+  "Assignment": {
+    "en": "Assignment",
+    "reviewedEnglishHash": "153cdaaec56103da0c71f1ff5a0786849d190d369ece1e63940081d8b3ecbd8d",
+    "zh-CN": "指派"
+  },
+  "Assignment delivered": {
+    "en": "Assignment delivered",
+    "reviewedEnglishHash": "10bc291058bfd345be204f3d5910a5f01e2dc0a14f3e5669ae2eb93ea663b49a",
+    "zh-CN": "任务已送达"
+  },
+  "Assignment:": {
+    "en": "Assignment:",
+    "reviewedEnglishHash": "3a2f8c7ee938d6bcdf9ab876830a1421b1e972bc3f72d45037e090572179f5b5",
+    "zh-CN": "分配："
+  },
+  "Assistant Connection (MCP)": {
+    "en": "Assistant Connection (MCP)",
+    "reviewedEnglishHash": "6f168e8d966660e708519401ff0c796c60c58aa10ad7a351b046cdbf2df72b09",
+    "zh-CN": "助手连接（MCP）"
+  },
+  "Assistant connections": {
+    "en": "Assistant connections",
+    "reviewedEnglishHash": "59fbcc06c1e76044bcbebe1f876ecfcd8042b84a75012036ad315612c55f694e",
+    "zh-CN": "助手连接"
+  },
+  "Assistant connections (MCP)": {
+    "en": "Assistant connections (MCP)",
+    "reviewedEnglishHash": "43f2db9ede7e168cb8c10b605b631b345b62d3a38a99318c9e77616ab18a6c8b",
+    "zh-CN": "助手连接 (MCP)"
+  },
+  "Assistant connections need an authenticated instance with a public HTTPS URL. Ask your instance administrator to configure the public URL, then try again.": {
+    "en": "Assistant connections need an authenticated instance with a public HTTPS URL. Ask your instance administrator to configure the public URL, then try again.",
+    "reviewedEnglishHash": "ceff3aa2caab5d85892e1cb258d83b4fc4832160510753300e6da37d25d29fbd",
+    "zh-CN": "助手连接需要启用身份验证并配置公开 HTTPS 地址的实例。请联系实例管理员配置公开地址，然后重试。"
+  },
+  "Assistant setup instructions": {
+    "en": "Assistant setup instructions",
+    "reviewedEnglishHash": "6fcdab0e12b557d5258ff6148e5e420031379efd18644401907e8006ba011a1b",
+    "zh-CN": "助手设置说明"
+  },
+  "At run start, Paperclip uses the personal GitHub connection of the person responsible for the task.": {
+    "en": "At run start, Paperclip uses the personal GitHub connection of the person responsible for the task.",
+    "reviewedEnglishHash": "562d694ff1f1e3e9040cc2fb6dfda12eb79766649fc744556b946032b6acedda",
+    "zh-CN": "运行开始时，Paperclip 会使用任务负责人的个人 GitHub 连接。"
+  },
+  "Attach file": {
+    "en": "Attach file",
+    "reviewedEnglishHash": "87fbe4fb79b1d700fa6166d7a503779c005919d2fa3c25988aa944aab751d17a",
+    "zh-CN": "附加文件"
+  },
+  "Attach file to channel update": {
+    "en": "Attach file to channel update",
+    "reviewedEnglishHash": "59a735f69578612fef679efbf962512249d525b127a5ee6cb24ebaf325251198",
+    "zh-CN": "将文件附加到频道更新"
+  },
+  "Attach image": {
+    "en": "Attach image",
+    "reviewedEnglishHash": "2eacc5e02758c0b0bb7042921e66843f8c05b514f9df0fffd2dfd95157d0b880",
+    "zh-CN": "附加图片"
+  },
+  "Attachment": {
+    "en": "Attachment",
+    "reviewedEnglishHash": "040d2b3689dd1d4c9661e938f4633914f2c0aa0a1fbc3bc0047f554c0b16fd20",
+    "zh-CN": "附件"
+  },
+  "Attachment size limit": {
+    "en": "Attachment size limit",
+    "reviewedEnglishHash": "fe1c72926bacdd37eab8f668a7c7da3af56be9e5c65a15135faa8babd8e63121",
+    "zh-CN": "附件大小限制"
+  },
+  "Attachment ·": {
+    "en": "Attachment ·",
+    "reviewedEnglishHash": "5c8434853805e8e6144c627eb70bcfdfffe20f23796650c5dec9b2c1f9df2bfc",
+    "zh-CN": "附件"
+  },
+  "Attachments": {
+    "en": "Attachments",
+    "reviewedEnglishHash": "634de114775082f002bb5cfdba0a28e768be807c798159c549e7bc930525b476",
+    "zh-CN": "附件"
+  },
+  "Attachments could not be loaded.": {
+    "en": "Attachments could not be loaded.",
+    "reviewedEnglishHash": "0d3fe62700451b640c1018f8e3b34d2c9dd71da4315592fd5e3d234f0656e08a",
+    "zh-CN": "无法加载附件。"
+  },
+  "Audience saved": {
+    "en": "Audience saved",
+    "reviewedEnglishHash": "b7ee24e0a8a84f3bc3852a04530709d74d1a9904ea20efb58cec326fcaa2288b",
+    "zh-CN": "使用范围已保存"
+  },
+  "Audit": {
+    "en": "Audit",
+    "reviewedEnglishHash": "bb6aea28739637ea0edb0fbb6e228db85821b76bf8f5e15d1c02ed3949814fc4",
+    "zh-CN": "审计"
+  },
+  "Audit activity": {
+    "en": "Audit activity",
+    "reviewedEnglishHash": "c01a41f9b005cae206a5bae9de174c9b0e1d82e30212c7eab2360502fac67e9b",
+    "zh-CN": "审计活动"
+  },
+  "Audit filters": {
+    "en": "Audit filters",
+    "reviewedEnglishHash": "1cf1e43ed389f27e02fab7046bce40c3e9421d416b344fb6219530cc1621c510",
+    "zh-CN": "审计筛选"
+  },
+  "Audit log": {
+    "en": "Audit log",
+    "reviewedEnglishHash": "e4d36f9a4e22d3a26e8128c1cc3926515194a835a446ff348ddbe8beab52f749",
+    "zh-CN": "审计日志"
+  },
+  "Auth readiness": {
+    "en": "Auth readiness",
+    "reviewedEnglishHash": "44d62a3b12a80cf82642d3ab9a9431ee1fc9f0016b68abc077c1fa265768565c",
+    "zh-CN": "认证就绪状态"
+  },
+  "Authenticated. The environment has credentials now.": {
+    "en": "Authenticated. The environment has credentials now.",
+    "reviewedEnglishHash": "146f7fef101ff8d7d6f294bd2c47d3101dc9f326377c33187d51e74161c5444e",
+    "zh-CN": "已通过身份验证。环境现在具有凭据。"
+  },
+  "Author": {
+    "en": "Author",
+    "reviewedEnglishHash": "d95082a2ee57f3e40e3050662a346e26a872fd4d0baf57d293ac5a883f0f4ff5",
+    "zh-CN": "作者"
+  },
+  "Authorization": {
+    "en": "Authorization",
+    "reviewedEnglishHash": "ca5839e38a15433e62b39767d6a86eaafba17ea6b3ea61e3b89e2ac46baa874c",
+    "zh-CN": "授权"
+  },
+  "Authorization expired": {
+    "en": "Authorization expired",
+    "reviewedEnglishHash": "92b4263f21419cf46ca49079d67d46436f616cb22e682c5d57b0ca4a6db292cc",
+    "zh-CN": "授权已过期"
+  },
+  "Authorization header": {
+    "en": "Authorization header",
+    "reviewedEnglishHash": "8e68075cabda5ea7fe0a4e3bd15cd4b6512758d3e021969b08b2566599aaf02f",
+    "zh-CN": "Authorization 请求头"
+  },
+  "Authorization needed": {
+    "en": "Authorization needed",
+    "reviewedEnglishHash": "a82e13a4fc4ce14e096ab75e634a6ba9ceb1d9a6adb83761e228564953930796",
+    "zh-CN": "需要授权"
+  },
+  "Authorization: Bearer …": {
+    "en": "Authorization: Bearer …",
+    "reviewedEnglishHash": "d28e460db764f5a80e438237778e6e87ad82020e2089d03e357462987bd8babf",
+    "zh-CN": "Authorization: Bearer …"
+  },
+  "Authorize in Slack again": {
+    "en": "Authorize in Slack again",
+    "reviewedEnglishHash": "20529eb531aa5977b74a3b74ec3a7b88f0f58d15e63ca22956fafd88bd0c2fbf",
+    "zh-CN": "在 Slack 中重新授权"
+  },
+  "Authorized people can always @mention this bot.": {
+    "en": "Authorized people can always @mention this bot.",
+    "reviewedEnglishHash": "adb590bc8966a176ef7fd967b3abcc6e86724909c5a30036ce8afa305a122f9e",
+    "zh-CN": "已授权用户始终可以 @提及此机器人。"
+  },
+  "Authors": {
+    "en": "Authors",
+    "reviewedEnglishHash": "2c00c9aaa72c717ad6d901a09c4d698a68b2e9740be3769e0af7d6bd85d72d5d",
+    "zh-CN": "作者"
+  },
+  "Auto": {
+    "en": "Auto",
+    "reviewedEnglishHash": "0286249762f7c94349cdc0ba3bb2255baf9a80036e2193ead1d77696f888582f",
+    "zh-CN": "自动"
+  },
+  "Auto-Create Issue Recovery Tasks": {
+    "en": "Auto-Create Issue Recovery Tasks",
+    "reviewedEnglishHash": "7aa1151616c4850ce95d3229ed31a5e4d77cd89f30603ea2d9a976d0e75392e8",
+    "zh-CN": "自动创建任务恢复任务"
+  },
+  "Auto-Restart Dev Server When Idle": {
+    "en": "Auto-Restart Dev Server When Idle",
+    "reviewedEnglishHash": "0a38cef93ab9d2663a4954baca49d10cad667e50fa76c80a55e00f84c734cf45",
+    "zh-CN": "空闲时自动重启开发服务器"
+  },
+  "Auto-create PR": {
+    "en": "Auto-create PR",
+    "reviewedEnglishHash": "d1456b558990f6f6a8a44799bfbe57bac39261b67a7379b73af936e3816ad5ad",
+    "zh-CN": "自动创建 PR"
+  },
+  "Auto-pair on first connect": {
+    "en": "Auto-pair on first connect",
+    "reviewedEnglishHash": "7d491d768fa4dc814621eed9760d6cf0eebdd4a1be7e0734b0e3a47fc8a036dc",
+    "zh-CN": "首次连接时自动配对"
+  },
+  "Auto-seeding is": {
+    "en": "Auto-seeding is",
+    "reviewedEnglishHash": "39732e16222f8a8777188a6d062a08ef36abf955bf0793d34800c6def3fb6042",
+    "zh-CN": "自动初始化当前为"
+  },
+  "Automatic and detected skills (read-only)": {
+    "en": "Automatic and detected skills (read-only)",
+    "reviewedEnglishHash": "1f07f74bfe0f7674beeed3fbf03e8cce140b6113b45dcce026ef8ecae7356866",
+    "zh-CN": "自动启用及检测到的技能（只读）"
+  },
+  "Automatic attempts": {
+    "en": "Automatic attempts",
+    "reviewedEnglishHash": "35a02e3bfa3ac4d90d660732698743a35b0c09d5795864b7e2eee029c530efe4",
+    "zh-CN": "自动尝试"
+  },
+  "Automatic events": {
+    "en": "Automatic events",
+    "reviewedEnglishHash": "cc4906d6778e5930be3c96f624d3b22f43b5349be4b0dd25e342f1d89d274c06",
+    "zh-CN": "自动触发事件"
+  },
+  "Automatic retries for this recovery": {
+    "en": "Automatic retries for this recovery",
+    "reviewedEnglishHash": "1ac4415a116b300fdd6164adbd3d3bdc36cfaaf985f2b49c51a050fd32a687dc",
+    "zh-CN": "自动重试此恢复"
+  },
+  "Automatic review filters": {
+    "en": "Automatic review filters",
+    "reviewedEnglishHash": "28f6dd61ef71af341d031a24258fa970f8196c4eea3ba31954b1aa32902fb851",
+    "zh-CN": "自动审查筛选条件"
+  },
+  "Automatic runs are off in": {
+    "en": "Automatic runs are off in",
+    "reviewedEnglishHash": "9106d54ba31c9558509b7b5e62a73fa53cb7a50ec35b74e49dd827fd3d4ca2a4",
+    "zh-CN": "自动运行已关闭，设置位置："
+  },
+  "Automatic runs use the events and author filters in": {
+    "en": "Automatic runs use the events and author filters in",
+    "reviewedEnglishHash": "8926559616f73d29a34b1d4c7d4a4bbcacfc883810a9cfd61f52c0afbd0f694e",
+    "zh-CN": "自动运行使用以下位置的事件和作者筛选条件："
+  },
+  "Automatic task responsibility": {
+    "en": "Automatic task responsibility",
+    "reviewedEnglishHash": "619eafb74bb472e515eea9591aedd025a0b91c57691837f1e380fcad4855dd39",
+    "zh-CN": "自动任务责任归属"
+  },
+  "Automatic workspace export retries stopped. Inspect the export failure, restore provider or destination availability, and preserve the saved files in the retained sandbox. Retry export here when the cause is resolved.": {
+    "en": "Automatic workspace export retries stopped. Inspect the export failure, restore provider or destination availability, and preserve the saved files in the retained sandbox. Retry export here when the cause is resolved.",
+    "reviewedEnglishHash": "a881bf362c54663725e77fe956cf3a8b878c75adbe0ac74a142c1f0ba591d081",
+    "zh-CN": "自动工作区导出重试已停止。检查导出失败，恢复提供程序或目标可用性，并将保存的文件保留在保留的沙箱中。原因解决后，在此处重试导出。"
+  },
+  "Automatically approve device pairing": {
+    "en": "Automatically approve device pairing",
+    "reviewedEnglishHash": "55fd685aca22626f63399dd7237161c103b3517ecf8a1e19cb46ecdbb9eb31f5",
+    "zh-CN": "自动批准设备配对"
+  },
+  "Automation": {
+    "en": "Automation",
+    "reviewedEnglishHash": "d909750b1bbb71a39b6330ba8f81f4f8f6e889ed96d7ab366e74857909750c64",
+    "zh-CN": "自动化"
+  },
+  "Automation completed — ran": {
+    "en": "Automation completed — ran",
+    "reviewedEnglishHash": "9685ec6478c6530a979165b6f3b181fdadcb33a4d0f1d4725d3ef6cf0ad15d40",
+    "zh-CN": "自动化已完成，已运行"
+  },
+  "Automation enabled.": {
+    "en": "Automation enabled.",
+    "reviewedEnglishHash": "bd08450d63406844c2e2473a30f93a9d5b0d441f4c71f5cbe440be45411c6362",
+    "zh-CN": "自动化已启用。"
+  },
+  "Automation paused.": {
+    "en": "Automation paused.",
+    "reviewedEnglishHash": "9ac97bafbb1dae0039828b9b7ef1b00ba4da9610add69921484e7ccdb549c598",
+    "zh-CN": "自动化已暂停。"
+  },
+  "Autosaving...": {
+    "en": "Autosaving...",
+    "reviewedEnglishHash": "afa493a83351b6491059dd9e4b84e69f010ddbd39974e359715f4eeeb695502d",
+    "zh-CN": "自动保存中..."
+  },
+  "Available GitHub repos": {
+    "en": "Available GitHub repos",
+    "reviewedEnglishHash": "81d4cb8d534bb205255f9f7c35711950810a1bd9b2fce2d036e169f63eafcd34",
+    "zh-CN": "可用的 GitHub 仓库"
+  },
+  "Available Plugins": {
+    "en": "Available Plugins",
+    "reviewedEnglishHash": "cbc75f52cd091a19cd9916bce1e4f2457b18a3b408118c689640712678a75d05",
+    "zh-CN": "可用插件"
+  },
+  "Available across your company.": {
+    "en": "Available across your company.",
+    "reviewedEnglishHash": "0fecc5d5aabe0ef9ae2ac37da16f0562d04582e4b58a965dd39ac85a0d0e3951",
+    "zh-CN": "在整个公司范围内可用。"
+  },
+  "Available system plugins": {
+    "en": "Available system plugins",
+    "reviewedEnglishHash": "2a4c30052d4cd40df09c002cbf8ddb3b42f72bd02722bfe1fa2dec72e232b19e",
+    "zh-CN": "可用系统插件"
+  },
+  "Available this session": {
+    "en": "Available this session",
+    "reviewedEnglishHash": "07bcb127b1a140b487ca5e53ac91f66d05d12703fa0befdc92c9207021f4665d",
+    "zh-CN": "本次会话可用"
+  },
+  "Available to install": {
+    "en": "Available to install",
+    "reviewedEnglishHash": "887cf5fe4b28e3a4039966101a042b900734c46a030856ada04637c8c8874918",
+    "zh-CN": "可安装"
+  },
+  "Avatars": {
+    "en": "Avatars",
+    "reviewedEnglishHash": "fedfdc14d4f7bbb074125ae1a49a323061f4c58bcc8141c4d69d3cea20f2e048",
+    "zh-CN": "头像"
+  },
+  "Azure · Create Azure Bot": {
+    "en": "Azure · Create Azure Bot",
+    "reviewedEnglishHash": "245287276b8338cd2e81376096f5bf3a4aa49554344185be6f92ddc0e8e43b5f",
+    "zh-CN": "Azure · 创建 Azure Bot"
+  },
+  "a task": {
+    "en": "a task",
+    "reviewedEnglishHash": "d3dab2cc59c3e65bb85c495a79f0d6ac836b72b4723308c859dbfcee1ac3ba2c",
+    "zh-CN": "一个任务"
+  },
+  "accepted a thread interaction": {
+    "en": "accepted a thread interaction",
+    "reviewedEnglishHash": "1ccce2693d242a5bb4ad06a1ed631376000873e069d1ad18f388204bd8a4d5b5",
+    "zh-CN": "接受了交互请求"
+  },
+  "accepted a thread interaction on": {
+    "en": "accepted a thread interaction on",
+    "reviewedEnglishHash": "afee1e80c0d645740adaf7d96561280cc6318020ef43da37dff2815949aae0ea",
+    "zh-CN": "接受了交互请求："
+  },
+  "accounts.": {
+    "en": "accounts.",
+    "reviewedEnglishHash": "f95e0d92bef372e4250243b9835fa0a9382bd8d5600d829e83790262c4dae313",
+    "zh-CN": "账户。"
+  },
+  "accounts. Use Refresh in the connection’s menu to try again.": {
+    "en": "accounts. Use Refresh in the connection’s menu to try again.",
+    "reviewedEnglishHash": "0275aa46bd08083fdb5392dcd00a968ce473433af2739648469d6cf68b8b2585",
+    "zh-CN": "账户。请在连接菜单中选择“刷新”以重试。"
+  },
+  "acquired environment lease": {
+    "en": "acquired environment lease",
+    "reviewedEnglishHash": "8b768775d1b8732506db8a991cc90ca2ee8ec7a25787beaf200c2aa251d6be08",
+    "zh-CN": "获取了环境租约"
+  },
+  "across": {
+    "en": "across",
+    "reviewedEnglishHash": "deb538b50cb6318b008ce659351305f566d3d7453de0332d5be20fa1e69b8c47",
+    "zh-CN": "在社交媒体上"
+  },
+  "actions and data while they work.": {
+    "en": "actions and data while they work.",
+    "reviewedEnglishHash": "4ce646679a23683dbd96fc945ab69a2e9c860200e1464fd0fc189b6491094ab4",
+    "zh-CN": "的操作和数据。"
+  },
+  "active": {
+    "en": "active",
+    "reviewedEnglishHash": "96879611650f80a81392a52e0db9b0237669087c4518e1c130e541a505e0eeef",
+    "zh-CN": "活跃"
+  },
+  "active budget incident": {
+    "en": "active budget incident",
+    "reviewedEnglishHash": "19b83b853598f5088c9ff67fd17a15a064f46c40b1d077e1febdbb3a7a31c13e",
+    "zh-CN": "个正在处理的预算事件"
+  },
+  "active organization memberships": {
+    "en": "active organization memberships",
+    "reviewedEnglishHash": "2678a9115c9b32845f90fac8469effad2a4897c5774b4aafba10f3e75030fab3",
+    "zh-CN": "个有效组织成员资格"
+  },
+  "active work": {
+    "en": "active work",
+    "reviewedEnglishHash": "36d97e777416b44e45efac77f141c2cea7a81df19ecfe17fed89693ebf86678e",
+    "zh-CN": "正在进行的工作"
+  },
+  "adapter result JSON": {
+    "en": "adapter result JSON",
+    "reviewedEnglishHash": "4774d3f79fc946b538ad41aa4116ff2602aafef71f98a4f3a9f712693214fa7a",
+    "zh-CN": "适配器结果 JSON"
+  },
+  "adapter:": {
+    "en": "adapter:",
+    "reviewedEnglishHash": "ff5e712559ce4c0e377de4524b51e98add262d470c25c7a731da91feeb45981c",
+    "zh-CN": "适配器："
+  },
+  "adapter?": {
+    "en": "adapter?",
+    "reviewedEnglishHash": "e032a072a148ab28538260b5b73fa5eb0ff95dc73801b3970f7dad496b12dc29",
+    "zh-CN": "适配器吗？"
+  },
+  "adapter? It will be unregistered and removed from the adapter store.": {
+    "en": "adapter? It will be unregistered and removed from the adapter store.",
+    "reviewedEnglishHash": "d4e27ba42be41f2408122a0abd74b8505c2637dd24a1954e4d74b6a7d11cf682",
+    "zh-CN": "适配器吗？它将被注销并从适配器存储中移除。"
+  },
+  "added a comment": {
+    "en": "added a comment",
+    "reviewedEnglishHash": "112609f0188224b10ba3f205fe22ae813934000173862bdc45ece5305a0beb9a",
+    "zh-CN": "添加了评论"
+  },
+  "added an attachment": {
+    "en": "added an attachment",
+    "reviewedEnglishHash": "e285ebecd3ac47ec0eeafd9ee937207d43c1a57fe10e362085b5ae57dd3f17cf",
+    "zh-CN": "添加了附件"
+  },
+  "added automatically ·": {
+    "en": "added automatically ·",
+    "reviewedEnglishHash": "9ef991ce8add09c1028504912794ac7635e4b6f8e06579f885c064b95bab44d8",
+    "zh-CN": "已自动添加 ·"
+  },
+  "advanced filters": {
+    "en": "advanced filters",
+    "reviewedEnglishHash": "ed8c87fed0e514c9c7a9063c338f08ea3dc3a7161315f71c0bf302f5b8c82b22",
+    "zh-CN": "高级筛选"
+  },
+  "agent": {
+    "en": "agent",
+    "reviewedEnglishHash": "d4f0bc5a29de06b510f9aa428f1eedba926012b591fef7a518e776a7c9bd1824",
+    "zh-CN": "智能体"
+  },
+  "agent has": {
+    "en": "agent has",
+    "reviewedEnglishHash": "73772d753cc5412bf068c0a1681f49175badaaa7e929e4ef72e59755a0e8214f",
+    "zh-CN": "智能体有"
+  },
+  "agent has errors": {
+    "en": "agent has errors",
+    "reviewedEnglishHash": "91baeef6d37179f262f523f2b94e5254ed73c2dbb1bcb22b6511e6d5332dc378",
+    "zh-CN": "个智能体出错"
+  },
+  "agent hire created": {
+    "en": "agent hire created",
+    "reviewedEnglishHash": "43cb2aa714d7f1552a5aa6610b8b3f74cd5d1d307325b8e8d575abc1f46cf25d",
+    "zh-CN": "创建了智能体招聘"
+  },
+  "agent identity created": {
+    "en": "agent identity created",
+    "reviewedEnglishHash": "3449f6cb116ebb0836eb6a7e3175f43b890c8de7ad39d652feaa444070167a08",
+    "zh-CN": "创建了智能体身份"
+  },
+  "agents": {
+    "en": "agents",
+    "reviewedEnglishHash": "8c70b25cbbbe8e7935bbc70516181551934ae5e917b40d25c4a72bbbd865f2e4",
+    "zh-CN": "智能体"
+  },
+  "agents have": {
+    "en": "agents have",
+    "reviewedEnglishHash": "9e7c478e2a684de23707dc8fbe96be94770407c98c3a0249f0299b1bfd92a269",
+    "zh-CN": "智能体有"
+  },
+  "agents have errors": {
+    "en": "agents have errors",
+    "reviewedEnglishHash": "47b41c09ee921adda935d24e7e734c9be8537fd6a7cc4b66942975092f6f4c45",
+    "zh-CN": "个智能体出错"
+  },
+  "agents paused ·": {
+    "en": "agents paused ·",
+    "reviewedEnglishHash": "35a76b8e35eb7d7fdb7a861503226cadeebbf8a9c8c992205d01d5f94db604d7",
+    "zh-CN": "个智能体已暂停 ·"
+  },
+  "ago · Press cancel to stop": {
+    "en": "ago · Press cancel to stop",
+    "reviewedEnglishHash": "5ee9f4f34cb2e698c9b1413bd0ad15989fbf01ee74b7bb956eaa8e3b1d6dcf60",
+    "zh-CN": "前 · 点击取消以停止"
+  },
+  "allowed tools.": {
+    "en": "allowed tools.",
+    "reviewedEnglishHash": "a421da5cca5e1ec2b6f1ef80b8548b48eda958687a77d8f86d01f96577c6bbdf",
+    "zh-CN": "个允许的工具。"
+  },
+  "always enqueue": {
+    "en": "always enqueue",
+    "reviewedEnglishHash": "47e334abfdf295e042a23fa1fa0caf73020a3d040796eb61810e6f36217ad997",
+    "zh-CN": "始终入队"
+  },
+  "and": {
+    "en": "and",
+    "reviewedEnglishHash": "6201111b83a0cb5b0922cb37cc442b9a40e24e3b1ce100a4bb204f4c63fd2ac0",
+    "zh-CN": "和"
+  },
+  "and cannot be edited by the CE single-boundary editor.": {
+    "en": "and cannot be edited by the CE single-boundary editor.",
+    "reviewedEnglishHash": "112a59c122f5fdb74a091a5549e0c8dfad67ca5024c6c63d0e3b8377480d71f8",
+    "zh-CN": "并且不能通过CE单边界编辑器进行编辑。"
+  },
+  "and choose": {
+    "en": "and choose",
+    "reviewedEnglishHash": "566c1f30e50cec27421d4da0a1661195585476fef3e772d1cad373eb6ba0d4b5",
+    "zh-CN": "并选择"
+  },
+  "and copy its": {
+    "en": "and copy its",
+    "reviewedEnglishHash": "dda8c2c133fbe6a97fcd7c4e2fd0a2c683a150a7b892a9ebf9712d053d95bc9b",
+    "zh-CN": "并复制其"
+  },
+  "and create it in the same step. The binding can’t land without it.": {
+    "en": "and create it in the same step. The binding can’t land without it.",
+    "reviewedEnglishHash": "294f19443a9b7f5a4123d837cfb5e8771cf64a77564566be1a7630b7c4ed837e",
+    "zh-CN": "并在同一步骤中创建该密钥，没有此密钥就无法建立绑定。"
+  },
+  "and enable": {
+    "en": "and enable",
+    "reviewedEnglishHash": "e3adc62241ea98b6e6dc60a83cf89f02235da3e61de053fd7fc8d9ac423d159f",
+    "zh-CN": "并启用"
+  },
+  "and move active assignments before hiding this user from assignment fields.": {
+    "en": "and move active assignments before hiding this user from assignment fields.",
+    "reviewedEnglishHash": "5968af2c943f1a0d92fd68487765872761d0082c55378ab6894fa2cdf267abf1",
+    "zh-CN": "，并转移其当前分配的任务，然后将此用户从任务分配字段中隐藏。"
+  },
+  "and paste it below.": {
+    "en": "and paste it below.",
+    "reviewedEnglishHash": "f5936d9f5b45fd1ab28582c73945dbbd6c55fb2f3e8bd74cc46b0045985a37e3",
+    "zh-CN": "并粘贴到下方。"
+  },
+  "and paste the Paperclip": {
+    "en": "and paste the Paperclip",
+    "reviewedEnglishHash": "480442a4fa1fa161dfb0eda8bac90b51a267814f179438dd2e5d41ab7f38237f",
+    "zh-CN": "并粘贴 Paperclip 的"
+  },
+  "and retry.": {
+    "en": "and retry.",
+    "reviewedEnglishHash": "018dd1dec21ef0e1dd9fd202f8cb9481448e251dced812a3628e528ad1383a7d",
+    "zh-CN": "后重试。"
+  },
+  "and right-click the folder.": {
+    "en": "and right-click the folder.",
+    "reviewedEnglishHash": "28a4a8f3f4fbfe05bfa0527a56bea49bdcb63bfe41a5f8a95383845376a7d6b4",
+    "zh-CN": "并右键单击该文件夹。"
+  },
+  "api": {
+    "en": "api",
+    "reviewedEnglishHash": "14c2529eb4498c5d1ffd6915d05bf58a91bdda796af59f41d480d11c099d0479",
+    "zh-CN": "API"
+  },
+  "app connection": {
+    "en": "app connection",
+    "reviewedEnglishHash": "c203e32b6b634bfaa67afaeb88fab457457b5a14dac11018ae35b6e85f61b9cc",
+    "zh-CN": "应用连接"
+  },
+  "approve this request": {
+    "en": "approve this request",
+    "reviewedEnglishHash": "2c094f6a0fc67e4ad0d8482cbbd0d1bcb9e81b4662674ff3581b89e48bb3a0b8",
+    "zh-CN": "批准此请求"
+  },
+  "approved": {
+    "en": "approved",
+    "reviewedEnglishHash": "2687f86ed6784b8a5fca36e6c468e12aa44dc3c7e8137e3160d1a95079bdcd02",
+    "zh-CN": "批准了"
+  },
+  "approved ·": {
+    "en": "approved ·",
+    "reviewedEnglishHash": "1ecc7774d974c18525476e042a5ccd03d2b4c172a37d8bf937a09f7004b673a7",
+    "zh-CN": "已批准 ·"
+  },
+  "approver": {
+    "en": "approver",
+    "reviewedEnglishHash": "7a023df6bf29324d9c2dd30086dc8aca140029e59a353152e05480d132d6ed85",
+    "zh-CN": "审批人"
+  },
+  "approvers": {
+    "en": "approvers",
+    "reviewedEnglishHash": "45522a36c3195178036cb096c3edf808fb816a43a425b45e722d2eeefb045c09",
+    "zh-CN": "审批人"
+  },
+  "apps.": {
+    "en": "apps.",
+    "reviewedEnglishHash": "7e7f7dcdcfa5004c1635089f932b4abdefaf581b83ca4e44686e9f239720200f",
+    "zh-CN": "应用。"
+  },
+  "archived": {
+    "en": "archived",
+    "reviewedEnglishHash": "dd9e881230ebf6e02363abdbb3566ee5aa13d0bae08caaf4334015d16a5a920d",
+    "zh-CN": "归档了"
+  },
+  "are finished, then move it to": {
+    "en": "are finished, then move it to",
+    "reviewedEnglishHash": "c335ae6459d126105b07761ae9b6388ae3cd19a838abe74788a94bfa62e0c4b8",
+    "zh-CN": "完成后，再将其移至"
+  },
+  "aria-label": {
+    "en": "aria-label",
+    "reviewedEnglishHash": "66ba2129a90d4a5810ec62bcf19ac63372c4ca9f44becbd2cf588b101cc8228d",
+    "zh-CN": "Aria 标签"
+  },
+  "as a blocker for this task.": {
+    "en": "as a blocker for this task.",
+    "reviewedEnglishHash": "33a5250e51c966fee948b36bbfd465101706160a2ea4a2d5f4e8953883ec8e3c",
+    "zh-CN": "作为此任务的阻止者。"
+  },
+  "as read.": {
+    "en": "as read.",
+    "reviewedEnglishHash": "5777cbb15a3df61e519b378020ad154baf8a208340a4df18fba05d350c12afb2",
+    "zh-CN": "标记为已读。"
+  },
+  "assigned the issue": {
+    "en": "assigned the issue",
+    "reviewedEnglishHash": "9b57c3c2ef775516648ab02003d277e5da04a01042efcb4b8278f9cceb79762d",
+    "zh-CN": "分配了此任务"
+  },
+  "assigned to": {
+    "en": "assigned to",
+    "reviewedEnglishHash": "83a18d92de004c1689e5c13a9e45ca9bcf74cdae22168ef1f212f5b7479da6b7",
+    "zh-CN": "分配给"
+  },
+  "assignee:me": {
+    "en": "assignee:me",
+    "reviewedEnglishHash": "8c9d6707f7dd7053bb5625a25af71adb5483cdeb670a9c339c67a3fcbd34581e",
+    "zh-CN": "assignee:me"
+  },
+  "at": {
+    "en": "at",
+    "reviewedEnglishHash": "b1d6b91b67c2afa5e322988d9462638d354ddf8a1ef79dba987f815c22b4baee",
+    "zh-CN": "在"
+  },
+  "at minute": {
+    "en": "at minute",
+    "reviewedEnglishHash": "5f2ed72dfcbcf1542bb778713c9d071627aa9f54efcac2a37e841943c1223cf6",
+    "zh-CN": "在第几分钟"
+  },
+  "attached file to": {
+    "en": "attached file to",
+    "reviewedEnglishHash": "188d5b2a7fc08041d1e5ecf5312014cdfb8e8de722203b9419ccdb75f1d5acfb",
+    "zh-CN": "向其添加了附件"
+  },
+  "attachment": {
+    "en": "attachment",
+    "reviewedEnglishHash": "602a5e69c3021bdbd3d25156a02d2cbb467605b8203248eea6af3fb42168d663",
+    "zh-CN": "附件"
+  },
+  "audit:view_agent_actions": {
+    "en": "audit:view_agent_actions",
+    "reviewedEnglishHash": "a529a7982cdf7b546bbbd0cf1a7d47f6b6e7294395c5398089be61f266bf8721",
+    "zh-CN": "audit:view_agent_actions"
+  },
+  "authorized by": {
+    "en": "authorized by",
+    "reviewedEnglishHash": "f2103e76600be153ac19f7c59a3f95a54154a4d34218fdd1935e1216b764f49b",
+    "zh-CN": "授权人"
+  },
+  "automatic attempts.": {
+    "en": "automatic attempts.",
+    "reviewedEnglishHash": "bbe993c641fed4ef49e9e4087fcd844fd4ebf7d68386a0a81eca15ed4b67d109",
+    "zh-CN": "自动尝试。"
+  },
+  "awaiting cost data.": {
+    "en": "awaiting cost data.",
+    "reviewedEnglishHash": "eeb16b0518b21c29b082a1b5d443515ccd6dd0b3b6e4b4d21f8d30b806573010",
+    "zh-CN": "正在等待成本数据。"
+  },
+  "{{agents}} agents paused · {{projects}} projects paused": {
+    "en": "{{agents}} agents paused · {{projects}} projects paused",
+    "reviewedEnglishHash": "0a53d9cff45c14bb2deaa32b1b469201fe8a966964da8a310058683b5744df47",
+    "zh-CN": "{{agents}} 个智能体已暂停 · {{projects}} 个项目已暂停"
+  },
+  "{{amount}} debits": {
+    "en": "{{amount}} debits",
+    "reviewedEnglishHash": "4a2d0afdd3fce4fd931529a235c0acf00eb0e900cffb5f179db94a1285bc56c4",
+    "zh-CN": "支出合计 {{amount}}"
+  },
+  "{{amount}} estimated in range": {
+    "en": "{{amount}} estimated in range",
+    "reviewedEnglishHash": "62949a877da8e388cf9bac4fe533b9dc25bcaf9ab7cf4200bbe88a3161194d8c",
+    "zh-CN": "这段时间内预估支出 {{amount}}"
+  },
+  "{{amount}} spent": {
+    "en": "{{amount}} spent",
+    "reviewedEnglishHash": "4c23cff8c6ef4a04a314baad154a96a7e9cae2fa46c80b2b9733d79497597529",
+    "zh-CN": "已花费 {{amount}}"
+  },
+  "~{{amount}} / wk": {
+    "en": "~{{amount}} / wk",
+    "reviewedEnglishHash": "b84f65767e7af0474d550529abb3b821c80e037c0665e8175051c74d8c4a4252",
+    "zh-CN": "约 {{amount}} / 周"
+  },
+  "~{{api}} api / ~{{sub}} sub runs": {
+    "en": "~{{api}} api / ~{{sub}} sub runs",
+    "reviewedEnglishHash": "2c64b9d1872126b5b3292e296de2b29cdc875674c8a8d291cddaee2197f119c5",
+    "zh-CN": "约 {{api}} 次 API / {{sub}} 次订阅"
+  },
+  "· added": {
+    "en": "· added",
+    "reviewedEnglishHash": "ab2ec5e46067d28e2edd78f99920293bea676ed70b9e9ce1380ac6d601e78890",
+    "zh-CN": "· 已添加"
+  },
+  "· asked": {
+    "en": "· asked",
+    "reviewedEnglishHash": "9107ea69fa543971dfba9507d52bb95e8d5eec522dd01ace9e8dfc72774bc709",
+    "zh-CN": "· 请求于"
+  },
+  "← All reviews": {
+    "en": "← All reviews",
+    "reviewedEnglishHash": "e33611013684e506343dbd953a6410bc5be0a2e482cbbce671ab5c460aeee5c0",
+    "zh-CN": "← 全部审查"
+  },
+  "Assignee: {{from}} -> {{to}}": {
+    "en": "Assignee: {{from}} -> {{to}}",
+    "zh-CN": "负责人：{{from}} → {{to}}",
+    "reviewedEnglishHash": "07205dddd219cc8ab23e651507501726117ad4e1fbc49716f13f21f4d13133fb"
+  },
+  "Args:\n{{args}}": {
+    "en": "Args:\n{{args}}",
+    "zh-CN": "参数：\n{{args}}",
+    "reviewedEnglishHash": "434c4a1e6492e2c8e1bffdf0a9ed7e81a19974101752c75f7bd8d4dbe6167b90"
+  },
+  "Automatic recovery blocked": {
+    "en": "Automatic recovery blocked",
+    "zh-CN": "自动恢复已受阻",
+    "reviewedEnglishHash": "756a8b6e05c1e87238e3e3eaad10498cc8c3743fa5634412963980d2b5205f0e"
+  },
+  "Agent computer was still updating": {
+    "en": "Agent computer was still updating",
+    "zh-CN": "智能体电脑仍在更新",
+    "reviewedEnglishHash": "1ac895d8a6a970d7e2e138b779d5c9145b596aa0a391063b4f97fc7176b150ff"
+  },
+  "Agent computer was not ready": {
+    "en": "Agent computer was not ready",
+    "zh-CN": "智能体电脑尚未就绪",
+    "reviewedEnglishHash": "982de98db5b519fba4e925319262a68a8d0e8d7c7cd723fdb0d8413a10c04a84"
+  },
+  "AI connection required": {
+    "en": "AI connection required",
+    "zh-CN": "需要 AI 连接",
+    "reviewedEnglishHash": "d05f2a9d661976fa68ad83dfcf874b07a9f8d020d4148be4bb2a10daac7bf756"
+  },
+  "AI connection needs attention": {
+    "en": "AI connection needs attention",
+    "zh-CN": "AI 连接需要处理",
+    "reviewedEnglishHash": "ded5bf09ef66c9fa001d30e90ab45a80b41f0486cf10f15a3a1778ff3914b6ad"
+  },
+  "AI connection conflicts with project settings": {
+    "en": "AI connection conflicts with project settings",
+    "zh-CN": "AI 连接与项目设置冲突",
+    "reviewedEnglishHash": "2e924c064dbb2b5e5bd6561cb5c244defe5fabb768568ba87a320cadc00ac26f"
+  },
+  "Agent needs attention": {
+    "en": "Agent needs attention",
+    "zh-CN": "智能体需要处理",
+    "reviewedEnglishHash": "fca5d0b0b10c63edba6db3ed26e8846969613eac2bf84249d228f21b833079c0"
+  },
+  "Automatic retry": {
+    "en": "Automatic retry",
+    "zh-CN": "自动重试",
+    "reviewedEnglishHash": "2a39daf25019b6ca8f5dc74446a049d87b61a39e132d4920b650c9aece5e3bd2"
+  },
+  "Answered questions": {
+    "en": "Answered questions",
+    "zh-CN": "已回答的问题",
+    "reviewedEnglishHash": "bfd9df56f216f55d21a768a319d522c37c6343184f423b90fd56055a00e14b84"
+  }
+}

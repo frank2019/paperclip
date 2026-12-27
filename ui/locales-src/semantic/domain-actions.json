@@ -1,0 +1,32 @@
+{
+  "actions.loadGateways": {
+    "en": "load gateways",
+    "reviewedEnglishHash": "7ede726f460da31c5013bd7aa78fb23c7df78230b0737436b00b1a0da46e517c",
+    "zh-CN": "加载网关"
+  },
+  "actions.checkConfig": {
+    "en": "check the config",
+    "reviewedEnglishHash": "6c6761cd2e0a9c2f16364deb314c4c1de640a865812fabecb8a90f2916576916",
+    "zh-CN": "检查配置"
+  },
+  "actions.checkApp": {
+    "en": "check the app",
+    "reviewedEnglishHash": "4908ae726dbc71ece2936aebd7a8c1df9a31023ae81cca3fb4c605aea8b3b69d",
+    "zh-CN": "检查应用"
+  },
+  "actions.finishSetup": {
+    "en": "finish setup",
+    "reviewedEnglishHash": "5bf61e541dd5d8df84795e399a6743b17efcd0bbe25060c1ab06dbf93cb3b796",
+    "zh-CN": "完成设置"
+  },
+  "actions.loadUsers": {
+    "en": "load users",
+    "reviewedEnglishHash": "b5f68fefb61a1c1d3e7ba1bbe7f09557b96caf8343b19e99d6b509103834bc97",
+    "zh-CN": "加载用户"
+  },
+  "actions.loadOrganizations": {
+    "en": "load organizations",
+    "reviewedEnglishHash": "9fe9c4f42bef2e2322175e6d677df9349a8f546bb36ebc0e7f0ad4dfb6f83939",
+    "zh-CN": "加载组织"
+  }
+}
