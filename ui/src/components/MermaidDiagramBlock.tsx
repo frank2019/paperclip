@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Maximize2 } from "lucide-react";
 import { ANALYTICS_MASK_CLASS, ANALYTICS_WORK_CONTENT_CLASS } from "@/lib/analytics/privacy";
@@ -99,7 +100,7 @@ export function MermaidDiagramBlock({
     return (
       <div className="paperclip-mermaid">
         <p className={cn("paperclip-mermaid-status", error && "paperclip-mermaid-status-error")}>
-          {error ? `Unable to render Mermaid diagram: ${error}` : "Rendering Mermaid diagram..."}
+          {error ? `Unable to render Mermaid diagram: ${error}` : translateInstant("markdownBody.mermaidRendering", { defaultValue: "Rendering Mermaid diagram..." })}
         </p>
         <pre className="paperclip-mermaid-source">
           <code className="language-mermaid">{source}</code>

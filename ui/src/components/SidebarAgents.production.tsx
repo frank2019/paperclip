@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { usePrimaryAgentPresentation } from "@/components/primary-agent/PrimaryAgentPresentation";
 import { isWaitingToStart } from "../lib/agent-queue-wait";
@@ -175,13 +176,13 @@ function SidebarAgentItem({
           <span className="ml-1 flex shrink-0 items-center gap-1">
             {showBuiltInLifecycle ? <BuiltInLifecycleChip status={builtInStatus} compact /> : null}
             {hasInvalidOrgChain ? (
-              <AlertTriangle className={uiStyle("h-3.5 w-3.5 shrink-0 text-amber-500", "h-3.5 w-3.5 shrink-0 text-warning")} aria-label="Invalid reporting chain" />
+              <AlertTriangle className={uiStyle("h-3.5 w-3.5 shrink-0 text-amber-500", "h-3.5 w-3.5 shrink-0 text-warning")} aria-label={translateInstant("agentDetail.invalidReportingChain", { defaultValue: "Invalid reporting chain" })} />
             ) : null}
           </span>
         ) : undefined
       }
       liveAccessory={
-        agent.pauseReason === "budget" ? <BudgetSidebarMarker title="Agent paused by budget" /> : undefined
+        agent.pauseReason === "budget" ? <BudgetSidebarMarker title={translateInstant("Agent paused by budget", { defaultValue: "Agent paused by budget" })} /> : undefined
       }
     />
   );
@@ -216,7 +217,10 @@ function SidebarAgentItem({
                 ? "opacity-100"
                 : "pointer-events-none opacity-0 group-hover/agent:pointer-events-auto group-hover/agent:opacity-100 group-focus-within/agent:pointer-events-auto group-focus-within/agent:opacity-100",
             )}
-            aria-label={`Open actions for ${agent.name}`}
+            aria-label={translateInstant("agentAction.openActionsFor", {
+              name: agent.name,
+              defaultValue: "Open actions for {{name}}",
+            })}
           >
             <MoreHorizontal className="h-3.5 w-3.5" />
           </Button>
@@ -236,7 +240,7 @@ function SidebarAgentItem({
                 ) : (
                   <Star className={cn("size-4", starred && uiStyle("fill-amber-500 text-amber-500", "fill-current text-warning"))} />
                 )}
-                <span>{starred ? "Remove from starred" : "Star agent"}</span>
+                <span>{starred ? translateInstant("sidebar.removeFromStarred", { defaultValue: "Remove from starred" }) : translateInstant("Star agent", { defaultValue: "Star agent" })}</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
             </>
@@ -249,7 +253,7 @@ function SidebarAgentItem({
               }}
             >
               <Pencil className="size-4" />
-              <span>Edit agent</span>
+              <span>{translateInstant("Edit agent", { defaultValue: "Edit agent" })}</span>
             </Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -259,7 +263,7 @@ function SidebarAgentItem({
               onPauseResume(agent, isPaused ? "resume" : "pause");
             }}
             disabled={pauseResumeDisabled}
-            title={isBudgetPaused ? "Agent was paused by budget limits" : undefined}
+            title={isBudgetPaused ? translateInstant("Agent was paused by budget limits", { defaultValue: "Agent was paused by budget limits" }) : undefined}
           >
             {isPaused ? <PlayCircle className="size-4" /> : <PauseCircle className="size-4" />}
             <span>{pauseResumeDisabledLabel}</span>
@@ -273,7 +277,7 @@ function SidebarAgentItem({
             disabled={leaving}
           >
             {leaving ? <Loader2 className="size-4 motion-safe:animate-spin" /> : <LogOut className="size-4" />}
-            <span>{leaving ? "Leaving..." : "Leave agent"}</span>
+            <span>{leaving ? translateInstant("Leaving...", { defaultValue: "Leaving..." }) : translateInstant("Leave agent", { defaultValue: "Leave agent" })}</span>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -523,14 +527,14 @@ export function SidebarAgents({ streamlined = false }: { streamlined?: boolean }
         queryClient.invalidateQueries({ queryKey: queryKeys.agents.detail(agentRouteRef(agent)) }),
       ]);
       pushToast({
-        title: action === "pause" ? "Agent paused" : "Agent resumed",
+        title: action === "pause" ? translateInstant("Agent paused", { defaultValue: "Agent paused" }) : translateInstant("Agent resumed", { defaultValue: "Agent resumed" }),
         body: agent.name,
         tone: "success",
       });
     },
     onError: (error, { agent, action }) => {
       pushToast({
-        title: action === "pause" ? "Could not pause agent" : "Could not resume agent",
+        title: action === "pause" ? translateInstant("Could not pause agent", { defaultValue: "Could not pause agent" }) : translateInstant("Could not resume agent", { defaultValue: "Could not resume agent" }),
         body: error instanceof Error ? error.message : agent.name,
         tone: "error",
       });
@@ -620,7 +624,7 @@ export function SidebarAgents({ streamlined = false }: { streamlined?: boolean }
 
   return (
     <SidebarSection
-      label="Agents"
+      label={translateInstant("Agents", { defaultValue: "Agents" })}
       collapsible={{ open, onOpenChange: setOpen }}
       headerAction={{
         ariaLabel: "New agent",
@@ -630,7 +634,7 @@ export function SidebarAgents({ streamlined = false }: { streamlined?: boolean }
       menu={{
         ariaLabel: "Agents section actions",
         actions: [
-          { type: "item", label: "Browse agents", icon: Users, href: "/agents/all" },
+          { type: "item", label: translateInstant("Browse agents", { defaultValue: "Browse agents" }), icon: Users, href: "/agents/all" },
           { type: "separator" },
         ],
         radioLabel: "Agent sort",
@@ -657,7 +661,7 @@ export function SidebarAgents({ streamlined = false }: { streamlined?: boolean }
             className="flex items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pointer-coarse:py-1 text-(length:--text-compact) font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
           >
             <Users className="shrink-0 h-4 w-4" />
-            <span>See all agents</span>
+            <span>{translateInstant("See all agents", { defaultValue: "See all agents" })}</span>
           </Link>
         );
       })()}

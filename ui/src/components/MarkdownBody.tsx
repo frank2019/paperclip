@@ -1,3 +1,4 @@
+import {translateInstant, useUiLocale} from "@/i18n";
 import { PatchLines } from "./PatchLines";
 import { MermaidDiagramBlock } from "./MermaidDiagramBlock";
 import {
@@ -769,8 +770,14 @@ function CodeBlock({
     }, 1500);
   }, [children, patchText]);
 
-  const copyLabel = failed ? "Copy failed" : copied ? "Copied!" : "Copy";
-  const wrapLabel = wrapLines ? "Unwrap lines" : "Wrap lines";
+  const copyLabel = failed
+    ? translateInstant("Copy failed", { defaultValue: "Copy failed" })
+    : copied
+      ? translateInstant("Copied!", { defaultValue: "Copied!" })
+      : translateInstant("Copy", { defaultValue: "Copy" });
+  const wrapLabel = wrapLines
+    ? translateInstant("markdownBody.unwrapLines", { defaultValue: "Unwrap lines" })
+    : translateInstant("markdownBody.wrapLines", { defaultValue: "Wrap lines" });
 
   return (
     <div className="paperclip-markdown-codeblock" data-wrap-lines={wrapLines || undefined}>
@@ -817,7 +824,7 @@ function CodeBlock({
         <button
           type="button"
           onClick={handleCopy}
-          aria-label="Copy code"
+          aria-label={translateInstant("agentConfig.copyCode", { defaultValue: "Copy code" })}
           title={copyLabel}
           className="paperclip-markdown-codeblock-action paperclip-markdown-codeblock-copy"
           style={codeBlockActionStyle}
@@ -904,7 +911,7 @@ const MarkdownTable: NonNullable<Components["table"]> = ({
   <div
     className="paperclip-markdown-table-scroll max-w-full overflow-x-auto"
     role="region"
-    aria-label="Scrollable table"
+    aria-label={translateInstant("markdownBody.scrollableTable", { defaultValue: "Scrollable table" })}
     tabIndex={0}
   >
     <table {...tableProps} style={tableStyle as React.CSSProperties | undefined}>
@@ -1138,7 +1145,12 @@ const MarkdownCustomImg: NonNullable<Components["img"]> = ({
       data-markdown-image="true"
       role={clickSrc ? "button" : undefined}
       tabIndex={clickSrc ? 0 : undefined}
-      aria-label={clickSrc ? `Open image: ${alt || "Untitled image"}` : undefined}
+      aria-label={clickSrc
+        ? translateInstant("markdownBody.openImage", {
+            alt: alt || translateInstant("markdownBody.untitledImage", { defaultValue: "Untitled image" }),
+            defaultValue: `Open image: ${alt || "Untitled image"}`,
+          })
+        : undefined}
       onClick={onImageClick && clickSrc ? (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -1201,6 +1213,7 @@ function MarkdownBodyImpl({
   resolveWorkspaceFileRef,
   replayContent = "customer",
 }: MarkdownBodyProps) {
+  useUiLocale();
   const { theme } = useTheme();
   const coordinator = useCoordinatorPresentation();
   const streamWords = useContext(MarkdownWordStreaming);

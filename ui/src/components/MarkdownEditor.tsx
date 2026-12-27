@@ -1,3 +1,5 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { FILE_DROP_TARGET_ATTRIBUTE } from "../lib/file-drop-target";
 import { QueryClientContext } from "@tanstack/react-query";
 import { taskMentionQuery } from "@/lib/mention-pool-query";
@@ -997,7 +999,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
           if (!looksEmpty()) return;
           setRichEditorError({
             code: "MDE-EMPTY",
-            message: "Rich editor failed to load content",
+            message: translateInstant("Rich editor failed to load content"),
           });
         }, RICH_EDITOR_EMPTY_CONFIRM_MS);
       }, RICH_EDITOR_EMPTY_CHECK_MS);
@@ -1429,8 +1431,9 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
     <MDXEditor
       ref={setEditorRef}
       translation={(key, fallback, interpolations = {}) =>
-        key === "contentArea.editableMarkdown" && ariaLabel
-          ? ariaLabel
+        key === "contentArea.editableMarkdown"
+          ? ariaLabel ??
+            translateInstant("markdownEditor.editableMarkdown", { defaultValue: "Editable markdown" })
           : Object.entries(interpolations).reduce(
               (text, [name, value]) => text.replaceAll(`{{${name}}}`, String(value)),
               fallback,
@@ -1499,7 +1502,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
       plugins={plugins}
     />
   ), [ariaLabel, bordered, contentClassName, handleRichEditorParseError, placeholder,
-    plugins, readOnly, richEditorError, setEditorRef]);
+    plugins, readOnly, richEditorError, setEditorRef, getLocaleRevision()]);
 
   if (richEditorError) {
     return (
@@ -1513,7 +1516,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
       >
         <div className="flex items-start justify-between gap-3 px-3 pt-2 text-xs text-muted-foreground">
           <p>
-            Rich editor unavailable for this markdown. Showing raw source instead.{" "}
+            {translateInstant("markdownEditor.richEditorUnavailable")}{" "}
             <span data-testid="markdown-editor-fallback-code" className="font-mono">
               {richEditorError.code}
             </span>
@@ -1529,12 +1532,12 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
               setRichEditorError(null);
             }}
           >
-            Retry rich editor
-          </button>
+            {translateInstant("markdownEditor.retryRichEditor")}</button>
         </div>
         <textarea
           ref={fallbackTextareaRef}
-          aria-label={ariaLabel}
+          aria-label={ariaLabel ??
+            translateInstant("markdownEditor.editableMarkdown", { defaultValue: "Editable markdown" })}
           value={value}
           placeholder={placeholder}
           readOnly={readOnly}
@@ -1881,28 +1884,24 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
                 )}
                 {option.kind === "issue" && (
                   <span className="ml-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
-                    Task
-                  </span>
+                    {translateInstant("Task")}</span>
                 )}
                 {option.kind === "project" && option.projectId && (
                   <span className="ml-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
-                    Project
-                  </span>
+                    {translateInstant("entityType.project")}</span>
                 )}
                 {option.kind === "user" && (
                   <span className="ml-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
-                    User
-                  </span>
+                    {translateInstant("User")}</span>
                 )}
                 {option.kind === "skill" && (
                   <span className="ml-auto shrink-0 text-(length:--text-nano) uppercase tracking-wide text-popover-foreground/70">
-                    Skill
+                    {translateInstant("skillStudio.tabs.skill")}
                   </span>
                 )}
                 {option.kind === "routine" && (
                   <span className="ml-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
-                    Routine
-                  </span>
+                    {translateInstant("entityType.routine")}</span>
                 )}
                 {option.kind === "action" && (
                   <span className="ml-auto max-w-28 truncate text-(length:--text-nano) text-popover-foreground/70">
@@ -1922,8 +1921,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
             !bordered && "inset-0 rounded-sm",
           )}
         >
-          Drop {onDropFile ? "file" : "image"} to upload
-        </div>
+          {translateInstant("markdownEditor.drop")}{" "}{onDropFile ? "file" : "image"} {translateInstant("markdownEditor.toUpload")}</div>
       )}
       {uploadError && (
         <p className="px-3 pb-2 text-xs text-destructive">{uploadError}</p>

@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isMacPlatform } from "@/lib/keyboardShortcuts";
 
@@ -18,65 +20,65 @@ function buildSections(coordinatorDecisions: boolean): ShortcutSection[] {
   const modKey = isMacPlatform() ? "⌘" : "Ctrl";
   const decisionsShortcuts: ShortcutEntry[] = coordinatorDecisions
     ? [
-        { keys: ["j"], label: "Move down" },
-        { keys: ["↓"], label: "Move down" },
-        { keys: ["k"], label: "Move up" },
-        { keys: ["↑"], label: "Move up" },
+        { keys: ["j"], label: translateInstant("Move down", { defaultValue: "Move down" }) },
+        { keys: ["↓"], label: translateInstant("Move down", { defaultValue: "Move down" }) },
+        { keys: ["k"], label: translateInstant("Move up", { defaultValue: "Move up" }) },
+        { keys: ["↑"], label: translateInstant("Move up", { defaultValue: "Move up" }) },
         { keys: [modKey, "Enter"], label: "Run primary card action", combo: true },
         { keys: ["Enter"], label: "Preview artifact or open decision" },
         { keys: ["o"], label: "Open linked task" },
         { keys: ["y"], label: "Archive selected card" },
         { keys: ["u"], label: "Undo last archive" },
         { keys: ["m"], label: "Open card actions menu" },
-        { keys: ["Esc"], label: "Clear selection" },
+        { keys: ["Esc"], label: translateInstant("agents.bulk.clearSelection", { defaultValue: "Clear selection" }) },
         { keys: [modKey], label: "Hold to show button shortcut badges" },
       ]
     : [
-        { keys: ["j"], label: "Move down" },
-        { keys: ["↓"], label: "Move down" },
-        { keys: ["k"], label: "Move up" },
-        { keys: ["↑"], label: "Move up" },
+        { keys: ["j"], label: translateInstant("Move down", { defaultValue: "Move down" }) },
+        { keys: ["↓"], label: translateInstant("Move down", { defaultValue: "Move down" }) },
+        { keys: ["k"], label: translateInstant("Move up", { defaultValue: "Move up" }) },
+        { keys: ["↑"], label: translateInstant("Move up", { defaultValue: "Move up" }) },
         { keys: ["Enter"], label: "Expand or collapse decision" },
         { keys: ["x"], label: "Dismiss decision" },
         { keys: ["y"], label: "Dismiss decision" },
       ];
   return [
     {
-      title: "Inbox",
+      title: translateInstant("Inbox", { defaultValue: "Inbox" }),
       shortcuts: [
-        { keys: ["j"], label: "Move down" },
-        { keys: ["↓"], label: "Move down" },
-        { keys: ["k"], label: "Move up" },
-        { keys: ["↑"], label: "Move up" },
-        { keys: ["←"], label: "Collapse selected group" },
-        { keys: ["→"], label: "Expand selected group" },
-        { keys: ["Enter"], label: "Open selected item" },
-        { keys: ["a"], label: "Archive item" },
-        { keys: ["y"], label: "Archive item" },
-        { keys: ["r"], label: "Mark as read" },
-        { keys: ["U"], label: "Mark as unread" },
+        { keys: ["j"], label: translateInstant("Move down", { defaultValue: "Move down" }) },
+        { keys: ["↓"], label: translateInstant("Move down", { defaultValue: "Move down" }) },
+        { keys: ["k"], label: translateInstant("Move up", { defaultValue: "Move up" }) },
+        { keys: ["↑"], label: translateInstant("Move up", { defaultValue: "Move up" }) },
+        { keys: ["←"], label: translateInstant("Collapse selected group", { defaultValue: "Collapse selected group" }) },
+        { keys: ["→"], label: translateInstant("Expand selected group", { defaultValue: "Expand selected group" }) },
+        { keys: ["Enter"], label: translateInstant("Open selected item", { defaultValue: "Open selected item" }) },
+        { keys: ["a"], label: translateInstant("Archive item", { defaultValue: "Archive item" }) },
+        { keys: ["y"], label: translateInstant("Archive item", { defaultValue: "Archive item" }) },
+        { keys: ["r"], label: translateInstant("Mark as read", { defaultValue: "Mark as read" }) },
+        { keys: ["U"], label: translateInstant("Mark as unread", { defaultValue: "Mark as unread" }) },
       ],
     },
     {
-      title: "Task detail",
+      title: translateInstant("keyboardShortcuts.section.taskDetail", { defaultValue: "Task detail" }),
       shortcuts: [
-        { keys: ["y"], label: "Quick-archive back to inbox" },
-        { keys: ["g", "i"], label: "Go to inbox" },
-        { keys: ["g", "c"], label: "Focus comment composer" },
+        { keys: ["y"], label: translateInstant("Quick-archive back to inbox", { defaultValue: "Quick-archive back to inbox" }) },
+        { keys: ["g", "i"], label: translateInstant("Go to inbox", { defaultValue: "Go to inbox" }) },
+        { keys: ["g", "c"], label: translateInstant("Focus comment composer", { defaultValue: "Focus comment composer" }) },
       ],
     },
     {
-      title: "Decisions",
+      title: translateInstant("companySettings.decisions.title", { defaultValue: "Decisions" }),
       shortcuts: decisionsShortcuts,
     },
     {
-      title: "Global",
+      title: translateInstant("Global", { defaultValue: "Global" }),
       shortcuts: [
-        { keys: ["/"], label: "Search current page or quick search" },
-        { keys: ["c"], label: "New task" },
-        { keys: ["["], label: "Toggle sidebar" },
-        { keys: ["]"], label: "Toggle panel" },
-        { keys: ["?"], label: "Show keyboard shortcuts" },
+        { keys: ["/"], label: translateInstant("Search current page or quick search", { defaultValue: "Search current page or quick search" }) },
+        { keys: ["c"], label: translateInstant("New task", { defaultValue: "New task" }) },
+        { keys: ["["], label: translateInstant("Toggle sidebar", { defaultValue: "Toggle sidebar" }) },
+        { keys: ["]"], label: translateInstant("Toggle panel", { defaultValue: "Toggle panel" }) },
+        { keys: ["?"], label: translateInstant("Show keyboard shortcuts", { defaultValue: "Show keyboard shortcuts" }) },
       ],
     },
   ];
@@ -116,7 +118,7 @@ export function KeyboardShortcutsCheatsheetContent({
                       <span key={key} className="flex items-center gap-1">
                         {i > 0 && (
                           <span className="text-xs text-muted-foreground">
-                            {shortcut.combo ? "+" : "then"}
+                            {shortcut.combo ? "+" : translateInstant("then", { defaultValue: "then" })}
                           </span>
                         )}
                         <KeyCap>{key}</KeyCap>
@@ -131,8 +133,7 @@ export function KeyboardShortcutsCheatsheetContent({
       </div>
       <div className="border-t border-border px-5 py-3">
         <p className="text-xs text-muted-foreground">
-          Press <KeyCap>Esc</KeyCap> to close &middot; Shortcuts are disabled in text fields
-        </p>
+          {translateInstant("keyboardShortcuts.pressEscPrefix")}{" "}<KeyCap>{translateInstant("Esc")}</KeyCap> {translateInstant("to close &middot; Shortcuts are disabled in text fields")}</p>
       </div>
     </>
   );
@@ -147,11 +148,12 @@ export function KeyboardShortcutsCheatsheet({
   onOpenChange: (open: boolean) => void;
   coordinatorDecisions?: boolean;
 }) {
+  useTranslation();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md gap-0 p-0 overflow-hidden" showCloseButton={false}>
         <DialogHeader className="px-5 pt-5 pb-3">
-          <DialogTitle className="text-base">Keyboard shortcuts</DialogTitle>
+          <DialogTitle className="text-base">{translateInstant("keyboardShortcuts.title")}</DialogTitle>
         </DialogHeader>
         <KeyboardShortcutsCheatsheetContent coordinatorDecisions={coordinatorDecisions} />
       </DialogContent>

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { Component, Suspense, useState, type ErrorInfo, type ReactNode } from "react";
 import { reportBrowserException } from "../lib/browser-error-reporter";
 import { PaperclipLoading } from "./AnimatedPaperclipIcon";
@@ -16,9 +17,9 @@ function OverlayNotice({ title, onClose, failed = false }: Pick<DeferredOverlayP
     <DialogContent showCloseButton={false} aria-describedby={undefined}>
       <DialogTitle>{failed ? `Couldn't open ${title.toLowerCase()}` : `Loading ${title.toLowerCase()}…`}</DialogTitle>
       {failed
-        ? <p className="text-sm text-muted-foreground">Close this window to keep working. Reload the page before trying again.</p>
+        ? <p className="text-sm text-muted-foreground">{translateInstant("overlay.reloadPrompt", { defaultValue: "Close this window to keep working. Reload the page before trying again." })}</p>
         : <PaperclipLoading className="min-h-0" />}
-      <div className="flex justify-end"><Button variant="outline" onClick={onClose}>{failed ? "Close" : "Cancel"}</Button></div>
+      <div className="flex justify-end"><Button variant="outline" onClick={onClose}>{failed ? translateInstant("Close", { defaultValue: "Close" }) : translateInstant("Cancel", { defaultValue: "Cancel" })}</Button></div>
     </DialogContent>
   </Dialog>;
 }

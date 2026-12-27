@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { GripVertical } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -57,8 +58,8 @@ export function SortablePinnedRow({ id, label, disabled = false, className, hand
   const handle = !disabled && <button
     type="button"
     data-sortable-handle-id={id}
-    aria-label={`Reorder pinned ${label}`}
-    title={`Drag to reorder ${label}`}
+    aria-label={translateInstant("pinnedNavigation.reorderAria", { label, defaultValue: `Reorder pinned ${label}` })}
+    title={translateInstant("pinnedNavigation.reorderTitle", { label, defaultValue: `Drag to reorder ${label}` })}
     onPointerEnter={() => activateFromHandle(id, false)}
     onPointerDown={() => activateFromHandle(id, false)}
     onFocus={() => activateFromHandle(id, true)}

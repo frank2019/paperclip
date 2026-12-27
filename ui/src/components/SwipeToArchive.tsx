@@ -1,6 +1,8 @@
 import { uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Archive } from "lucide-react";
+import { translateInstant } from "../i18n";
 import { cn } from "../lib/utils";
 
 interface SwipeToArchiveProps {
@@ -22,6 +24,7 @@ export function SwipeToArchive({
   selected = false,
   className,
 }: SwipeToArchiveProps) {
+  useTranslation();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const startPointRef = useRef<{ x: number; y: number } | null>(null);
   const widthRef = useRef(0);
@@ -201,7 +204,7 @@ export function SwipeToArchive({
       >
         <span className="inline-flex items-center gap-2 text-sm font-medium">
           <Archive className="h-4 w-4" />
-          Archive
+          {translateInstant("Archive", { defaultValue: "Archive" })}
         </span>
       </div>
       <div

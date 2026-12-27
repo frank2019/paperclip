@@ -1,4 +1,6 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { Inbox, Boxes, CircleCheck, Compass, Database, Folder, History, LayoutDashboard, MessageCircle, MoreHorizontal, Network, Plus, Repeat, Search, Settings, SquarePen, Unplug, type LucideIcon } from "lucide-react";
 import type { Agent, Issue, IssueSummary, Project } from "@paperclipai/shared";
@@ -145,7 +147,7 @@ function SidebarNavigationScrollRegion({
     return () => { viewport.removeEventListener("scroll", measure); observer?.disconnect(); };
   }, []);
   return <div ref={boundaryRef} className="design-sidebar-scroll-frame">
-    <div ref={scrollRef} className="design-sidebar-scroll-viewport scrollbar-while-scrolling" onScroll={handleScroll} role="region" aria-label="Sidebar shortcuts and recents" tabIndex={0}>
+    <div ref={scrollRef} className="design-sidebar-scroll-viewport scrollbar-while-scrolling" onScroll={handleScroll} role="region" aria-label={translateInstant("sidebar.shortcutsAndRecents", { defaultValue: "Sidebar shortcuts and recents" })} tabIndex={0}>
       <div ref={contentRef} className="design-sidebar-scroll-content">
         {children}
       </div>
@@ -156,6 +158,7 @@ function SidebarNavigationScrollRegion({
 /** The navigation is a view of the existing records; it never creates a chat
  * or task just because someone visits or switches agents. */
 export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
+  const { t, i18n } = useTranslation();
   const { companyId, userId, agents, chats, session } = useAgentChatNavigation();
   const unreadChatCount = chats.data?.filter(chat => chat.isUnreadForMe).length ?? 0;
   const pinnedNavigation = usePinnedNavigation(companyId, userId);
@@ -178,12 +181,17 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
   const showRecords = experimentalSettings?.enableRecords === true;
   const destinations = useMemo(
     () =>
-      moreDestinations.filter((item) => {
-        if (responsibilitiesHome && item.to === "/dashboard") return false;
-        if (!showRecords && item.to === "/records") return false;
-        return true;
-      }),
-    [responsibilitiesHome, showRecords],
+      moreDestinations
+        .filter((item) => {
+          if (responsibilitiesHome && item.to === "/dashboard") return false;
+          if (!showRecords && item.to === "/records") return false;
+          return true;
+        })
+        .map((item) => ({
+          ...item,
+          label: translateInstant(item.label, { defaultValue: item.label }),
+        })),
+    [responsibilitiesHome, showRecords, i18n.resolvedLanguage],
   );
   const [moreOpen, setMoreOpen] = useState(false);
   const [recentsOpen, setRecentsOpen] = useState(true);
@@ -281,27 +289,27 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
     scope,
     pinnedKeys,
   }), [agentList, chatList, recentTasks, projectList, projectVisits, scope, pinnedKeys]);
-  const newTaskButton = <Button type="button" variant="ghost" className="design-sidebar-new-task rounded-lg" aria-label="New task" onClick={() => openNewIssue()}>
+  const newTaskButton = <Button type="button" variant="ghost" className="design-sidebar-new-task rounded-lg" aria-label={translateInstant("New task", { defaultValue: "New task" })} onClick={() => openNewIssue()}>
     <SquarePen aria-hidden />
-    <span className="truncate">New task</span>
+    <span className="truncate">{translateInstant("New task", { defaultValue: "New task" })}</span>
   </Button>;
   return <FlyoutAppearanceProvider><TruncatedTextMarqueeProvider><aside className="coordinator-sidebar design-sidebar w-full min-w-0">
     <div className="design-sidebar-brand">
       <SidebarCompanyMenu />
-      <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon-sm" className="design-sidebar-search" aria-label="Global search" onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true, cancelable: true }))}><Search aria-hidden /></Button></TooltipTrigger><TooltipContent side="right">Search tasks, agents, projects</TooltipContent></Tooltip>
+      <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon-sm" className="design-sidebar-search" aria-label={translateInstant("sidebar.globalSearch", { defaultValue: "Global search" })} onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true, cancelable: true }))}><Search aria-hidden /></Button></TooltipTrigger><TooltipContent side="right">{translateInstant("sidebar.searchTooltip", { defaultValue: "Search tasks, agents, projects" })}</TooltipContent></Tooltip>
     </div>
-    <nav ref={primaryNavRef} className="design-sidebar-navigation" aria-label="Workspace navigation">
+    <nav ref={primaryNavRef} className="design-sidebar-navigation" aria-label={translateInstant("sidebar.workspaceNavigation", { defaultValue: "Workspace navigation" })}>
       <div className="design-sidebar-primary design-sidebar-fixed-primary">
         {newTaskButton}
         <div className="design-sidebar-primary mt-2">
-          {responsibilitiesHome && <SidebarNavItem className="design-sidebar-item" to="/responsibilities" label="Dashboard" icon={Compass} />}
-          <SidebarNavItem className="design-sidebar-item" to="/chats" label="Chat" icon={MessageCircle} badge={unreadChatCount} badgeLabel="unread chats" />
+          {responsibilitiesHome && <SidebarNavItem className="design-sidebar-item" to="/responsibilities" label={translateInstant("Dashboard", { defaultValue: "Dashboard" })} icon={Compass} />}
+          <SidebarNavItem className="design-sidebar-item" to="/chats" label={translateInstant("Chat", { defaultValue: "Chat" })} icon={MessageCircle} badge={unreadChatCount} badgeLabel={translateInstant("sidebar.unreadChats", { defaultValue: "unread chats" })} />
           <div className="group/coordinator-new relative">
-            <SidebarNavItem to="/issues" label="Tasks" icon={CircleCheck} className="design-sidebar-item pr-9" linkHandlers={tasksPrefetchHandlers} />
-            <button type="button" aria-label="New task" title="New task" onClick={() => openNewIssue()}
+            <SidebarNavItem to="/issues" label={translateInstant("Tasks", { defaultValue: "Tasks" })} icon={CircleCheck} className="design-sidebar-item pr-9" linkHandlers={tasksPrefetchHandlers} />
+            <button type="button" aria-label={translateInstant("New task", { defaultValue: "New task" })} title={translateInstant("New task", { defaultValue: "New task" })} onClick={() => openNewIssue()}
               className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground opacity-0 transition-opacity group-hover/coordinator-new:opacity-100 group-focus-within/coordinator-new:opacity-100 pointer-coarse:opacity-100 hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring"><Plus className="size-4" /></button>
           </div>
-          <SidebarNavItem className="design-sidebar-item" to="/decisions" label="Inbox" icon={Inbox} badge={attentionCount} badgeLabel="decisions" />
+          <SidebarNavItem className="design-sidebar-item" to="/decisions" label={translateInstant("Inbox", { defaultValue: "Inbox" })} icon={Inbox} badge={attentionCount} badgeLabel={translateInstant("sidebar.decisions", { defaultValue: "decisions" })} />
         </div>
       </div>
       <SidebarNavigationScrollRegion
@@ -311,8 +319,8 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
         <div className="design-sidebar-primary">
           {orderedPins.length > 0 && <PinnedNavigationList key={`${companyId}:${userId}`} items={orderedPins} userId={userId} onReorder={pinnedNavigation.reorder} onUnpin={pinnedNavigation.toggle} />}
           {unpinnedDestinations.length > 0 && <Flyout open={moreOpen} onOpenChange={setMoreOpen}>
-            <FlyoutTrigger asChild><button type="button" aria-label="More workspace pages" className="design-sidebar-item flex w-auto items-center gap-2.5 rounded-lg py-1.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring"><MoreHorizontal className="size-4 shrink-0" /><span>More</span></button></FlyoutTrigger>
-            <FlyoutContent ref={moreContentRef} tabIndex={-1} onOpenAutoFocus={(event) => { event.preventDefault(); moreContentRef.current?.focus(); }} side={isMobile ? "bottom" : "right"} align="start" className="w-56 p-1" aria-label="More workspace pages">
+            <FlyoutTrigger asChild><button type="button" aria-label={translateInstant("sidebar.moreWorkspacePages", { defaultValue: "More workspace pages" })} className="design-sidebar-item flex w-auto items-center gap-2.5 rounded-lg py-1.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring"><MoreHorizontal className="size-4 shrink-0" /><span>{translateInstant("More", { defaultValue: "More" })}</span></button></FlyoutTrigger>
+            <FlyoutContent ref={moreContentRef} tabIndex={-1} onOpenAutoFocus={(event) => { event.preventDefault(); moreContentRef.current?.focus(); }} side={isMobile ? "bottom" : "right"} align="start" className="w-56 p-1" aria-label={translateInstant("sidebar.moreWorkspacePages", { defaultValue: "More workspace pages" })}>
               {unpinnedDestinations.map(({ label, to, icon: Icon, group }, index) => <div key={to}>
                   {index > 0 && unpinnedDestinations[index - 1]!.group !== group ? <div role="separator" className="my-1 border-t border-border" /> : null}
                   <div className="group/navigation-pin relative flex items-center rounded-sm transition-colors hover:bg-accent">
@@ -327,10 +335,10 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
         </div>
         {pinnedNavigation.error && <div role="alert" className="flex items-center gap-2 px-4 py-2 text-xs text-destructive">
           <span>{pinnedNavigation.error}</span>
-          {pinnedNavigation.retry && <Button type="button" variant="link" size="sm" className="h-auto p-0 text-xs" onClick={pinnedNavigation.retry}>Try again</Button>}
+          {pinnedNavigation.retry && <Button type="button" variant="link" size="sm" className="h-auto p-0 text-xs" onClick={pinnedNavigation.retry}>{translateInstant("Try again", { defaultValue: "Try again" })}</Button>}
         </div>}
-        {session.isSuccess && recents.length > 0 && <div className="design-sidebar-recents"><SidebarSection label="Recents" collapsible={{ open: recentsOpen, onOpenChange: setRecentsOpen }}>
-          <div className="design-sidebar-recent-content" role="region" aria-label="Recents">
+        {session.isSuccess && recents.length > 0 && <div className="design-sidebar-recents"><SidebarSection label={translateInstant("sidebar.recents", { defaultValue: "Recents" })} collapsible={{ open: recentsOpen, onOpenChange: setRecentsOpen }}>
+          <div className="design-sidebar-recent-content" role="region" aria-label={translateInstant("sidebar.recents", { defaultValue: "Recents" })}>
           {recents.map(item => item.kind === "task"
             ? <RecentTaskPinRow key={`${scope}:${item.id}`} task={item.task} pins={pinnedNavigation} />
             : item.kind === "chat"
@@ -348,7 +356,7 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
               onClick={loadMoreRecentTasks}
               className="design-sidebar-item w-full text-left text-xs text-muted-foreground hover:text-foreground"
             >
-              Show more
+              {translateInstant("foldCurtain.showMore", { defaultValue: "Show more" })}
             </button>
           )}
           </div>

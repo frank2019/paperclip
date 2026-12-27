@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import type { ReactNode } from "react";
 import { Loader2, ShieldCheck, Terminal, TriangleAlert } from "lucide-react";
@@ -21,7 +22,7 @@ function CliFallback({ hasActiveInvite = false }: { hasActiveInvite?: boolean })
     <div className="mt-6 border-t border-border pt-5">
       <div className="flex items-center gap-2 text-sm font-medium">
         <Terminal className="size-4 text-muted-foreground" aria-hidden />
-        <span>Prefer to finish setup from the host?</span>
+        <span>{translateInstant("bootstrapPending.finishFromHost", { defaultValue: "Prefer to finish setup from the host?" })}</span>
       </div>
       <p className="mt-2 text-sm text-muted-foreground">
         {hasActiveInvite
@@ -50,18 +51,18 @@ function displayIdentity(session: AuthSession) {
 function claimErrorCopy(error: BootstrapPendingPageProps["claimError"]) {
   if (error?.status === 409) {
     return {
-      title: "Someone else has already claimed this instance.",
+      title: translateInstant("bootstrapPending.claimedTitle", { defaultValue: "Someone else has already claimed this instance." }),
       body: "Refresh to sign in, or ask the existing admin to invite you from Settings -> Access.",
     };
   }
   if (error?.status === 401) {
     return {
-      title: "Your session expired. Sign in again to claim this instance.",
+      title: translateInstant("bootstrapPending.sessionExpired", { defaultValue: "Your session expired. Sign in again to claim this instance." }),
       body: "",
     };
   }
   return {
-    title: "We couldn't reach the server. Try again in a moment.",
+    title: translateInstant("bootstrapPending.serverUnreachable", { defaultValue: "We couldn't reach the server. Try again in a moment." }),
     body: "",
   };
 }
@@ -99,19 +100,19 @@ export function BootstrapPendingPage({
             <ShieldCheck className="size-5" aria-hidden />
           </div>
           <div>
-            <h1 className="text-xl font-semibold">You're the instance admin</h1>
+            <h1 className="text-xl font-semibold">{translateInstant("bootstrapPending.adminTitle", { defaultValue: "You're the instance admin" })}</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Setup is complete. Taking you to onboarding to create your first organization...
+              {translateInstant("Setup is complete. Taking you to onboarding to create your first organization...", { defaultValue: "Setup is complete. Taking you to onboarding to create your first organization..." })}
             </p>
           </div>
         </div>
         <div className="mt-5 flex items-center gap-3">
           <Loader2 className="size-4 animate-spin text-muted-foreground" aria-hidden />
-          <span className="text-sm text-muted-foreground">Redirecting...</span>
+          <span className="text-sm text-muted-foreground">{translateInstant("Redirecting...", { defaultValue: "Redirecting..." })}</span>
         </div>
         <div className="mt-5">
           <Button asChild variant="outline">
-            <a href="/">Continue to dashboard</a>
+            <a href="/">{translateInstant("Continue to dashboard", { defaultValue: "Continue to dashboard" })}</a>
           </Button>
         </div>
       </StateChrome>
@@ -128,7 +129,7 @@ export function BootstrapPendingPage({
         </p>
         <div className="mt-5">
           <Button asChild>
-            <Link to="/auth?next=/">Sign in / Create account</Link>
+            <Link to="/auth?next=/">{translateInstant("Sign in / Create account", { defaultValue: "Sign in / Create account" })}</Link>
           </Button>
         </div>
         <CliFallback hasActiveInvite={hasActiveInvite} />
@@ -142,21 +143,21 @@ export function BootstrapPendingPage({
     <StateChrome>
       <h1 className="text-xl font-semibold">Finish setting up this Paperclip</h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        No admin has claimed this instance yet. Claim it now to become the first admin and start onboarding.
+        {translateInstant("bootstrapPending.claimBody", { defaultValue: "No admin has claimed this instance yet. Claim it now to become the first admin and start onboarding." })}
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <Button onClick={onClaim} disabled={isClaiming}>
           {isClaiming && <Loader2 className="mr-2 size-4 animate-spin" aria-hidden />}
-          {isClaiming ? "Claiming..." : "Claim this instance"}
+          {isClaiming ? translateInstant("Claiming...", { defaultValue: "Claiming..." }) : translateInstant("Claim this instance", { defaultValue: "Claim this instance" })}
         </Button>
         <span className="text-sm text-muted-foreground">
-          Signed in as <span className="font-medium text-foreground">{displayIdentity(session)}</span>
+          {translateInstant("Signed in as", { defaultValue: "Signed in as" })} <span className="font-medium text-foreground">{displayIdentity(session)}</span>
         </span>
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
         Wrong account?{" "}
         <Link to="/auth?next=/" className="underline underline-offset-2">
-          Switch account
+          {translateInstant("Switch account", { defaultValue: "Switch account" })}
         </Link>
         .
       </p>

@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { Code2, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -10,17 +12,18 @@ export function FilePreviewModeToggle({ mode, onChange, label, rawDisabled = fal
   rawDisabled?: boolean;
   rawDisabledTitle?: string;
 }) {
+  useTranslation();
   return (
     <div className="flex gap-1" role="group" aria-label={label}>
-      <Button type="button" size="icon-sm" variant={mode === "rendered" ? "secondary" : "ghost"} aria-label="Rendered" title="Rendered" aria-pressed={mode === "rendered"} onClick={() => onChange("rendered")}>
+      <Button type="button" size="icon-sm" variant={mode === "rendered" ? "secondary" : "ghost"} aria-label={translateInstant("Rendered")} title={translateInstant("Rendered")} aria-pressed={mode === "rendered"} onClick={() => onChange("rendered")}>
         <Eye aria-hidden />
       </Button>
       <Button
         type="button"
         size="icon-sm"
         variant={mode === "raw" && !rawDisabled ? "secondary" : "ghost"}
-        aria-label="Raw"
-        title={rawDisabled ? (rawDisabledTitle ?? "Raw view unavailable for large files") : "Raw"}
+        aria-label={translateInstant("Raw", { defaultValue: "Raw" })}
+        title={rawDisabled ? (rawDisabledTitle ?? "Raw view unavailable for large files") : translateInstant("Raw", { defaultValue: "Raw" })}
         aria-pressed={mode === "raw" && !rawDisabled}
         disabled={rawDisabled}
         onClick={() => onChange("raw")}

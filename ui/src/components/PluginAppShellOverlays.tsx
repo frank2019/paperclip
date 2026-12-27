@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useAccountIdentity } from "@/api/companies-query";
 import { useCompany } from "@/context/CompanyContext";
 import { useDialogState } from "@/context/DialogContext";
@@ -38,7 +40,7 @@ function AppShellEntries({
     );
   }
   return (
-    <aside className="plugin-app-shell-overlays" aria-label="Application extensions">
+    <aside className="plugin-app-shell-overlays" aria-label={translateInstant("Application extensions", { defaultValue: "Application extensions" })}>
       {matchingSlots.map((slot) => (
         <PluginSlotMount
           key={`${slot.pluginId}:${slot.pluginVersion}:${slot.id}`}

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
@@ -41,8 +42,8 @@ export function SortablePinnedDndRow({
       data-sortable-handle-id={id}
       {...sortable.attributes}
       {...sortable.listeners}
-      aria-label={`Reorder pinned ${label}`}
-      title={`Drag to reorder ${label}`}
+      aria-label={translateInstant("pinnedNavigation.reorderAria", { label, defaultValue: `Reorder pinned ${label}` })}
+      title={translateInstant("pinnedNavigation.reorderTitle", { label, defaultValue: `Drag to reorder ${label}` })}
       className={cn(
         "absolute top-1/2 flex -translate-y-1/2 touch-none cursor-grab items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity active:cursor-grabbing hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:opacity-100",
         handleClassName,
@@ -101,7 +102,7 @@ function PinnedItem({ item, userId, onUnpin }: { item: PinnedNavigationItem; use
   const rowClassName = "design-sidebar-item design-sidebar-pinned-item";
   const row = (primary: ReactNode, handle: ReactNode) => <div className="design-sidebar-pinned-row relative">
     {primary}
-    <button type="button" aria-label={`Unpin ${item.label}`} title={`Unpin ${item.label}`}
+    <button type="button" aria-label={translateInstant("pinnedNavigation.unpin", { label: item.label, defaultValue: `Unpin ${item.label}` })} title={translateInstant("pinnedNavigation.unpin", { label: item.label, defaultValue: `Unpin ${item.label}` })}
       onMouseDown={event => event.stopPropagation()} onClick={() => onUnpin(item.key)}
       className="absolute right-10 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:opacity-100"><PinOff className="size-3.5" /></button>
     {handle}

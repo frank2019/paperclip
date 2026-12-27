@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useLocation } from "@/lib/router";
 import { ChatDetailMobileNav, ChatDetailSidebar } from "./chat/ChatDetailSidebar";
 import { ChatSetupSidebar } from "./chat/ChatSetupNavigation";
@@ -33,12 +34,12 @@ export function AppsSidebar() {
   return (
     <aside className="w-full h-full min-h-0 border-r border-border bg-background flex flex-col">
       <nav
-        aria-label="Plugins"
+        aria-label={translateInstant("Plugins", { defaultValue: "Plugins" })}
         data-slot="contextual-sidebar-nav"
         className={contextualSidebarStyles.nav}
       >
         <div data-slot="contextual-sidebar-group" className={contextualSidebarStyles.group}>
-          <SidebarNavItem to="/apps" label="All plugins" icon={Store} end />
+          <SidebarNavItem to="/apps" label={translateInstant("apps.sidebar.allPlugins", { defaultValue: "All plugins" })} icon={Store} end />
         </div>
         {developerTabs.length > 0 ? (
           <div data-slot="contextual-sidebar-section" className={contextualSidebarStyles.section}>
@@ -46,13 +47,13 @@ export function AppsSidebar() {
               data-slot="contextual-sidebar-section-label"
               className={contextualSidebarStyles.sectionLabel}
             >
-              Developer
+              {translateInstant("apps.sidebar.developer", { defaultValue: "Developer" })}
             </div>
             <p
               data-slot="contextual-sidebar-section-description"
               className={contextualSidebarStyles.sectionDescription}
             >
-              Advanced setup for developers.
+              {translateInstant("Advanced setup for developers.", { defaultValue: "Advanced setup for developers." })}
             </p>
             <div data-slot="contextual-sidebar-group" className={contextualSidebarStyles.group}>
               {developerTabs.map((tab) => (
@@ -88,7 +89,7 @@ export function AppsMobileNav() {
       groups={[
         {
           key: "plugins",
-          items: [{ key: "all-plugins", to: "/apps", label: "All plugins", icon: Store, end: true }],
+          items: [{ key: "all-plugins", to: "/apps", label: translateInstant("apps.sidebar.allPlugins", { defaultValue: "All plugins" }), icon: Store, end: true }],
         },
         {
           key: "developer",

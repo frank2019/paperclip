@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Archive, MoreHorizontal, Pencil, RefreshCw } from "lucide-react";
@@ -152,10 +153,10 @@ function RecentTasksList({
       recordRecentTask(updated, userId, Date.now());
       await refreshIssueQueries(renameEntry.id);
       setRenameEntry(null);
-      toastActions?.pushToast({ title: "Task renamed", tone: "success" });
+      toastActions?.pushToast({ title: translateInstant("Task renamed", { defaultValue: "Task renamed" }), tone: "success" });
     } catch (error) {
       toastActions?.pushToast({
-        title: "Task rename failed",
+        title: translateInstant("Task rename failed", { defaultValue: "Task rename failed" }),
         body: errorMessage(error, "Unable to rename this task."),
         tone: "error",
       });
@@ -175,7 +176,7 @@ function RecentTasksList({
       });
     } catch (error) {
       toastActions?.pushToast({
-        title: "Task archive failed",
+        title: translateInstant("Task archive failed", { defaultValue: "Task archive failed" }),
         body: errorMessage(error, "Unable to archive this task from the inbox."),
         tone: "error",
       });
@@ -210,7 +211,7 @@ function RecentTasksList({
           }
         }
         setRestartWakeRetryPending(restartRetryStorageKey, entry.id, false);
-        toastActions?.pushToast({ title: "Task restarted", tone: "success" });
+        toastActions?.pushToast({ title: translateInstant("Task restarted", { defaultValue: "Task restarted" }), tone: "success" });
       } else if (state.activePauseHold) {
         throw new Error("This task is paused by a parent task. Restart it from the pause root.");
       } else if (readRestartWakeRetryIssueIds(restartRetryStorageKey).has(entry.id)) {
@@ -231,14 +232,14 @@ function RecentTasksList({
           }
         }
         setRestartWakeRetryPending(restartRetryStorageKey, entry.id, false);
-        toastActions?.pushToast({ title: "Task restarted", tone: "success" });
+        toastActions?.pushToast({ title: translateInstant("Task restarted", { defaultValue: "Task restarted" }), tone: "success" });
       } else {
         await issuesApi.createTreeHold(entry.id, {
           mode: "pause",
           reason: "Paused from Recent Tasks.",
           releasePolicy: { strategy: "manual" },
         });
-        toastActions?.pushToast({ title: "Task paused", tone: "success" });
+        toastActions?.pushToast({ title: translateInstant("Task paused", { defaultValue: "Task paused" }), tone: "success" });
       }
       await queryClient.invalidateQueries({
         queryKey: ["issues", "tree-control-state", entry.id],
@@ -246,7 +247,7 @@ function RecentTasksList({
       await queryClient.invalidateQueries({ queryKey: queryKeys.issues.summaries(companyId) });
     } catch (error) {
       toastActions?.pushToast({
-        title: "Task pause update failed",
+        title: translateInstant("Task pause update failed", { defaultValue: "Task pause update failed" }),
         body: errorMessage(error, "Unable to pause or restart this task."),
         tone: "error",
       });
@@ -262,7 +263,7 @@ function RecentTasksList({
       label={entry.title}
       iconNode={entry.displayStatus === "monitoring" && !liveIssueIds.has(entry.id) ? <StatusIcon {...taskStatusIconProps(entry)} /> : undefined}
       trailing={entry.status === "in_review" && entry.externalConversationState === "waiting"
-        ? <span className="text-xs text-muted-foreground">Idle</span> : undefined}
+        ? <span className="text-xs text-muted-foreground">{translateInstant("orgChart.statusIdle", { defaultValue: "Idle" })}</span> : undefined}
       className="sidebar-action-link pointer-coarse:pr-8"
       liveCount={liveIssueIds.has(entry.id) ? 1 : undefined}
     />
@@ -288,7 +289,7 @@ function RecentTasksList({
           onSelect={() => beginRename(entry)}
         >
           <Pencil aria-hidden="true" />
-          Rename
+          {translateInstant("Rename", { defaultValue: "Rename" })}
         </DropdownMenuItem>
         <DropdownMenuItem
           className={RECENT_TASK_MENU_ITEM_CLASS}
@@ -296,7 +297,7 @@ function RecentTasksList({
           onSelect={() => void archiveTask(entry)}
         >
           <Archive aria-hidden="true" />
-          Archive
+          {translateInstant("Archive", { defaultValue: "Archive" })}
         </DropdownMenuItem>
         <DropdownMenuItem
           className={RECENT_TASK_MENU_ITEM_CLASS}
@@ -304,7 +305,7 @@ function RecentTasksList({
           onSelect={() => void toggleTaskPause(entry)}
         >
           <RefreshCw aria-hidden="true" />
-          Pause/Restart
+          {translateInstant("Pause/Restart", { defaultValue: "Pause/Restart" })}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -313,7 +314,7 @@ function RecentTasksList({
 
   return (
     <>
-      <SidebarSection label="Recent Tasks">
+      <SidebarSection label={translateInstant("dashboard.recentTasks", { defaultValue: "Recent Tasks" })}>
         {entries.map(renderTaskRow)}
         {hasMore ? (
           <button
@@ -321,7 +322,7 @@ function RecentTasksList({
             onClick={loadMore}
             className="w-full px-3 py-1.5 text-left text-xs text-muted-foreground hover:text-foreground"
           >
-            Show more
+            {translateInstant("foldCurtain.showMore", { defaultValue: "Show more" })}
           </button>
         ) : null}
       </SidebarSection>
@@ -335,12 +336,12 @@ function RecentTasksList({
         <DialogContent className="sm:max-w-md">
           <form className="grid gap-4" onSubmit={(event) => void submitRename(event)}>
             <DialogHeader>
-              <DialogTitle>Rename task</DialogTitle>
-              <DialogDescription>Choose a short, clear name for this task.</DialogDescription>
+              <DialogTitle>{translateInstant("Rename task", { defaultValue: "Rename task" })}</DialogTitle>
+              <DialogDescription>{translateInstant("Choose a short, clear name for this task.", { defaultValue: "Choose a short, clear name for this task." })}</DialogDescription>
             </DialogHeader>
             <Input
               autoFocus
-              aria-label="Task name"
+              aria-label={translateInstant("Task name", { defaultValue: "Task name" })}
               value={renameValue}
               disabled={pendingAction === "rename"}
               onChange={(event) => setRenameValue(event.target.value)}
@@ -352,13 +353,13 @@ function RecentTasksList({
                 disabled={pendingAction === "rename"}
                 onClick={() => setRenameEntry(null)}
               >
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </Button>
               <Button
                 type="submit"
                 disabled={pendingAction === "rename" || !renameValue.trim()}
               >
-                {pendingAction === "rename" ? "Saving..." : "Save"}
+                {pendingAction === "rename" ? translateInstant("Saving...", { defaultValue: "Saving..." }) : translateInstant("Save", { defaultValue: "Save" })}
               </Button>
             </DialogFooter>
           </form>

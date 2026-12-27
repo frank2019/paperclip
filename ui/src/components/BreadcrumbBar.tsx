@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { Link } from "@/lib/router";
 import { ChevronRight, Menu, PanelRightClose, PanelRightOpen } from "lucide-react";
@@ -15,6 +16,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Fragment, useMemo, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { PluginSlotOutlet, usePluginSlots } from "@/plugins/slots";
 import { PluginLauncherOutlet, usePluginLaunchers } from "@/plugins/launchers";
 import { ANALYTICS_WORK_CONTENT_CLASS, breadcrumbWorkContentClass } from "@/lib/analytics/privacy";
@@ -69,6 +71,7 @@ export function BreadcrumbBar({ taskDetailLayout = false, showPropertiesToggle =
   toolbarAction?: ReactNode;
 }) {
   const coordinatorEnabled = useCoordinatorPresentation();
+  const { t } = useTranslation();
   const {
     breadcrumbs,
     breadcrumbToolbar,
@@ -87,8 +90,8 @@ export function BreadcrumbBar({ taskDetailLayout = false, showPropertiesToggle =
       size="icon-sm"
       className="ml-1 size-9 shrink-0 text-muted-foreground md:ml-5"
       onClick={toggleTaskPanel}
-      aria-label={taskPanelOpen ? "Hide properties" : "Show properties"}
-      title={taskPanelOpen ? "Hide properties" : "Show properties"}
+      aria-label={taskPanelOpen ? t("breadcrumb.hideProperties") : t("Show properties")}
+      title={taskPanelOpen ? t("breadcrumb.hideProperties") : t("Show properties")}
     >
       {taskPanelOpen ? <PanelRightClose className="h-4 w-4" /> : <PanelRightOpen className="h-4 w-4" />}
     </Button>
@@ -115,7 +118,7 @@ export function BreadcrumbBar({ taskDetailLayout = false, showPropertiesToggle =
       size="icon-sm"
       className="mr-2 shrink-0"
       onClick={toggleSidebar}
-      aria-label="Open sidebar"
+      aria-label={translateInstant("Open sidebar", { defaultValue: "Open sidebar" })}
     >
       <Menu className="h-5 w-5" />
     </Button>

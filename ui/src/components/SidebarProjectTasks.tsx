@@ -1,4 +1,6 @@
+import { translateInstant } from "@/i18n";
 import { useId, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { Folder, FolderOpen, SquareArrowOutUpRight } from "lucide-react";
 import type { Issue, Project } from "@paperclipai/shared";
@@ -19,6 +21,7 @@ export function SidebarProjectTasks({ project, userId, renderRow, className, ren
   className?: string;
   renderTask?: (task: Issue) => ReactNode;
 }) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const contentId = useId();
   const { data: tasks, isPending, error } = useQuery({
@@ -45,14 +48,14 @@ export function SidebarProjectTasks({ project, userId, renderRow, className, ren
       </button>
     )}
     {expanded && <div id={contentId} className="design-sidebar-primary ms-2">
-      {isPending ? <p className="px-3 py-2 text-xs text-muted-foreground" role="status">Loading tasks…</p>
-        : error ? <p className="px-3 py-2 text-xs text-muted-foreground" role="alert">Couldn’t load tasks.</p>
+      {isPending ? <p className="px-3 py-2 text-xs text-muted-foreground" role="status">{translateInstant("Loading tasks…", { defaultValue: "Loading tasks…" })}</p>
+        : error ? <p className="px-3 py-2 text-xs text-muted-foreground" role="alert">{translateInstant("sidebar.couldNotLoadTasks", { defaultValue: "Couldn’t load tasks." })}</p>
           : [...liveTasks.values()].map(task => <div key={task.id}>{renderTask ? renderTask(task)
             : <RecentTaskNavItem className="design-sidebar-item" task={task} label={task.title} iconNode={<StatusIcon {...taskStatusIconProps(task)} />} />}</div>)}
       <SidebarNavItem
         className="design-sidebar-item"
         to={`${projectUrl(project)}/issues`}
-        label="Open project"
+        label={translateInstant("Open project", { defaultValue: "Open project" })}
         icon={SquareArrowOutUpRight}
       />
     </div>}

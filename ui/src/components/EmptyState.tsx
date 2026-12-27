@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,8 @@ export function EmptyState({
   onAction,
   hideActionIcon = false,
 }: EmptyStateProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="empty-state empty-state-artwork grid w-full flex-1 justify-items-center text-center" data-placement={placement}>
       <div className={cn("flex flex-col items-center justify-center gap-5", placement === "center" && "py-6")}>
@@ -38,14 +41,14 @@ export function EmptyState({
           {graphic ?? <span className="empty-state-logo" />}
         </div>
         <div className="max-w-md space-y-1.5">
-          {title && <p className="text-base font-semibold text-foreground">{title}</p>}
-          <p className="whitespace-pre-line text-sm text-muted-foreground">{message}</p>
-          {description && <p className="text-sm text-muted-foreground">{description}</p>}
+          {title && <p className="text-base font-semibold text-foreground">{t(title, { defaultValue: title })}</p>}
+          <p className="whitespace-pre-line text-sm text-muted-foreground">{t(message, { defaultValue: message })}</p>
+          {description && <p className="text-sm text-muted-foreground">{t(description, { defaultValue: description })}</p>}
         </div>
         {action && onAction && (
           <Button onClick={onAction}>
             {!hideActionIcon && <Plus className="h-4 w-4 mr-1.5" />}
-            {action}
+            {t(action, { defaultValue: action })}
           </Button>
         )}
       </div>

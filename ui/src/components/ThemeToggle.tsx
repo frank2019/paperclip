@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Contrast, Monitor, Moon, Sun } from "lucide-react";
 
@@ -110,7 +111,7 @@ function AppearanceMenu({ className, variant, onAfterToggle }: ThemeToggleProps)
     <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger
         ref={trigger}
-        aria-label="Appearance"
+        aria-label={translateInstant("Appearance", { defaultValue: "Appearance" })}
         className={cn(
           "flex w-full items-center text-left text-foreground transition-colors hover:bg-accent data-[state=open]:bg-accent",
           compact
@@ -141,7 +142,7 @@ function AppearanceMenu({ className, variant, onAfterToggle }: ThemeToggleProps)
           <Contrast className="size-4" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className={compact ? undefined : "block text-sm font-medium"}>Appearance</span>
+          <span className={compact ? undefined : "block text-sm font-medium"}>{translateInstant("Appearance", { defaultValue: "Appearance" })}</span>
           {!compact && (
             <span className="block text-xs text-muted-foreground">
               {options.find(option => option.value === preference)?.label}
@@ -152,7 +153,7 @@ function AppearanceMenu({ className, variant, onAfterToggle }: ThemeToggleProps)
       </DropdownMenuTrigger>
       <DropdownMenuContent
         ref={content}
-        aria-label="Appearance"
+        aria-label={translateInstant("Appearance", { defaultValue: "Appearance" })}
         side={isMobile ? "top" : "right"}
         align="start"
         {...(open && menuOffsets(compact, refreshed, isMobile))}

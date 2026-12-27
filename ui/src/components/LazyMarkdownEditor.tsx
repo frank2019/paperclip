@@ -22,6 +22,7 @@ import {
   whenAgentChatPainted,
 } from "@/hooks/useChatInitialLoadSettled";
 import { cn } from "../lib/utils";
+import { translateInstant } from "@/i18n";
 
 export type { MarkdownEditorProps, MarkdownEditorRef, MentionOption };
 
@@ -466,7 +467,7 @@ export const LazyMarkdownEditor = forwardRef<MarkdownEditorRef, LazyMarkdownEdit
       >
         <textarea
           ref={fallbackRef}
-          aria-label={ariaLabel ?? "editable markdown"}
+          aria-label={ariaLabel ?? translateInstant("markdownEditor.editableMarkdown", { defaultValue: "Editable markdown" })}
           data-testid="lazy-markdown-editor-fallback"
           data-placeholder={placeholder ?? ""}
           value={value}

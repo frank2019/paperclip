@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface PageSkeletonProps {
@@ -119,7 +120,7 @@ export function PageSkeleton({ variant = "list", collectionHeading }: PageSkelet
           <div aria-hidden="true" className={collectionHeading === "date"
             ? "flex items-center justify-center py-1.5 text-(length:--text-nano)"
             : "flex items-center py-1.5 text-sm"}>
-            <span className="invisible">Loading</span>
+            <span className="invisible">{translateInstant("queryError.loading", { defaultValue: "Loading" })}</span>
           </div>
         ) : null}
         {Array.from({ length: 8 }, (_, index) => (

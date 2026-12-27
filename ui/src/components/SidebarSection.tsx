@@ -1,4 +1,5 @@
 import { useState, type ComponentType, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "@/lib/router";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -68,6 +69,7 @@ function SidebarSectionHeader({
   label,
   menu,
 }: Pick<SidebarSectionProps, "collapsible" | "headerAction" | "label" | "menu">) {
+  const { t } = useTranslation(undefined, { useSuspense: false });
   const { isMobile } = useSidebar();
   const [menuOpen, setMenuOpen] = useState(false);
   const hasMenu = Boolean(
@@ -87,7 +89,12 @@ function SidebarSectionHeader({
     "h-5 w-5 shrink-0 text-muted-foreground/60 transition-opacity hover:text-foreground data-[state=open]:opacity-100",
     headerControlVisibilityClassName,
   );
-  const headerContent = <span data-slot="sidebar-group-label" className={labelClassName}>{label}</span>;
+  const translatedLabel = t(label, { defaultValue: label });
+  const translatedMenuLabel = menu?.ariaLabel ? t(menu.ariaLabel, { defaultValue: menu.ariaLabel }) : undefined;
+  const translatedHeaderActionLabel = headerAction
+    ? t(headerAction.ariaLabel, { defaultValue: headerAction.ariaLabel })
+    : undefined;
+  const headerContent = <span data-slot="sidebar-group-label" className={labelClassName}>{translatedLabel}</span>;
   const HeaderActionIcon = headerAction?.icon;
 
   const headingControl = hasMenu ? (
@@ -101,7 +108,10 @@ function SidebarSectionHeader({
             "hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
             menuOpen && "bg-accent/50",
           )}
-          aria-label={menu?.ariaLabel ?? `${label} actions`}
+          aria-label={translatedMenuLabel ?? t("{{label}} actions", {
+            defaultValue: "{{label}} actions",
+            label: translatedLabel,
+          })}
         >
           {headerContent}
         </button>
@@ -115,7 +125,7 @@ function SidebarSectionHeader({
           const content = (
             <>
               {Icon ? <Icon className="size-4" /> : null}
-              <span>{action.label}</span>
+              <span>{t(action.label, { defaultValue: action.label })}</span>
             </>
           );
           if (action.href) {
@@ -135,11 +145,11 @@ function SidebarSectionHeader({
           <DropdownMenuRadioGroup
             value={menu.radioValue}
             onValueChange={menu.onRadioValueChange}
-            aria-label={menu.radioLabel}
+            aria-label={menu.radioLabel ? t(menu.radioLabel, { defaultValue: menu.radioLabel }) : undefined}
           >
             {menu.radioChoices.map((choice) => (
               <DropdownMenuRadioItem key={choice.value} value={choice.value}>
-                {choice.label}
+                {t(choice.label, { defaultValue: choice.label })}
               </DropdownMenuRadioItem>
             ))}
           </DropdownMenuRadioGroup>
@@ -159,7 +169,9 @@ function SidebarSectionHeader({
               type="button"
               data-slot="icon-button"
               className="absolute -left-4 flex h-5 w-5 items-center justify-center rounded-sm outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
-              aria-label={collapsible.open ? `Collapse ${label}` : `Expand ${label}`}
+              aria-label={collapsible.open
+                ? t("Collapse {{label}}", { defaultValue: "Collapse {{label}}", label: translatedLabel })
+                : t("Expand {{label}}", { defaultValue: "Expand {{label}}", label: translatedLabel })}
             >
               <ChevronRight className={caretClassName} aria-hidden="true" />
             </button>

@@ -1,5 +1,7 @@
+import { translateInstant } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   type LucideIcon,
 } from "lucide-react";
@@ -32,6 +34,7 @@ interface AgentIconPickerProps {
 }
 
 export function AgentIconPicker({ value, onChange, children }: AgentIconPickerProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
 
@@ -48,7 +51,7 @@ export function AgentIconPicker({ value, onChange, children }: AgentIconPickerPr
       <PopoverContent className="w-72 p-3" align="start">
         <Input
           aria-label={uiRefresh ? "Search icons" : undefined}
-          placeholder="Search icons..."
+          placeholder={translateInstant("agentIconPicker.searchPlaceholder", { defaultValue: "Search icons..." })}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="mb-2 h-8 text-sm"
@@ -74,7 +77,7 @@ export function AgentIconPicker({ value, onChange, children }: AgentIconPickerPr
             </button>
           ))}
           {filtered.length === 0 && (
-            <p className={`${uiStyle("col-span-7", "col-span-full")} text-xs text-muted-foreground text-center py-2`}>No icons match</p>
+            <p className={`${uiStyle("col-span-7", "col-span-full")} text-xs text-muted-foreground text-center py-2`}>{translateInstant("agentIconPicker.noIconsMatch", { defaultValue: "No icons match" })}</p>
           )}
         </div>
       </PopoverContent>

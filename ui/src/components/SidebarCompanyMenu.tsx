@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { lazy, Suspense, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -201,8 +202,8 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange }: SidebarCompa
           className="h-9 min-w-0 flex-1 justify-start gap-2 px-4 text-left hover:bg-sidebar-accent hover:text-sidebar-accent-foreground dark:hover:bg-sidebar-accent dark:hover:text-sidebar-accent-foreground"
           aria-label={
             currentName
-              ? `Open ${currentName} ${switcherNoun} switcher`
-              : `Open ${switcherNoun} switcher`
+              ? translateInstant("sidebar.openOrganizationSwitcherFor", { name: currentName, defaultValue: `Open ${currentName} organization switcher` })
+              : translateInstant("sidebar.openOrganizationSwitcher", { defaultValue: "Open organization switcher" })
           }
         >
           {/* Customer data: the organization name stays masked in session replay. */}
@@ -213,7 +214,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange }: SidebarCompa
               marqueeResetKey={open}
               className={`min-w-0 flex-1 truncate ${uiStyle("text-sm font-bold", "text-base font-bold tracking-tight")} text-foreground`}
             >
-              {currentName ?? `Select ${switcherNoun}`}
+              {currentName ?? translateInstant("sidebar.selectOrganization", { defaultValue: "Select organization" })}
             </TruncatedText>
           </span>
         </Button>
@@ -225,7 +226,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange }: SidebarCompa
       >
         <FlyoutHeader className="flex h-(--organization-popover-header-height) items-center justify-between gap-2 px-3.5">
           <DropdownMenuLabel className="p-0 text-(length:--text-compact) font-semibold text-foreground">
-            Organizations
+            {translateInstant("Organizations", { defaultValue: "Organizations" })}
           </DropdownMenuLabel>
           <button
             type="button"
@@ -236,7 +237,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange }: SidebarCompa
             }}
             className="rounded px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
-            {isEditingOrder ? "Done" : "Edit"}
+            {isEditingOrder ? translateInstant("Done", { defaultValue: "Done" }) : translateInstant("Edit", { defaultValue: "Edit" })}
           </button>
         </FlyoutHeader>
         <FlyoutOptions className="flex max-h-96 flex-col gap-0.5 overflow-y-auto px-2.5 pb-2 pt-1">
@@ -286,11 +287,11 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange }: SidebarCompa
                   }}
                 >
                   <RefreshCw className="h-4 w-4 mr-2" />
-                  Try again
+                  {translateInstant("Try again", { defaultValue: "Try again" })}
                 </DropdownMenuItem>
               </>
             ) : (
-              <DropdownMenuItem disabled>No organizations</DropdownMenuItem>
+              <DropdownMenuItem disabled>{translateInstant("sidebar.noOrganizations", { defaultValue: "No organizations" })}</DropdownMenuItem>
             )
           ) : null}
         </FlyoutOptions>
@@ -304,7 +305,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange }: SidebarCompa
               <span className="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
                 <Plus className="size-4" />
               </span>
-              <TruncatedText className="min-w-0 flex-1 truncate">Create organization</TruncatedText>
+              <TruncatedText className="min-w-0 flex-1 truncate">{translateInstant("Create organization", { defaultValue: "Create organization" })}</TruncatedText>
             </DropdownMenuItem>
           )}
           {showInvitePeople ? (
@@ -323,7 +324,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange }: SidebarCompa
                   <UserPlus className="size-4" />
                 </span>
                 <TruncatedText className="min-w-0 flex-1 truncate">
-                  {currentName ? `Invite people to ${currentName}` : "Invite people"}
+                  {currentName ? translateInstant("Invite people to {{name}}", { name: currentName, defaultValue: `Invite people to ${currentName}` }) : translateInstant("Invite people", { defaultValue: "Invite people" })}
                 </TruncatedText>
               </Link>
             </DropdownMenuItem>
@@ -338,7 +339,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange }: SidebarCompa
                 <LogOut className="size-4" />
               </span>
               <TruncatedText className="min-w-0 flex-1 truncate">
-                {signOutMutation.isPending ? "Signing out..." : "Sign out"}
+                {signOutMutation.isPending ? translateInstant("Signing out...", { defaultValue: "Signing out..." }) : translateInstant("Sign out", { defaultValue: "Sign out" })}
               </TruncatedText>
             </DropdownMenuItem>
           ) : null}

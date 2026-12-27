@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useDesignSandbox } from "@/context/DesignSandboxContext";
 import { BoardDialogs } from "./BoardDialogs";
@@ -301,8 +302,8 @@ export function Layout() {
     });
     if (bounce) {
       pushToast?.({
-        title: `${matchedCompany.name} is archived`,
-        body: `Switched to ${bounce.name}.`,
+        title: translateInstant("layout.companyArchivedTitle", { name: matchedCompany.name, defaultValue: "{{name}} is archived" }),
+        body: translateInstant("layout.companyArchivedBody", { name: bounce.name, defaultValue: "Switched to {{name}}." }),
         tone: "info",
         dedupeKey: `archived-company-bounce:${matchedCompany.id}`,
       });
@@ -500,8 +501,7 @@ export function Layout() {
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-(--z-200) focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          Skip to Main Content
-        </a>
+          {translateInstant("layout.skipToMainContent")}</a>
         <WorktreeBanner />
         <DevRestartBanner devServer={health?.devServer} />
         <div
@@ -516,7 +516,7 @@ export function Layout() {
               data-slot="mobile-drawer-backdrop"
               className={uiStyle("fixed inset-0 z-40 bg-black/50", "fixed inset-0 z-40 bg-scrim")}
               onClick={() => setSidebarOpen(false)}
-              aria-label="Close sidebar"
+              aria-label={translateInstant("Close sidebar")}
             />
           )}
 

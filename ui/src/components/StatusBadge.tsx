@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiRefresh } from "@/lib/ui-refresh";
 import type { CSSProperties } from "react";
 import { resolveTaskStatusPresentation, type TaskStatusPresentationInput } from "../lib/task-status-presentation";
@@ -27,6 +28,14 @@ function sentenceCaseStatus(status: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+function statusKey(status: string): string {
+  return status.replace(/_([a-z])/g, (_match, letter: string) => letter.toUpperCase());
+}
+
+function statusFallback(status: string): string {
+  return status.replace(/[_-]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
 /**
  * Generic status badge for runs / goals / approvals (not task status).
  */
@@ -41,7 +50,7 @@ export function StatusBadge({ status, label, className }: { status: string; labe
         className
       )}
     >
-      {label ?? status.replace(/[_-]/g, " ")}
+      {label ?? translateInstant(`status.${statusKey(status)}`, { defaultValue: statusFallback(status) })}
     </span>
   );
 }
@@ -62,7 +71,9 @@ export function AgentStatusBadge({ status }: { status: string }) {
       )}
       style={scStyle(cssVar)}
     >
-      {label.replace(/_/g, " ")}
+      {translateInstant(`agentStatus.${statusKey(label)}`, {
+        defaultValue: translateInstant(`status.${statusKey(label)}`, { defaultValue: statusFallback(label) }),
+      })}
     </span>
   );
 }

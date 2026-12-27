@@ -1,4 +1,6 @@
 import { useState, type CSSProperties } from "react";
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import {
   BookOpen,
@@ -28,6 +30,7 @@ import { cn } from "../lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
 import { SidebarServerInfo } from "./SidebarServerInfo";
 import { TruncatedText } from "./TruncatedText";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const INVITES_PATH = "/company/settings/members?tab=invites";
 const DOCS_URL = "https://docs.paperclip.ing/";
@@ -120,6 +123,7 @@ export function SidebarAccountMenu({
   onOpenChange,
   shadow,
 }: SidebarAccountMenuProps) {
+  const { t } = useTranslation();
   const cloud = useCloudInstance();
   const isCloud = Boolean(cloud);
   const { selectedCompany, selectedCompanyId } = useCompany();
@@ -169,9 +173,13 @@ export function SidebarAccountMenu({
 
   const signOutMutation = useSignOut({ onSignedOut: closeNavigationChrome });
 
-  const displayName = session?.user.name?.trim() || "User";
-  const secondaryLabel =
-    session?.user.email?.trim() || (deploymentMode === "authenticated" ? "Signed in" : "Local workspace");
+  const rawDisplayName = session?.user.name?.trim();
+  const displayName = rawDisplayName
+    ? translateInstant(rawDisplayName, { defaultValue: rawDisplayName })
+    : translateInstant("User", { defaultValue: "User" });
+  const secondaryLabel = session?.user.email?.trim() || (deploymentMode === "authenticated"
+    ? translateInstant("Signed in", { defaultValue: "Signed in" })
+    : translateInstant("Local workspace", { defaultValue: "Local workspace" }));
   const initials = deriveInitials(displayName);
   const profileHref = userProfilePath(session?.user);
 
@@ -195,7 +203,7 @@ export function SidebarAccountMenu({
                 "flex min-w-0 items-center gap-2.5 rounded-lg text-left text-(length:--text-compact) font-medium text-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
                 "flex-1 px-2 py-1.5",
               )}
-              aria-label="Open account menu"
+              aria-label={translateInstant("Open account menu")}
             >
               <Avatar size="sm">
                 {session?.user.image ? <AvatarImage src={session.user.image} alt={displayName} /> : null}
@@ -206,7 +214,7 @@ export function SidebarAccountMenu({
           </PopoverTrigger>
           <FlyoutContent
             shadow={shadow}
-            aria-label="Account"
+            aria-label={t("Account", { defaultValue: "Account" })}
             side="top"
             align="start"
             sideOffset={10}
@@ -216,7 +224,7 @@ export function SidebarAccountMenu({
             <FlyoutHeader data-flyout-profile data-marquee-surface className="relative flex h-(--profile-popover-header-height) shrink-0 items-center gap-2.5 px-3.5">
               <Link
                 to={profileHref}
-                aria-label="View profile"
+                aria-label={translateInstant("View profile")}
                 onClick={closeNavigationChrome}
                 className="absolute inset-0 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               />
@@ -273,7 +281,7 @@ export function SidebarAccountMenu({
                     fallback={
                       index === 0 && showInvite && inviteHref ? (
                         <MenuAction
-                          label="Invite"
+                          label={translateInstant("entityType.invite", { defaultValue: "Invite" })}
                           icon={UserPlus}
                           href={inviteHref}
                           onClick={closeNavigationChrome}
@@ -283,27 +291,28 @@ export function SidebarAccountMenu({
                   />
                 ))}
               <MenuAction
-                label="Settings"
+                label={translateInstant("Settings")}
                 icon={Settings}
                 href="/company/settings"
                 onClick={closeNavigationChrome}
               />
               {showStandaloneInvite && inviteHref ? (
                 <MenuAction
-                  label="Invite"
+                  label={translateInstant("entityType.invite")}
                   icon={UserPlus}
                   href={inviteHref}
                   onClick={closeNavigationChrome}
                 />
               ) : null}
               <MenuAction
-                label="Documentation"
+                label={translateInstant("Documentation")}
                 icon={BookOpen}
                 href={DOCS_URL}
                 external
                 onClick={() => setOpen(false)}
               />
               <ThemeToggle variant="compact-menu-action" onAfterToggle={() => setOpen(false)} />
+              <LanguageSwitcher variant="inline" onLanguageChange={() => setOpen(false)} />
               {deploymentMode === "authenticated" ? (
                 <button
                   type="button"
@@ -318,7 +327,7 @@ export function SidebarAccountMenu({
                     <LogOut className="size-4" />
                   </span>
                   <TruncatedText className="min-w-0 flex-1 truncate">
-                    {signOutMutation.isPending ? "Signing out..." : "Sign out"}
+                    {signOutMutation.isPending ? t("Signing out...", { defaultValue: "Signing out..." }) : t("Sign out", { defaultValue: "Sign out" })}
                   </TruncatedText>
                 </button>
               ) : null}
@@ -348,13 +357,13 @@ export function SidebarAccountMenu({
                 href={FEEDBACK_URL}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Share feedback"
+                aria-label={translateInstant("Share feedback")}
                 className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground/50 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Flag className="h-4 w-4" aria-hidden="true" />
               </a>
             </TooltipTrigger>
-            <TooltipContent side="top">Share feedback</TooltipContent>
+            <TooltipContent side="top">{translateInstant("Share feedback")}</TooltipContent>
           </Tooltip>
         ) : null}
       </div>
