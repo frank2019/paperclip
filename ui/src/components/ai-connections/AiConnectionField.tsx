@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { CARD_ENTER, CARD_EXIT } from "../onboarding/onboarding-motion";
@@ -187,16 +188,16 @@ export function AiConnectionField({
   return (
     <div className="space-y-4">
       {(compatiblePools.length > 0 || value?.mode === "router") && <label className="block space-y-1 text-sm">
-        AI connection
+        {translateInstant("AI connection")}
         <select className={cn("block w-full rounded-md border bg-background px-3 py-2", ANALYTICS_MASK_CLASS)} disabled={readOnly} value={value?.mode === "router" ? value.connectionId : ""} onChange={event => {
           if (event.target.value) onChange({ mode: "router", connectionId: event.target.value });
           else onChange({ mode: "responsible_user", provider, method });
         }}>
-          <option value="">Individual account</option>
-          {compatiblePools.map(pool => <option key={pool.id} value={pool.id}>{pool.name} · Experimental pool</option>)}
-          {value?.mode === "router" && !compatiblePools.some(pool => pool.id === value.connectionId) && <option value={value.connectionId}>Pool unavailable — enable routing and the pool</option>}
+          <option value="">{translateInstant("Individual account")}</option>
+          {compatiblePools.map(pool => <option key={pool.id} value={pool.id}>{pool.name} {translateInstant("· Experimental pool")}</option>)}
+          {value?.mode === "router" && !compatiblePools.some(pool => pool.id === value.connectionId) && <option value={value.connectionId}>{translateInstant("Pool unavailable — enable routing and the pool")}</option>}
         </select>
-        {value?.mode === "router" && <span className="text-muted-foreground">New tasks rotate. Existing tasks keep their account.</span>}
+        {value?.mode === "router" && <span className="text-muted-foreground">{translateInstant("New tasks rotate. Existing tasks keep their account.")}</span>}
       </label>}
       {value?.mode !== "router" && <AiConnectionSelect
         allowYouCom={allowYouCom}
@@ -223,9 +224,9 @@ export function AiConnectionField({
       <Dialog open={connecting} onOpenChange={(open) => { if (!open && !selectDefault.isPending) closeConnection(); }}>
         <DialogContent className={cn("max-h-(--sz-85vh) overflow-y-auto scrollbar-none connect-account-dialog gap-6 p-6 sm:max-w-2xl sm:p-10", ANALYTICS_MASK_CLASS)} onCloseAutoFocus={restoreFocus}>
           <DialogHeader className="items-center gap-1 text-center sm:text-center">
-            <DialogTitle className="text-2xl font-normal text-foreground">{reconnecting ? "Reconnect account" : "Connect account"}</DialogTitle>
+            <DialogTitle className="text-2xl font-normal text-foreground">{reconnecting ? translateInstant("Reconnect account", { defaultValue: "Reconnect account" }) : translateInstant("Connect account", { defaultValue: "Connect account" })}</DialogTitle>
             <DialogDescription className="text-base leading-relaxed">
-              {advancedSetup ? "Choose a provider connection for this agent." : reconnecting ? "Sign in again to repair your current default account. Its agent access stays the same." : <>This account will become your default for this provider.<br />Your tasks will use it. Other users keep their own default.</>}
+              {advancedSetup ? translateInstant("Choose a provider connection for this agent.", { defaultValue: "Choose a provider connection for this agent." }) : reconnecting ? translateInstant("Sign in again to repair your current default account. Its agent access stays the same.", { defaultValue: "Sign in again to repair your current default account. Its agent access stays the same." }) : <>This account will become your default for this provider.<br />Your tasks will use it. Other users keep their own default.</>}
             </DialogDescription>
           </DialogHeader>
           <MotionConfig reducedMotion="user">
@@ -248,15 +249,15 @@ export function AiConnectionField({
           {savedAccount ? <div className="space-y-4">
             {selectDefault.error ? <>
               <p role="alert" className="text-sm text-destructive">{describeError(selectDefault.error).body}</p>
-              <Button onClick={() => selectDefault.mutate(savedAccount)}>Retry default selection</Button>
-            </> : <p role="status" className="text-sm text-muted-foreground">Selecting your default account…</p>}
+              <Button onClick={() => selectDefault.mutate(savedAccount)}>{translateInstant("Retry default selection")}</Button>
+            </> : <p role="status" className="text-sm text-muted-foreground">{translateInstant("Selecting your default account…")}</p>}
           </div> :
           <AiConnectionCredentialStep
             defaultAccountDialog
             onOtherModels={() => { setReconnecting(undefined); showSetup(true); }}
             defaults={!reconnecting && <label className="flex items-center gap-2 text-sm">
             <Checkbox checked={allAgents} disabled={!accounts.data?.canManageConnections} onCheckedChange={(checked) => setAllAgents(checked === true)} />
-            Allow all agents in this company to use this account for my tasks
+            {translateInstant("Allow all agents in this company to use this account for my tasks", { defaultValue: "Allow all agents in this company to use this account for my tasks" })}
           </label>}
             companyId={companyId}
             provider={provider}

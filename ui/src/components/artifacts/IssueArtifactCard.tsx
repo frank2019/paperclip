@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { isPatchFile } from "@/lib/patch";
 import { loadAttachmentText, TEXT_PREVIEW_MAX_BYTES } from "@/lib/text-preview";
 import { useContext, useState } from "react";
@@ -55,6 +57,7 @@ export interface IssueArtifactFileProps extends ArtifactIdentity {
 
 /** Shared by uploads and promoted uploads; both use the issue's existing gallery. */
 export function IssueArtifactFile(props: IssueArtifactFileProps) {
+  useTranslation();
   const { metadata = null, attachmentId } = props;
   const openGallery = useContext(IssueGalleryContext);
   const openTextAttachment = useContext(TextAttachmentContext);
@@ -68,8 +71,7 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
       aria-label={`Open in tab: ${props.title}`}
       onClick={() => openTextAttachment(attachmentId, props.filename)}
     >
-      Open in tab
-    </Button>
+      {translateInstant("Open in tab")}</Button>
   ) : null;
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [csvRequested, setCsvRequested] = useState(false);
@@ -153,7 +155,7 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
   if (patchEligible && patchData.data !== undefined) {
     return <DocumentCard {...props} patch body={patchData.data} actions={<>
       {openTextAction}
-      {downloadPath ? <Button asChild size="sm" variant="outline"><a href={downloadPath} download={props.filename}>Download file</a></Button> : null}
+      {downloadPath ? <Button asChild size="sm" variant="outline"><a href={downloadPath} download={props.filename}>{translateInstant("artifacts.downloadFile", { defaultValue: "Download file" })}</a></Button> : null}
     </>} />;
   }
   if (localCsv && !tooLarge && data.data) {
@@ -168,8 +170,7 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
             {downloadPath ? (
               <Button asChild size="sm" variant="outline">
                 <a href={downloadPath} download={props.filename}>
-                  Download file
-                </a>
+                  {translateInstant("artifacts.downloadFile")}</a>
               </Button>
             ) : null}
           </>
@@ -190,7 +191,7 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
             {openTextAction}
             {patchEligible && patchView.kind !== "error" ? (
               <Button variant="outline" size="sm" disabled={patchData.isFetching} onClick={() => setPatchRequested(true)}>
-                {patchData.isFetching ? "Loading preview…" : "Preview patch"}
+                {patchData.isFetching ? translateInstant("Loading preview…", { defaultValue: "Loading preview…" }) : "Preview patch"}
               </Button>
             ) : null}
             {localCsv && !tooLarge && dataView.kind !== "error" ? (
@@ -200,7 +201,7 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
                 disabled={data.isFetching}
                 onClick={() => setCsvRequested(true)}
               >
-                {data.isFetching ? "Loading preview…" : "Preview data"}
+                {data.isFetching ? translateInstant("Loading preview…", { defaultValue: "Loading preview…" }) : "Preview data"}
               </Button>
             ) : null}
           </>
@@ -229,6 +230,7 @@ export function IssueWorkProductArtifactCard({
   workProduct: IssueWorkProduct;
   author: string;
 }) {
+  useTranslation();
   const m = wp.metadata;
   const href = artifactUrl(workProductHref(wp));
   const chip = stateChipFor(wp.type, wp.status, wp.reviewState);
@@ -239,7 +241,7 @@ export function IssueWorkProductArtifactCard({
     updatedAt: formatDateTime(wp.updatedAt),
     statusBadge:
       wp.healthStatus === "unhealthy" ? (
-        <Badge variant="destructive">Unhealthy</Badge>
+        <Badge variant="destructive">{translateInstant("workspaceService.status.unhealthy")}</Badge>
       ) : chip ? (
         <Badge variant="outline">{chip.label}</Badge>
       ) : undefined,

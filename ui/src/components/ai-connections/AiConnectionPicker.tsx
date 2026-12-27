@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { aiConnectionCatalogSlug } from "@paperclipai/shared";
 import { AppLogo } from "@/pages/apps/AppLogo";
 import { ConnectionChoiceList } from "@/features/connections/ConnectionChoiceList";
@@ -51,6 +53,7 @@ export function AiConnectionPicker({
   adapterType,
   model,
 }: AiConnectionPickerProps) {
+  useTranslation();
   const compatible = connections.filter((connection) =>
     matchesAiRequirement(connection, requirement)
       && (!adapterType || isAiConnectionCompatibleForSelection(connection, adapterType, model)),
@@ -82,7 +85,7 @@ export function AiConnectionPicker({
       grantId: connection.grantId,
     });
   return (
-    <section className="flex flex-col gap-4" aria-label="AI connection">
+    <section className="flex flex-col gap-4" aria-label={translateInstant("AI connection")}>
       <div className="flex items-center gap-3">
         <AppLogo
           name={AI_PROVIDERS[requirement.provider].name}
@@ -92,7 +95,7 @@ export function AiConnectionPicker({
           size={32}
         />
         <div className="flex min-w-0 flex-col gap-1">
-        <h3 className="text-sm font-semibold">AI connection</h3>
+        <h3 className="text-sm font-semibold">{translateInstant("AI connection")}</h3>
         <p className="text-xs text-muted-foreground">
           {AI_PROVIDERS[requirement.provider].name}
           {value && value.mode !== "responsible_user" && ` · ${aiMethodLabel(value.provider, value.method)}`}
@@ -100,7 +103,7 @@ export function AiConnectionPicker({
         </div>
       </div>
       {loading ? (
-        <div role="status" aria-label="Loading AI connections">
+        <div role="status" aria-label={translateInstant("Loading AI connections")}>
           <Skeleton className="h-24 w-full" />
         </div>
       ) : error ? (
@@ -110,8 +113,7 @@ export function AiConnectionPicker({
           </p>
           {onRetry && (
             <Button type="button" variant="outline" onClick={onRetry}>
-              Retry connections
-            </Button>
+              {translateInstant("Retry connections")}</Button>
           )}
         </div>
       ) : (
@@ -121,14 +123,14 @@ export function AiConnectionPicker({
             selectedId={value?.mode === "responsible_user" ? "responsible_user" : value?.connectionId}
             choices={[
               { id: "responsible_user", name: "Responsible user’s connection", disabled: !defaultCompatible, description: <>
-                <span className="block">For you: <span className={ANALYTICS_MASK_CLASS}>{personalDefault?.name ?? "Not connected"}</span></span>
-                <span className="block">Other users’ tasks use their own {AI_PROVIDERS[requirement.provider].name} connection.</span>
-                {!defaultCompatible && <span className="block">Incompatible with this harness and model.</span>}
+                <span className="block">{translateInstant("For you:")}{" "}<span className={ANALYTICS_MASK_CLASS}>{personalDefault?.name ?? translateInstant("Not connected", { defaultValue: "Not connected" })}</span></span>
+                <span className="block">{translateInstant("Other users’ tasks use their own")}{" "}{AI_PROVIDERS[requirement.provider].name} {translateInstant("connection.")}</span>
+                {!defaultCompatible && <span className="block">{translateInstant("aiConnections.picker.incompatibleWithHarnessAndModel", { defaultValue: "Incompatible with this harness and model." })}</span>}
               </> },
               ...compatible.filter((connection) => connection.ownership === "shared").map((connection) => ({
                 id: connection.id, name: connection.name,
                 disabled: Boolean(aiConnectionProblem(connection)),
-                description: <>Company shared · {aiMethodLabel(connection.provider, connection.method)}{connection.accountLabel ? <span className={ANALYTICS_MASK_CLASS}>{` · ${connection.accountLabel}`}</span> : ""}{aiConnectionProblem(connection) ? ` · ${aiConnectionProblem(connection)}` : ""}</>,
+                description: <>{translateInstant("Company shared ·")}{" "}{aiMethodLabel(connection.provider, connection.method)}{connection.accountLabel ? <span className={ANALYTICS_MASK_CLASS}>{` · ${connection.accountLabel}`}</span> : ""}{aiConnectionProblem(connection) ? ` · ${aiConnectionProblem(connection)}` : ""}</>,
               })),
             ]}
             onSelect={(id) => {
@@ -143,14 +145,13 @@ export function AiConnectionPicker({
           )}
           {!readOnly && (
             <div className="flex justify-end gap-2">
-              {onReconnect && <Button type="button" variant="outline" onClick={onReconnect}>Reconnect account</Button>}
+              {onReconnect && <Button type="button" variant="outline" onClick={onReconnect}>{translateInstant("Reconnect account")}</Button>}
               <Button
                 type="button"
                 variant="outline"
                 onClick={onConnect}
               >
-                Connect another account
-              </Button>
+                {translateInstant("Connect another account")}</Button>
             </div>
           )}
         </>

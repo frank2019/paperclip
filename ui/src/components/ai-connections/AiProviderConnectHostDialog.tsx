@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, CheckCircle2, Loader2, RotateCcw } from "lucide-react";
@@ -281,11 +282,11 @@ function Step2ConnectModelContent({
         </p>
         <div className="flex justify-end gap-2">
           <Button type="button" variant="ghost" onClick={onCancel}>
-            Close
+            {translateInstant("Close", { defaultValue: "Close" })}
           </Button>
           <Button type="button" onClick={adaptersView.retry}>
             <RotateCcw className="mr-1.5 size-3.5" aria-hidden="true" />
-            Try again
+            {translateInstant("Try again", { defaultValue: "Try again" })}
           </Button>
         </div>
       </div>
@@ -300,11 +301,11 @@ function Step2ConnectModelContent({
         </p>
         <div className="flex justify-end gap-2">
           <Button type="button" variant="ghost" onClick={onCancel}>
-            Close
+            {translateInstant("Close", { defaultValue: "Close" })}
           </Button>
           <Button type="button" onClick={accountsView.retry}>
             <RotateCcw className="mr-1.5 size-3.5" aria-hidden="true" />
-            Try again
+            {translateInstant("Try again", { defaultValue: "Try again" })}
           </Button>
         </div>
       </div>
@@ -364,7 +365,7 @@ function Step2ConnectModelContent({
   return (
     <div className="space-y-4">
       <ModelSourceTiles
-        label="Model source"
+        label={translateInstant("Model source", { defaultValue: "Model source" })}
         sources={recommendedSources.map((entry) => toCoreModelSourceTile(entry))}
         mode={null}
         selectedId={null}
@@ -572,7 +573,7 @@ export function AiProviderConnectHostDialog() {
                   onClick={() => setSelectedAdapter(null)}
                 >
                   <ArrowLeft className="size-4" aria-hidden="true" />
-                  Back
+                  {translateInstant("Back", { defaultValue: "Back" })}
                 </Button>
               )}
               <DialogTitle className="text-lg font-semibold tracking-tight">
@@ -630,7 +631,7 @@ export function AiProviderConnectHostDialog() {
             </div>
             <div className="flex justify-end">
               <Button type="button" onClick={closeDialog}>
-                Done
+                {translateInstant("Done", { defaultValue: "Done" })}
               </Button>
             </div>
           </div>
@@ -648,7 +649,7 @@ export function AiProviderConnectHostDialog() {
             </div>
             <div className="flex justify-end gap-2">
               <Button type="button" variant="ghost" onClick={closeDialog}>
-                Close
+                {translateInstant("Close", { defaultValue: "Close" })}
               </Button>
               {lastBinding && (
                 <Button
@@ -661,7 +662,7 @@ export function AiProviderConnectHostDialog() {
                   }}
                 >
                   <RotateCcw className="mr-1.5 size-3.5" aria-hidden="true" />
-                  Try again
+                  {translateInstant("Try again", { defaultValue: "Try again" })}
                 </Button>
               )}
             </div>

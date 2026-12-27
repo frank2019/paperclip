@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { CSSProperties, ReactNode } from "react";
 import type { ResponsibilityMetricView } from "@paperclipai/shared";
 import {
@@ -53,7 +54,7 @@ function ReadingsTable({ metric }: { metric: ChartMetric & Pick<ResponsibilityMe
       <thead>
         <tr>
           <th scope="col">{metric.period === "week" ? "Week of" : "Read on"}</th>
-          <th scope="col">Value</th>
+          <th scope="col">{translateInstant("agentConfig.value", { defaultValue: "Value" })}</th>
         </tr>
       </thead>
       <tbody>

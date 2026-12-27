@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useCallback, useState } from "react";
 import type { RequestDecisionViewInteraction } from "@paperclipai/shared";
 import {
@@ -210,7 +211,7 @@ export function DecisionViewCard({
             {cancelling ? (
               <>
                 <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
-                Cancelling…
+                {translateInstant("Cancelling…", { defaultValue: "Cancelling…" })}
               </>
             ) : (
               cancelLabel
@@ -227,7 +228,7 @@ export function DecisionViewCard({
           {submitting ? (
             <>
               <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
-              Submitting…
+              {translateInstant("issueThreadInteraction.submitting", { defaultValue: "Submitting…" })}
             </>
           ) : (
             submitLabel

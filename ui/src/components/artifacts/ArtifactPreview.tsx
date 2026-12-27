@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useCallback, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { CompanyArtifact } from "@paperclipai/shared";
@@ -44,7 +45,7 @@ function TextFilePreview({ artifact, name }: { artifact: CompanyArtifact; name: 
   if (view.kind === "error") {
     return <QueryErrorState className="m-6" error={content.error} action="preview this file" onRetry={view.retry} retrying={view.isFetching} />;
   }
-  if (content.data === undefined) return <p className="p-6 text-sm text-muted-foreground" role="status">Loading file…</p>;
+  if (content.data === undefined) return <p className="p-6 text-sm text-muted-foreground" role="status">{translateInstant("Loading file…", { defaultValue: "Loading file…" })}</p>;
   return (
     <TextAttachmentPreview
       title={name}

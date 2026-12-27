@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -52,14 +53,14 @@ function AgentRosterColumnSettings({
             variant="ghost"
             size="icon-xs"
             className="task-list-settings-trigger"
-            aria-label="Columns"
+            aria-label={translateInstant("Columns", { defaultValue: "Columns" })}
           >
             <Ellipsis aria-hidden />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="task-list-options" aria-label="Columns">
+        <DropdownMenuContent align="end" className="task-list-options" aria-label={translateInstant("Columns", { defaultValue: "Columns" })}>
           <DropdownMenuLabel asChild>
-            <FlyoutHeader className="task-list-options-heading">Columns</FlyoutHeader>
+            <FlyoutHeader className="task-list-options-heading">{translateInstant("Columns", { defaultValue: "Columns" })}</FlyoutHeader>
           </DropdownMenuLabel>
           <FlyoutOptions className="task-list-options-items">
             {agentRosterColumns.map((column) => (
@@ -80,7 +81,7 @@ function AgentRosterColumnSettings({
                 onResetDefaults();
               }}
             >
-              Reset defaults
+              {translateInstant("Reset defaults", { defaultValue: "Reset defaults" })}
             </DropdownMenuItem>
           </FlyoutOptions>
         </DropdownMenuContent>
@@ -96,6 +97,7 @@ export function AgentBulkRoster({ companyId, agents, visibleAgents, renderAgent,
   renderStatus?: (agent: Agent) => ReactNode;
 }) {
   const client = useQueryClient();
+  const locale = getLocaleRevision();
   const cloud = Boolean(useCloudInstance());
   const harnessPolicy = useCloudHarnessPolicy();
   const openingRef = useRef(false);
@@ -118,11 +120,11 @@ export function AgentBulkRoster({ companyId, agents, visibleAgents, renderAgent,
   const userDirectoryFailed = showCreatedBy && userDirectoryView.kind === "error" && userDirectory.data === undefined;
   const userProfiles = useMemo(
     () => buildCompanyUserProfileMap(userDirectory.data?.users),
-    [userDirectory.data?.users],
+    [userDirectory.data?.users, locale],
   );
   const directoryLoaded = userDirectory.data !== undefined;
   const visible = visibleAgents;
-  const rosterIndex = useMemo(() => buildAgentRosterIndex(agents, accounts.data), [agents, accounts.data]);
+  const rosterIndex = useMemo(() => buildAgentRosterIndex(agents, accounts.data), [agents, accounts.data, locale]);
   const selectable = visible.filter(a => !bulkAgentDisabledReason(a, cloud, harnessPolicy));
   const selectedAgents = useMemo(() => agents.filter(a => selected.includes(a.id) && !bulkAgentDisabledReason(a, cloud, harnessPolicy)), [agents, selected, cloud, harnessPolicy]);
   const [lastSelection, setLastSelection] = useState<Agent[]>([]);
@@ -149,7 +151,7 @@ export function AgentBulkRoster({ companyId, agents, visibleAgents, renderAgent,
       // The display cache excludes private runtime fields. Only complete,
       // freshly authorized agents can become the editor's optimistic base.
       if (complete.some(a => a.companyId !== companyId || bulkAgentHarness(a) !== harness || bulkAgentDisabledReason(a, cloud, harnessPolicy))) {
-        setOpenError("The selected agents changed. Refresh the roster and select them again.");
+        setOpenError(translateInstant("agents.bulk.selectionChanged", { defaultValue: "The selected agents changed. Refresh the roster and select them again." }));
         return;
       }
       setEditing(complete);
@@ -159,37 +161,37 @@ export function AgentBulkRoster({ companyId, agents, visibleAgents, renderAgent,
   }
 
   return <div className="space-y-4">
-    {createPortal(<div role="region" aria-label="Bulk actions" aria-hidden={selectedAgents.length === 0} inert={selectedAgents.length === 0}
+    {createPortal(<div role="region" aria-label={translateInstant("agents.bulk.actionsAria", { defaultValue: "Bulk actions" })} aria-hidden={selectedAgents.length === 0} inert={selectedAgents.length === 0}
       data-state={selectedAgents.length > 0 ? "open" : "closed"} className="agent-selection-bar flex flex-wrap items-center gap-3 rounded-lg border bg-background p-3">
-      <span className="text-sm font-medium">{actionAgents.length} selected</span>
-      {hidden > 0 && <span className="text-xs text-muted-foreground">{hidden} hidden by filters</span>}
-      {groups.length > 1 && <span className="text-xs text-muted-foreground">Choose a harness to edit</span>}
+      <span className="text-sm font-medium">{translateInstant("agents.bulk.selectedCount", { count: actionAgents.length, defaultValue: `${actionAgents.length} selected` })}</span>
+      {hidden > 0 && <span className="text-xs text-muted-foreground">{translateInstant("agents.bulk.hiddenByFilters", { count: hidden, defaultValue: `${hidden} hidden by filters` })}</span>}
+      {groups.length > 1 && <span className="text-xs text-muted-foreground">{translateInstant("agents.bulk.chooseHarness", { defaultValue: "Choose a harness to edit" })}</span>}
       <div className="flex flex-1 flex-wrap items-center justify-end gap-2">{groups.map(h => <Button key={h} size="sm" variant="outline" disabled={opening} onClick={() => void openEditor(h)}>
-        <Pencil className="size-3.5" aria-hidden />{groups.length === 1 ? "Edit connection & model" : `Edit ${actionAgents.filter(a => bulkAgentHarness(a) === h).length} ${getAdapterLabel(h)}`}
-      </Button>)}<Button size="icon-sm" variant="ghost" aria-label="Clear selection" onClick={() => changeSelection([])}><X className="size-4" /></Button></div>
+        <Pencil className="size-3.5" aria-hidden />{groups.length === 1 ? translateInstant("agents.bulk.editConnectionAndModel", { defaultValue: "Edit connection & model" }) : translateInstant("agents.bulk.editHarnessGroup", { count: actionAgents.filter(a => bulkAgentHarness(a) === h).length, harness: getAdapterLabel(h), defaultValue: `Edit ${actionAgents.filter(a => bulkAgentHarness(a) === h).length} ${getAdapterLabel(h)}` })}
+      </Button>)}<Button size="icon-sm" variant="ghost" aria-label={translateInstant("agents.bulk.clearSelection", { defaultValue: "Clear selection" })} onClick={() => changeSelection([])}><X className="size-4" /></Button></div>
     </div>, document.body)}
-    {opening && <p role="status" className="text-sm text-muted-foreground">Loading current agent settings…</p>}
+    {opening && <p role="status" className="text-sm text-muted-foreground">{translateInstant("agents.bulk.loadingCurrentSettings", { defaultValue: "Loading current agent settings…" })}</p>}
     {openError && <p role="alert" className="text-sm text-destructive">{openError}</p>}
     {userDirectoryFailed && (
       <QueryErrorState
         size="inline"
         error={userDirectoryView.error}
-        action="load creator details"
+        action={translateInstant("agents.bulk.loadCreatorDetails", { defaultValue: "load creator details" })}
         onRetry={userDirectoryView.retry}
         retrying={userDirectoryView.isFetching}
       />
     )}
     {notice && <p role="status" className="flex items-center gap-2 text-sm"><Check className="size-4" aria-hidden />{notice}</p>}
-    <div className="overflow-x-auto"><table aria-label="Agent roster" className="agent-roster w-full text-left text-sm">
+    <div className="overflow-x-auto"><table aria-label={translateInstant("agents.bulk.rosterAria", { defaultValue: "Agent roster" })} className="agent-roster w-full text-left text-sm">
       <thead className="text-xs text-muted-foreground [&_th]:px-3 [&_th]:py-3 [&_th]:font-normal"><tr>
-        <th className="w-10"><Checkbox aria-label="Select all visible editable agents" checked={all ? true : some ? "indeterminate" : false} disabled={!selectable.length} onCheckedChange={toggleAll} /></th>
-        <th scope="col">{visible.length} {visible.length === 1 ? "agent" : "agents"}</th>
-        {renderChat && <th scope="col"><span className="sr-only">Chat</span></th>}
-        {visibleColumnSet.has("status") && <th scope="col">Status</th>}
-        {visibleColumnSet.has("harness") && <th scope="col">Harness</th>}
-        {visibleColumnSet.has("model") && <th scope="col">Default model</th>}
-        {visibleColumnSet.has("connection") && <th scope="col">Connection</th>}
-        {showCreatedBy && <th scope="col">Created by</th>}
+        <th className="w-10"><Checkbox aria-label={translateInstant("agents.bulk.selectAllVisible", { defaultValue: "Select all visible editable agents" })} checked={all ? true : some ? "indeterminate" : false} disabled={!selectable.length} onCheckedChange={toggleAll} /></th>
+        <th scope="col">{visible.length} {visible.length === 1 ? translateInstant("agent", { defaultValue: "agent" }) : translateInstant("agents", { defaultValue: "agents" })}</th>
+        {renderChat && <th scope="col"><span className="sr-only">{translateInstant("Chat", { defaultValue: "Chat" })}</span></th>}
+        {visibleColumnSet.has("status") && <th scope="col">{translateInstant("Status", { defaultValue: "Status" })}</th>}
+        {visibleColumnSet.has("harness") && <th scope="col">{translateInstant("Harness", { defaultValue: "Harness" })}</th>}
+        {visibleColumnSet.has("model") && <th scope="col">{translateInstant("agents.bulk.defaultModel", { defaultValue: "Default model" })}</th>}
+        {visibleColumnSet.has("connection") && <th scope="col">{translateInstant("Connection", { defaultValue: "Connection" })}</th>}
+        {showCreatedBy && <th scope="col">{translateInstant("Created by", { defaultValue: "Created by" })}</th>}
         <th scope="col" className="w-10 text-right">
           <AgentRosterColumnSettings
             visibleColumnSet={visibleColumnSet}
@@ -204,7 +206,7 @@ export function AgentBulkRoster({ companyId, agents, visibleAgents, renderAgent,
           ? resolveAgentCreatorProfile(agent.createdByUserId, userProfiles, directoryLoaded)
           : null;
         return <tr key={agent.id} data-state={selected.includes(agent.id) ? "selected" : undefined} className="group/agent-row border-t border-border data-[state=selected]:bg-accent/30 hover:bg-accent/50 focus-within:bg-accent/50 [&_td]:px-3 [&_td]:align-middle">
-        <td title={bulkAgentDisabledReason(agent, cloud, harnessPolicy)}><Checkbox aria-label={`Select ${agent.name}`} checked={selectedAgents.some(a => a.id === agent.id)} disabled={!!bulkAgentDisabledReason(agent, cloud, harnessPolicy)} onCheckedChange={value => changeSelection(value ? [...new Set([...selected, agent.id])] : selected.filter(id => id !== agent.id))} /></td>
+        <td title={bulkAgentDisabledReason(agent, cloud, harnessPolicy)}><Checkbox aria-label={translateInstant("agents.bulk.selectAgent", { name: agent.name, defaultValue: `Select ${agent.name}` })} checked={selectedAgents.some(a => a.id === agent.id)} disabled={!!bulkAgentDisabledReason(agent, cloud, harnessPolicy)} onCheckedChange={value => changeSelection(value ? [...new Set([...selected, agent.id])] : selected.filter(id => id !== agent.id))} /></td>
         <td className="min-w-64 p-0">{renderAgent(agent)}</td>
         {renderChat && <td>{renderChat(agent)}</td>}
         {visibleColumnSet.has("status") && <td>{renderStatus ? renderStatus(agent) : <AgentStatusBadge status={agent.status} />}</td>}
@@ -221,7 +223,7 @@ export function AgentBulkRoster({ companyId, agents, visibleAgents, renderAgent,
                 className={creator.isFormerMember ? "max-w-44 text-muted-foreground" : "max-w-44"}
               />
             ) : userDirectoryFailed && agent.createdByUserId ? (
-              <span className="text-muted-foreground">Could not load</span>
+              <span className="text-muted-foreground">{translateInstant("agents.bulk.couldNotLoadCreator", { defaultValue: "Could not load" })}</span>
             ) : (
               <span className="text-muted-foreground">—</span>
             )}
@@ -231,12 +233,12 @@ export function AgentBulkRoster({ companyId, agents, visibleAgents, renderAgent,
       </tr>;
       })}</tbody>
     </table></div>
-    {!visible.length && <p className="py-8 text-center text-sm text-muted-foreground">No agents match these filters.</p>}
-    {editing && <Suspense fallback={<p role="status" className="text-sm text-muted-foreground">Loading editor…</p>}><AgentBulkSettingsSheet companyId={companyId} agents={editing} totalSelected={selectedAgents.length} onClose={(updatedIds, complete) => {
+    {!visible.length && <p className="py-8 text-center text-sm text-muted-foreground">{translateInstant("agents.bulk.noMatches", { defaultValue: "No agents match these filters." })}</p>}
+    {editing && <Suspense fallback={<p role="status" className="text-sm text-muted-foreground">{translateInstant("agents.bulk.loadingEditor", { defaultValue: "Loading editor…" })}</p>}><AgentBulkSettingsSheet companyId={companyId} agents={editing} totalSelected={selectedAgents.length} onClose={(updatedIds, complete) => {
       setEditing(null);
       if (updatedIds.length) {
         changeSelection(ids => ids.filter(id => !(complete ? editing.map(a => a.id) : updatedIds).includes(id)));
-        setNotice(`Updated ${updatedIds.length} ${getAdapterLabel(bulkAgentHarness(editing[0]))} ${updatedIds.length === 1 ? "agent" : "agents"}.`);
+        setNotice(translateInstant(updatedIds.length === 1 ? "agents.bulk.updatedNotice_one" : "agents.bulk.updatedNotice_other", { count: updatedIds.length, harness: getAdapterLabel(bulkAgentHarness(editing[0])), defaultValue: `Updated ${updatedIds.length} ${getAdapterLabel(bulkAgentHarness(editing[0]))} ${updatedIds.length === 1 ? "agent" : "agents"}.` }));
       }
     }} /></Suspense>}
   </div>;

@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Agent, ResponsibilityDelegationMode, ResponsibilityDelegationResult } from "@paperclipai/shared";
@@ -99,9 +100,9 @@ export function ResponsibilityDelegateDialog({
     const others = primaryAgent ? ordered.slice(1) : ordered;
     return [
       ...(primaryAgent ? [{ id: "primary", label: "Your primary agent", options: [toOption(primaryAgent)] }] : []),
-      ...(others.length > 0 ? [{ id: "others", label: primaryAgent ? "Other agents" : undefined, options: others.map(toOption) }] : []),
+      ...(others.length > 0 ? [{ id: "others", label: primaryAgent ? translateInstant("decisions.history.otherAgents", { defaultValue: "Other agents" }) : undefined, options: others.map(toOption) }] : []),
     ];
-  }, [ordered, primaryAgentId]);
+  }, [ordered, primaryAgentId, getLocaleRevision()]);
 
   const [agentId, setAgentId] = useState("");
   const [mode, setMode] = useState<ResponsibilityDelegationMode>(DEFAULT_DELEGATION_MODE);
@@ -167,7 +168,7 @@ export function ResponsibilityDelegateDialog({
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <CircleCheck className="size-5 text-(--status-task-icon-done)" aria-hidden="true" />
-                Task created
+                {translateInstant("routineActivity.taskCreated", { defaultValue: "Task created" })}
               </DialogTitle>
               <DialogDescription>
                 {assignee ? `${assignee.name} has it.` : "The agent has it."} It is filed under {responsibility.title}.
@@ -187,7 +188,7 @@ export function ResponsibilityDelegateDialog({
               <Button variant="ghost" onClick={() => setCreated(null)}>
                 Give another task
               </Button>
-              <Button onClick={() => onOpenChange(false)}>Done</Button>
+              <Button onClick={() => onOpenChange(false)}>{translateInstant("Done", { defaultValue: "Done" })}</Button>
             </DialogFooter>
           </div>
         ) : (
@@ -203,8 +204,8 @@ export function ResponsibilityDelegateDialog({
                 value={effectiveAgentId}
                 groups={groups}
                 onValueChange={(value) => setAgentId(value)}
-                placeholder={agentsQuery.isPending ? "Loading agents…" : "Choose an agent"}
-                searchPlaceholder="Search agents…"
+                placeholder={agentsQuery.isPending ? translateInstant("secrets.loadingAgents", { defaultValue: "Loading agents…" }) : translateInstant("Choose an agent", { defaultValue: "Choose an agent" })}
+                searchPlaceholder={translateInstant("Search agents…", { defaultValue: "Search agents…" })}
                 emptyMessage="No agents can take this. Add an agent first."
                 loading={agentsQuery.isPending}
                 triggerAriaLabel="Agent"
@@ -249,7 +250,7 @@ export function ResponsibilityDelegateDialog({
             </label>
             <label className="flex flex-col gap-2 text-sm">
               <span className="font-medium text-foreground">
-                Anything else <span className="font-normal text-muted-foreground">(optional)</span>
+                Anything else <span className="font-normal text-muted-foreground">{translateInstant("common.optionalParenthetical", { defaultValue: "(optional)" })}</span>
               </span>
               <Textarea
                 rows={3}
@@ -267,10 +268,10 @@ export function ResponsibilityDelegateDialog({
 
             <DialogFooter className="sm:justify-between">
               <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </Button>
               <Button type="submit" disabled={!title.trim() || !effectiveAgentId || delegate.isPending}>
-                {delegate.isPending ? "Creating task…" : "Create task"}
+                {delegate.isPending ? "Creating task…" : translateInstant("newIssue.createTaskLabel", { defaultValue: "Create task" })}
               </Button>
             </DialogFooter>
           </form>

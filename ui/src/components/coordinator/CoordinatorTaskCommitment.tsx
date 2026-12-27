@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, FileCheck2 } from "lucide-react";
@@ -129,7 +130,7 @@ export function CoordinatorCreatedTaskLink({ task, createdAt }: {
     & Partial<Pick<IssueSummary, "displayStatus" | "externalConversationState" | "blockerAttention">>;
 }) {
   return <Link to={`/issues/${task.identifier ?? task.issueId}`} className="coordinator-created-task">
-    {task.status ? <StatusIcon {...taskStatusIconProps({ ...task, status: task.status })} size="lg" /> : <FileCheck2 className="size-5 shrink-0 text-muted-foreground" aria-label="Task created" />}
+    {task.status ? <StatusIcon {...taskStatusIconProps({ ...task, status: task.status })} size="lg" /> : <FileCheck2 className="size-5 shrink-0 text-muted-foreground" aria-label={translateInstant("routineActivity.taskCreated", { defaultValue: "Task created" })} />}
     <span className="min-w-0 flex-1">
       <span className={cn("block truncate text-sm font-medium", ANALYTICS_WORK_CONTENT_CLASS)}>{task.title}</span>
       <span className="block truncate text-xs text-muted-foreground"><span className="font-mono">{task.identifier ?? task.issueId}</span> · Created</span>
@@ -155,7 +156,7 @@ function CreatedTaskLinks({ interaction }: { interaction: SuggestTasksInteractio
       return <CoordinatorCreatedTaskLink key={task.issueId} createdAt={interaction.resolvedAt} task={{
         issueId: task.issueId,
         identifier: summary?.identifier ?? task.identifier ?? null,
-        title: summary?.title ?? task.title ?? "Task created",
+        title: summary?.title ?? task.title ?? translateInstant("routineActivity.taskCreated", { defaultValue: "Task created" }),
         status: summary?.status,
         displayStatus: summary?.displayStatus,
         externalConversationState: summary?.externalConversationState,

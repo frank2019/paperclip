@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { ShieldAlert, UserPlus } from "lucide-react";
 import {
@@ -90,10 +91,10 @@ export function AddTeamMemberDialog({
       }));
 
     return [
-      ...(people.length > 0 ? [{ id: "people", label: "People", options: people }] : []),
-      ...(agents.length > 0 ? [{ id: "agents", label: "Agents", options: agents }] : []),
+      ...(people.length > 0 ? [{ id: "people", label: translateInstant("People", { defaultValue: "People" }), options: people }] : []),
+      ...(agents.length > 0 ? [{ id: "agents", label: translateInstant("Agents", { defaultValue: "Agents" }), options: agents }] : []),
     ];
-  }, [candidates]);
+  }, [candidates, getLocaleRevision()]);
 
   const selectedCandidate = useMemo(
     () =>
@@ -142,9 +143,9 @@ export function AddTeamMemberDialog({
               }
               renderOption={renderAccessIdentity}
               onValueChange={setSelection}
-              placeholder="Add a person or agent"
+              placeholder={translateInstant("Add a person or agent", { defaultValue: "Add a person or agent" })}
               triggerAriaLabel="Add a person or agent"
-              searchPlaceholder="Search people and agents"
+              searchPlaceholder={translateInstant("Search people and agents", { defaultValue: "Search people and agents" })}
               emptyMessage="No more members to add"
               disablePortal
               className="min-w-0 flex-1"
@@ -155,8 +156,8 @@ export function AddTeamMemberDialog({
               onChange={(e) => setRole(e.target.value as TeamMemberRole)}
               className="h-9 w-auto shrink-0 py-1 text-base whitespace-nowrap md:text-xs"
             >
-              <option value="member">Member</option>
-              <option value="lead">Lead</option>
+              <option value="member">{translateInstant("Member", { defaultValue: "Member" })}</option>
+              <option value="lead">{translateInstant("projectProperties.lead", { defaultValue: "Lead" })}</option>
             </NativeSelect>
           </div>
 
@@ -182,11 +183,11 @@ export function AddTeamMemberDialog({
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting}
             >
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button type="submit" disabled={!canSubmit}>
               <UserPlus className="size-3.5" aria-hidden="true" />
-              {isSubmitting ? "Adding…" : "Add"}
+              {isSubmitting ? translateInstant("tools.runYourOwn.adding", { defaultValue: "Adding…" }) : translateInstant("Add", { defaultValue: "Add" })}
             </Button>
           </div>
         </form>

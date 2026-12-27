@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { ShieldAlert, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -56,7 +57,7 @@ export function TeamBreakGlassDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <Label htmlFor="break-glass-reason">Reason</Label>
+            <Label htmlFor="break-glass-reason">{translateInstant("issueRecoveryAction.breakGlass.reason", { defaultValue: "Reason" })}</Label>
             <Textarea
               id="break-glass-reason"
               value={reason}
@@ -76,7 +77,7 @@ export function TeamBreakGlassDialog({
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting}
             >
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button type="submit" variant="destructive" disabled={!canConfirm}>
               {isSubmitting ? "Opening…" : "Open with audit log"}

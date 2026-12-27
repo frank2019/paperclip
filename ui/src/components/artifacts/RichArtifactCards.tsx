@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { isPatchFile } from "@/lib/patch";
 import { PatchLines } from "@/components/PatchLines";
 import { useMemo, useState, type ReactNode } from "react";
@@ -154,7 +156,7 @@ function Diff({ additions, deletions, filesChanged }: DiffProps) {
       )}
       {filesChanged != null && (
         <span className="text-muted-foreground">
-          {filesChanged} {filesChanged === 1 ? "file" : "files"}
+          {filesChanged} {filesChanged === 1 ? translateInstant("companyImport.file", { defaultValue: "file" }) : "files"}
         </span>
       )}
     </div>
@@ -188,6 +190,7 @@ const stateLabel = {
 };
 
 export function PullRequestCard(props: PullRequestCardProps) {
+  useTranslation();
   const {
     number,
     repository,
@@ -216,7 +219,7 @@ export function PullRequestCard(props: PullRequestCardProps) {
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-2 text-xs text-muted-foreground">
-            <GitPullRequest className="size-4" /> Pull request{" "}
+            <GitPullRequest className="size-4" /> {translateInstant("artifactsPanel.type.pull_request")}{" "}
             {number != null && <span className="font-mono">#{number}</span>}
           </span>
           <Badge
@@ -261,13 +264,13 @@ export function PullRequestCard(props: PullRequestCardProps) {
         )}
         {evidenceSource && (
           <p className="text-xs text-muted-foreground">
-            Source: {evidenceSource}
+            {translateInstant("routineDetail.filter.sourceWithColon")}{" "}{evidenceSource}
           </p>
         )}
       </div>
       <Footer
         {...props}
-        action={<SourceLink url={url}>Open pull request</SourceLink>}
+        action={<SourceLink url={url}>{translateInstant("Open pull request")}</SourceLink>}
       />
     </Card>
   );
@@ -280,11 +283,12 @@ export interface CommitCardProps extends ArtifactIdentity, DiffProps {
   url: string;
 }
 export function CommitCard(props: CommitCardProps) {
+  useTranslation();
   return (
     <Card>
       <div className="flex flex-col gap-4 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <GitCommitHorizontal className="size-4" /> Commit{" "}
+          <GitCommitHorizontal className="size-4" /> {translateInstant("artifactsPanel.type.commit")}{" "}
           <code title={props.sha}>{props.sha.slice(0, 8)}</code>
         </span>
         <Identity {...props} />
@@ -301,7 +305,7 @@ export function CommitCard(props: CommitCardProps) {
       </div>
       <Footer
         {...props}
-        action={<SourceLink url={props.url}>View commit</SourceLink>}
+        action={<SourceLink url={props.url}>{translateInstant("View commit")}</SourceLink>}
       />
     </Card>
   );
@@ -390,6 +394,7 @@ export interface DocumentCardProps extends ArtifactIdentity {
 const DOCUMENT_PREVIEW_LENGTH = 4000;
 
 export function DocumentCard(props: DocumentCardProps) {
+  useTranslation();
   const patch = props.patch ?? isPatchFile(props.filename);
   // The preview cuts the body, and a cut can leave the start of a credential,
   // too short to match its format. Session replay masks the preview when the
@@ -412,7 +417,7 @@ export function DocumentCard(props: DocumentCardProps) {
       )}
       <div className="flex flex-col gap-3 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <FileText className="size-4" /> {patch ? "Patch" : "Markdown"}
+          <FileText className="size-4" /> {patch ? translateInstant("artifactCards.patch") : translateInstant("Markdown")}
           {props.revision != null && ` · revision ${props.revision}`}
         </span>
         <Identity {...props} />
@@ -432,13 +437,13 @@ export function DocumentCard(props: DocumentCardProps) {
                 aria-expanded={props.expanded}
                 onClick={props.onOpen}
               >
-                {props.expanded ? "Close document" : "Read document"}
+                {props.expanded ? "Close document" : translateInstant("Read document", { defaultValue: "Read document" })}
               </Button>
             ) : (
               <Viewer
                 title={props.title}
                 description={props.filename}
-                action="Read document"
+                action={translateInstant("Read document")}
               >
                 {content(props.body)}
               </Viewer>
@@ -459,6 +464,7 @@ export interface DataCardProps extends ArtifactIdentity {
   actions?: ReactNode;
 }
 function DataTable({ columns, rows }: Pick<DataCardProps, "columns" | "rows">) {
+  useTranslation();
   return (
     <div className="overflow-x-auto">
       <table className={cn("w-full text-left text-xs", ANALYTICS_WORK_CONTENT_CLASS)}>
@@ -487,12 +493,13 @@ function DataTable({ columns, rows }: Pick<DataCardProps, "columns" | "rows">) {
         </tbody>
       </table>
       {rows.length === 0 && (
-        <p className="p-4 text-xs text-muted-foreground">No rows</p>
+        <p className="p-4 text-xs text-muted-foreground">{translateInstant("No rows")}</p>
       )}
     </div>
   );
 }
 export function DataCard(props: DataCardProps) {
+  useTranslation();
   const csv = [props.columns, ...props.rows]
     .map((row) =>
       row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(","),
@@ -523,7 +530,7 @@ export function DataCard(props: DataCardProps) {
             <Viewer
               title={props.title}
               description={props.filename}
-              action="View data"
+              action={translateInstant("View data")}
             >
               <DataTable {...props} />
               <Button asChild variant="outline" size="sm" className="w-fit">
@@ -534,8 +541,7 @@ export function DataCard(props: DataCardProps) {
                     `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`
                   }
                 >
-                  Download CSV
-                </a>
+                  {translateInstant("Download CSV")}</a>
               </Button>
             </Viewer>
           </div>
@@ -546,6 +552,7 @@ export function DataCard(props: DataCardProps) {
 }
 
 function ImageContent({ src, alt }: { src: string; alt: string }) {
+  useTranslation();
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   return src && failedUrl !== src ? (
     <img
@@ -558,7 +565,7 @@ function ImageContent({ src, alt }: { src: string; alt: string }) {
   ) : (
     <div className="flex aspect-video flex-col items-center justify-center gap-3 text-muted-foreground">
       <ImageIcon className="size-8" />
-      <span className="text-xs">No preview available</span>
+      <span className="text-xs">{translateInstant("No preview available")}</span>
     </div>
   );
 }
@@ -572,6 +579,7 @@ export interface ImageCardProps extends ArtifactIdentity {
   onOpen?: () => void;
 }
 export function ImageCard(props: ImageCardProps) {
+  useTranslation();
   return (
     <Card>
       <div className="border-b border-border bg-muted/20">
@@ -579,8 +587,7 @@ export function ImageCard(props: ImageCardProps) {
       </div>
       <div className="flex flex-col gap-3 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <ImageIcon className="size-4" /> Image
-          {props.width && props.height
+          <ImageIcon className="size-4" /> {translateInstant("Image")}{props.width && props.height
             ? ` · ${props.width} × ${props.height}`
             : ""}
         </span>
@@ -599,13 +606,12 @@ export function ImageCard(props: ImageCardProps) {
               aria-label={`View image: ${props.title}`}
               onClick={props.onOpen}
             >
-              View image
-            </Button>
+              {translateInstant("View image")}</Button>
           ) : (
             <Viewer
               title={props.title}
               description={props.filename}
-              action="View image"
+              action={translateInstant("View image")}
             >
               <ImageContent src={props.imageUrl} alt={props.alt} />
             </Viewer>
@@ -624,6 +630,7 @@ export interface VideoCardProps extends ArtifactIdentity {
   onOpen?: () => void;
 }
 export function VideoCard(props: VideoCardProps) {
+  useTranslation();
   return (
     <Card>
       <video
@@ -637,8 +644,7 @@ export function VideoCard(props: VideoCardProps) {
       />
       <div className="flex flex-col gap-3 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Film className="size-4" /> Video
-          {props.duration && ` · ${props.duration}`}
+          <Film className="size-4" /> {translateInstant("Video")}{props.duration && ` · ${props.duration}`}
         </span>
         <Identity {...props} />
         <span className="break-all font-mono text-xs text-muted-foreground">
@@ -655,10 +661,9 @@ export function VideoCard(props: VideoCardProps) {
               aria-label={`Open video: ${props.title}`}
               onClick={props.onOpen}
             >
-              Open video
-            </Button>
+              {translateInstant("Open video")}</Button>
           ) : (
-            <SourceLink url={props.videoUrl}>Open video</SourceLink>
+            <SourceLink url={props.videoUrl}>{translateInstant("Open video")}</SourceLink>
           )
         }
       />
@@ -672,6 +677,7 @@ export interface LinkPreviewCardProps extends ArtifactIdentity {
   imageAlt: string;
 }
 export function LinkPreviewCard(props: LinkPreviewCardProps) {
+  useTranslation();
   return (
     <Card>
       {props.imageUrl && (
@@ -681,8 +687,7 @@ export function LinkPreviewCard(props: LinkPreviewCardProps) {
       )}
       <div className="flex flex-col gap-4 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Globe className="size-4" /> Link preview
-        </span>
+          <Globe className="size-4" /> {translateInstant("Link preview")}</span>
         <Identity {...props} />
         <span className="break-all font-mono text-xs text-muted-foreground">
           {props.url}
@@ -690,7 +695,7 @@ export function LinkPreviewCard(props: LinkPreviewCardProps) {
       </div>
       <Footer
         {...props}
-        action={<SourceLink url={props.url}>Open link</SourceLink>}
+        action={<SourceLink url={props.url}>{translateInstant("Open link")}</SourceLink>}
       />
     </Card>
   );
@@ -706,12 +711,12 @@ export interface FileCardProps extends ArtifactIdentity {
   actions?: ReactNode;
 }
 export function FileCard(props: FileCardProps) {
+  useTranslation();
   return (
     <Card>
       <div className="flex flex-col gap-4 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <File className="size-4" /> File
-          {props.fileSize && ` · ${props.fileSize}`}
+          <File className="size-4" /> {translateInstant("artifacts.media.file")}{props.fileSize && ` · ${props.fileSize}`}
         </span>
         <Identity {...props} />
         <div className="flex flex-col gap-1">
@@ -740,18 +745,17 @@ export function FileCard(props: FileCardProps) {
           <div className="flex flex-wrap items-center gap-2">
             {props.actions}
             {props.openUrl && (
-              <SourceLink url={props.openUrl}>Open file</SourceLink>
+              <SourceLink url={props.openUrl}>{translateInstant("issueDetail.openFileShortcut")}</SourceLink>
             )}
             {artifactUrl(props.downloadUrl) ? (
               <Button asChild size="sm" variant="outline">
                 <a href={artifactUrl(props.downloadUrl)} download={props.filename}>
-                  Download file
+                  {translateInstant("artifacts.downloadFile")}
                 </a>
               </Button>
             ) : (
               <Button size="sm" variant="outline" disabled>
-                Download unavailable
-              </Button>
+                {translateInstant("Download unavailable")}</Button>
             )}
           </div>
         }

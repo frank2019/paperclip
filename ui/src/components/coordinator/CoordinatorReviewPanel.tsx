@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Loader2 } from "lucide-react";
@@ -159,7 +160,7 @@ export function CoordinatorReviewPanel(props: CoordinatorReviewPanelProps) {
   }
   const target = interaction?.kind === "request_confirmation" ? interaction.payload.target : null;
   if ((!interaction && requestView.kind === "error") || !target || target.type !== "issue_document") {
-    return <div role="alert" className="space-y-2 text-sm"><p>The requested document could not be loaded.</p><Button variant="outline" onClick={() => void request.refetch()}>Retry</Button></div>;
+    return <div role="alert" className="space-y-2 text-sm"><p>The requested document could not be loaded.</p><Button variant="outline" onClick={() => void request.refetch()}>{translateInstant("Retry", { defaultValue: "Retry" })}</Button></div>;
   }
   const resolved: NeedsYouArtifact = { kind: "document", key: target.key, issueId: target.issueId ?? requestIssueId, requestIssueId,
     documentTarget: { documentKey: target.key, revisionId: target.revisionId, interactionId: interaction!.id,
@@ -194,7 +195,7 @@ function CoordinatorReviewPanelContent({ companyId, item, artifact, agentMap, cu
             : <ImagesArtifact item={item} />}
     </div>
     {exactHref ? artifact.kind === "attachment" ? <a href={exactHref} target="_blank" rel="noreferrer" className="flex max-w-full items-center gap-2 text-left text-sm text-muted-foreground hover:text-foreground">
-      <span className="shrink-0">Open file</span><ArrowUpRight className="size-4 shrink-0" />
+      <span className="shrink-0">{translateInstant("issueDetail.openFileShortcut", { defaultValue: "Open file" })}</span><ArrowUpRight className="size-4 shrink-0" />
     </a> : <NeedsYouAnchor href={exactHref} onPlainClick={onOpenTask ? (event) => { event.preventDefault(); onOpenTask(exactHref); } : undefined} className="flex max-w-full items-center gap-2 text-left text-sm text-muted-foreground hover:text-foreground">
       <span className="shrink-0">{`Open in ${artifact.kind === "approval" && !task ? "approvals" : artifact.kind === "document" && !ownDocument ? artifact.issueId : task?.identifier ?? "task"}`}</span><ArrowUpRight className="size-4 shrink-0" />
     </NeedsYouAnchor> : null}
@@ -228,7 +229,7 @@ function DocumentArtifact({ issueId, documentKey, label, revisionId }: { issueId
 function ApprovalArtifact({ approvalId, title }: { approvalId: string; title: string | null }) {
   const approval = useQuery({ queryKey: queryKeys.approvals.detail(approvalId), queryFn: () => approvalsApi.get(approvalId) });
   return <>
-    <h2 className="mb-4 text-lg font-medium">{title ?? "Approval"}</h2>
+    <h2 className="mb-4 text-lg font-medium">{title ?? translateInstant("Approval", { defaultValue: "Approval" })}</h2>
     {approval.isPending ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Loading approval…</p>
       : approval.isError || !approval.data ? <p className="text-sm text-muted-foreground">This approval couldn't be loaded. Open it instead.</p>
       : <ApprovalPayloadRenderer type={approval.data.type} payload={approval.data.payload} hidePrimaryTitle />}
@@ -250,7 +251,7 @@ function AttachmentArtifact({ assetId, name }: { assetId: string; name: string }
 function ImagesArtifact({ item }: { item: AttentionItem }) {
   const images = attentionDetailImages(item);
   return <>
-    <h2 className="mb-4 text-lg font-medium">Attachments</h2>
+    <h2 className="mb-4 text-lg font-medium">{translateInstant("Attachments", { defaultValue: "Attachments" })}</h2>
     <div className="space-y-3">
       {images.map((image, index) => {
         const rawUrl = attentionImageUrl(image.assetId);

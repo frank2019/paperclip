@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { ReactNode } from "react";
 import type {
   Agent,
@@ -370,7 +371,7 @@ export function SkillCards({
   return (
     <CardsSection
       kind="skill"
-      title="Skills"
+      title={translateInstant("Skills", { defaultValue: "Skills" })}
       count={skills.length}
       empty="No skills yet. They come from the agents doing the work."
       more={moreOf(skills.length - shown.length, "skill", "skills")}
@@ -394,7 +395,7 @@ export function ArtifactCards({
   return (
     <CardsSection
       kind="artifact"
-      title="Artifacts"
+      title={translateInstant("Artifacts", { defaultValue: "Artifacts" })}
       count={total}
       empty="Nothing produced yet."
       more={moreOf(Math.max(0, total - shown.length), "artifact", "artifacts", total >= RESPONSIBILITY_ARTIFACT_COUNT_LIMIT)}

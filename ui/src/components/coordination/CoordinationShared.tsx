@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import {
   useCallback,
   useEffect,
@@ -81,7 +82,7 @@ export function ChecklistStatusGlyph({
   if (hasActiveTask) {
     return <StatusGlyph status="in_progress" size="md" className={className} title="Task in progress" />;
   }
-  return <StatusGlyph status="in_review" size="md" className={className} title="Pending" />;
+  return <StatusGlyph status="in_review" size="md" className={className} title={translateInstant("Pending", { defaultValue: "Pending" })} />;
 }
 
 function stageToneStatus(tone: NonNullable<Extract<CoordinationRuleSegment, { kind: "stage" }>["tone"]>): string {
@@ -324,7 +325,7 @@ export function AskPrimaryAgentInput({
           disabled={!text.trim() || !targetAgent || sendMutation.isPending}
         >
           <Send className="h-3 w-3" />
-          <span>{sendMutation.isPending ? "Sending…" : `Send to ${agentName}`}</span>
+          <span>{sendMutation.isPending ? translateInstant("Sending…", { defaultValue: "Sending…" }) : `Send to ${agentName}`}</span>
         </Button>
       </form>
       {sendMutation.error ? (
@@ -406,7 +407,7 @@ export function CoordinationMarkdownSection({
             onEditingChange(false);
           }}
         >
-          Cancel
+          {translateInstant("Cancel", { defaultValue: "Cancel" })}
         </Button>
         <Button
           type="button"
@@ -416,7 +417,7 @@ export function CoordinationMarkdownSection({
             void Promise.resolve(onSave(draft)).then(() => onEditingChange(false));
           }}
         >
-          {saving ? "Saving…" : saveLabel}
+          {saving ? translateInstant("Saving…", { defaultValue: "Saving…" }) : saveLabel}
         </Button>
       </div>
     </div>
@@ -623,7 +624,7 @@ export function ResizableSlideOverDrawer({
                 className="h-7 gap-1 px-2 text-muted-foreground"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                <span>{backLabel ?? "Back"}</span>
+                <span>{backLabel ?? translateInstant("Back", { defaultValue: "Back" })}</span>
               </Button>
             ) : null}
             <div className="min-w-0 truncate text-xs text-muted-foreground">{headerLabel}</div>
@@ -658,7 +659,7 @@ export function ResizableSlideOverDrawer({
               variant="ghost"
               size="icon-xs"
               aria-label="Close drawer"
-              title="Close"
+              title={translateInstant("Close", { defaultValue: "Close" })}
               onClick={() => onOpenChange(false)}
             >
               <X className="h-3.5 w-3.5" />

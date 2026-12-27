@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -125,10 +126,10 @@ export function ResponsibilityCoordinationView({
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Dashboard", href: "/responsibilities" },
+      { label: translateInstant("Dashboard", { defaultValue: "Dashboard" }), href: "/responsibilities" },
       ...(respTitle ? [{ label: respTitle }] : []),
     ]);
-  }, [setBreadcrumbs, respTitle]);
+  }, [setBreadcrumbs, respTitle, getLocaleRevision()]);
 
   const refreshOverview = () => {
     void queryClient.invalidateQueries({
@@ -320,7 +321,7 @@ export function ResponsibilityCoordinationView({
 
                 {/* Single-line Status toggle */}
                 <div className="flex items-center gap-3 text-xs">
-                  <span className="text-muted-foreground">Status</span>
+                  <span className="text-muted-foreground">{translateInstant("Status", { defaultValue: "Status" })}</span>
                   <div className="inline-flex items-center gap-2">
                     <ToggleSwitch
                       aria-label="Toggle responsibility active state"
@@ -333,7 +334,7 @@ export function ResponsibilityCoordinationView({
                       }
                     />
                     <span className="font-medium text-foreground">
-                      {responsibility.active ? "Active" : "Paused"}
+                      {responsibility.active ? translateInstant("Active", { defaultValue: "Active" }) : translateInstant("Paused", { defaultValue: "Paused" })}
                     </span>
                   </div>
                   {responsibility.accessMode === "restricted" ? (
@@ -394,7 +395,7 @@ export function ResponsibilityCoordinationView({
                               {review.unblocksTaskIds.length > 0 ? (
                                 <span>
                                   · Unblocks {review.unblocksTaskIds.length}{" "}
-                                  {review.unblocksTaskIds.length === 1 ? "task" : "tasks"}
+                                  {review.unblocksTaskIds.length === 1 ? translateInstant("issueDetail.task", { defaultValue: "task" }) : "tasks"}
                                 </span>
                               ) : null}
                               {review.note ? <span>· “{review.note}”</span> : null}
@@ -414,7 +415,7 @@ export function ResponsibilityCoordinationView({
                               }
                             >
                               <Check className="h-3 w-3" />
-                              Approve
+                              {translateInstant("Approve", { defaultValue: "Approve" })}
                             </Button>
                             <Button
                               type="button"
@@ -430,7 +431,7 @@ export function ResponsibilityCoordinationView({
                                 setReviewChangesNote("");
                               }}
                             >
-                              Request changes
+                              {translateInstant("issueThreadInteraction.requestChanges", { defaultValue: "Request changes" })}
                             </Button>
                           </div>
                         </div>
@@ -460,7 +461,7 @@ export function ResponsibilityCoordinationView({
                               variant="outline"
                               disabled={decideReviewMutation.isPending}
                             >
-                              Send
+                              {translateInstant("Send", { defaultValue: "Send" })}
                             </Button>
                           </form>
                         ) : null}
@@ -490,7 +491,7 @@ export function ResponsibilityCoordinationView({
                       onClick={() => setEditingStandards(true)}
                     >
                       <Pencil className="h-3 w-3" />
-                      Edit
+                      {translateInstant("Edit", { defaultValue: "Edit" })}
                     </Button>
                   ) : null}
                 </div>
@@ -509,8 +510,8 @@ export function ResponsibilityCoordinationView({
               </section>
 
               {/* Routines */}
-              <section aria-label="Routines" className="flex flex-col gap-2">
-                <h2 className="text-sm font-semibold text-foreground">Routines</h2>
+              <section aria-label={translateInstant("Routines", { defaultValue: "Routines" })} className="flex flex-col gap-2">
+                <h2 className="text-sm font-semibold text-foreground">{translateInstant("Routines", { defaultValue: "Routines" })}</h2>
                 {routines.length > 0 ? (
                   <ul className="divide-y divide-border/60 rounded-xl border border-border/80 bg-background">
                     {routines.map((routine) => {
@@ -537,7 +538,7 @@ export function ResponsibilityCoordinationView({
                                 </span>
                                 {!routine.active ? (
                                   <span className="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
-                                    Paused
+                                    {translateInstant("Paused", { defaultValue: "Paused" })}
                                   </span>
                                 ) : null}
                               </div>
@@ -571,8 +572,8 @@ export function ResponsibilityCoordinationView({
               </section>
 
               {/* Databases */}
-              <section aria-label="Databases" className="flex flex-col gap-2">
-                <h2 className="text-sm font-semibold text-foreground">Databases</h2>
+              <section aria-label={translateInstant("Databases", { defaultValue: "Databases" })} className="flex flex-col gap-2">
+                <h2 className="text-sm font-semibold text-foreground">{translateInstant("Databases", { defaultValue: "Databases" })}</h2>
                 {databases.length > 0 ? (
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {databases.map((db) => {
@@ -620,8 +621,8 @@ export function ResponsibilityCoordinationView({
 
               {/* Skills (aggregated from routines & standards — short chips with tooltips, no add button) */}
               {skills.length > 0 ? (
-                <section aria-label="Skills" className="flex flex-col gap-2">
-                  <h2 className="text-sm font-semibold text-foreground">Skills</h2>
+                <section aria-label={translateInstant("Skills", { defaultValue: "Skills" })} className="flex flex-col gap-2">
+                  <h2 className="text-sm font-semibold text-foreground">{translateInstant("Skills", { defaultValue: "Skills" })}</h2>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {skills.map((skill) => {
                       const usedIn =
@@ -681,8 +682,8 @@ export function ResponsibilityCoordinationView({
               ) : null}
 
               {/* Work (active & waiting tasks) */}
-              <section aria-label="Work" className="flex flex-col gap-2">
-                <h2 className="text-sm font-semibold text-foreground">Work</h2>
+              <section aria-label={translateInstant("Work", { defaultValue: "Work" })} className="flex flex-col gap-2">
+                <h2 className="text-sm font-semibold text-foreground">{translateInstant("Work", { defaultValue: "Work" })}</h2>
                 {tasks.length > 0 ? (
                   <ul className="divide-y divide-border/60 rounded-xl border border-border/80 bg-background">
                     {tasks.map((task) => {
@@ -880,7 +881,7 @@ export function ResponsibilityCoordinationView({
                     size="sm"
                     onClick={() => setAccessDialogOpen(false)}
                   >
-                    Close
+                    {translateInstant("Close", { defaultValue: "Close" })}
                   </Button>
                 </DialogFooter>
               </DialogContent>
@@ -920,7 +921,7 @@ export function ResponsibilityCoordinationView({
                     onClick={() => deleteResponsibilityMutation.mutate()}
                   >
                     {deleteResponsibilityMutation.isPending
-                      ? "Deleting…"
+                      ? translateInstant("Deleting…", { defaultValue: "Deleting…" })
                       : "Delete responsibility"}
                   </Button>
                 </AlertDialogFooter>

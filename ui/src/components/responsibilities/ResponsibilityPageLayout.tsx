@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo, useState, type ReactNode } from "react";
 import type {
   Agent,
@@ -212,7 +213,7 @@ export function ResponsibilityPageLayout({
           identifier={task.identifier ?? undefined}
           title={task.title}
           to={issueUrl(task)}
-          trailing={task.status === "blocked" ? <span className="text-xs text-(--status-task-icon-blocked)">Blocked</span> : null}
+          trailing={task.status === "blocked" ? <span className="text-xs text-(--status-task-icon-blocked)">{translateInstant("Blocked", { defaultValue: "Blocked" })}</span> : null}
         />
         {viaProject ? (
           <p className="pb-2 pl-12 text-xs text-muted-foreground">
@@ -335,7 +336,7 @@ export function ResponsibilityPageLayout({
       <section aria-labelledby="responsibility-routines-heading" className="flex flex-col gap-2">
         <SectionHeading
           id="responsibility-routines-heading"
-          title="Routines"
+          title={translateInstant("Routines", { defaultValue: "Routines" })}
           count={responsibility.routines.length}
           question="Tasks that repeat."
           action={editable ? picker("routine") : null}
@@ -379,7 +380,7 @@ export function ResponsibilityPageLayout({
       <section aria-labelledby="responsibility-projects-heading" className="flex flex-col gap-2">
         <SectionHeading
           id="responsibility-projects-heading"
-          title="Projects"
+          title={translateInstant("Projects", { defaultValue: "Projects" })}
           count={responsibility.projects.length}
           question="What groups of work move the number?"
           action={editable ? picker("project") : null}
@@ -426,7 +427,7 @@ export function ResponsibilityPageLayout({
       <section aria-labelledby="responsibility-tasks-heading" className="flex flex-col gap-2">
         <SectionHeading
           id="responsibility-tasks-heading"
-          title="Tasks"
+          title={translateInstant("Tasks", { defaultValue: "Tasks" })}
           count={responsibility.rollup.openTasks}
           question="Open work, done or not done."
           action={editable ? picker("task") : null}
@@ -447,7 +448,7 @@ export function ResponsibilityPageLayout({
           <div className="flex flex-col gap-1">
             <Button size="sm" variant="ghost" className="w-fit" aria-expanded={showDone} onClick={() => setShowDone((value) => !value)}>
               <ChevronDown aria-hidden="true" className={cn("transition-transform", !showDone && "-rotate-90")} />
-              {showDone ? "Hide" : "Show"} {tasks.done.length} done
+              {showDone ? translateInstant("Hide", { defaultValue: "Hide" }) : translateInstant("Show", { defaultValue: "Show" })} {tasks.done.length} done
             </Button>
             {showDone ? <ul className="flex flex-col">{tasks.done.map(renderTask)}</ul> : null}
           </div>

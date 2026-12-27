@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { CompanyMcpSkill } from "@paperclipai/shared";
@@ -106,7 +107,7 @@ export function ConnectedAppSkillsList({ skills, pendingSkillId, preview, onPrev
                   </label>
                 ) : (
                   <p className="text-xs text-muted-foreground">
-                    {skill.allowedToolsApproved ? "Can use" : "Asked to use, not allowed"}: {skill.requestedTools.join(", ")}
+                    {skill.allowedToolsApproved ? translateInstant("tools.profiles.effective.canUse", { defaultValue: "Can use" }) : "Asked to use, not allowed"}: {skill.requestedTools.join(", ")}
                   </p>
                 )
               ) : null}
@@ -118,11 +119,11 @@ export function ConnectedAppSkillsList({ skills, pendingSkillId, preview, onPrev
                     </Button>
                   ) : null}
                   {reviewable && onApprove ? (
-                    <Button size="xs" disabled={busy || !previewCurrent} onClick={() => onApprove(skill, allowTools[skill.id] === true)}>Approve</Button>
+                    <Button size="xs" disabled={busy || !previewCurrent} onClick={() => onApprove(skill, allowTools[skill.id] === true)}>{translateInstant("Approve", { defaultValue: "Approve" })}</Button>
                   ) : null}
                   {skill.status !== "declined" && onDecline ? (
                     <Button size="xs" variant="outline" disabled={busy} onClick={() => onDecline(skill)}>
-                      {skill.status === "approved" ? "Turn off" : "Decline"}
+                      {skill.status === "approved" ? translateInstant("tools.common.turnOff", { defaultValue: "Turn off" }) : translateInstant("Decline", { defaultValue: "Decline" })}
                     </Button>
                   ) : null}
                 </div>
@@ -151,7 +152,7 @@ export function ConnectedAppSkillsList({ skills, pendingSkillId, preview, onPrev
             aria-expanded={expanded}
             onClick={() => setExpanded((current) => !current)}
           >
-            {expanded ? "Show less" : `Show all ${skills.length} skills`}
+            {expanded ? translateInstant("companySkills.showLess", { defaultValue: "Show less" }) : `Show all ${skills.length} skills`}
           </Button>
         </div>
       ) : null}

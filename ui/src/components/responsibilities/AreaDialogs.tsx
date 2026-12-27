@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ResponsibilityArea } from "@paperclipai/shared";
@@ -89,7 +90,7 @@ export function AddAreaDialog({
             </DialogDescription>
           </DialogHeader>
           <label className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium text-foreground">Name</span>
+            <span className="font-medium text-foreground">{translateInstant("Name", { defaultValue: "Name" })}</span>
             <Input
               autoFocus
               value={title}
@@ -105,10 +106,10 @@ export function AddAreaDialog({
           ) : null}
           <DialogFooter className="items-center sm:justify-between">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button type="submit" disabled={!title.trim() || create.isPending}>
-              {create.isPending ? "Adding…" : "Add area"}
+              {create.isPending ? translateInstant("tools.runYourOwn.adding", { defaultValue: "Adding…" }) : "Add area"}
             </Button>
           </DialogFooter>
         </form>
@@ -158,7 +159,7 @@ export function RenameAreaDialog({
             <DialogDescription>Everyone in the company sees the new name.</DialogDescription>
           </DialogHeader>
           <label className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium text-foreground">Name</span>
+            <span className="font-medium text-foreground">{translateInstant("Name", { defaultValue: "Name" })}</span>
             <Input autoFocus value={title} maxLength={200} onChange={(event) => setTitle(event.target.value)} />
           </label>
           {rename.error ? (
@@ -168,10 +169,10 @@ export function RenameAreaDialog({
           ) : null}
           <DialogFooter className="items-center sm:justify-between">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button type="submit" disabled={!title.trim() || unchanged || rename.isPending}>
-              {rename.isPending ? "Saving…" : "Save name"}
+              {rename.isPending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : "Save name"}
             </Button>
           </DialogFooter>
         </form>
@@ -228,7 +229,7 @@ export function ArchiveAreaDialog({
         <AlertDialogFooter className="items-center sm:justify-between">
           <AlertDialogCancel>Keep it</AlertDialogCancel>
           <Button disabled={archive.isPending} onClick={() => archive.mutate()}>
-            {archive.isPending ? "Archiving…" : "Archive area"}
+            {archive.isPending ? translateInstant("apps.gateways.advanced.archiving", { defaultValue: "Archiving…" }) : "Archive area"}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

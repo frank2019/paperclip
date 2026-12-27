@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { useCallback, useRef, useState } from "react";
 import type { RoutineTrigger } from "@paperclipai/shared";
 import { describeError } from "@/api/errors";
@@ -99,7 +100,7 @@ export function useRoutineWebhookDialog({
         setBusy(false);
       }
     },
-    [onChanged],
+    [onChanged, getLocaleRevision()],
   );
 
   const show = useCallback((next: RoutineTrigger | null, key: string | null = null) => {

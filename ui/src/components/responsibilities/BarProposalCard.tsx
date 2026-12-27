@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Loader2, Target } from "lucide-react";
@@ -150,7 +151,7 @@ export function NotRightForm({
       />
       <div className="flex flex-wrap items-center justify-end gap-2">
         <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={onBack}>
-          Back
+          {translateInstant("Back", { defaultValue: "Back" })}
         </Button>
         <Button type="submit" size="sm" variant="outline" disabled={busy}>
           {sending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : null}

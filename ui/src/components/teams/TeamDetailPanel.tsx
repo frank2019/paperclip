@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
@@ -198,10 +199,10 @@ export function TeamDetailPanel({
       }));
 
     return [
-      ...(people.length > 0 ? [{ id: "people", label: "People", options: people }] : []),
-      ...(agents.length > 0 ? [{ id: "agents", label: "Agents", options: agents }] : []),
+      ...(people.length > 0 ? [{ id: "people", label: translateInstant("People", { defaultValue: "People" }), options: people }] : []),
+      ...(agents.length > 0 ? [{ id: "agents", label: translateInstant("Agents", { defaultValue: "Agents" }), options: agents }] : []),
     ];
-  }, [activeMemberKeys, addableCandidates]);
+  }, [activeMemberKeys, addableCandidates, getLocaleRevision()]);
 
   const humanCount = members.filter((m) => m.principalType === "user").length;
   const agentCount = members.filter((m) => m.principalType === "agent").length;
@@ -412,12 +413,12 @@ export function TeamDetailPanel({
               {defaultVisibility === "team_private" ? (
                 <>
                   <Lock className="size-3" aria-hidden="true" />
-                  Private
+                  {translateInstant("Private", { defaultValue: "Private" })}
                 </>
               ) : (
                 <>
                   <Globe className="size-3" aria-hidden="true" />
-                  Open to company
+                  {translateInstant("Open to company", { defaultValue: "Open to company" })}
                 </>
               )}
             </span>
@@ -434,7 +435,7 @@ export function TeamDetailPanel({
       <Tabs defaultValue={defaultTab} className="w-full gap-4">
         <TabsList variant="line" className="w-full justify-start border-b border-border pb-0">
           <TabsTrigger value="members" className="flex-none px-3">
-            Members
+            {translateInstant("Members", { defaultValue: "Members" })}
             <span className="ml-1.5 text-xs text-muted-foreground">{members.length}</span>
           </TabsTrigger>
           {showResourcesTab ? (
@@ -446,7 +447,7 @@ export function TeamDetailPanel({
             </TabsTrigger>
           ) : null}
           <TabsTrigger value="settings" className="flex-none px-3">
-            Settings
+            {translateInstant("Settings", { defaultValue: "Settings" })}
           </TabsTrigger>
         </TabsList>
 
@@ -463,9 +464,9 @@ export function TeamDetailPanel({
                   }
                   renderOption={renderAccessIdentity}
                   onValueChange={setSelection}
-                  placeholder="Add a person or agent"
+                  placeholder={translateInstant("Add a person or agent", { defaultValue: "Add a person or agent" })}
                   triggerAriaLabel="Add a person or agent"
-                  searchPlaceholder="Search people and agents"
+                  searchPlaceholder={translateInstant("Search people and agents", { defaultValue: "Search people and agents" })}
                   emptyMessage="No more members to add"
                   disablePortal
                   className="min-w-0 flex-1"
@@ -476,9 +477,9 @@ export function TeamDetailPanel({
                   onChange={(e) => setInviteRole(e.target.value as TeamMemberRole)}
                   className="h-9 w-auto shrink-0 py-1 text-base whitespace-nowrap md:text-xs"
                 >
-                  <option value="member">Member</option>
+                  <option value="member">{translateInstant("Member", { defaultValue: "Member" })}</option>
                   <option value="lead" disabled={selectedIsLowTrustAgent}>
-                    Lead
+                    {translateInstant("projectProperties.lead", { defaultValue: "Lead" })}
                   </option>
                 </NativeSelect>
                 <Button
@@ -488,7 +489,7 @@ export function TeamDetailPanel({
                   onClick={() => void handleAddInline()}
                 >
                   <UserPlus className="size-3.5" aria-hidden="true" />
-                  {isAddingMember ? "Adding…" : "Add"}
+                  {isAddingMember ? translateInstant("tools.runYourOwn.adding", { defaultValue: "Adding…" }) : translateInstant("Add", { defaultValue: "Add" })}
                 </Button>
               </div>
 
@@ -575,7 +576,7 @@ export function TeamDetailPanel({
                         }
                         className="h-7 w-auto shrink-0 py-0.5 text-base whitespace-nowrap md:text-xs"
                       >
-                        <option value="member">Member</option>
+                        <option value="member">{translateInstant("Member", { defaultValue: "Member" })}</option>
                         <option
                           value="lead"
                           disabled={
@@ -583,7 +584,7 @@ export function TeamDetailPanel({
                             member.trustLevel === "low_trust_review"
                           }
                         >
-                          Lead
+                          {translateInstant("projectProperties.lead", { defaultValue: "Lead" })}
                         </option>
                       </NativeSelect>
                       <Button
@@ -697,7 +698,7 @@ export function TeamDetailPanel({
         <TabsContent value="settings" className="space-y-6">
           <form onSubmit={handleSaveSettings} className="max-w-md space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="team-settings-name">Name</Label>
+              <Label htmlFor="team-settings-name">{translateInstant("Name", { defaultValue: "Name" })}</Label>
               <Input
                 id="team-settings-name"
                 value={name}
@@ -721,14 +722,14 @@ export function TeamDetailPanel({
 
             <div className="flex items-center justify-between pt-2">
               <span className="text-xs text-success">
-                {savedNotice ? "Saved" : ""}
+                {savedNotice ? translateInstant("Saved", { defaultValue: "Saved" }) : ""}
               </span>
               <Button
                 type="submit"
                 size="sm"
                 disabled={settingsReadOnly || !name.trim() || isSavingSettings || !onSaveSettings}
               >
-                {isSavingSettings ? "Saving…" : "Save changes"}
+                {isSavingSettings ? translateInstant("Saving…", { defaultValue: "Saving…" }) : translateInstant("Save changes", { defaultValue: "Save changes" })}
               </Button>
             </div>
           </form>
@@ -748,7 +749,7 @@ export function TeamDetailPanel({
               onClick={onArchiveTeam}
               className="shrink-0"
             >
-              Archive
+              {translateInstant("Archive", { defaultValue: "Archive" })}
             </Button>
           </div>
         </TabsContent>

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { Globe, HelpCircle, Lock } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { RadioCardGroup } from "@/components/ui/radio-card";
@@ -65,13 +66,13 @@ export function TeamPrivacyField({
         options={[
           {
             value: "team_private",
-            title: "Private",
+            title: translateInstant("Private", { defaultValue: "Private" }),
             description: "Only team members",
             icon: <Lock className="size-4" />,
           },
           {
             value: "company_open",
-            title: "Open to company",
+            title: translateInstant("Open to company", { defaultValue: "Open to company" }),
             description: "Everyone in the company",
             icon: <Globe className="size-4" />,
           },

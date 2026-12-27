@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useCallback, useMemo, useState } from "react";
 import { CornerUpLeft, Folder, KeyRound, Plus } from "lucide-react";
@@ -108,7 +109,7 @@ function buildFolderGroup(
     options.push({
       key: `folder-up-${pathKey(currentPath)}`,
       value: folderValue(parentPath),
-      label: "Up one folder",
+      label: translateInstant("envVarEditor.upOneFolder", { defaultValue: "Up one folder" }),
       title: pathLabel(parentPath),
       searchText: pathLabel(parentPath),
       kind: "back",
@@ -120,7 +121,7 @@ function buildFolderGroup(
 
   return {
     id: "browse-secrets",
-    label: currentPath.length > 0 ? pathLabel(currentPath) : "Browse secrets",
+    label: currentPath.length > 0 ? pathLabel(currentPath) : translateInstant("envVarEditor.browseSecrets", { defaultValue: "Browse secrets" }),
     options,
   };
 }
@@ -172,7 +173,7 @@ export function SecretPicker({
     if (boundMissing) {
       result.push({
         id: "current-missing",
-        label: "Current",
+        label: translateInstant("Current", { defaultValue: "Current" }),
         options: [
           {
             key: `missing-${secretId}`,
@@ -192,7 +193,7 @@ export function SecretPicker({
     if (recent.length > 0) {
       result.push({
         id: "recently-used",
-        label: "Recently used",
+        label: translateInstant("envVarEditor.recentlyUsedGroup", { defaultValue: "Recently used" }),
         options: recent.map((secret) => ({
           key: `recent-${secret.id}`,
           value: secret.id,
@@ -208,7 +209,7 @@ export function SecretPicker({
 
     result.push({
       id: "all-secrets",
-      label: recent.length > 0 ? "All secrets" : undefined,
+      label: recent.length > 0 ? translateInstant("envVarEditor.allSecretsGroup", { defaultValue: "All secrets" }) : undefined,
       options: secrets.map((secret) => ({
         key: `all-${secret.id}`,
         value: secret.id,
@@ -225,7 +226,7 @@ export function SecretPicker({
     });
 
     return result;
-  }, [boundMissing, recentlyUsedSecrets, secretId, secrets]);
+  }, [boundMissing, recentlyUsedSecrets, secretId, secrets, getLocaleRevision()]);
 
   const deriveGroups = useCallback(
     (query: string, baseGroups: readonly SearchableSelectGroup<string, SecretOption>[]) => {
@@ -236,7 +237,7 @@ export function SecretPicker({
       const stableGroups = baseGroups.filter((group) => group.id === "current-missing" || group.id === "recently-used");
       return browseGroup.options.length > 0 ? [...stableGroups, browseGroup] : stableGroups;
     },
-    [currentPath, hasFolderPaths, secretId, secrets],
+    [currentPath, hasFolderPaths, secretId, secrets, getLocaleRevision()],
   );
 
   return (
@@ -254,9 +255,9 @@ export function SecretPicker({
       deriveGroups={deriveGroups}
       disabled={disabled}
       disablePortal={disablePortal}
-      placeholder="Select secret…"
-      searchPlaceholder="Search secrets…"
-      emptyMessage="No matching secrets"
+      placeholder={translateInstant("envVarEditor.selectSecretEllipsis", { defaultValue: "Select secret…" })}
+      searchPlaceholder={translateInstant("envVarEditor.searchSecrets", { defaultValue: "Search secrets…" })}
+      emptyMessage={translateInstant("envVarEditor.noMatchingSecrets", { defaultValue: "No matching secrets" })}
       triggerClassName={cn(
         "h-(--sz-34px) min-h-(--sz-34px) font-mono text-sm",
         boundMissing && "border-destructive text-destructive",
@@ -265,7 +266,7 @@ export function SecretPicker({
       )}
       renderValue={(option) => {
         if (!option) {
-          return <span className="text-muted-foreground">Select secret…</span>;
+          return <span className="text-muted-foreground">{translateInstant("envVarEditor.selectSecretEllipsis", { defaultValue: "Select secret…" })}</span>;
         }
         if (option.missing) {
           return (
@@ -325,10 +326,10 @@ export function SecretPicker({
                 <Plus className="size-3.5 shrink-0" />
                 {query.trim() ? (
                   <span>
-                    Create secret <span className="font-mono">&ldquo;{query.trim()}&rdquo;</span>…
+                    {translateInstant("envVarEditor.createSecretNamedPrefix", { defaultValue: "Create secret" })} <span className="font-mono">&ldquo;{query.trim()}&rdquo;</span>…
                   </span>
                 ) : (
-                  <span>Create new secret…</span>
+                  <span>{translateInstant("Create new secret…", { defaultValue: "Create new secret…" })}</span>
                 )}
               </span>
             ),

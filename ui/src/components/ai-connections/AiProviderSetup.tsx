@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Network, Monitor, Sparkles } from "lucide-react";
@@ -84,7 +86,7 @@ function AiProviderSaveFeedback({
   if (error instanceof Error && error.name === "ZodError") {
     return (
       <p role="alert" className="text-sm text-destructive">
-        Check the URL, API format, and authentication fields.
+        {translateInstant("connectionUi.providerSetup.invalidFields", { defaultValue: "Check the URL, API format, and authentication fields." })}
       </p>
     );
   }
@@ -480,17 +482,14 @@ export function AiProviderSetup({
   }
   const modelSettings = (
     <label className="block space-y-2 text-xs text-muted-foreground">
-      Model IDs (comma separated)
-      <Input
-        aria-label="Model IDs"
+      {translateInstant("Model IDs (comma separated)")}<Input
+        aria-label={translateInstant("Model IDs")}
         value={models}
         onChange={(e) => setModels(e.target.value)}
         disabled={Boolean(reconnect)}
       />
       <span className="block">
-        Use the provider’s model ID or your gateway’s alias. You can
-        also enter one on the agent.
-      </span>
+        {translateInstant("Use the provider’s model ID or your gateway’s alias. You can also enter one on the agent.")}</span>
     </label>
   );
   const accessDefaults = !reconnect ? (
@@ -514,7 +513,7 @@ export function AiProviderSetup({
     />
   ) : undefined;
   const cancel = () => reconnect || initialProvider || initialPluginKey ? onCancel() : setStep("provider");
-  if (!reconnect && (accounts.isPending || accountsView.kind === "reconnecting")) return <p role="status">Loading connection permissions…</p>;
+  if (!reconnect && (accounts.isPending || accountsView.kind === "reconnecting")) return <p role="status">{translateInstant("Loading connection permissions…", { defaultValue: "Loading connection permissions…" })}</p>;
   if (!reconnect && accountsView.kind === "error") return <QueryErrorState error={accounts.error} action="load connection permissions" onRetry={accountsView.retry} retrying={accountsView.isFetching} />;
   return (
     <div className="mx-auto w-full max-w-2xl space-y-6" onSubmit={(event) => event.stopPropagation()}>
@@ -522,8 +521,10 @@ export function AiProviderSetup({
         <div className="space-y-2">
           <h2 className="text-xl font-semibold">
             {step === "provider"
-              ? "Connect a model provider"
-              : `${reconnect ? "Reconnect" : "Connect"} ${label}`}
+              ? translateInstant("connectionUi.providerSetup.connectTitle", { defaultValue: "Connect a model provider" })
+              : reconnect
+                ? translateInstant("connectionUi.providerSetup.reconnectProvider", { provider: label, defaultValue: "Reconnect {{provider}}" })
+                : translateInstant("connectionUi.providerSetup.connectProvider", { provider: label, defaultValue: "Connect {{provider}}" })}
           </h2>
         </div>
       )}
@@ -534,14 +535,13 @@ export function AiProviderSetup({
           {choices(false)}
           <details>
             <summary className="cursor-pointer text-sm text-muted-foreground">
-              Advanced providers
-            </summary>
+              {translateInstant("Advanced providers")}</summary>
             <div className="pt-4">{choices(true)}</div>
           </details>
           </>}
           {!hideCancel && (
             <Button type="button" variant="ghost" onClick={onCancel}>
-              Cancel
+              {translateInstant("Cancel")}
             </Button>
           )}
         </>
@@ -549,12 +549,12 @@ export function AiProviderSetup({
         <div className="space-y-3">
           <p role="status" className="text-sm text-muted-foreground">
             {!azureFoundry.loaded
-              ? "Loading connection settings…"
+              ? translateInstant("Loading connection settings…", { defaultValue: "Loading connection settings…" })
               : "Microsoft Foundry is not available on this instance."}
           </p>
           {!hideCancel && (
             <Button type="button" variant="ghost" onClick={onCancel}>
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
           )}
         </div>
@@ -641,9 +641,8 @@ export function AiProviderSetup({
           {(provider === "gateway" || provider === "local") && (
             <>
               <label className="block space-y-2 text-xs text-muted-foreground">
-                Provider URL
-                <Input
-                  aria-label="Provider URL"
+                {translateInstant("Provider URL")}<Input
+                  aria-label={translateInstant("Provider URL")}
                   placeholder={
                     provider === "local"
                       ? "http://localhost:11434/v1"
@@ -655,8 +654,7 @@ export function AiProviderSetup({
                 />
               </label>
               <label className="block space-y-2 text-xs text-muted-foreground">
-                API format
-                <Select
+                {translateInstant("API format")}<Select
                   value={protocol}
                   onValueChange={(v) => {
                     setProtocol(v as typeof protocol);
@@ -665,19 +663,16 @@ export function AiProviderSetup({
                   }}
                   disabled={Boolean(reconnect) || Boolean(initialProtocol)}
                 >
-                  <SelectTrigger aria-label="API format" className={cn("w-full", ANALYTICS_MASK_CLASS)}>
+                  <SelectTrigger aria-label={translateInstant("API format")} className={cn("w-full", ANALYTICS_MASK_CLASS)}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className={ANALYTICS_MASK_CLASS}>
                     <SelectItem value="responses">
-                      OpenAI Responses · Codex
-                    </SelectItem>
+                      {translateInstant("OpenAI Responses · Codex")}</SelectItem>
                     <SelectItem value="messages">
-                      Anthropic Messages · Claude
-                    </SelectItem>
+                      {translateInstant("Anthropic Messages · Claude")}</SelectItem>
                     <SelectItem value="chat">
-                      Chat Completions · OpenCode, Hermes
-                    </SelectItem>
+                      {translateInstant("Chat Completions · OpenCode, Hermes")}</SelectItem>
                   </SelectContent>
                 </Select>
               </label>
@@ -685,9 +680,8 @@ export function AiProviderSetup({
           )}
           {provider === "bedrock" && (
             <label className="block space-y-2 text-xs text-muted-foreground">
-              AWS region
-              <Input
-                aria-label="AWS region"
+              {translateInstant("secrets.awsRegion")}<Input
+                aria-label={translateInstant("secrets.awsRegion")}
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
                 disabled={Boolean(reconnect)}
@@ -702,13 +696,13 @@ export function AiProviderSetup({
           )}
           {provider === "boundless" && (
             <label className="block space-y-2 text-xs text-muted-foreground">
-              Region
+              {translateInstant("Region", { defaultValue: "Region" })}
               <Select
                 value={region === "eu" ? "eu" : "us"}
                 onValueChange={(v) => setRegion(v)}
                 disabled={Boolean(reconnect)}
               >
-                <SelectTrigger aria-label="Region" className={cn("w-full", ANALYTICS_MASK_CLASS)}>
+                <SelectTrigger aria-label={translateInstant("Region", { defaultValue: "Region" })} className={cn("w-full", ANALYTICS_MASK_CLASS)}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className={ANALYTICS_MASK_CLASS}>
@@ -740,29 +734,27 @@ export function AiProviderSetup({
           )}
           {!isPluginProvider && !isMicrosoftFoundry && provider !== "openrouter" && provider !== "boundless" && !youCom && (
             <label className="block space-y-2 text-xs text-muted-foreground">
-              Authentication
-              <Select
+              {translateInstant("apps.gateways.advanced.authenticationLabel")}<Select
                 value={auth}
                 onValueChange={(v) => setAuth(v as typeof auth)}
                 disabled={Boolean(reconnect)}
               >
-                <SelectTrigger aria-label="Authentication" className={cn("w-full", ANALYTICS_MASK_CLASS)}>
+                <SelectTrigger aria-label={translateInstant("apps.gateways.advanced.authenticationLabel")} className={cn("w-full", ANALYTICS_MASK_CLASS)}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className={ANALYTICS_MASK_CLASS}>
                   <SelectItem value="bearer">
                     {provider === "bedrock"
-                      ? "Bedrock API key"
-                      : "Bearer token"}
+                      ? translateInstant("connectionUi.providerSetup.auth.bedrockApiKey", { defaultValue: "Bedrock API key" })
+                      : translateInstant("connectionUi.providerSetup.auth.bearerToken", { defaultValue: "Bearer token" })}
                   </SelectItem>
                   {provider !== "bedrock" && (
                     <>
                       {protocol === "messages" && (
                         <SelectItem value="api_key">
-                          API key · x-api-key
-                        </SelectItem>
+                          {translateInstant("API key · x-api-key")}</SelectItem>
                       )}
-                      <SelectItem value="none">No authentication</SelectItem>
+                      <SelectItem value="none">{translateInstant("No authentication")}</SelectItem>
                     </>
                   )}
                 </SelectContent>
@@ -772,9 +764,8 @@ export function AiProviderSetup({
           {
             !isPluginProvider && !isMicrosoftFoundry && auth !== "none" && (
               <label className="block space-y-2 text-xs text-muted-foreground">
-                API key
-                <Input
-                  aria-label="API key"
+                {translateInstant("API key")}<Input
+                  aria-label={translateInstant("API key")}
                   type="password"
                   autoComplete="new-password"
                   value={apiKey}
@@ -783,11 +774,9 @@ export function AiProviderSetup({
               </label>
             )
           }
-          {reconnect && !isPluginProvider && !youCom && <details><summary className="cursor-pointer text-sm text-muted-foreground">Model settings</summary>{modelSettings}</details>}
+          {reconnect && !isPluginProvider && !youCom && <details><summary className="cursor-pointer text-sm text-muted-foreground">{translateInstant("Model settings", { defaultValue: "Model settings" })}</summary>{modelSettings}</details>}
           <p className="text-xs text-muted-foreground">
-            Test the connection with your chosen model in the agent’s execution
-            environment after connecting.
-          </p>
+            {translateInstant("Test the connection with your chosen model in the agent’s execution environment after connecting.")}</p>
           {save.error && (
             <AiProviderSaveFeedback error={save.error} provider={provider} />
           )}
@@ -799,7 +788,7 @@ export function AiProviderSetup({
               onClick={cancel}
               disabled={save.isPending}
             >
-              Back
+              {translateInstant("Back", { defaultValue: "Back" })}
             </Button>}
             <Button
               type="submit"
@@ -818,10 +807,10 @@ export function AiProviderSetup({
               }
             >
               {save.isPending
-                ? submitLabel ? "Saving…" : "Connecting…"
+                ? submitLabel ? translateInstant("connectionUi.providerSetup.saving") : translateInstant("connectionUi.providerSetup.connecting")
                 : reconnect
-                  ? "Reconnect"
-                  : submitLabel ?? "Connect"}
+                  ? translateInstant("connectionUi.providerSetup.reconnect")
+                  : submitLabel ?? translateInstant("connectionUi.providerSetup.connect")}
             </Button>
           </div>
         </form>

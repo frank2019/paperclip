@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { Fragment, useMemo, type ReactNode } from "react";
 import type { ResponsibilityDetail } from "@paperclipai/shared";
 import { RESPONSIBILITY_ARTIFACT_COUNT_LIMIT } from "@paperclipai/shared";
@@ -91,16 +92,16 @@ export function ResponsibilityScorecard({ responsibility, now, notices, onReview
 
         <Card elevation="low" className="gap-0 py-0">
           <dl className="grid grid-cols-1 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0" aria-label="The work">
-            <CountCell label="Routines" count={counts.routines} />
-            <CountCell label="Projects" count={counts.projects} />
-            <CountCell label="Tasks" count={counts.tasks} />
+            <CountCell label={translateInstant("Routines", { defaultValue: "Routines" })} count={counts.routines} />
+            <CountCell label={translateInstant("Projects", { defaultValue: "Projects" })} count={counts.projects} />
+            <CountCell label={translateInstant("Tasks", { defaultValue: "Tasks" })} count={counts.tasks} />
           </dl>
         </Card>
 
         <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <CompactCount label="Skills" value={String(skills.length)}>
+          <CompactCount label={translateInstant("Skills", { defaultValue: "Skills" })} value={String(skills.length)}>
             {skills.length === 0
-              ? "None yet"
+              ? translateInstant("caseDetail.common.noneYet", { defaultValue: "None yet" })
               : skills.slice(0, 3).map((skill, index) => (
                   <Fragment key={skill.id}>
                     {index > 0 ? ", " : null}
@@ -110,7 +111,7 @@ export function ResponsibilityScorecard({ responsibility, now, notices, onReview
             {skills.length > 3 ? ` and ${skills.length - 3} more` : null}
           </CompactCount>
           <CompactCount
-            label="Artifacts"
+            label={translateInstant("Artifacts", { defaultValue: "Artifacts" })}
             value={artifactsTotal >= RESPONSIBILITY_ARTIFACT_COUNT_LIMIT ? `${RESPONSIBILITY_ARTIFACT_COUNT_LIMIT.toLocaleString("en-US")}+` : artifactsTotal.toLocaleString("en-US")}
           >
             {newest ? (
@@ -119,7 +120,7 @@ export function ResponsibilityScorecard({ responsibility, now, notices, onReview
                 <Link to={newest.href} className="underline-offset-4 hover:text-foreground hover:underline">{newest.title}</Link>
               </>
             ) : (
-              "None yet"
+              translateInstant("caseDetail.common.noneYet", { defaultValue: "None yet" })
             )}
           </CompactCount>
         </dl>

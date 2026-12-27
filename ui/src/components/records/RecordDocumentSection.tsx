@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import {
@@ -154,7 +155,7 @@ function InlineAttachmentMetaRow({
           className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
           <Download className="size-3.5" />
-          <span>Download</span>
+          <span>{translateInstant("Download", { defaultValue: "Download" })}</span>
         </a>
         {canRemove && onRemove ? (
           <button
@@ -309,7 +310,7 @@ function RecordDocumentHistoryMenu({
                 className="h-6 px-2 text-xs text-muted-foreground hover:text-foreground"
               >
                 <FileDiff className="size-3" />
-                Compare
+                {translateInstant("companySkills.compare", { defaultValue: "Compare" })}
               </Button>
             ) : null}
           </div>
@@ -333,7 +334,7 @@ function RecordDocumentHistoryMenu({
                             </span>
                             {rev.isLatest ? (
                               <span className="rounded bg-muted px-1 py-0.5 text-xs font-medium text-muted-foreground">
-                                Latest
+                                {translateInstant("Latest", { defaultValue: "Latest" })}
                               </span>
                             ) : null}
                             <span className="truncate text-muted-foreground">
@@ -362,7 +363,7 @@ function RecordDocumentHistoryMenu({
                               }
                               className="h-6 px-1.5 text-xs text-muted-foreground hover:text-foreground"
                             >
-                              Diff
+                              {translateInstant("caseComponents.revisions.diffTitle", { defaultValue: "Diff" })}
                             </Button>
                           ) : null}
                           {!rev.isLatest && !readOnly && onRestoreRevision ? (
@@ -376,7 +377,7 @@ function RecordDocumentHistoryMenu({
                               className="h-6 px-1.5 text-xs text-muted-foreground hover:text-foreground"
                             >
                               <RotateCcw className="size-3" />
-                              {isRestoringThis ? "…" : "Restore"}
+                              {isRestoringThis ? "…" : translateInstant("Restore", { defaultValue: "Restore" })}
                             </Button>
                           ) : null}
                         </div>
@@ -403,15 +404,15 @@ function RecordDocumentHistoryMenu({
               </>
             ) : revisionsQuery.isLoading ? (
               <div className="px-2 py-4 text-center text-xs text-muted-foreground">
-                Loading revisions…
+                {translateInstant("caseComponents.revisions.loading", { defaultValue: "Loading revisions…" })}
               </div>
             ) : revisionsQuery.error ? (
               <div className="px-2 py-4 text-center text-xs text-destructive">
-                Could not load revisions.
+                {translateInstant("caseComponents.revisions.loadError", { defaultValue: "Could not load revisions." })}
               </div>
             ) : (
               <div className="px-2 py-4 text-center text-xs text-muted-foreground">
-                No revisions yet.
+                {translateInstant("caseComponents.revisions.empty", { defaultValue: "No revisions yet." })}
               </div>
             )}
           </div>
@@ -750,7 +751,7 @@ export function RecordDocumentSection({
               disabled={pending || uploadingInline}
               onClick={handleCancel}
             >
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             {onUploadInlineAttachment ? (
               <Button
@@ -758,11 +759,11 @@ export function RecordDocumentSection({
                 variant="outline"
                 size="sm"
                 disabled={pending || uploadingInline}
-                aria-label="Attach file"
+                aria-label={translateInstant("Attach file", { defaultValue: "Attach file" })}
                 onClick={() => attachInputRef.current?.click()}
               >
                 <Paperclip className="size-3.5" />
-                <span>{uploadingInline ? "Uploading…" : "Attach"}</span>
+                <span>{uploadingInline ? translateInstant("artifactUpload.uploading", { defaultValue: "Uploading…" }) : "Attach"}</span>
               </Button>
             ) : null}
           </div>
@@ -773,7 +774,7 @@ export function RecordDocumentSection({
             disabled={pending || uploadingInline}
             onClick={handleSave}
           >
-            {pending ? "Saving…" : "Save"}
+            {pending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : translateInstant("Save", { defaultValue: "Save" })}
           </Button>
         </div>
       </section>
@@ -811,7 +812,7 @@ export function RecordDocumentSection({
                 className="text-muted-foreground hover:text-foreground"
               >
                 <FilePenLine className="size-3.5" />
-                Edit
+                {translateInstant("Edit", { defaultValue: "Edit" })}
               </Button>
             ) : null}
           </div>

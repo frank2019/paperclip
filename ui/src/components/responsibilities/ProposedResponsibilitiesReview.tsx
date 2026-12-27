@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import type {
@@ -194,7 +195,7 @@ function AdjustForm({
       ) : null}
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
-          Cancel
+          {translateInstant("Cancel", { defaultValue: "Cancel" })}
         </Button>
         <Button type="submit" size="sm">
           Save and confirm
@@ -345,7 +346,7 @@ export function ProposedResponsibilitiesReview({
         });
       }
     },
-    [companyId, onReviewed, queryClient, startEditing],
+    [companyId, onReviewed, queryClient, startEditing, getLocaleRevision()],
   );
 
   const confirm = (item: ResponsibilityWithRollup) => {
@@ -434,7 +435,7 @@ export function ProposedResponsibilitiesReview({
                           <div className="flex flex-wrap items-center gap-2">
                             <Button size="sm" onClick={() => confirm(item)} disabled={!!rowBusy || confirmingAll}>
                               <Check aria-hidden="true" />
-                              Confirm
+                              {translateInstant("Confirm", { defaultValue: "Confirm" })}
                             </Button>
                             <Button size="sm" variant="ghost" onClick={() => startEditing(item)} disabled={!!rowBusy || confirmingAll}>
                               <Pencil aria-hidden="true" />
@@ -442,7 +443,7 @@ export function ProposedResponsibilitiesReview({
                             </Button>
                             <Button size="sm" variant="ghost" onClick={() => void dismiss(item)} disabled={!!rowBusy || confirmingAll}>
                               <X aria-hidden="true" />
-                              Dismiss
+                              {translateInstant("Dismiss", { defaultValue: "Dismiss" })}
                             </Button>
                           </div>
                         </>

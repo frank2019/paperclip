@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useMemo } from "react";
 import { PageTabBar } from "@/components/PageTabBar";
 import { Tabs } from "@/components/ui/tabs";
@@ -160,7 +161,7 @@ export function CompanySettingsNav() {
 
   const visibleItems = useMemo<CompanySettingsNavItem[]>(() => {
     const teamItems: CompanySettingsNavItem[] = teamsEnabled
-      ? [{ value: "teams", label: "Teams", href: "/company/settings/teams" }]
+      ? [{ value: "teams", label: translateInstant("teamCatalog.title", { defaultValue: "Teams" }), href: "/company/settings/teams" }]
       : [];
     const pluginItems: CompanySettingsNavItem[] = companySettingsPluginSlots
       .filter((slot) => Boolean(normalizePluginRoutePath(slot.routePath)))
@@ -176,7 +177,7 @@ export function CompanySettingsNav() {
     return [...builtInPrefixItems, ...teamItems, ...pluginItems, ...builtInSuffixItems].filter(
       (item) => !item.hiddenKey || !hiddenSettings.has(item.hiddenKey),
     );
-  }, [companySettingsPluginSlots, hiddenSettings, teamsEnabled]);
+  }, [companySettingsPluginSlots, hiddenSettings, teamsEnabled, getLocaleRevision()]);
 
   const activeTab = getCompanySettingsTab(location.pathname, companySettingsPluginSlots);
 

@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { heartbeatsApi } from "@/api/heartbeats";
 import { useToastActions } from "@/context/ToastContext";
 import { aiSignInRemovalNotice } from "@/features/connections/googleAccessRemoval";
@@ -39,14 +41,15 @@ export function ManagedAiConnectionRow({
 }: {
   connection: ToolConnection;
 }) {
+  useTranslation();
   const metadata = connection.config?.ai as AiConnectionMetadata | undefined;
   if (!metadata) return null;
   return (
     <p className="text-xs text-muted-foreground">
       {routingLabel(metadata)} ·{" "}
       {connection.credentialPolicy === "per_user"
-        ? "Personal"
-        : "Company shared"}
+        ? translateInstant("Personal")
+        : translateInstant("Company shared")}
     </p>
   );
 }
@@ -55,6 +58,7 @@ export function ManagedAiConnectionDetails({
 }: {
   connection: ToolConnection;
 }) {
+  useTranslation();
   const client = useQueryClient();
   const navigate = useNavigate();
   const runs = useQuery({
@@ -122,7 +126,7 @@ export function ManagedAiConnectionDetails({
           if (grants.error) void grants.refetch();
         }}
       >
-        Retry
+        {translateInstant("Retry", { defaultValue: "Retry" })}
       </Button>
     </div>
   ) : null;
@@ -131,8 +135,8 @@ export function ManagedAiConnectionDetails({
     return (
       <p role="status" className="text-sm text-muted-foreground">
         {accounts.isPending || grants.isPending || sessionView.kind === "reconnecting" || accountsView.kind === "reconnecting" || grantsView.kind === "reconnecting"
-          ? "Loading AI account…"
-          : "This account is not available to you."}
+          ? translateInstant("Loading AI account…")
+          : translateInstant("This account is not available to you.")}
       </p>
     );
   return (
@@ -144,9 +148,9 @@ export function ManagedAiConnectionDetails({
       <AiConnectionAccountDetails account={account} grant={grant} />
       {account.routing && (
         <details className="rounded-lg border border-border p-4">
-          <summary className="cursor-pointer text-sm font-medium">Provider settings</summary>
+          <summary className="cursor-pointer text-sm font-medium">{translateInstant("Provider settings", { defaultValue: "Provider settings" })}</summary>
           <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-            <dt className="text-muted-foreground">Destination</dt>
+            <dt className="text-muted-foreground">{translateInstant("Destination", { defaultValue: "Destination" })}</dt>
             <dd className="break-all">
               {account.routing.kind === "youcom-inference" ? YOUCOM_API_ORIGIN
                 : account.routing.kind === "bedrock" ? account.routing.region
@@ -154,13 +158,13 @@ export function ManagedAiConnectionDetails({
                 : account.routing.kind === "microsoft-foundry" ? (account.routing.foundry?.projectEndpoint ?? "Microsoft Foundry")
                 : routingLabel(account)}
             </dd>
-            <dt className="text-muted-foreground">API format</dt>
+            <dt className="text-muted-foreground">{translateInstant("API format", { defaultValue: "API format" })}</dt>
             <dd>{["youcom-inference", "openrouter", "boundless", "microsoft-foundry"].includes(account.routing.kind)
-              ? "Selected by harness" : account.routing.protocol}</dd>
-            <dt className="text-muted-foreground">Authentication</dt>
+              ? translateInstant("Selected by harness", { defaultValue: "Selected by harness" }) : account.routing.protocol}</dd>
+            <dt className="text-muted-foreground">{translateInstant("apps.gateways.advanced.authenticationLabel", { defaultValue: "Authentication" })}</dt>
             <dd>{account.routing.auth}</dd>
-            <dt className="text-muted-foreground">Models</dt>
-            <dd>{account.routing.models.map(m => m.label ?? m.id).join(", ") || "Enter a model ID on the agent"}</dd>
+            <dt className="text-muted-foreground">{translateInstant("agentConfig.modelsGroupLabel", { defaultValue: "Models" })}</dt>
+            <dd>{account.routing.models.map(m => m.label ?? m.id).join(", ") || translateInstant("Enter a model ID on the agent", { defaultValue: "Enter a model ID on the agent" })}</dd>
           </dl>
         </details>
       )}
@@ -203,8 +207,7 @@ export function ManagedAiConnectionDetails({
                   disabled={stop.isPending}
                   onClick={() => stop.mutate(run.id)}
                 >
-                  Stop run
-                </Button>
+                  {translateInstant("Stop run")}</Button>
               </div>
             ))}
           </div>

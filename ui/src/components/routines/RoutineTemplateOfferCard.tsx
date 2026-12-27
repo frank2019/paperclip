@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
@@ -514,7 +515,7 @@ export function RoutineTemplateOfferCard({
               className="h-6 px-2 text-xs text-destructive hover:text-destructive"
               onClick={() => void handleRetry()}
             >
-              Retry
+              {translateInstant("Retry", { defaultValue: "Retry" })}
             </Button>
           </div>
         ) : null}
@@ -608,12 +609,12 @@ export function RoutineTemplateOfferCard({
                     <span className="truncate">{selectedAgent.name}</span>
                   </>
                 ) : (
-                  <span className="truncate text-muted-foreground">Unassigned</span>
+                  <span className="truncate text-muted-foreground">{translateInstant("Unassigned", { defaultValue: "Unassigned" })}</span>
                 )}
               </dd>
             </div>
             <div className="min-w-0 space-y-0.5">
-              <dt className="text-muted-foreground">Schedule</dt>
+              <dt className="text-muted-foreground">{translateInstant("Schedule", { defaultValue: "Schedule" })}</dt>
               <dd className="truncate font-medium text-foreground">
                 {selectedCadence.label}
                 <span className="font-normal text-muted-foreground">
@@ -622,7 +623,7 @@ export function RoutineTemplateOfferCard({
               </dd>
             </div>
             <div className="min-w-0 space-y-0.5">
-              <dt className="text-muted-foreground">Connections</dt>
+              <dt className="text-muted-foreground">{translateInstant("Connections", { defaultValue: "Connections" })}</dt>
               <dd className="flex flex-wrap items-center gap-1.5 font-medium text-foreground">
                 {connectionsUnknown ? (
                   <span
@@ -764,7 +765,7 @@ export function RoutineTemplateOfferCard({
                           : "text-muted-foreground hover:text-foreground",
                       )}
                     >
-                      Instructions
+                      {translateInstant("Instructions", { defaultValue: "Instructions" })}
                     </button>
                     <button
                       type="button"
@@ -823,11 +824,11 @@ export function RoutineTemplateOfferCard({
 
                 <div className="space-y-1">
                   <Label htmlFor={`${interaction.id}-agent`} className="text-xs">
-                    Agent
+                    {translateInstant("Agent", { defaultValue: "Agent" })}
                   </Label>
                   <Select value={agentId} onValueChange={setAgentId}>
                     <SelectTrigger id={`${interaction.id}-agent`} className="h-8 w-full text-xs">
-                      <SelectValue placeholder="Choose an agent" />
+                      <SelectValue placeholder={translateInstant("Choose an agent", { defaultValue: "Choose an agent" })} />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="__unassigned__">Unassigned (draft)</SelectItem>
@@ -842,7 +843,7 @@ export function RoutineTemplateOfferCard({
 
                 <div className="space-y-1">
                   <Label htmlFor={`${interaction.id}-cadence`} className="text-xs">
-                    Schedule
+                    {translateInstant("Schedule", { defaultValue: "Schedule" })}
                   </Label>
                   <Select value={cadenceId} onValueChange={setCadenceId}>
                     <SelectTrigger id={`${interaction.id}-cadence`} className="h-8 w-full text-xs">
@@ -860,14 +861,14 @@ export function RoutineTemplateOfferCard({
 
                 <div className="space-y-1">
                   <Label htmlFor={`${interaction.id}-project`} className="text-xs">
-                    Project
+                    {translateInstant("Project", { defaultValue: "Project" })}
                   </Label>
                   <Select value={projectId} onValueChange={setProjectId}>
                     <SelectTrigger id={`${interaction.id}-project`} className="h-8 w-full text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="__none__">No project</SelectItem>
+                      <SelectItem value="__none__">{translateInstant("No project", { defaultValue: "No project" })}</SelectItem>
                       {projectChoices.map((project) => (
                         <SelectItem key={project.id} value={project.id}>
                           {project.name}
@@ -941,7 +942,7 @@ export function RoutineTemplateOfferCard({
                 disabled={busy}
                 onClick={() => handleRetry()}
               >
-                Retry
+                {translateInstant("Retry", { defaultValue: "Retry" })}
               </Button>
             </div>
           ) : null}

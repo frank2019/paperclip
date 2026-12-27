@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
@@ -95,7 +96,7 @@ function LatestChange({
         size="icon-xs"
         variant="ghost"
         className="text-muted-foreground"
-        aria-label="Dismiss"
+        aria-label={translateInstant("Dismiss", { defaultValue: "Dismiss" })}
         onClick={() => {
           writeDismissedUndo(change.id);
           setDismissed(change.id);
@@ -132,7 +133,7 @@ export function DashboardVersionList({
             </p>
           </div>
           {position === 0 ? (
-            <span className="shrink-0 text-xs text-muted-foreground">Now</span>
+            <span className="shrink-0 text-xs text-muted-foreground">{translateInstant("timeline.legend.now", { defaultValue: "Now" })}</span>
           ) : (
             <Button
               type="button"
@@ -191,7 +192,7 @@ function VersionsDialog({
             onRestore={(versionId) => restore.mutate(versionId)}
           />
         ) : (
-          <Loader2 aria-label="Loading" className="size-4 animate-spin text-muted-foreground" />
+          <Loader2 aria-label={translateInstant("queryError.loading", { defaultValue: "Loading" })} className="size-4 animate-spin text-muted-foreground" />
         )}
         {restore.error ? (
           <p role="alert" className="text-sm text-destructive">Couldn’t restore it. {describeError(restore.error).body}</p>
@@ -321,7 +322,7 @@ export function DashboardEditModuleView({
           </Button>
         )}
         <Button size="xs" variant="ghost" className="shrink-0 text-muted-foreground" onClick={onOpenVersions} data-dashboard-versions-open="">
-          Versions
+          {translateInstant("companySkills.detailTab.versions", { defaultValue: "Versions" })}
         </Button>
       </div>
     </div>

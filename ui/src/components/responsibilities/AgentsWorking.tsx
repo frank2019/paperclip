@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { Agent } from "@paperclipai/shared";
@@ -69,7 +70,7 @@ export function AgentsAtWorkList({
         return (
           <li key={work.agentId} className="flex items-center gap-1.5 text-sm">
             <AgentAvatar agent={agent ?? { id: work.agentId }} name={agent?.name} size={20} />
-            <span className="text-foreground">{agent?.name ?? "An agent"}</span>
+            <span className="text-foreground">{agent?.name ?? translateInstant("apps.detail.activity.actor.anAgent", { defaultValue: "An agent" })}</span>
             <span className="text-xs text-muted-foreground">{describeAgentWork(work)}</span>
           </li>
         );

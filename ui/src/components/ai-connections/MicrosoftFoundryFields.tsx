@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMutation } from "@tanstack/react-query";
 import {
   microsoftFoundryConnectionConfigSchema,
@@ -137,7 +138,7 @@ export function MicrosoftFoundryFields({
       </label>
 
       <label className="block space-y-2 text-xs text-muted-foreground">
-        Authentication
+        {translateInstant("apps.gateways.advanced.authenticationLabel", { defaultValue: "Authentication" })}
         <Select
           value={state.authMode}
           onValueChange={(value) =>
@@ -173,9 +174,9 @@ export function MicrosoftFoundryFields({
             />
           </label>
           <label className="block space-y-2 text-xs text-muted-foreground">
-            Client ID
+            {translateInstant("Client ID", { defaultValue: "Client ID" })}
             <Input
-              aria-label="Client ID"
+              aria-label={translateInstant("Client ID", { defaultValue: "Client ID" })}
               placeholder="00000000-0000-0000-0000-000000000000"
               value={state.clientId}
               onChange={(e) => update("clientId", e.target.value)}
@@ -183,9 +184,9 @@ export function MicrosoftFoundryFields({
             />
           </label>
           <label className="block space-y-2 text-xs text-muted-foreground">
-            Client Secret
+            {translateInstant("Client Secret", { defaultValue: "Client Secret" })}
             <Input
-              aria-label="Client Secret"
+              aria-label={translateInstant("Client Secret", { defaultValue: "Client Secret" })}
               type="password"
               autoComplete="new-password"
               value={credential}
@@ -199,9 +200,9 @@ export function MicrosoftFoundryFields({
         </>
       ) : (
         <label className="block space-y-2 text-xs text-muted-foreground">
-          API key
+          {translateInstant("API key", { defaultValue: "API key" })}
           <Input
-            aria-label="API key"
+            aria-label={translateInstant("API key", { defaultValue: "API key" })}
             type="password"
             autoComplete="new-password"
             value={credential}
@@ -284,14 +285,14 @@ export function MicrosoftFoundryFields({
           disabled={!canTest || preflight.isPending || disabled}
           onClick={() => preflight.mutate()}
         >
-          {preflight.isPending ? "Testing connection…" : "Test connection"}
+          {preflight.isPending ? "Testing connection…" : translateInstant("companySettings.testConnection", { defaultValue: "Test connection" })}
         </Button>
         {preflight.isSuccess && (
           <p role="status" className="text-xs text-foreground">
             Connected to {preflight.data.projectName} ({preflight.data.models.length}{" "}
-            {preflight.data.models.length === 1 ? "model" : "models"},{" "}
+            {preflight.data.models.length === 1 ? translateInstant("model", { defaultValue: "model" }) : translateInstant("models", { defaultValue: "models" })},{" "}
             {preflight.data.agents.length}{" "}
-            {preflight.data.agents.length === 1 ? "agent" : "agents"} discovered)
+            {preflight.data.agents.length === 1 ? translateInstant("agent", { defaultValue: "agent" }) : translateInstant("agents", { defaultValue: "agents" })} discovered)
           </p>
         )}
       </div>

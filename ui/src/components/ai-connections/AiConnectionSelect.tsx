@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useId } from "react";
 import { Plus, UserRound } from "lucide-react";
 import {
@@ -143,7 +144,7 @@ export function AiConnectionSelect({
   return (
     <div className="space-y-2">
       <label className="text-xs text-muted-foreground" htmlFor={selectId}>
-        Connection
+        {translateInstant("Connection", { defaultValue: "Connection" })}
       </label>
       <Select
         value={
@@ -154,21 +155,21 @@ export function AiConnectionSelect({
         onValueChange={change}
         disabled={readOnly || loading || Boolean(error)}
       >
-        <SelectTrigger id={selectId} aria-label="Connection" title={selected ? aiConnectionDisplayLabel(selected) : undefined} className={cn("w-full", ANALYTICS_MASK_CLASS)}>
+        <SelectTrigger id={selectId} aria-label={translateInstant("Connection", { defaultValue: "Connection" })} title={selected ? aiConnectionDisplayLabel(selected) : undefined} className={cn("w-full", ANALYTICS_MASK_CLASS)}>
           <SelectValue
             placeholder={
-              loading ? "Loading connections…" : "Choose a connection"
+              loading ? translateInstant("Loading connections…", { defaultValue: "Loading connections…" }) : translateInstant("Choose a connection", { defaultValue: "Choose a connection" })
             }
           >
             {selected
-              ? <ConnectionLabel connection={selected} pluginProvider={pluginProviderFor(selected)} label={value?.mode === "responsible_user" ? "Responsible user’s default" : undefined} />
+              ? <ConnectionLabel connection={selected} pluginProvider={pluginProviderFor(selected)} label={value?.mode === "responsible_user" ? translateInstant("Responsible user’s default", { defaultValue: "Responsible user’s default" }) : undefined} />
               : value?.mode === "responsible_user"
-                ? "Responsible user’s default"
-                : value ? "Unavailable connection" : onUseHarnessAuth ? "Use harness sign-in" : undefined}
+                ? translateInstant("Responsible user’s default", { defaultValue: "Responsible user’s default" })
+                : value ? translateInstant("Unavailable connection", { defaultValue: "Unavailable connection" }) : onUseHarnessAuth ? translateInstant("aiConnections.useHarnessSignIn", { defaultValue: "Use harness sign-in" }) : undefined}
           </SelectValue>
         </SelectTrigger>
         <SelectContent className={ANALYTICS_MASK_CLASS}>
-          {onUseHarnessAuth && <SelectItem value="harness_auth">Use harness sign-in</SelectItem>}
+          {onUseHarnessAuth && <SelectItem value="harness_auth">{translateInstant("aiConnections.useHarnessSignIn", { defaultValue: "Use harness sign-in" })}</SelectItem>}
           {listedIncompatible && selected && (
             <SelectItem value={selected.id} disabled>
               <ConnectionLabel connection={selected} pluginProvider={pluginProviderFor(selected)} label={`${aiConnectionDisplayLabel(selected)} · Incompatible with this harness and model`} wrap />
@@ -192,12 +193,12 @@ export function AiConnectionSelect({
           )}
           <SelectItem value="connect">
             <span className="flex size-5 shrink-0 items-center justify-center"><Plus className="size-4" /></span>
-            Connect an account…
+            {translateInstant("Connect an account…", { defaultValue: "Connect an account…" })}
           </SelectItem>
         </SelectContent>
       </Select>
       {!readOnly && onReconnect && !loading && !error && (
-        <Button type="button" variant="outline" onClick={onReconnect}>Reconnect account</Button>
+        <Button type="button" variant="outline" onClick={onReconnect}>{translateInstant("Reconnect account", { defaultValue: "Reconnect account" })}</Button>
       )}
       {error && (
         <div className="space-y-2">
@@ -205,19 +206,19 @@ export function AiConnectionSelect({
             {error}
           </p>
           <Button type="button" variant="outline" onClick={onRetry}>
-            Retry connections
+            {translateInstant("Retry connections", { defaultValue: "Retry connections" })}
           </Button>
         </div>
       )}
       {value?.mode === "responsible_user" && !personal && !loading && !error ? (
         <p role="alert" className="text-sm text-destructive">
           You have no default account for this provider.{" "}
-          {!readOnly && <Button type="button" variant="link" className="h-auto p-0 text-sm" onClick={onConnect}>Connect an account</Button>}
+          {!readOnly && <Button type="button" variant="link" className="h-auto p-0 text-sm" onClick={onConnect}>{translateInstant("aiConnections.connectAnAccount", { defaultValue: "Connect an account" })}</Button>}
           {readOnly ? " Connect an account or choose another connection." : " or choose another connection."}
         </p>
       ) : unavailable ? (
         <p role="alert" className="text-sm text-destructive">
-          This connection is unavailable. Choose another connection.
+          {translateInstant("This connection is unavailable. Choose another connection.", { defaultValue: "This connection is unavailable. Choose another connection." })}
         </p>
       ) : incompatible ? (
         <p role="alert" className="text-sm text-destructive">

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { CompanyArtifact, CompanyArtifactGroup } from "@paperclipai/shared";
@@ -38,7 +39,7 @@ function TaskGroup({ companyId, group, kind, query, openTarget }: { companyId: s
           <QueryErrorState error={children.error} action="load this task's artifacts" onRetry={view.retry} retrying={view.isFetching} />
         </li>
       ) : children.isFetching && !children.data ? (
-        <li className="py-2 pl-18 text-xs text-muted-foreground" role="status">Loading artifacts…</li>
+        <li className="py-2 pl-18 text-xs text-muted-foreground" role="status">{translateInstant("Loading artifacts…", { defaultValue: "Loading artifacts…" })}</li>
       ) : null}
     </ArtifactTaskListRow>
   );

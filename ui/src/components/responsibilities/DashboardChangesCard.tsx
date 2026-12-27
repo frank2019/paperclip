@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ProposeDashboardChangesInteraction, ResponsibilityDashboardChange } from "@paperclipai/shared";
@@ -119,7 +120,7 @@ function ChangeRow({
       {isDropped ? (
         <div className="flex max-w-1/3 shrink-0 flex-col items-end gap-1">
           {withArea ? <span className="text-xs text-muted-foreground">Goes with {withArea}</span> : null}
-          <Button type="button" size="xs" variant="ghost" disabled={busy} onClick={onToggle}>Keep</Button>
+          <Button type="button" size="xs" variant="ghost" disabled={busy} onClick={onToggle}>{translateInstant("apps.connect.keep", { defaultValue: "Keep" })}</Button>
         </div>
       ) : (
         <Button
@@ -128,7 +129,7 @@ function ChangeRow({
           variant="ghost"
           className="shrink-0 text-muted-foreground"
           aria-label="Drop this change"
-          title="Drop"
+          title={translateInstant("markdownEditor.drop", { defaultValue: "Drop" })}
           disabled={busy}
           onClick={onToggle}
           data-drop-change=""
@@ -198,7 +199,7 @@ export function DashboardChangesCard({
     <article
       id={`interaction-${interaction.id}`}
       data-testid="dashboard-changes"
-      aria-label="Proposed dashboard changes"
+      aria-label={translateInstant("interactionGovernance.kind.proposedDashboardChanges", { defaultValue: "Proposed dashboard changes" })}
       className="flex flex-col gap-4 rounded-md border border-border bg-card px-4 py-3"
     >
       <div className="flex min-w-0 flex-col gap-1">

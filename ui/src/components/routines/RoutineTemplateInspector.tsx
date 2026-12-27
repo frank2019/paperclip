@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo, useState } from "react";
 import {
   AlertTriangle,
@@ -296,7 +297,7 @@ export function RoutineTemplateInspectorBody({
                 {(template.alreadyInstalled || existingRoutine) && !justInstalled ? (
                   <Badge variant="secondary" className="gap-1 text-xs">
                     <Check className="size-3 text-success" aria-hidden="true" />
-                    Installed
+                    {translateInstant("Installed", { defaultValue: "Installed" })}
                   </Badge>
                 ) : null}
               </div>
@@ -370,7 +371,7 @@ export function RoutineTemplateInspectorBody({
                 </Label>
                 <Select value={agentId} onValueChange={setAgentId}>
                   <SelectTrigger id="inspector-agent" className="h-8 w-full bg-background text-xs">
-                    <SelectValue placeholder="Choose an agent" />
+                    <SelectValue placeholder={translateInstant("Choose an agent", { defaultValue: "Choose an agent" })} />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="__unassigned__">Unassigned (draft)</SelectItem>
@@ -476,14 +477,14 @@ export function RoutineTemplateInspectorBody({
                   </div>
                   <div className="space-y-1">
                     <Label htmlFor="inspector-project" className="text-xs text-muted-foreground">
-                      Project
+                      {translateInstant("Project", { defaultValue: "Project" })}
                     </Label>
                     <Select value={projectId} onValueChange={setProjectId}>
                       <SelectTrigger id="inspector-project" className="h-8 w-full bg-background text-xs">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="__none__">No project</SelectItem>
+                        <SelectItem value="__none__">{translateInstant("No project", { defaultValue: "No project" })}</SelectItem>
                         {projects.map((project) => (
                           <SelectItem key={project.id} value={project.id}>
                             {project.name}
@@ -572,7 +573,7 @@ export function RoutineTemplateInspectorBody({
                   disabled={installing}
                   onClick={() => void handleConfirmInstall(hasMissingConnections)}
                 >
-                  Retry
+                  {translateInstant("Retry", { defaultValue: "Retry" })}
                 </Button>
               </div>
             ) : null}
@@ -599,7 +600,7 @@ export function RoutineTemplateInspectorBody({
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                Instructions
+                {translateInstant("Instructions", { defaultValue: "Instructions" })}
               </button>
               {resolvedDetail?.sampleOutput ? (
                 <button
@@ -651,7 +652,7 @@ export function RoutineTemplateInspectorBody({
                 <span>{detailError}</span>
                 {onRetryDetail ? (
                   <Button type="button" size="sm" variant="outline" className="h-7 text-xs" onClick={onRetryDetail}>
-                    Retry
+                    {translateInstant("Retry", { defaultValue: "Retry" })}
                   </Button>
                 ) : null}
               </div>
@@ -694,7 +695,7 @@ export function RoutineTemplateInspectorBody({
         <footer className="flex items-center justify-between gap-3 border-t border-border bg-background px-5 py-3.5">
           {onCancel ? (
             <Button type="button" variant="ghost" size="sm" disabled={installing} onClick={onCancel}>
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
           ) : (
             <span className="text-xs text-muted-foreground">Editable after install</span>

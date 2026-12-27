@@ -1,3 +1,5 @@
+import {translateInstant, useUiLocale} from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "../AgentAvatar";
 import { AgentIdentity } from "../AgentIdentity";
 import { memo, type ComponentType, type SVGProps } from "react";
@@ -19,15 +21,34 @@ type SnippetStyle = {
   label: string;
 };
 
-const SNIPPET_STYLES: Record<string, SnippetStyle> = {
-  comment: { Icon: MessageSquare, label: "Comment" },
-  document: { Icon: FileText, label: "Doc" },
-  artifact: { Icon: Paperclip, label: "Artifact" },
-  description: { Icon: Quote, label: "Description" },
+const SNIPPET_STYLE_DEFS: Record<string, {
+  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+  labelKey: string;
+  defaultLabel: string;
+}> = {
+  comment: { Icon: MessageSquare, labelKey: "searchFilters.snippet.comment", defaultLabel: "Comment" },
+  document: { Icon: FileText, labelKey: "searchFilters.snippet.document", defaultLabel: "Doc" },
+  artifact: { Icon: Paperclip, labelKey: "searchFilters.snippet.artifact", defaultLabel: "Artifact" },
+  description: { Icon: Quote, labelKey: "searchFilters.snippet.description", defaultLabel: "Description" },
+  identifier: { Icon: Quote, labelKey: "searchFilters.matchSource.identifier", defaultLabel: "Identifier" },
+  title: { Icon: Quote, labelKey: "searchFilters.matchSource.title", defaultLabel: "Title" },
 };
 
 function snippetStyle(field: string, fallbackLabel: string): SnippetStyle {
-  return SNIPPET_STYLES[field] ?? { Icon: Quote, label: fallbackLabel };
+  const definition = SNIPPET_STYLE_DEFS[field];
+  if (definition) {
+    return {
+      Icon: definition.Icon,
+      label: translateInstant(definition.labelKey, { defaultValue: definition.defaultLabel }),
+    };
+  }
+  if (field === "agent") {
+    return { Icon: Bot, label: translateInstant("searchFilters.resultType.agent", { defaultValue: "Agent" }) };
+  }
+  if (field === "project") {
+    return { Icon: Hexagon, label: translateInstant("searchFilters.resultType.project", { defaultValue: "Project" }) };
+  }
+  return { Icon: Quote, label: fallbackLabel };
 }
 
 function formatRelativeTime(input: string | null): string {
@@ -36,19 +57,19 @@ function formatRelativeTime(input: string | null): string {
   if (Number.isNaN(value.getTime())) return "";
   const diffMs = Date.now() - value.getTime();
   const seconds = Math.round(diffMs / 1000);
-  if (seconds < 60) return "just now";
+  if (seconds < 60) return translateInstant("searchFilters.time.justNow", { defaultValue: "just now" });
   const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes}m`;
+  if (minutes < 60) return translateInstant("searchFilters.time.minutes", { value: minutes, defaultValue: `${minutes}m` });
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours}h`;
+  if (hours < 24) return translateInstant("searchFilters.time.hours", { value: hours, defaultValue: `${hours}h` });
   const days = Math.round(hours / 24);
-  if (days < 7) return `${days}d`;
+  if (days < 7) return translateInstant("searchFilters.time.days", { value: days, defaultValue: `${days}d` });
   const weeks = Math.round(days / 7);
-  if (weeks < 5) return `${weeks}w`;
+  if (weeks < 5) return translateInstant("searchFilters.time.weeks", { value: weeks, defaultValue: `${weeks}w` });
   const months = Math.round(days / 30);
-  if (months < 12) return `${months}mo`;
+  if (months < 12) return translateInstant("searchFilters.time.months", { value: months, defaultValue: `${months}mo` });
   const years = Math.round(days / 365);
-  return `${years}y`;
+  return translateInstant("searchFilters.time.years", { value: years, defaultValue: `${years}y` });
 }
 
 export interface SearchResultRowProps {
@@ -67,6 +88,8 @@ function SearchResultRowImpl({
   isActive,
   className,
 }: SearchResultRowProps) {
+  useUiLocale();
+  useTranslation();
   if (result.type === "agent") {
     return (
       <Link
@@ -84,7 +107,7 @@ function SearchResultRowImpl({
               text={result.snippets[0]?.text ?? result.snippet}
               highlights={result.snippets[0]?.highlights}
               field="agent"
-              fallbackLabel={result.sourceLabel ?? "Agent"}
+              fallbackLabel={result.sourceLabel ?? translateInstant("searchFilters.resultType.agent", { defaultValue: "Agent" })}
             />
           ) : null}
         </div>
@@ -107,7 +130,7 @@ function SearchResultRowImpl({
               text={result.snippets[0]?.text ?? result.snippet}
               highlights={result.snippets[0]?.highlights}
               field="project"
-              fallbackLabel={result.sourceLabel ?? "Project"}
+              fallbackLabel={result.sourceLabel ?? translateInstant("searchFilters.resultType.project", { defaultValue: "Project" })}
             />
           ) : null}
         </div>
@@ -139,7 +162,7 @@ function SearchResultRowImpl({
               text={result.snippets[0]?.text ?? result.snippet}
               highlights={result.snippets[0]?.highlights}
               field="artifact"
-              fallbackLabel={result.sourceLabel ?? "Artifact"}
+              fallbackLabel={result.sourceLabel ?? translateInstant("searchFilters.resultType.artifact", { defaultValue: "Artifact" })}
               multiline
             />
           ) : null}

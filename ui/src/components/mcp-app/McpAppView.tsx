@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { McpAppCallToolResult, McpAppModelContext, McpAppViewDetail, McpAppViewSummary } from "@paperclipai/shared";
@@ -46,8 +47,8 @@ export function McpAppMessageProposalCard({ applicationName, proposal, onSend, o
         <p role="alert" className="text-xs text-destructive">{proposal.errorMessage ?? "The message could not be sent."}</p>
       ) : null}
       <div className="flex items-center justify-end gap-2">
-        <Button type="button" variant="ghost" size="sm" onClick={onDismiss} disabled={sending}>Dismiss</Button>
-        <Button type="button" size="sm" onClick={onSend} disabled={sending}>{sending ? "Sending…" : "Send"}</Button>
+        <Button type="button" variant="ghost" size="sm" onClick={onDismiss} disabled={sending}>{translateInstant("Dismiss", { defaultValue: "Dismiss" })}</Button>
+        <Button type="button" size="sm" onClick={onSend} disabled={sending}>{sending ? translateInstant("Sending…", { defaultValue: "Sending…" }) : translateInstant("Send", { defaultValue: "Send" })}</Button>
       </div>
     </div>
   );
@@ -182,7 +183,7 @@ export function useMcpAppMessageProposal(issueId: string, viewId: string) {
     }
     pending.current = { text, clientRequestId: crypto.randomUUID(), resolve, reject };
     setProposal({ text, status: "pending" });
-  }), []);
+  }), [getLocaleRevision()]);
 
   const onSend = useCallback(async () => {
     const current = pending.current;

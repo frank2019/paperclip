@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState, type ReactNode } from "react";
 import type { Agent, ResponsibilityArea, ResponsibilityWithRollup } from "@paperclipai/shared";
 import { ChevronDown, CircleAlert, CircleCheck, MoreHorizontal, Plus, SquarePen } from "lucide-react";
@@ -176,7 +177,7 @@ export function NeedsYouSection({
       <section aria-labelledby="responsibilities-needs-you-heading" className="flex items-center gap-2 text-sm text-muted-foreground">
         <CircleCheck aria-hidden="true" className="size-4 shrink-0 text-(--status-task-icon-done)" />
         {/* Sits inside "What you own", between where things stand and the area groups. */}
-        <h3 id="responsibilities-needs-you-heading" className="sr-only">Needs you</h3>
+        <h3 id="responsibilities-needs-you-heading" className="sr-only">{translateInstant("decisions.folders.needsYou", { defaultValue: "Needs you" })}</h3>
         <p>Nothing needs you right now. Everything you own is on track or quiet.</p>
       </section>
     );
@@ -189,7 +190,7 @@ export function NeedsYouSection({
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-(--status-task-todo)/30 px-5 py-3">
         <div className="flex items-center gap-2">
           <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-(--status-task-icon-todo)" />
-          <h3 id="responsibilities-needs-you-heading" className="text-base font-semibold text-foreground">Needs you</h3>
+          <h3 id="responsibilities-needs-you-heading" className="text-base font-semibold text-foreground">{translateInstant("decisions.folders.needsYou", { defaultValue: "Needs you" })}</h3>
           <span className="text-sm tabular-nums text-muted-foreground">
             {rows.length}
             <span className="sr-only">{rows.length === 1 ? " item" : " items"}</span>

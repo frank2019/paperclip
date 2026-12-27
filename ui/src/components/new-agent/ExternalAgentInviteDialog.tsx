@@ -18,6 +18,7 @@ import { buildDotSetupPrompt } from "@/lib/dot-setup-prompt";
 import { GrokBotSetup } from "./GrokBotSetup";
 import { AnimatedDialogContent } from "../AnimatedDialogContent";
 import { Dialog } from "../ui/dialog";
+import { translateInstant } from "@/i18n";
 import { ExternalAgentInviteContent, type DotConnectionState, type ExternalAgentPreset } from "./ExternalAgentInviteContent";
 
 /** Pairing secrets live only in this mounted dialog. Reloads resume the agent, never duplicate it. */
@@ -150,11 +151,11 @@ export function ExternalAgentInviteDialog({ companyId, onClose, onBack, initialP
   };
   return <Dialog open onOpenChange={open => { if (!open) onClose(); }}>
     <AnimatedDialogContent className={preset === "grok_bot" ? "sm:max-w-(--sz-560px)" : "flex max-h-(--sz-calc-18) flex-col gap-0 overflow-hidden p-0 sm:max-w-(--sz-560px)"}>
-      {preset === "muse" && experimental.data?.enableMuse ? <MuseInvitationController initialName={initialMuseName} companyId={companyId} companyName={selectedCompany?.name ?? "your organization"} onClose={onClose} onBack={() => setPreset(null)} /> :
-      preset === "grok_bot" ? <GrokBotSetup companyId={companyId} companyName={selectedCompany?.name ?? "your organization"} onClose={onClose} onBack={() => setPreset(null)} /> :
-      <ExternalAgentInviteContent preset={preset === "muse" ? null : preset} prompt={prompt} companyName={selectedCompany?.name ?? "your organization"}
+      {preset === "muse" && experimental.data?.enableMuse ? <MuseInvitationController initialName={initialMuseName} companyId={companyId} companyName={selectedCompany?.name ?? translateInstant("newAgent.yourOrganization", { defaultValue: "your organization" })} onClose={onClose} onBack={() => setPreset(null)} /> :
+      preset === "grok_bot" ? <GrokBotSetup companyId={companyId} companyName={selectedCompany?.name ?? translateInstant("newAgent.yourOrganization", { defaultValue: "your organization" })} onClose={onClose} onBack={() => setPreset(null)} /> :
+      <ExternalAgentInviteContent preset={preset === "muse" ? null : preset} prompt={prompt} companyName={selectedCompany?.name ?? translateInstant("newAgent.yourOrganization", { defaultValue: "your organization" })}
         connection={connection} museEnabled={experimental.data?.enableMuse === true} dotDisabledReason={dotDisabledReason} grokDisabledReason={grokDisabledReason} busy={busy}
-        error={preset === "muse" ? experimental.isPending ? undefined : museDisabledReason : (error ? describeError(error).body : undefined) ?? (unavailable ? state.data?.agentLifecycleState === "terminated" ? "This agent was terminated. Invite another agent to connect Dot." : "Resume this agent before connecting Dot." : undefined)}
+        error={preset === "muse" ? experimental.isPending ? undefined : museDisabledReason : (error ? describeError(error).body : undefined) ?? (unavailable ? state.data?.agentLifecycleState === "terminated" ? translateInstant("newAgent.dotTerminated", { defaultValue: "This agent was terminated. Invite another agent to connect Dot." }) : translateInstant("newAgent.dotResumeBeforeConnect", { defaultValue: "Resume this agent before connecting Dot." }) : undefined)}
         approvalHref={pendingApproval && invitation?.approvalId ? `/approvals/${invitation.approvalId}` : undefined}
         onSelect={kind => { setPreset(kind); if (kind !== "muse" && kind !== "grok_bot" && (kind === "dot" ? !invitation : !genericPrompt)) generate.mutate(kind); }}
         onBack={() => setPreset(null)} onClose={preset ? onClose : onBack} onCopied={() => { if (preset === "dot") void state.refetch(); }}
@@ -239,9 +240,9 @@ function MuseInvitationController({ companyId, companyName, onClose, onBack, ini
   const operatorRequired = error instanceof ApiError && (error.status === 401 || error.status === 403)
     && !invitation;
   const missingPublicOrigin = !!invitation && muse.state.isSuccess && !muse.state.data.publicOrigin;
-  const errorMessage = missingPublicOrigin ? "This instance has no public HTTPS URL for Muse. Ask your instance administrator to configure a stable public HTTPS address, then refresh setup. Muse cannot connect through a local-only address." : operatorRequired ? "Use an authenticated Paperclip instance with a public HTTPS URL and a company operator account. Local trusted access alone cannot connect Muse." : error?.message;
+  const errorMessage = missingPublicOrigin ? translateInstant("newAgent.museMissingPublicOrigin", { defaultValue: "This instance has no public HTTPS URL for Muse. Ask your instance administrator to configure a stable public HTTPS address, then refresh setup. Muse cannot connect through a local-only address." }) : operatorRequired ? translateInstant("newAgent.museOperatorRequired", { defaultValue: "Use an authenticated Paperclip instance with a public HTTPS URL and a company operator account. Local trusted access alone cannot connect Muse." }) : error?.message;
   return <ExternalAgentInviteContent preset="muse" companyName={companyName} museAgentName={invitation?.agent.name} prompt={muse.pairing?.setupInstruction ?? ""}
-    connection={{ phase: "waiting" }} museConnection={invitation && !missingPublicOrigin && (muse.state.data || (muse.state.status === "error")) ? connection : undefined} busy={busy} error={identity.failed ? "Unable to confirm your account. Refresh to resume Muse setup." : errorMessage}
+    connection={{ phase: "waiting" }} museConnection={invitation && !missingPublicOrigin && (muse.state.data || (muse.state.status === "error")) ? connection : undefined} busy={busy} error={identity.failed ? translateInstant("newAgent.museAccountConfirmFailed", { defaultValue: "Unable to confirm your account. Refresh to resume Muse setup." }) : errorMessage}
     approvalHref={pendingApproval && invitation?.approvalId ? `/approvals/${invitation.approvalId}` : undefined}
     museDraft={!invitation && resume.isSuccess && identity.settled ? draft : undefined}
     onMuseDraftChange={value => { setDraftState({ scopeKey, value }); saveMuseInvitationDraft(companyId, identity.userId, value); }}

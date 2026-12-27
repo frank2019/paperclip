@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState } from "react";
 import type { AiConnectionBinding } from "@paperclipai/shared";
 import { useAzureFoundryEnabled } from "@/hooks/useAzureFoundryEnabled";
@@ -38,19 +39,19 @@ export function OnboardingGatewaySetup({
         </Button>
       )}
       <Button type="button" variant="ghost" className={className} disabled={disabled} onClick={() => setOpenMode("gateway")}>
-        Use a custom gateway
+        {translateInstant("gatewaySetup.useCustom", { defaultValue: "Use a custom gateway" })}
       </Button>
     </div>
     <Dialog open={openMode !== null} onOpenChange={(nextOpen) => { if (!nextOpen) setOpenMode(null); }}>
       <DialogContent className="max-h-(--sz-85vh) overflow-y-auto sm:max-w-2xl" onKeyDown={event => event.stopPropagation()}>
         <DialogHeader>
           <DialogTitle>
-            {openMode === "microsoft-foundry" ? "Microsoft Foundry connection" : "Custom gateway connection"}
+            {openMode === "microsoft-foundry" ? "Microsoft Foundry connection" : translateInstant("gatewaySetup.title", { defaultValue: "Custom gateway connection" })}
           </DialogTitle>
           <DialogDescription>
             {openMode === "microsoft-foundry"
               ? "Connect your Azure Microsoft Foundry project, then choose a model deployment and test it with your agent."
-              : "Save the connection, then choose a model and test it with your agent."}
+              : translateInstant("gatewaySetup.description", { defaultValue: "Save the connection, then choose a model and test it with your agent." })}
           </DialogDescription>
         </DialogHeader>
         {openMode && (
@@ -60,7 +61,7 @@ export function OnboardingGatewaySetup({
             environmentId={environmentId}
             initialProvider={openMode === "microsoft-foundry" ? "microsoft-foundry" : "gateway"}
             initialProtocol={adapterType === "codex_local" ? "responses" : "messages"}
-            submitLabel="Save connection"
+            submitLabel={translateInstant("gatewaySetup.saveConnection", { defaultValue: "Save connection" })}
             onCancel={() => setOpenMode(null)}
             onComplete={binding => { setOpenMode(null); onComplete(binding); }}
           />
@@ -105,7 +106,7 @@ export function OnboardingCloudProviderSetup({
         onKeyDown={event => event.stopPropagation()}
       >
         <DialogHeader>
-          <DialogTitle>Connect a model provider</DialogTitle>
+          <DialogTitle>{translateInstant("connectionUi.providerSetup.connectTitle", { defaultValue: "Connect a model provider" })}</DialogTitle>
         </DialogHeader>
         <AiProviderSetup
           companyId={companyId}
@@ -113,7 +114,7 @@ export function OnboardingCloudProviderSetup({
           environmentId={environmentId}
           advancedOnly
           hideProviderHeading
-          submitLabel="Save connection"
+          submitLabel={translateInstant("gatewaySetup.saveConnection", { defaultValue: "Save connection" })}
           onCancel={() => setOpen(false)}
           onComplete={binding => { setOpen(false); onComplete(binding); }}
         />

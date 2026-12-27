@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -50,6 +52,7 @@ export function FooterNav({
   primaryIcon?: FooterPrimaryIcon;
   onPrimary: () => void;
 }) {
+  useTranslation();
   const label = loading && loadingLabel ? loadingLabel : primaryLabel;
   const icon: FooterPrimaryIcon = primaryIcon ?? (loading ? "spinner" : "arrow");
 
@@ -71,8 +74,7 @@ export function FooterNav({
           disabled={loading}
         >
           <ArrowLeft className="mr-1 size-3.5" />
-          Back
-        </Button>
+          {translateInstant("common.back")}</Button>
       ) : (
         <span />
       ))}

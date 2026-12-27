@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
@@ -111,8 +112,8 @@ export function RecordReading({ responsibility }: { responsibility: Responsibili
       <div className="flex flex-col gap-1.5" role="group" aria-label="Record a new reading">
         <span className="text-xs text-muted-foreground">Is it true today?</span>
         <div className="flex items-center gap-2">
-          <Button type="button" size="sm" variant="outline" disabled={update.isPending} onClick={() => record(true)}>Yes</Button>
-          <Button type="button" size="sm" variant="outline" disabled={update.isPending} onClick={() => record(false)}>No</Button>
+          <Button type="button" size="sm" variant="outline" disabled={update.isPending} onClick={() => record(true)}>{translateInstant("Yes", { defaultValue: "Yes" })}</Button>
+          <Button type="button" size="sm" variant="outline" disabled={update.isPending} onClick={() => record(false)}>{translateInstant("No", { defaultValue: "No" })}</Button>
         </div>
         {notice ? <p role="status" className="text-xs text-muted-foreground">{notice}</p> : null}
         {failed}
@@ -144,7 +145,7 @@ export function RecordReading({ responsibility }: { responsibility: Responsibili
           }}
         />
         <Button type="submit" size="sm" variant="outline" disabled={typeof parsed !== "number" || update.isPending}>
-          {update.isPending ? "Saving…" : "Record"}
+          {update.isPending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : "Record"}
         </Button>
       </div>
       {parsed === "invalid" ? <p className="text-xs text-destructive">Enter a number</p> : null}
@@ -201,8 +202,8 @@ export function EditBarDialog({
             <p role="alert" className="text-sm text-destructive">Couldn’t save the bar. {describeError(update.error).body}</p>
           ) : null}
           <DialogFooter className="items-center sm:justify-between">
-            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button type="submit" disabled={update.isPending}>{update.isPending ? "Saving…" : "Save the bar"}</Button>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
+            <Button type="submit" disabled={update.isPending}>{update.isPending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : "Save the bar"}</Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -276,7 +277,7 @@ function BarConversationNotice({
   return (
     <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground" data-testid="bar-conversation-open">
       <MessageSquare aria-hidden className="h-4 w-4 shrink-0" />
-      <span>You are talking the bar through with {agentName ?? "an agent"}.</span>
+      <span>You are talking the bar through with {agentName ?? translateInstant("activityFormat.entity.agent", { defaultValue: "an agent" })}.</span>
       <Link
         to={`/issues/${state.conversation.identifier ?? state.conversation.issueId}`}
         className="font-medium text-foreground underline-offset-4 hover:underline"
@@ -320,7 +321,7 @@ function StatusOverride({ responsibility }: { responsibility: ResponsibilityDeta
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
-          <DropdownMenuLabel>Status</DropdownMenuLabel>
+          <DropdownMenuLabel>{translateInstant("Status", { defaultValue: "Status" })}</DropdownMenuLabel>
           <DropdownMenuRadioGroup
             value={value}
             onValueChange={(next) => update.mutate({ healthOverride: next === "automatic" ? null : (next as ResponsibilityHealthOverride) })}
@@ -416,7 +417,7 @@ export function ResponsibilityBarCard({
 
       <div className="flex flex-col gap-3" data-bar-status="">
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs text-muted-foreground">Status</span>
+          <span className="text-xs text-muted-foreground">{translateInstant("Status", { defaultValue: "Status" })}</span>
           <ResponsibilityStatusBlock responsibility={responsibility} agentsById={agentsById} now={now} editable={editable} />
         </div>
         {editable ? <StatusOverride responsibility={responsibility} /> : null}

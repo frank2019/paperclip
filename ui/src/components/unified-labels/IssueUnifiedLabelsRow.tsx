@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Check, ChevronRight, Palette, Plus, Search, Tag, X } from "lucide-react";
@@ -492,7 +493,7 @@ export function IssueUnifiedLabelsRow({
     : null;
 
   return (
-    <PropertyRow label="Labels" wrap={entries.length > 0}>
+    <PropertyRow label={translateInstant("Labels", { defaultValue: "Labels" })} wrap={entries.length > 0}>
       <div
         className="flex w-full min-w-0 flex-col items-start gap-1.5"
         data-testid="issue-unified-labels-row"
@@ -546,7 +547,7 @@ export function IssueUnifiedLabelsRow({
                     data-testid="issue-unified-labels-empty-trigger"
                     className="inline-flex items-center gap-1.5 rounded-sm px-1 py-0.5 text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
                   >
-                    <span>None</span>
+                    <span>{translateInstant("None", { defaultValue: "None" })}</span>
                     <Plus className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
                   </button>
                 ) : (
@@ -557,7 +558,7 @@ export function IssueUnifiedLabelsRow({
                     className="inline-flex h-6 items-center gap-0.5 rounded-sm border border-dashed border-border px-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
                   >
                     <Plus className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span>Add</span>
+                    <span>{translateInstant("Add", { defaultValue: "Add" })}</span>
                   </button>
                 )}
               </PopoverTrigger>
@@ -650,7 +651,7 @@ export function IssueUnifiedLabelsRow({
                       {filteredTags.length > 0 ? (
                         <div className="space-y-0.5">
                           <div className="px-1.5 py-0.5 text-(length:--text-nano) font-medium uppercase tracking-wide text-muted-foreground">
-                            Tags
+                            {translateInstant("Tags", { defaultValue: "Tags" })}
                           </div>
                           {filteredTags.map((tag) => {
                             const tagKey = effectiveLabelCatalogKey(tag);
@@ -745,7 +746,7 @@ export function IssueUnifiedLabelsRow({
                                       onClick={() => void removeSingleLabel(key)}
                                       className="text-(length:--text-nano) text-muted-foreground hover:text-foreground"
                                     >
-                                      Clear
+                                      {translateInstant("Clear", { defaultValue: "Clear" })}
                                     </button>
                                   ) : null}
                                 </div>
@@ -897,7 +898,7 @@ export function IssueUnifiedLabelsRow({
               </PopoverContent>
             </Popover>
           ) : entries.length === 0 ? (
-            <span className="text-sm text-muted-foreground">None</span>
+            <span className="text-sm text-muted-foreground">{translateInstant("None", { defaultValue: "None" })}</span>
           ) : null}
         </div>
         {!open && errorMessage ? (

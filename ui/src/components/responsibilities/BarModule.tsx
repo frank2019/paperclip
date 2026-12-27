@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useId, useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
@@ -121,7 +122,7 @@ function ProposalPreview({ interaction, agentsById }: { interaction: ProposeResp
                 data-dropped=""
               >
                 <span className="truncate text-sm text-muted-foreground line-through">{metric.title}</span>
-                <Button type="button" size="xs" variant="ghost" disabled={busy} onClick={() => toggle(index)}>Keep</Button>
+                <Button type="button" size="xs" variant="ghost" disabled={busy} onClick={() => toggle(index)}>{translateInstant("apps.connect.keep", { defaultValue: "Keep" })}</Button>
               </div>
             );
           }
@@ -143,7 +144,7 @@ function ProposalPreview({ interaction, agentsById }: { interaction: ProposeResp
                     variant="ghost"
                     className="text-muted-foreground"
                     aria-label={`Drop “${metric.title}”`}
-                    title="Drop"
+                    title={translateInstant("markdownEditor.drop", { defaultValue: "Drop" })}
                     disabled={busy}
                     onClick={() => toggle(index)}
                     data-drop-metric=""
@@ -219,7 +220,7 @@ function VisualizationMenu({
             </DropdownMenuSubContent>
           </DropdownMenuSub>
         ) : null}
-        {onRemove ? <DropdownMenuItem variant="destructive" onSelect={onRemove}>Remove</DropdownMenuItem> : null}
+        {onRemove ? <DropdownMenuItem variant="destructive" onSelect={onRemove}>{translateInstant("Remove", { defaultValue: "Remove" })}</DropdownMenuItem> : null}
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -325,7 +326,7 @@ function SetVisualizations({
               disabled={remove.isPending || !removing}
               onClick={() => removing && remove.mutate(removing, { onSuccess: () => setRemoving(null) })}
             >
-              {remove.isPending ? "Removing…" : "Remove"}
+              {remove.isPending ? translateInstant("Removing…", { defaultValue: "Removing…" }) : translateInstant("Remove", { defaultValue: "Remove" })}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

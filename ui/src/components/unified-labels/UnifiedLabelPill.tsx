@@ -1,3 +1,4 @@
+import { useUiLocale } from "@/i18n";
 import { memo, useMemo, useState } from "react";
 import { Check, Lock, X } from "lucide-react";
 import {
@@ -40,6 +41,7 @@ export const UnifiedLabelPill = memo(function UnifiedLabelPill({
   onRemove?: () => void;
   onOpenColorPicker?: () => void;
 }) {
+  useUiLocale();
   const [editing, setEditing] = useState(false);
   const [draftValue, setDraftValue] = useState(value);
   const reserved = isReservedKvLabelKey(labelKey);
@@ -263,6 +265,7 @@ export const UnifiedRowLabelsCell = memo(function UnifiedRowLabelsCell({
   catalogIndex?: UnifiedLabelCatalogIndex;
   maxVisible?: number;
 }) {
+  useUiLocale();
   const effectiveCatalog = useMemo(
     () => (catalog.length > 0 ? catalog : (issue.labels ?? EMPTY_CATALOG)),
     [catalog, issue.labels],

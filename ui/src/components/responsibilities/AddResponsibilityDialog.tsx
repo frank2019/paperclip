@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ResponsibilityArea, ResponsibilityWithRollup } from "@paperclipai/shared";
@@ -163,10 +164,10 @@ export function AddResponsibilityDialog({
           ) : null}
           <DialogFooter className="items-center sm:justify-between">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button type="submit" disabled={create.isPending}>
-              {create.isPending ? "Adding…" : "Add responsibility"}
+              {create.isPending ? translateInstant("tools.runYourOwn.adding", { defaultValue: "Adding…" }) : "Add responsibility"}
             </Button>
           </DialogFooter>
         </form>

@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useMemo, useState } from "react";
 import { Filter, Search, User } from "lucide-react";
@@ -11,11 +12,11 @@ import { cn } from "@/lib/utils";
 const SEARCHABLE_FILTER_THRESHOLD = 6;
 
 const GROUP_OPTIONS: ReadonlyArray<{ value: NeedsYouGroup; label: string }> = [
-  { value: "type", label: "By type" },
-  { value: "task", label: "By task" },
-  { value: "agent", label: "By agent" },
-  { value: "project", label: "By project" },
-  { value: "none", label: "No grouping" },
+  { value: "type", get label() { return translateInstant("decisions.group.type", { defaultValue: "By type" }); } },
+  { value: "task", get label() { return translateInstant("decisions.group.task", { defaultValue: "By task" }); } },
+  { value: "agent", get label() { return translateInstant("decisions.group.agent", { defaultValue: "By agent" }); } },
+  { value: "project", get label() { return translateInstant("decisions.group.project", { defaultValue: "By project" }); } },
+  { value: "none", get label() { return translateInstant("decisions.group.none", { defaultValue: "No grouping" }); } },
 ];
 
 function FilterOptionSearch({
@@ -33,8 +34,8 @@ function FilterOptionSearch({
       <Input
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder={`Search ${label.toLowerCase()}...`}
-        aria-label={`Search ${label.toLowerCase()}`}
+        placeholder={translateInstant("decisions.toolbar.searchFieldPlaceholder", { field: label.toLowerCase(), defaultValue: `Search ${label.toLowerCase()}...` })}
+        aria-label={translateInstant("decisions.toolbar.searchFieldAria", { field: label.toLowerCase(), defaultValue: `Search ${label.toLowerCase()}` })}
         className="h-8 pl-7 text-xs"
       />
     </div>
@@ -74,6 +75,7 @@ export function CoordinatorNeedsYouFiltersPopover({
   onGroupByChange,
   onClear,
 }: CoordinatorNeedsYouFiltersPopoverProps) {
+  const locale = getLocaleRevision();
   const [assigneeSearch, setAssigneeSearch] = useState("");
   const [agentSearch, setAgentSearch] = useState("");
   const [projectSearch, setProjectSearch] = useState("");
@@ -81,10 +83,10 @@ export function CoordinatorNeedsYouFiltersPopover({
   const resolvedAssigneeOptions = useMemo(() => {
     const base =
       assignee && assignee.startsWith("user:") && !assigneeOptions.some((option) => option.value === assignee)
-        ? [...assigneeOptions, { value: assignee, label: "Someone else" }]
+        ? [...assigneeOptions, { value: assignee, label: translateInstant("decisions.someoneElseCapitalized", { defaultValue: "Someone else" }) }]
         : assigneeOptions;
     return base.map((option) => ({ ...option, searchKey: option.label.toLocaleLowerCase() }));
-  }, [assignee, assigneeOptions]);
+  }, [assignee, assigneeOptions, locale]);
 
   const indexedAgents = useMemo(
     () => agents.map((agent) => ({ id: agent.id, name: agent.name, searchKey: agent.name.toLocaleLowerCase() })),
@@ -139,8 +141,8 @@ export function CoordinatorNeedsYouFiltersPopover({
           variant="outline"
           size="icon"
           className="design-toolbar-button design-toolbar-icon relative"
-          title={activeFilterCount > 0 ? `Filters: ${activeFilterCount}` : "Filter"}
-          aria-label={activeFilterCount > 0 ? `Filter decisions (${activeFilterCount})` : "Filter decisions"}
+          title={activeFilterCount > 0 ? translateInstant("decisions.toolbar.filterCount", { count: activeFilterCount, defaultValue: `Filters: ${activeFilterCount}` }) : translateInstant("Filter", { defaultValue: "Filter" })}
+          aria-label={activeFilterCount > 0 ? translateInstant("decisions.toolbar.filterDecisionsCount", { count: activeFilterCount, defaultValue: `Filter decisions (${activeFilterCount})` }) : translateInstant("decisions.toolbar.filterDecisions", { defaultValue: "Filter decisions" })}
           data-active={activeFilterCount > 0 || undefined}
           data-decisions-filter-trigger=""
         >
@@ -158,26 +160,26 @@ export function CoordinatorNeedsYouFiltersPopover({
       </PopoverTrigger>
       <PopoverContent
         collisionPadding={8}
-        aria-label="Filters"
+        aria-label={translateInstant("Filters", { defaultValue: "Filters" })}
         align="end"
         className="w-(--sz-calc-10) max-h-(--sz-calc-9) overflow-y-auto overscroll-contain p-0"
       >
         <div className="space-y-3 p-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Filters</span>
+            <span className="text-sm font-medium">{translateInstant("Filters", { defaultValue: "Filters" })}</span>
             {activeFilterCount > 0 ? (
               <button
                 type="button"
                 className="text-xs text-muted-foreground hover:text-foreground"
                 onClick={handleClear}
               >
-                Clear
+                {translateInstant("Clear", { defaultValue: "Clear" })}
               </button>
             ) : null}
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-xs text-muted-foreground">Group by</span>
+            <span className="text-xs text-muted-foreground">{translateInstant("artifacts.groupBy", { defaultValue: "Group by" })}</span>
             <div className="flex flex-wrap gap-1.5" data-filter-options="group-by">
               {GROUP_OPTIONS.map((option) => {
                 const isActive = groupBy === option.value;
@@ -206,9 +208,9 @@ export function CoordinatorNeedsYouFiltersPopover({
           <div className={cn("grid grid-cols-1 gap-4", showAssigneeFilter ? "md:grid-cols-3" : "md:grid-cols-2")}>
             {showAssigneeFilter && assignee ? (
               <div className="min-w-0 space-y-1">
-                <span className="text-xs text-muted-foreground">Assigned to</span>
+                <span className="text-xs text-muted-foreground">{translateInstant("decisions.toolbar.assignedTo", { defaultValue: "Assigned to" })}</span>
                 {resolvedAssigneeOptions.length > SEARCHABLE_FILTER_THRESHOLD || assigneeSearch.length > 0 ? (
-                  <FilterOptionSearch value={assigneeSearch} onChange={setAssigneeSearch} label="Assignees" />
+                  <FilterOptionSearch value={assigneeSearch} onChange={setAssigneeSearch} label={translateInstant("Assignees", { defaultValue: "Assignees" })} />
                 ) : null}
                 <div data-filter-options="assignee" className="space-y-0.5">
                   {visibleAssignees.length > 0 ? visibleAssignees.map((option) => {
@@ -234,16 +236,16 @@ export function CoordinatorNeedsYouFiltersPopover({
                       </label>
                     );
                   }) : (
-                    <div className="px-2 py-1 text-xs text-muted-foreground">No assignees match.</div>
+                    <div className="px-2 py-1 text-xs text-muted-foreground">{translateInstant("issueFilters.noAssigneesMatch", { defaultValue: "No assignees match." })}</div>
                   )}
                 </div>
               </div>
             ) : null}
 
             <div className="min-w-0 space-y-1">
-              <span className="text-xs text-muted-foreground">Agents</span>
+              <span className="text-xs text-muted-foreground">{translateInstant("Agents", { defaultValue: "Agents" })}</span>
               {agents.length > SEARCHABLE_FILTER_THRESHOLD || agentSearch.length > 0 ? (
-                <FilterOptionSearch value={agentSearch} onChange={setAgentSearch} label="Agents" />
+                <FilterOptionSearch value={agentSearch} onChange={setAgentSearch} label={translateInstant("Agents", { defaultValue: "Agents" })} />
               ) : null}
               <div data-filter-options="agents" className="space-y-0.5">
                 {!agentSearch.trim() ? (
@@ -252,7 +254,7 @@ export function CoordinatorNeedsYouFiltersPopover({
                       checked={!agentFilter}
                       onCheckedChange={() => onAgentChange("")}
                     />
-                    <span className="truncate text-sm">All agents</span>
+                    <span className="truncate text-sm">{translateInstant("All agents", { defaultValue: "All agents" })}</span>
                   </label>
                 ) : null}
                 {visibleAgents.length > 0 ? visibleAgents.map((agent) => {
@@ -268,16 +270,16 @@ export function CoordinatorNeedsYouFiltersPopover({
                   );
                 }) : (
                   <div className="px-2 py-1 text-xs text-muted-foreground">
-                    {agentSearch.trim() ? "No agents match." : "No agents available."}
+                    {agentSearch.trim() ? translateInstant("apps.detail.test.agentPicker.noMatches", { defaultValue: "No agents match." }) : translateInstant("No agents available.", { defaultValue: "No agents available." })}
                   </div>
                 )}
               </div>
             </div>
 
             <div className="min-w-0 space-y-1">
-              <span className="text-xs text-muted-foreground">Projects</span>
+              <span className="text-xs text-muted-foreground">{translateInstant("Projects", { defaultValue: "Projects" })}</span>
               {projects.length > SEARCHABLE_FILTER_THRESHOLD || projectSearch.length > 0 ? (
-                <FilterOptionSearch value={projectSearch} onChange={setProjectSearch} label="Projects" />
+                <FilterOptionSearch value={projectSearch} onChange={setProjectSearch} label={translateInstant("Projects", { defaultValue: "Projects" })} />
               ) : null}
               <div data-filter-options="projects" className="space-y-0.5">
                 {!projectSearch.trim() ? (
@@ -286,7 +288,7 @@ export function CoordinatorNeedsYouFiltersPopover({
                       checked={!projectFilter}
                       onCheckedChange={() => onProjectChange("")}
                     />
-                    <span className="truncate text-sm">All projects</span>
+                    <span className="truncate text-sm">{translateInstant("All projects", { defaultValue: "All projects" })}</span>
                   </label>
                 ) : null}
                 {visibleProjects.length > 0 ? visibleProjects.map((project) => {
@@ -302,7 +304,7 @@ export function CoordinatorNeedsYouFiltersPopover({
                   );
                 }) : (
                   <div className="px-2 py-1 text-xs text-muted-foreground">
-                    {projectSearch.trim() ? "No projects match." : "No projects available."}
+                    {projectSearch.trim() ? translateInstant("issueFilters.noProjectsMatch", { defaultValue: "No projects match." }) : translateInstant("issueFilters.noProjectsAvailable", { defaultValue: "No projects available." })}
                   </div>
                 )}
               </div>

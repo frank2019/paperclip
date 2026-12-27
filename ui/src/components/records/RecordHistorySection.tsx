@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo, useState } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import {
@@ -121,7 +122,7 @@ function renderDiffItem(params: {
           className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"
         >
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-medium text-foreground">Document</span>
+            <span className="font-medium text-foreground">{translateInstant("Document", { defaultValue: "Document" })}</span>
             <span className="font-mono text-xs">{revLabel}</span>
             {diff.changeSummary ? (
               <span className="truncate text-muted-foreground">· {diff.changeSummary}</span>
@@ -138,7 +139,7 @@ function renderDiffItem(params: {
               className="h-6 px-1.5 text-xs text-muted-foreground hover:text-foreground"
             >
               <FileDiff className="size-3" />
-              View diff
+              {translateInstant("View diff", { defaultValue: "View diff" })}
             </Button>
           ) : null}
         </div>
@@ -174,13 +175,13 @@ function renderDiffItem(params: {
     if (diff.field === "issues") {
       return (
         <div key={`iss-${index}`} className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="font-medium text-foreground">Tasks</span>
+          <span className="font-medium text-foreground">{translateInstant("Tasks", { defaultValue: "Tasks" })}</span>
           {diff.added.map((item, i) => (
             <span
               key={`add-${item.issueId ?? i}`}
               className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground"
             >
-              + {item.redacted ? "Private task" : (item.identifier ?? "Task")}
+              + {item.redacted ? translateInstant("Private task", { defaultValue: "Private task" }) : (item.identifier ?? translateInstant("Task", { defaultValue: "Task" }))}
             </span>
           ))}
           {(diff.updated ?? []).map((item, i) => (
@@ -188,7 +189,7 @@ function renderDiffItem(params: {
               key={`upd-${item.issueId ?? i}`}
               className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground"
             >
-              ~ {item.redacted ? "Private task" : (item.identifier ?? "Task")}
+              ~ {item.redacted ? translateInstant("Private task", { defaultValue: "Private task" }) : (item.identifier ?? translateInstant("Task", { defaultValue: "Task" }))}
             </span>
           ))}
           {diff.removed.map((item, i) => (
@@ -196,7 +197,7 @@ function renderDiffItem(params: {
               key={`rem-${item.issueId ?? i}`}
               className="rounded bg-muted/60 px-1.5 py-0.5 font-mono text-xs text-muted-foreground line-through"
             >
-              − {item.redacted ? "Private task" : (item.identifier ?? "Task")}
+              − {item.redacted ? translateInstant("Private task", { defaultValue: "Private task" }) : (item.identifier ?? translateInstant("Task", { defaultValue: "Task" }))}
             </span>
           ))}
         </div>
@@ -395,7 +396,7 @@ export function RecordHistorySection({
             <ChevronRight className="size-3.5" aria-hidden="true" />
           )}
           <History className="size-3.5" aria-hidden="true" />
-          <span>History</span>
+          <span>{translateInstant("History", { defaultValue: "History" })}</span>
         </button>
 
         {expanded ? (
@@ -430,7 +431,7 @@ export function RecordHistorySection({
                   <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                     <ActorIcon actorType={entry.actorType} />
                     <span className="font-medium text-foreground">
-                      {entry.actorLabel ?? "System"}
+                      {entry.actorLabel ?? translateInstant("System", { defaultValue: "System" })}
                     </span>
                     <span>· {EVENT_KIND_LABELS[entry.eventKind]}</span>
                     {entry.actorRunId ? (
@@ -438,7 +439,7 @@ export function RecordHistorySection({
                         to={`/agents/${entry.actorAgentId ?? ""}/runs/${entry.actorRunId}`}
                         className="font-mono text-xs text-info hover:underline"
                       >
-                        run
+                        {translateInstant("run", { defaultValue: "run" })}
                       </Link>
                     ) : null}
                     <span className="ml-auto font-mono text-xs text-muted-foreground">
@@ -465,7 +466,7 @@ export function RecordHistorySection({
               ))}
             </ol>
           ) : historyQuery.isLoading ? (
-            <p className="py-3 text-xs text-muted-foreground">Loading history…</p>
+            <p className="py-3 text-xs text-muted-foreground">{translateInstant("statusCards.detail.loadingHistory", { defaultValue: "Loading history…" })}</p>
           ) : historyQuery.error ? (
             <p className="py-3 text-xs text-destructive">Could not load record history.</p>
           ) : (
@@ -482,7 +483,7 @@ export function RecordHistorySection({
                 onClick={() => void historyQuery.fetchNextPage()}
                 className="text-xs text-muted-foreground hover:text-foreground"
               >
-                {historyQuery.isFetchingNextPage ? "Loading…" : "Load more"}
+                {historyQuery.isFetchingNextPage ? translateInstant("Loading…", { defaultValue: "Loading…" }) : translateInstant("Load more", { defaultValue: "Load more" })}
               </Button>
             </div>
           ) : null}

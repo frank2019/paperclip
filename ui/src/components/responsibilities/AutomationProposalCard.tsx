@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Loader2, Zap } from "lucide-react";
@@ -40,7 +41,7 @@ function FiledUnder({ items }: { items: ReadonlyArray<{ id: string; title: strin
     <span>
       {items.map((item, index) => (
         <span key={item.id}>
-          {index > 0 ? (index === items.length - 1 ? " and " : ", ") : null}
+          {index > 0 ? (index === items.length - 1 ? translateInstant("apps.connections.andSeparator", { defaultValue: " and " }) : ", ") : null}
           <Link to={responsibilityPath(item.id)} className="underline-offset-4 hover:underline">{item.title}</Link>
         </span>
       ))}
@@ -233,7 +234,7 @@ export function AutomationProposalCard({ interaction }: { interaction: ProposeAu
               />
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setNotRight(false)}>
-                  Back
+                  {translateInstant("Back", { defaultValue: "Back" })}
                 </Button>
                 <Button type="submit" size="sm" variant="outline" disabled={busy}>
                   {decline.isPending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : null}

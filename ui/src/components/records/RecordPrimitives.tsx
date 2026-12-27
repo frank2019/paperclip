@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   AlignLeft,
@@ -392,7 +393,7 @@ export function RecordFolderTreeRail({
               <DropdownMenuContent align="end" className={ANALYTICS_WORK_CONTENT_CLASS}>
                 <DropdownMenuItem onClick={() => onRenameFolder(node.path)}>
                   <Pencil className="size-3.5" />
-                  Rename
+                  {translateInstant("Rename", { defaultValue: "Rename" })}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -548,7 +549,7 @@ export function RecordViewToolbarActions({
             variant="ghost"
             size="icon-xs"
             aria-label="Filter records"
-            title="Filter"
+            title={translateInstant("Filter", { defaultValue: "Filter" })}
             className={cn(
               "text-muted-foreground hover:text-foreground",
               (filterOpen || filters.length > 0) && "text-primary",
@@ -592,7 +593,7 @@ export function RecordViewToolbarActions({
                 }}
                 className="h-8 text-base md:text-xs"
               >
-                <option value="title">Title</option>
+                <option value="title">{translateInstant("Title", { defaultValue: "Title" })}</option>
                 <option value="hasLinkedTasks">Has linked tasks</option>
                 {columns.map((col) => (
                   <option key={col.id} value={col.key}>
@@ -623,7 +624,7 @@ export function RecordViewToolbarActions({
             {!isUnary ? (
               <div className="space-y-1">
                 <Label htmlFor="record-filter-val" className="text-xs">
-                  Value
+                  {translateInstant("agentConfig.value", { defaultValue: "Value" })}
                 </Label>
                 {draftField === "hasLinkedTasks" || selectedColumn?.kind === "boolean" ? (
                   <NativeSelect
@@ -632,8 +633,8 @@ export function RecordViewToolbarActions({
                     onChange={(e) => setDraftValue(e.target.value)}
                     className="h-8 text-base md:text-xs"
                   >
-                    <option value="true">True</option>
-                    <option value="false">False</option>
+                    <option value="true">{translateInstant("True", { defaultValue: "True" })}</option>
+                    <option value="false">{translateInstant("False", { defaultValue: "False" })}</option>
                   </NativeSelect>
                 ) : selectedColumn?.kind === "select" || selectedColumn?.kind === "status" ? (
                   <NativeSelect
@@ -668,7 +669,7 @@ export function RecordViewToolbarActions({
                 size="xs"
                 onClick={() => setFilterOpen(false)}
               >
-                Cancel
+                {translateInstant("Cancel", { defaultValue: "Cancel" })}
               </Button>
               <Button type="submit" size="xs">
                 Add filter
@@ -685,7 +686,7 @@ export function RecordViewToolbarActions({
             variant="ghost"
             size="icon-xs"
             aria-label="Sort records"
-            title="Sort"
+            title={translateInstant("Sort", { defaultValue: "Sort" })}
             className={cn(
               "text-muted-foreground hover:text-foreground",
               (sortOpen || hasCustomSort) && "text-primary",
@@ -701,7 +702,7 @@ export function RecordViewToolbarActions({
             ANALYTICS_WORK_CONTENT_CLASS,
           )}
         >
-          <div className="text-xs font-medium text-foreground">Sort by</div>
+          <div className="text-xs font-medium text-foreground">{translateInstant("decisions.history.sortHeading", { defaultValue: "Sort by" })}</div>
           <div className="flex items-center gap-1.5">
             <NativeSelect
               aria-label="Sort records by"
@@ -712,9 +713,9 @@ export function RecordViewToolbarActions({
               className="h-8 flex-1 py-1 text-base md:text-xs"
             >
               <option value="position">Manual order</option>
-              <option value="title">Title</option>
-              <option value="updatedAt">Updated</option>
-              <option value="createdAt">Created</option>
+              <option value="title">{translateInstant("Title", { defaultValue: "Title" })}</option>
+              <option value="updatedAt">{translateInstant("Updated", { defaultValue: "Updated" })}</option>
+              <option value="createdAt">{translateInstant("Created", { defaultValue: "Created" })}</option>
               {columns
                 .filter(
                   (c) => c.kind !== "relation" && c.kind !== "json" && c.kind !== "files",
@@ -793,7 +794,7 @@ export function RecordViewToolbarActions({
           {search ? (
             <button
               type="button"
-              aria-label="Clear search"
+              aria-label={translateInstant("Clear search", { defaultValue: "Clear search" })}
               onClick={() => {
                 onSearchChange("");
                 searchInputRef.current?.focus();
@@ -810,7 +811,7 @@ export function RecordViewToolbarActions({
           variant="ghost"
           size="icon-xs"
           aria-label="Toggle search records"
-          title="Search"
+          title={translateInstant("Search", { defaultValue: "Search" })}
           onClick={() => {
             setSearchExpanded(true);
             requestAnimationFrame(() => searchInputRef.current?.focus());
@@ -957,7 +958,7 @@ export function RecordActiveFiltersRow({
         size="xs"
         onClick={() => onFiltersChange([])}
       >
-        Reset
+        {translateInstant("Reset", { defaultValue: "Reset" })}
       </Button>
     </div>
   );

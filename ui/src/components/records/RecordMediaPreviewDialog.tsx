@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ChevronLeft,
@@ -340,7 +341,7 @@ export function RecordMediaPreviewDialog({
               size="sm"
               onClick={() => onOpenChange(false)}
             >
-              Close
+              {translateInstant("Close", { defaultValue: "Close" })}
             </Button>
             {onRemove && !removeDisabled ? (
               <Button
@@ -356,7 +357,7 @@ export function RecordMediaPreviewDialog({
                 className="text-destructive hover:bg-destructive/10 hover:text-destructive"
               >
                 <Trash2 className="size-3.5" />
-                Remove
+                {translateInstant("Remove", { defaultValue: "Remove" })}
               </Button>
             ) : null}
           </div>
@@ -369,7 +370,7 @@ export function RecordMediaPreviewDialog({
                 rel="noopener noreferrer"
               >
                 <ExternalLink className="size-3.5" />
-                Open
+                {translateInstant("Open", { defaultValue: "Open" })}
               </a>
             </Button>
             <Button asChild size="sm">
@@ -380,7 +381,7 @@ export function RecordMediaPreviewDialog({
                 rel="noopener noreferrer"
               >
                 <Download className="size-3.5" />
-                Download
+                {translateInstant("Download", { defaultValue: "Download" })}
               </a>
             </Button>
           </div>

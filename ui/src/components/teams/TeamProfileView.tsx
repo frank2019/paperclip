@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import {
   ArrowRight,
@@ -262,12 +263,12 @@ export function TeamProfileView({
                   {team.defaultVisibility === "team_private" ? (
                     <>
                       <Lock className="size-3" aria-hidden="true" />
-                      Private
+                      {translateInstant("Private", { defaultValue: "Private" })}
                     </>
                   ) : (
                     <>
                       <Globe className="size-3" aria-hidden="true" />
-                      Open to company
+                      {translateInstant("Open to company", { defaultValue: "Open to company" })}
                     </>
                   )}
                 </span>
@@ -307,7 +308,7 @@ export function TeamProfileView({
             {onNewTask ? (
               <Button type="button" size="sm" onClick={onNewTask}>
                 <Plus className="size-3.5" aria-hidden="true" />
-                New task
+                {translateInstant("New task", { defaultValue: "New task" })}
               </Button>
             ) : null}
           </div>
@@ -315,7 +316,7 @@ export function TeamProfileView({
 
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
           <StatCell
-            label="Members"
+            label={translateInstant("Members", { defaultValue: "Members" })}
             value={String(totalMembers)}
             hint={`${people.length} ${people.length === 1 ? "person" : "people"}${agents.length > 0 ? ` · ${agents.length} ${agents.length === 1 ? "agent" : "agents"}` : ""}`}
           />
@@ -338,7 +339,7 @@ export function TeamProfileView({
             }
             hint={
               !spendAvailable
-                ? "Unavailable"
+                ? translateInstant("apps.gateways.overview.unavailable", { defaultValue: "Unavailable" })
                 : team.monthlyBudgetCents
                   ? `${budgetPercent ?? 0}% of ${formatCents(team.monthlyBudgetCents)} cap`
                   : "No monthly cap"
@@ -364,7 +365,7 @@ export function TeamProfileView({
                 {onNewTask ? (
                   <Button type="button" variant="outline" size="sm" onClick={onNewTask}>
                     <Plus className="size-3.5" aria-hidden="true" />
-                    New task
+                    {translateInstant("New task", { defaultValue: "New task" })}
                   </Button>
                 ) : null}
               </div>
@@ -538,9 +539,9 @@ export function TeamProfileView({
         </div>
 
         <aside className="space-y-7 lg:col-span-1" aria-label="Team roster">
-          <section aria-label="People">
+          <section aria-label={translateInstant("People", { defaultValue: "People" })}>
             <div className="flex items-baseline justify-between gap-3 border-b border-border pb-3">
-              <h2 className="text-sm font-semibold text-foreground">People</h2>
+              <h2 className="text-sm font-semibold text-foreground">{translateInstant("People", { defaultValue: "People" })}</h2>
               <span className="count-badge text-xs text-muted-foreground tabular-nums">
                 {people.length}
               </span>
@@ -586,7 +587,7 @@ export function TeamProfileView({
                         </div>
                         {person.role === "lead" ? (
                           <span className="shrink-0 rounded-md border border-border bg-muted/50 px-1.5 py-0.5 text-(length:--text-nano) font-medium text-muted-foreground">
-                            Lead
+                            {translateInstant("projectProperties.lead", { defaultValue: "Lead" })}
                           </span>
                         ) : null}
                       </div>
@@ -629,9 +630,9 @@ export function TeamProfileView({
             )}
           </section>
 
-          <section aria-label="Agents">
+          <section aria-label={translateInstant("Agents", { defaultValue: "Agents" })}>
             <div className="flex items-baseline justify-between gap-3 border-b border-border pb-3">
-              <h2 className="text-sm font-semibold text-foreground">Agents</h2>
+              <h2 className="text-sm font-semibold text-foreground">{translateInstant("Agents", { defaultValue: "Agents" })}</h2>
               <span className="count-badge text-xs text-muted-foreground tabular-nums">
                 {agents.length}
               </span>
@@ -681,7 +682,7 @@ export function TeamProfileView({
                         </div>
                         {agent.role === "lead" ? (
                           <span className="shrink-0 rounded-md border border-border bg-muted/50 px-1.5 py-0.5 text-(length:--text-nano) font-medium text-muted-foreground">
-                            Lead
+                            {translateInstant("projectProperties.lead", { defaultValue: "Lead" })}
                           </span>
                         ) : null}
                       </div>

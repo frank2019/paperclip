@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Plus } from "lucide-react";
@@ -108,7 +109,7 @@ export function RoutineTemplateStarterShelf({
           {onCreateCustomRoutine ? (
             <Button type="button" size="sm" onClick={onCreateCustomRoutine}>
               <Plus className="size-3.5" aria-hidden="true" />
-              New routine
+              {translateInstant("New routine", { defaultValue: "New routine" })}
             </Button>
           ) : null}
           {onBrowseDirectory ? (
@@ -143,7 +144,7 @@ export function RoutineTemplateStarterShelf({
               className="h-7 px-2.5 text-xs"
               onClick={onRetryTemplates}
             >
-              Retry
+              {translateInstant("Retry", { defaultValue: "Retry" })}
             </Button>
           ) : null}
         </div>

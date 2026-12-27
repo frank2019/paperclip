@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useState, type MouseEvent } from "react";
 import { Lock, ShieldAlert, Users } from "lucide-react";
 import { Link } from "@/lib/router";
@@ -53,7 +54,7 @@ export function TeamMembershipChip({
       <span className="truncate font-medium">{team.name}</span>
       {team.role === "lead" ? (
         <span className="shrink-0 rounded bg-background/80 px-1 py-0.5 text-(length:--text-nano) font-medium text-muted-foreground">
-          Lead
+          {translateInstant("projectProperties.lead", { defaultValue: "Lead" })}
         </span>
       ) : null}
     </>
@@ -154,7 +155,7 @@ export function TeamMembershipList({
               onClick={() => setExpanded(false)}
               className="rounded-md px-1.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Show less
+              {translateInstant("companySkills.showLess", { defaultValue: "Show less" })}
             </button>
           ) : null}
         </div>

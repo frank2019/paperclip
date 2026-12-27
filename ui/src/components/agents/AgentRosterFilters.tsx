@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -7,7 +8,11 @@ import { getAdapterDisplay } from "@/adapters/adapter-display-registry";
 import { aiConnectionsQueryOptions } from "@/lib/ai-connections-query";
 import { companyUserDirectoryQueryOptions } from "@/lib/companyUserDirectoryQuery";
 import {
+  agentRosterFilterDefaultLabel,
   agentRosterFilterFields,
+  agentRosterFilterLabel,
+  agentRosterSearchDefaultLabel,
+  agentRosterSearchLabel,
   buildAgentRosterIndex,
   countActiveAgentRosterFilters,
   emptyAgentRosterFilters,
@@ -29,20 +34,6 @@ import { FlyoutAppearanceProvider, FlyoutHeader } from "@/components/ui/flyout";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 const emptyAgents: Agent[] = [];
-const labels: Record<AgentRosterFilterField, string> = {
-  model: "Model",
-  status: "Status",
-  harness: "Harness",
-  connection: "Connection",
-  createdBy: "Created by",
-};
-const searchLabels: Record<AgentRosterFilterField, string> = {
-  model: "models",
-  status: "statuses",
-  harness: "harnesses",
-  connection: "connections",
-  createdBy: "creators",
-};
 const emptyQueries: Record<AgentRosterFilterField, string> = {
   model: "",
   status: "",
@@ -75,13 +66,14 @@ function renderOptionIcon(field: AgentRosterFilterField, option: AgentRosterOpti
 
 /** Page-owned state keeps filters when switching views and isolates them by company. */
 export function useAgentRosterFilters(companyId: string | null, agents: Agent[] = emptyAgents) {
+  const locale = getLocaleRevision();
   const [selection, setSelection] = useState({ companyId, filters: emptyAgentRosterFilters });
   const rawFilters = selection.companyId === companyId ? selection.filters : emptyAgentRosterFilters;
   const accounts = useQuery(aiConnectionsQueryOptions(companyId));
   const userDirectory = useQuery(companyUserDirectoryQueryOptions(companyId));
   const index = useMemo(
     () => buildAgentRosterIndex(agents, accounts.data, userDirectory.data?.users),
-    [agents, accounts.data, userDirectory.data?.users],
+    [agents, accounts.data, userDirectory.data?.users, locale],
   );
   const filters = useMemo(
     () => normalizeAgentRosterFilters(rawFilters, index.options),
@@ -135,7 +127,7 @@ export function AgentRosterFilters({
       <div
         data-canonical-toolbar="agent-filters"
         role="toolbar"
-        aria-label="Agent filters"
+        aria-label={translateInstant("agents.filters.toolbar", { defaultValue: "Agent filters" })}
         className={cn("flex flex-wrap items-center gap-3", !compact && "justify-between")}
       >
         <Popover onOpenChange={(open) => { if (!open) setQueries(emptyQueries); }}>
@@ -144,8 +136,8 @@ export function AgentRosterFilters({
               type="button"
               variant={compact ? "outline" : "ghost"}
               size="icon"
-              aria-label="Filter agents"
-              title={activeCount ? `Filters: ${activeCount}` : "Filter agents"}
+              aria-label={translateInstant("agentMultiSelect.filterPlaceholder", { defaultValue: "Filter agents" })}
+              title={activeCount ? translateInstant("agents.filters.count", { count: activeCount, defaultValue: `Filters: ${activeCount}` }) : translateInstant("agentMultiSelect.filterPlaceholder", { defaultValue: "Filter agents" })}
               data-active={activeCount > 0}
               className={cn(
                 "relative shrink-0",
@@ -165,13 +157,13 @@ export function AgentRosterFilters({
             </Button>
           </PopoverTrigger>
           <PopoverContent
-            aria-label="Agent filter choices"
+            aria-label={translateInstant("agents.filters.choices", { defaultValue: "Agent filter choices" })}
             align="start"
             collisionPadding={8}
             className="task-filters-popover"
           >
             <FlyoutHeader className="task-filters-header">
-              <span>Filters{activeCount > 0 ? ` (${activeCount})` : ""}</span>
+              <span>{activeCount > 0 ? translateInstant("agents.filters.count", { count: activeCount, defaultValue: `Filters: ${activeCount}` }) : translateInstant("agents.filters.title", { defaultValue: "Filters" })}</span>
               {activeCount > 0 ? (
                 <Button
                   type="button"
@@ -181,7 +173,7 @@ export function AgentRosterFilters({
                     setQueries(emptyQueries);
                   }}
                 >
-                  Clear filters
+                  {translateInstant("agents.filters.clear", { defaultValue: "Clear filters" })}
                 </Button>
               ) : null}
             </FlyoutHeader>
@@ -194,16 +186,19 @@ export function AgentRosterFilters({
                   .filter((value) => !knownValues.has(value))
                   .map((value) => ({
                     value,
-                    label: `Previously selected ${labels[field].toLowerCase()}`,
+                    label: translateInstant("agents.filters.previouslySelected", {
+                      field: agentRosterFilterLabel(field).toLowerCase(),
+                      defaultValue: `Previously selected ${agentRosterFilterDefaultLabel(field).toLowerCase()}`,
+                    }),
                   }));
                 const allFieldOptions = [...missingSelected, ...options[field]];
                 const visibleOptions = searchAgentRosterFilterOptions(allFieldOptions, queries[field]);
                 return (
                   <FilterGroup
                     key={field}
-                    title={labels[field]}
+                    title={agentRosterFilterLabel(field)}
                     optionsKey={field}
-                    searchLabel={searchLabels[field]}
+                    searchLabel={agentRosterSearchLabel(field)}
                     query={queries[field]}
                     onQueryChange={(value) => setQueries((current) => ({ ...current, [field]: value }))}
                   >
@@ -224,8 +219,14 @@ export function AgentRosterFilters({
                     {!visibleOptions.length ? (
                       <p className="task-filter-empty">
                         {queries[field].trim()
-                          ? `No ${searchLabels[field]} match.`
-                          : `No ${searchLabels[field]} available.`}
+                          ? translateInstant("agents.filters.noMatches", {
+                              field: agentRosterSearchLabel(field),
+                              defaultValue: `No ${agentRosterSearchDefaultLabel(field)} match.`,
+                            })
+                          : translateInstant("agents.filters.noneAvailable", {
+                              field: agentRosterSearchLabel(field),
+                              defaultValue: `No ${agentRosterSearchDefaultLabel(field)} available.`,
+                            })}
                       </p>
                     ) : null}
                   </FilterGroup>
@@ -234,17 +235,17 @@ export function AgentRosterFilters({
             </div>
           </PopoverContent>
         </Popover>
-        {!compact && <span className="text-xs text-muted-foreground">{count} {count === 1 ? "agent" : "agents"}</span>}
+        {!compact && <span className="text-xs text-muted-foreground">{count} {count === 1 ? translateInstant("agent", { defaultValue: "agent" }) : translateInstant("agents", { defaultValue: "agents" })}</span>}
         {!!connectionError && (
           <p role="alert" className="basis-full text-xs text-destructive">
-            Connection names couldn’t be loaded.{" "}
-            <Button variant="link" size="sm" onClick={retryConnections}>Retry</Button>
+            {translateInstant("agents.filters.connectionNamesLoadFailed", { defaultValue: "Connection names couldn’t be loaded." })}{" "}
+            <Button variant="link" size="sm" onClick={retryConnections}>{translateInstant("Retry", { defaultValue: "Retry" })}</Button>
           </p>
         )}
         {!!creatorError && retryCreators && (
           <p role="alert" className="basis-full text-xs text-destructive">
-            Creator names couldn’t be loaded.{" "}
-            <Button variant="link" size="sm" onClick={retryCreators}>Retry</Button>
+            {translateInstant("agents.filters.creatorNamesLoadFailed", { defaultValue: "Creator names couldn’t be loaded." })}{" "}
+            <Button variant="link" size="sm" onClick={retryCreators}>{translateInstant("Retry", { defaultValue: "Retry" })}</Button>
           </p>
         )}
       </div>

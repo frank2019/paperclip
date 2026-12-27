@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import type { AttentionItem, AttentionProviderLimit } from "@paperclipai/shared";
@@ -10,7 +11,7 @@ function RetryStatus({ limit }: { limit: AttentionProviderLimit }) {
   if (limit.state === "needs_retry") return "Needs retry";
   if (limit.state === "retry_requested") return "Retry requested";
   return <>Retry scheduled
-    {limit.retryAt && <> for <time dateTime={limit.retryAt}>{formatDateTime(limit.retryAt)}</time></>}
+    {limit.retryAt && <> {translateInstant("decisions.limit.forPrefix", { defaultValue: "for" })} <time dateTime={limit.retryAt}>{formatDateTime(limit.retryAt)}</time></>}
   </>;
 }
 
@@ -40,11 +41,11 @@ export function InboxProviderLimit({ item, evidence }: { item: AttentionItem; ev
     return <div className="space-y-2">
       <h2><Link to={task.href!}>{task.identifier} <span className={ANALYTICS_WORK_CONTENT_CLASS}>{task.title}</span></Link></h2>
       <p className="text-sm"><RetryStatus limit={state} /></p>
-      <p className="text-sm text-muted-foreground">{state.attempts} {state.attempts === 1 ? "attempt" : "attempts"} · {state.resetAt
-        ? <>Provider reset at <time dateTime={state.resetAt}>{formatDateTime(state.resetAt)}</time></>
-        : "Reset time unknown"}</p>
+      <p className="text-sm text-muted-foreground">{state.attempts} {state.attempts === 1 ? translateInstant("issueRecoveryAction.attempt", { defaultValue: "attempt" }) : "attempts"} · {state.resetAt
+        ? <>{translateInstant("decisions.limit.providerResetAtPrefix", { defaultValue: "Provider reset at" })} <time dateTime={state.resetAt}>{formatDateTime(state.resetAt)}</time></>
+        : translateInstant("decisions.limit.resetUnknown", { defaultValue: "Reset time unknown" })}</p>
       <div className="flex flex-wrap items-center gap-3">
-        {state.state === "needs_retry" && <Button size="sm" asChild><Link to={task.href!}>Open task to retry</Link></Button>}
+        {state.state === "needs_retry" && <Button size="sm" asChild><Link to={task.href!}>{translateInstant("decisions.limit.openTaskToRetry", { defaultValue: "Open task to retry" })}</Link></Button>}
         <Link to={`/agents/${state.agentId}/runs/${state.runId}`} className="text-sm underline">{state.agentName} run log</Link>
       </div>
     </div>;
@@ -61,12 +62,12 @@ export function InboxProviderLimit({ item, evidence }: { item: AttentionItem; ev
   const sharedRetryAt = firstRetry && scheduled.every(task => task.providerLimit!.retryAt === firstRetry) ? firstRetry : null;
   return <div className="space-y-3">
     <h2>{title}</h2>
-    {state.resetAt && <p className="text-sm text-muted-foreground">Provider reset at <time dateTime={state.resetAt}>{formatDateTime(state.resetAt)}</time>.</p>}
+    {state.resetAt && <p className="text-sm text-muted-foreground">{translateInstant("decisions.limit.providerResetAtPrefix", { defaultValue: "Provider reset at" })} <time dateTime={state.resetAt}>{formatDateTime(state.resetAt)}</time>.</p>}
     {scheduled.length > 0 && <p className="text-sm text-muted-foreground">Retry scheduled for {scheduled.length} {taskLabel(scheduled.length)}
-      {sharedRetryAt && <> at <time dateTime={sharedRetryAt}>{formatDateTime(sharedRetryAt)}</time></>}.
+      {sharedRetryAt && <> {translateInstant("at", { defaultValue: "at" })} <time dateTime={sharedRetryAt}>{formatDateTime(sharedRetryAt)}</time></>}.
     </p>}
-    {!scheduled.length && !manual.length && <p className="text-sm text-muted-foreground">Retry requested. Waiting for work to resume.</p>}
-    {manual.length > 0 && <p className="text-sm text-muted-foreground">Open the affected task to retry it when capacity is available.</p>}
+    {!scheduled.length && !manual.length && <p className="text-sm text-muted-foreground">{translateInstant("decisions.limit.retryRequestedWaiting", { defaultValue: "Retry requested. Waiting for work to resume." })}</p>}
+    {manual.length > 0 && <p className="text-sm text-muted-foreground">{translateInstant("decisions.limit.openAffectedTask", { defaultValue: "Open the affected task to retry it when capacity is available." })}</p>}
     <details><summary className="cursor-pointer text-sm">View {tasks.length} {taskLabel(tasks.length)}</summary>
       <ul className="mt-2 space-y-2">{tasks.map(member => {
         const task = member.relatedIssue!;
@@ -74,10 +75,10 @@ export function InboxProviderLimit({ item, evidence }: { item: AttentionItem; ev
         return <li key={task.id} className="flex flex-wrap items-center gap-2 text-sm">
           <Link to={task.href!} className="underline">{task.identifier} <span className={ANALYTICS_WORK_CONTENT_CLASS}>{task.title}</span></Link>
           <span>{limit.agentName} · <RetryStatus limit={limit} /></span>
-          <Link to={`/agents/${limit.agentId}/runs/${limit.runId}`} className="underline">Run log</Link>
+          <Link to={`/agents/${limit.agentId}/runs/${limit.runId}`} className="underline">{translateInstant("decisions.runHistory.runLog", { defaultValue: "Run log" })}</Link>
         </li>;
       })}</ul>
     </details>
-    {manual.length === 1 && <Button size="sm" asChild><Link to={manual[0]!.relatedIssue!.href!}>Open task to retry</Link></Button>}
+    {manual.length === 1 && <Button size="sm" asChild><Link to={manual[0]!.relatedIssue!.href!}>{translateInstant("decisions.limit.openTaskToRetry", { defaultValue: "Open task to retry" })}</Link></Button>}
   </div>;
 }

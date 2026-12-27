@@ -1,3 +1,4 @@
+import { getLocaleRevision } from "@/i18n";
 import { useCallback, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Agent, CompanySecret, Project } from "@paperclipai/shared";
@@ -109,10 +110,10 @@ export function useRoutineFormOptions(
       result.push({ id: member.principalId, name: profile?.label ?? "Unnamed person", avatarUrl: profile?.image ?? null });
     }
     return result.sort((left, right) => left.name.localeCompare(right.name));
-  }, [members]);
+  }, [members, getLocaleRevision()]);
   const mentions = useMemo<MentionOption[]>(
     () => buildMarkdownMentionOptions({ agents: allAgents, projects, members }),
-    [allAgents, members, projects],
+    [allAgents, members, projects, getLocaleRevision()],
   );
   const overview = responsibilitiesQuery.data;
   const responsibilities = useMemo<RoutineResponsibilityOption[] | undefined>(() => {

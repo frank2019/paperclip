@@ -1,3 +1,4 @@
+import {translateInstant, useUiLocale} from "@/i18n";
 import { memo, useEffect, useState, type KeyboardEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -164,7 +165,7 @@ export function RecordRelationPicker({
                   )}
                 >
                   <Plus className="size-3 shrink-0" />
-                  <span>Link</span>
+                  <span>{translateInstant("Link", { defaultValue: "Link" })}</span>
                 </button>
               ) : (
                 <button
@@ -201,7 +202,7 @@ export function RecordRelationPicker({
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search…"
+                placeholder={translateInstant("Search…", { defaultValue: "Search…" })}
                 aria-label={`Search records for ${column.name}`}
                 className="h-7 pl-7 text-base md:text-xs"
                 autoFocus
@@ -211,7 +212,7 @@ export function RecordRelationPicker({
             <div className="max-h-48 space-y-0.5 overflow-y-auto">
               {targetRecordsQuery.isLoading ? (
                 <p className="px-2 py-2 text-xs text-muted-foreground">
-                  Loading…
+                  {translateInstant("Loading…", { defaultValue: "Loading…" })}
                 </p>
               ) : candidates.length === 0 ? (
                 <p className="px-2 py-2 text-xs text-muted-foreground">
@@ -327,6 +328,7 @@ export const RecordPropertyCell = memo(function RecordPropertyCell({
   onUploadFiles,
   onRemoveAttachment,
 }: RecordPropertyCellProps) {
+  useUiLocale();
   const rawValue = getRecordScalarValue(record, column);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");

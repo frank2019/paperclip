@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useState } from "react";
 import type { RoutineTrigger } from "@paperclipai/shared";
 import { AlertCircle, Check, CheckCircle2, GitBranch, Globe, PauseCircle, Radio } from "lucide-react";
@@ -89,17 +90,17 @@ export function RoutineWebhookDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-(--sz-calc-18) flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
         <DialogHeader className="px-6 pb-4 pt-6">
-          <DialogTitle>{trigger ? webhookTitle(trigger) : "Add webhook"}</DialogTitle>
+          <DialogTitle>{trigger ? webhookTitle(trigger) : translateInstant("routineForm.addWebhook", { defaultValue: "Add webhook" })}</DialogTitle>
           <DialogDescription>
             {trigger
               ? `Starts “${routineTitle}” when ${github ? "GitHub" : "another app"} sends an event.`
-              : "Start this routine when something happens in another app."}
+              : translateInstant("routineWebhook.startWhenHappens", { defaultValue: "Start this routine when something happens in another app." })}
           </DialogDescription>
         </DialogHeader>
 
         <fieldset disabled={busy} className="flex min-h-0 min-w-0 flex-1 flex-col gap-5 overflow-y-auto px-6 pb-6">
           {!trigger ? (
-            <div role="radiogroup" aria-label="What’s sending the webhook?" className="flex flex-col gap-2">
+            <div role="radiogroup" aria-label={translateInstant("What’s sending the webhook?", { defaultValue: "What’s sending the webhook?" })} className="flex flex-col gap-2">
               {SENDERS.map(({ sender: value, label, Icon }) => (
                 <label
                   key={value}
@@ -131,12 +132,12 @@ export function RoutineWebhookDialog({
                     <p className="text-xs text-muted-foreground">{statusDetail}</p>
                   </div>
                   {canTest ? (
-                    <Button variant="outline" size="sm" className="shrink-0" onClick={onStartTest}>Test webhook</Button>
+                    <Button variant="outline" size="sm" className="shrink-0" onClick={onStartTest}>{translateInstant("routineWebhook.testWebhook", { defaultValue: "Test webhook" })}</Button>
                   ) : null}
                 </div>
               ) : null}
               <WebhookUrlWarning url={url} />
-              <CopyField label={github ? "Payload URL" : "Webhook URL"} value={url} />
+              <CopyField label={github ? "Payload URL" : translateInstant("Webhook URL", { defaultValue: "Webhook URL" })} value={url} />
               {trigger.signingMode === "hmac_sha256" ? (
                 <p className="text-sm text-muted-foreground">
                   Sign the timestamp, a period, and the exact JSON body with HMAC-SHA256. Send X-Paperclip-Timestamp and
@@ -144,17 +145,17 @@ export function RoutineWebhookDialog({
                 </p>
               ) : null}
               {trigger.signingMode === "none" ? (
-                <p className="text-sm text-muted-foreground">This webhook has no key. Its URL is the shared secret, so keep it private.</p>
+                <p className="text-sm text-muted-foreground">{translateInstant("routineWebhook.noKeyNote", { defaultValue: "This webhook has no key. Its URL is the shared secret, so keep it private." })}</p>
               ) : secret ? (
                 <CopyField
-                  label={github ? "Secret" : bearer ? "Authorization header value" : "Secret key"}
+                  label={github ? translateInstant("Secret", { defaultValue: "Secret" }) : bearer ? translateInstant("routineWebhook.authHeaderValue", { defaultValue: "Authorization header value" }) : translateInstant("Secret key", { defaultValue: "Secret key" })}
                   value={!github && bearer ? `Bearer ${secret}` : secret}
                   help="Copy it now. It’s hidden after you close this."
                 />
               ) : (
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm text-muted-foreground">The secret key is hidden.</p>
-                  <Button variant="outline" size="sm" onClick={onReplaceKey}>Replace key</Button>
+                  <p className="text-sm text-muted-foreground">{translateInstant("The secret key is hidden.", { defaultValue: "The secret key is hidden." })}</p>
+                  <Button variant="outline" size="sm" onClick={onReplaceKey}>{translateInstant("apps.detail.advanced.key.replace", { defaultValue: "Replace key" })}</Button>
                 </div>
               )}
               {/* Instructions follow the signing mode; with no known mode (a restored webhook before its refresh) none are shown. */}
@@ -178,26 +179,26 @@ export function RoutineWebhookDialog({
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4">
           {!trigger ? (
             <>
-              <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
-              <Button disabled={busy} onClick={() => onCreate(sender)}>{busy ? "Creating…" : "Create webhook"}</Button>
+              <Button variant="ghost" onClick={() => onOpenChange(false)}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
+              <Button disabled={busy} onClick={() => onCreate(sender)}>{busy ? translateInstant("Creating…", { defaultValue: "Creating…" }) : translateInstant("routineWebhook.createWebhook", { defaultValue: "Create webhook" })}</Button>
             </>
           ) : inTest ? (
             <>
-              <p className="text-sm text-muted-foreground">Testing. No tasks are created.</p>
-              <Button disabled={busy} onClick={onFinishTest}>Finish testing</Button>
+              <p className="text-sm text-muted-foreground">{translateInstant("routineWebhook.testingNoTasks", { defaultValue: "Testing. No tasks are created." })}</p>
+              <Button disabled={busy} onClick={onFinishTest}>{translateInstant("routineWebhook.finishTesting", { defaultValue: "Finish testing" })}</Button>
             </>
           ) : (
             <>
               <div className="flex items-center gap-1">
-                <Button variant="ghost" className="text-muted-foreground" disabled={busy} onClick={onRemove}>Remove</Button>
+                <Button variant="ghost" className="text-muted-foreground" disabled={busy} onClick={onRemove}>{translateInstant("Remove", { defaultValue: "Remove" })}</Button>
                 {trigger.setupPending ? null : (
                   <Button variant="ghost" className="text-muted-foreground" disabled={busy} onClick={() => onSetPaused(trigger.enabled)}>
-                    {trigger.enabled ? "Pause" : "Resume"}
+                    {trigger.enabled ? translateInstant("Pause", { defaultValue: "Pause" }) : translateInstant("Resume", { defaultValue: "Resume" })}
                   </Button>
                 )}
               </div>
               <Button onClick={() => onOpenChange(false)}>
-                {trigger.setupPending && !testReceived ? "Finish without testing" : "Done"}
+                {trigger.setupPending && !testReceived ? translateInstant("routineWebhook.finishWithoutTesting", { defaultValue: "Finish without testing" }) : translateInstant("Done", { defaultValue: "Done" })}
               </Button>
             </>
           )}

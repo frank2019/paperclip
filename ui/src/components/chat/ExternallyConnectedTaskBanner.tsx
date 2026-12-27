@@ -1,4 +1,6 @@
 import { TaskVoiceLauncher } from "@/components/voice/TaskVoiceLauncher";
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ExternalLink, Paperclip, Settings } from "lucide-react";
@@ -166,6 +168,7 @@ function ConnectedTaskComposer({
   binding,
   draftOwner,
 }: ConnectedTaskProps & { binding: ExternalChannelBindingSummary; draftOwner: string }) {
+  useTranslation();
   const readOwner = useDraftOwnerReader();
   const { pushToast } = useToast();
   const queryClient = useQueryClient();
@@ -357,7 +360,7 @@ function ConnectedTaskComposer({
       pushToast({
         ...feedback,
         action: {
-          label: "View activity",
+          label: translateInstant("View activity"),
           href: `/apps/chat/${binding!.endpointId}/activity`,
         },
       });
@@ -380,7 +383,7 @@ function ConnectedTaskComposer({
         setUnconfirmedRequest(false);
         invalidateTask();
         pushToast({
-          title: "Update was not sent",
+          title: translateInstant("Update was not sent"),
           body: "A selected file already belongs to another comment. Edit the rejected send to correct the selection.",
           tone: "error",
         });
@@ -390,8 +393,8 @@ function ConnectedTaskComposer({
       // identity; the inline notice covers them.
       if (classifySendFailure(error) === "pending") return;
       pushToast({
-        title: "Couldn't confirm channel delivery",
-        body: `${describeError(error).body} Your draft is kept; retrying here reuses the same request identity.`,
+        title: translateInstant("Couldn't confirm channel delivery"),
+        body: `${describeError(error).body} ${translateInstant("externalTaskBanner.draftKept")}`,
         tone: "error",
       });
     },
@@ -522,14 +525,14 @@ function ConnectedTaskComposer({
     canDismissBoardSendBatch(batch) && batch!.published < batch!.total;
   const currentFeedback = mixedTerminal
     ? {
-        title: "Delivery settled with mixed outcomes",
+        title: translateInstant("Delivery settled with mixed outcomes"),
         body: "Not every part was confirmed delivered. Review the outcomes below; dismissing this receipt does not resend anything.",
         tone: "info" as const,
       }
     : currentPublication?.state === "cancelled" &&
         (batch?.awaitingConsent ?? 0) > 0
       ? {
-          title: "Waiting for remaining file consent",
+          title: translateInstant("Waiting for remaining file consent"),
           body: "Some parts have settled. The remaining file cards still need the recipient's response; this send stays locked until the whole batch is resolved.",
           tone: "info" as const,
         }
@@ -539,7 +542,7 @@ function ConnectedTaskComposer({
   const activityPath = `/apps/chat/${binding.endpointId}/activity`;
   return (
     <section
-      aria-label="External conversation"
+      aria-label={translateInstant("External conversation")}
       className={cn("task-context-notice space-y-3", className)}
     >
       <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5 md:gap-3">
@@ -553,7 +556,7 @@ function ConnectedTaskComposer({
           />
           <div className="min-w-0 flex-1">
             <p className="font-medium">
-              Connected to {providerNames[binding.provider]}
+              {translateInstant("apps.connect.connectedTo")}{" "}{providerNames[binding.provider]}
             </p>
             <p className={cn("truncate text-xs text-muted-foreground", ANALYTICS_MASK_CLASS)}>
               {binding.externalLabel} · {binding.provider === "slack"
@@ -566,7 +569,7 @@ function ConnectedTaskComposer({
           {binding.externalUrl && (
             <Button asChild size="sm" variant="outline" className="flex-1 md:flex-initial">
               <a href={binding.externalUrl} target="_blank" rel="noreferrer">
-                Open {providerNames[binding.provider]} <ExternalLink />
+                {translateInstant("Open")}{" "}{providerNames[binding.provider]} <ExternalLink />
               </a>
             </Button>
           )}
@@ -576,11 +579,11 @@ function ConnectedTaskComposer({
             className="flex-1 md:flex-initial"
             onClick={() => setComposing((value) => !value)}
           >
-            Send to channel
+            {translateInstant("Send to channel", { defaultValue: "Send to channel" })}
           </Button>
         </div>
         <Button asChild size="icon-sm" variant="ghost" className="shrink-0 text-muted-foreground hover:text-foreground">
-          <Link to={`/apps/chat/${binding.endpointId}/conversations`} aria-label="Connection settings" title="Connection settings">
+          <Link to={`/apps/chat/${binding.endpointId}/conversations`} aria-label={translateInstant("Connection settings", { defaultValue: "Connection settings" })} title={translateInstant("Connection settings", { defaultValue: "Connection settings" })}>
             <Settings className="size-4" aria-hidden="true" />
           </Link>
         </Button>
@@ -609,19 +612,18 @@ function ConnectedTaskComposer({
               idempotencyKey.current = null;
               publish.reset();
             }}
-            placeholder="Write only what should be visible in the provider conversation."
+            placeholder={translateInstant("Write only what should be visible in the provider conversation.")}
           />
           {selectedAttachmentIds.length > 0 && !body.trim() && (
             <p className="text-xs text-muted-foreground">
-              Add a message to send with your files.
-            </p>
+              {translateInstant("Add a message to send with your files.")}</p>
           )}
           <div className="flex flex-wrap items-center gap-2">
             <input
               ref={fileInput}
               type="file"
               className="hidden"
-              aria-label="Attach file to channel update"
+              aria-label={translateInstant("Attach file to channel update")}
               disabled={uploadDisabled}
               onChange={(event) => {
                 const file = event.target.files?.[0];
@@ -637,11 +639,10 @@ function ConnectedTaskComposer({
               onClick={() => fileInput.current?.click()}
             >
               <Paperclip />
-              {uploading ? "Uploading…" : "Attach file"}
+              {uploading ? translateInstant("artifactUpload.uploading", { defaultValue: "Uploading…" }) : translateInstant("Attach file", { defaultValue: "Attach file" })}
             </Button>
             <p className="text-xs text-muted-foreground">
-              Files stay on this task until you send them to the channel.
-            </p>
+              {translateInstant("Files stay on this task until you send them to the channel.")}</p>
           </div>
           {uploadError && (
             <p role="alert" className="text-xs text-destructive">
@@ -650,10 +651,7 @@ function ConnectedTaskComposer({
           )}
           {selectionNotice && (
             <p role="status" className="text-xs text-muted-foreground">
-              A file already attached to another comment was removed from this
-              selection. Attach a new copy or share the task link; your message
-              is unchanged.
-            </p>
+              {translateInstant("A file already attached to another comment was removed from this selection. Attach a new copy or share the task link; your message is unchanged.")}</p>
           )}
           {visibleAttachments.length > 0 && (
             <fieldset
@@ -715,7 +713,7 @@ function ConnectedTaskComposer({
           {storageError && (
             <p role="alert" className="text-xs text-destructive">
               {storageError}{" "}
-              <Link className="underline underline-offset-4" to={activityPath}>Open Activity</Link>
+              <Link className="underline underline-offset-4" to={activityPath}>{translateInstant("Open Activity", { defaultValue: "Open Activity" })}</Link>
             </p>
           )}
           {unownedRequest && <LegacyBoardSendNotice onDiscard={() => {
@@ -734,12 +732,9 @@ function ConnectedTaskComposer({
               role="alert"
               className="space-y-1 rounded-md border border-border bg-background p-3 text-xs"
             >
-              <p className="font-medium">Update was not sent</p>
+              <p className="font-medium">{translateInstant("Update was not sent")}</p>
               <p className="text-muted-foreground">
-                A selected file already belongs to another comment. This request
-                was rejected before any channel message was queued. Your exact
-                draft is kept.
-              </p>
+                {translateInstant("A selected file already belongs to another comment. This request was rejected before any channel message was queued. Your exact draft is kept.")}</p>
               <Button
                 size="sm"
                 variant="outline"
@@ -773,8 +768,7 @@ function ConnectedTaskComposer({
                   publish.reset();
                 }}
               >
-                Edit rejected send
-              </Button>
+                {translateInstant("Edit rejected send")}</Button>
             </div>
           )}
           {!rejection &&
@@ -788,24 +782,23 @@ function ConnectedTaskComposer({
               >
                 <p className="font-medium">
                   {resendStalled
-                    ? "Couldn’t send this update yet."
+                    ? translateInstant("externalTaskBanner.sendFailed")
                     : resendWaiting || autoResend.resending
-                      ? "Sending when reconnected…"
-                      : "Delivery result not confirmed"}
+                      ? translateInstant("externalTaskBanner.sendingOnReconnect")
+                      : translateInstant("Delivery result not confirmed")}
                 </p>
                 <p className="text-muted-foreground">
                   {resendStalled
-                    ? "Your exact draft and request identity are kept. Automatic resends stopped; choose Resend now to try again without creating a duplicate."
+                    ? translateInstant("externalTaskBanner.resendStopped")
                     : resendWaiting || autoResend.resending
-                      ? "Your exact draft and request identity are kept. It resends on its own without creating a duplicate."
-                      : "Your exact draft and request identity are kept. Retry safely to learn the authoritative publication state without creating a duplicate."}
+                      ? translateInstant("externalTaskBanner.resendingAutomatically")
+                      : translateInstant("Your exact draft and request identity are kept. Retry safely to learn the authoritative publication state without creating a duplicate.")}
                 </p>
                 <Link
                   className="inline-block font-medium underline underline-offset-4"
                   to={activityPath}
                 >
-                  Open Activity
-                </Link>
+                  {translateInstant("Open Activity")}</Link>
               </div>
             )}
           {publication && currentPublication && currentFeedback && (
@@ -845,7 +838,7 @@ function ConnectedTaskComposer({
               {batch?.parts?.some((part) => part.fileTransfer) && (
                 <ul
                   className="space-y-1 text-muted-foreground"
-                  aria-label="File delivery outcomes"
+                  aria-label={translateInstant("File delivery outcomes")}
                 >
                   {batch.parts
                     .filter((part) => part.fileTransfer)
@@ -859,21 +852,18 @@ function ConnectedTaskComposer({
               )}
               {publicationStatusView.kind === "error" && (
                 <p role="alert" className="text-muted-foreground">
-                  Delivery status could not be refreshed. Your draft is kept;
-                  Paperclip will check again without sending another update.
-                </p>
+                  {translateInstant("Delivery status could not be refreshed. Your draft is kept; Paperclip will check again without sending another update.")}</p>
               )}
               {currentPublication.redactedError && (
                 <p className="text-muted-foreground">
-                  Provider detail: {currentPublication.redactedError}
+                  {translateInstant("Provider detail:")}{" "}{currentPublication.redactedError}
                 </p>
               )}
               <Link
                 className="inline-block font-medium underline underline-offset-4"
                 to={activityPath}
               >
-                Open Activity
-              </Link>
+                {translateInstant("Open Activity")}</Link>
               {dismissible && (
                 <Button
                   className="ml-3"
@@ -902,8 +892,7 @@ function ConnectedTaskComposer({
                     publish.reset();
                   }}
                 >
-                  Dismiss delivery receipt
-                </Button>
+                  {translateInstant("Dismiss delivery receipt")}</Button>
               )}
             </div>
           )}
@@ -970,12 +959,12 @@ function ConnectedTaskComposer({
               }}
             >
               {publish.isPending
-                ? "Sending…"
+                ? translateInstant("Sending…", { defaultValue: "Sending…" })
                 : resendWaiting
                   ? "Resend now"
                   : !rejection && (publish.isError || unconfirmedRequest)
                   ? "Retry safely"
-                  : "Send to channel"}
+                  : translateInstant("Send to channel", { defaultValue: "Send to channel" })}
             </Button>
           </div>
         </div>

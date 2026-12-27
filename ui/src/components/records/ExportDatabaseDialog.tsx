@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type {
   ExportRecordDatabaseDto,
@@ -199,10 +200,10 @@ export function ExportDatabaseDialog({
         className={cn("sm:max-w-md", ANALYTICS_WORK_CONTENT_CLASS)}
       >
         <DialogHeader>
-          <DialogTitle>Export</DialogTitle>
+          <DialogTitle>{translateInstant("Export", { defaultValue: "Export" })}</DialogTitle>
           {database ? (
             <DialogDescription>
-              Download <span className="font-medium text-foreground">{database.name}</span> to your computer.
+              {translateInstant("Download", { defaultValue: "Download" })} <span className="font-medium text-foreground">{database.name}</span> to your computer.
             </DialogDescription>
           ) : null}
         </DialogHeader>
@@ -246,7 +247,7 @@ export function ExportDatabaseDialog({
                   }
                   className="w-48"
                 >
-                  <option value="everything">Everything</option>
+                  <option value="everything">{translateInstant("taskViews.labels.everything", { defaultValue: "Everything" })}</option>
                   <option value="no_files">No files or images</option>
                 </NativeSelect>
               </div>
@@ -306,7 +307,7 @@ export function ExportDatabaseDialog({
 
           <RecordDialogFooter
             onCancel={() => onOpenChange(false)}
-            submitLabel="Export"
+            submitLabel={translateInstant("Export", { defaultValue: "Export" })}
             pendingLabel="Exporting…"
             pending={pending}
             disabled={!database || !companyId}

@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useCallback, useEffect, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -822,7 +823,7 @@ export function ProviderAuthStep({
       setApiKey,
       storedApiConnection,
       storedLogin.data,
-    ],
+    , getLocaleRevision()],
   );
 
   // Auto-continue when a live refresh adds a new subscription during sign-in (0d5ce488045).
@@ -989,7 +990,7 @@ export function ProviderAuthStep({
       localLoginPrimary.action?.kind === "connecting"
     ) {
       return {
-        label: "Connecting…",
+        label: translateInstant("Connecting…", { defaultValue: "Connecting…" }),
         icon: "spinner" as FooterPrimaryIcon,
         disabled: true,
         onClick: () => {},
@@ -997,7 +998,7 @@ export function ProviderAuthStep({
     }
     if (localReady && combinedError) {
       return {
-        label: "Connect",
+        label: translateInstant("Connect", { defaultValue: "Connect" }),
         icon: "arrow" as FooterPrimaryIcon,
         disabled: disabled,
         onClick: () => {
@@ -1022,7 +1023,7 @@ export function ProviderAuthStep({
       }
       if ((loginPhase === "ready" || loginPhase === "waiting") && submitLoginCode) {
         return {
-          label: "Submit code",
+          label: translateInstant("Submit code", { defaultValue: "Submit code" }),
           icon: "arrow" as FooterPrimaryIcon,
           disabled: disabled,
           onClick: () => submitLoginCode(),
@@ -1030,7 +1031,7 @@ export function ProviderAuthStep({
       }
       if (combinedError && lastConnectionRef.current) {
         return {
-          label: "Connect",
+          label: translateInstant("Connect", { defaultValue: "Connect" }),
           icon: "arrow" as FooterPrimaryIcon,
           disabled: disabled,
           onClick: () => {
@@ -1041,7 +1042,7 @@ export function ProviderAuthStep({
       }
       if (combinedError && !needsLogin && !canUseLocalLogin) {
         return {
-          label: "Connect",
+          label: translateInstant("Connect", { defaultValue: "Connect" }),
           icon: "arrow" as FooterPrimaryIcon,
           disabled: disabled,
           onClick: () => void connect(),
@@ -1049,7 +1050,7 @@ export function ProviderAuthStep({
       }
       if (combinedError && (savedSubscription || storedLogin.data || localReady || auth.data?.status === "present")) {
         return {
-          label: "Connect",
+          label: translateInstant("Connect", { defaultValue: "Connect" }),
           icon: "arrow" as FooterPrimaryIcon,
           disabled: disabled,
           onClick: () => void connect(),
@@ -1057,7 +1058,7 @@ export function ProviderAuthStep({
       }
       // Inline subscription card owns the "Sign in" pill button; keep footer passive.
       return {
-        label: "Next",
+        label: translateInstant("Next", { defaultValue: "Next" }),
         icon: "arrow" as FooterPrimaryIcon,
         disabled: true,
         onClick: () => {},
@@ -1065,7 +1066,7 @@ export function ProviderAuthStep({
     }
     if (method === "api") {
       return {
-        label: selectedKey ? "Use saved API key" : "Connect",
+        label: selectedKey ? translateInstant("connectionUi.useSavedApiKey", { defaultValue: "Use saved API key" }) : translateInstant("Connect", { defaultValue: "Connect" }),
         icon: "arrow" as FooterPrimaryIcon,
         disabled:
           disabled ||
@@ -1076,7 +1077,7 @@ export function ProviderAuthStep({
     }
     if (savedSubscription || storedLogin.data) {
       return {
-        label: "Use saved subscription",
+        label: translateInstant("connectionUi.useSavedSubscription", { defaultValue: "Use saved subscription" }),
         icon: "arrow" as FooterPrimaryIcon,
         disabled: disabled || savedKeys.loading,
         onClick: () => void connect(),
@@ -1084,14 +1085,14 @@ export function ProviderAuthStep({
     }
     if (auth.data?.status === "present") {
       return {
-        label: "Connect",
+        label: translateInstant("Connect", { defaultValue: "Connect" }),
         icon: "arrow" as FooterPrimaryIcon,
         disabled: disabled,
         onClick: () => void connect({ env: {} }),
       };
     }
     return {
-      label: "Connect",
+      label: translateInstant("Connect", { defaultValue: "Connect" }),
       icon: "arrow" as FooterPrimaryIcon,
       disabled: true,
       onClick: () => {},
@@ -1126,7 +1127,7 @@ export function ProviderAuthStep({
         );
       }
     },
-    [],
+    [getLocaleRevision()],
   );
 
   useEffect(() => {
@@ -1169,7 +1170,7 @@ export function ProviderAuthStep({
       {showProviderHeader && (
         <ModelSourceTiles
           animateLayout={false}
-          label="Connect your model provider"
+          label={translateInstant("connectionUi.connectModelProvider", { defaultValue: "Connect your model provider" })}
           sources={[
             { id: adapterType, label: provider, icon: signInMark },
             ...(managedAccount?.onOtherModels ? [otherModelsTile] : []),
@@ -1224,7 +1225,7 @@ export function ProviderAuthStep({
               instruction={
                 apiCardInstructionOverride ??
                 (allowSavedCredentials && savedKeys.options.length > 0
-                  ? "Choose a saved API key or enter a new one"
+                  ? translateInstant("onboarding.connect.chooseSavedOrNewKey", { defaultValue: "Choose a saved API key or enter a new one" })
                   : `Provide your ${provider} API key to connect.`)
               }
             >
@@ -1251,8 +1252,8 @@ export function ProviderAuthStep({
                       value={apiKey}
                       placeholder={
                         storedApiConnection
-                          ? "Key entered. Retry the connection."
-                          : "Enter API key here"
+                          ? translateInstant("newAgent.providerConnection.retryKeyPlaceholder", { defaultValue: "Key entered. Retry the connection." })
+                          : translateInstant("Enter API key here", { defaultValue: "Enter API key here" })
                       }
                       rejected={apiKeyRejected || externalApiKeyRejected}
                       disabled={busy || externalBusy || disabled}
@@ -1295,7 +1296,7 @@ export function ProviderAuthStep({
                   disabled={retryingLoginComputer}
                   onClick={onRetryLoginComputer}
                 >
-                  Retry preparation
+                  {translateInstant("newAgent.setup.retryPreparation", { defaultValue: "Retry preparation" })}
                 </Button>
               )}
             </div>
@@ -1493,11 +1494,11 @@ export function ProviderAuthStep({
             </p>
           ) : storedLogin.data ? (
             <p className="text-sm text-muted-foreground">
-              Use your saved Claude subscription for this agent.
+              {translateInstant("newAgent.providerConnection.useSavedClaude", { defaultValue: "Use your saved Claude subscription for this agent." })}
             </p>
           ) : auth.data?.status === "present" ? (
             <p className="text-sm text-muted-foreground">
-              Use the existing provider connection for this environment.
+              {translateInstant("newAgent.providerConnection.useExistingEnvironment", { defaultValue: "Use the existing provider connection for this environment." })}
             </p>
           ) : null}
         </div>
@@ -1511,7 +1512,7 @@ export function ProviderAuthStep({
 
       {allowSavedCredentials && method === "subscription" && storedLoginView.kind === "error" && (
         <p role="alert" className="mt-4 text-sm text-destructive">
-          Could not check your saved Claude subscription. Try again.
+          {translateInstant("Could not check your saved Claude subscription. Try again.", { defaultValue: "Could not check your saved Claude subscription. Try again." })}
         </p>
       )}
       {combinedError && (
@@ -1521,7 +1522,7 @@ export function ProviderAuthStep({
       )}
       {needsHealth && healthView.kind === "error" && (
         <p role="alert" className="mt-4 text-sm text-destructive">
-          Could not prepare sign-in. Reload this page to try again.
+          {translateInstant("Could not prepare sign-in. Reload this page to try again.", { defaultValue: "Could not prepare sign-in. Reload this page to try again." })}
         </p>
       )}
 

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { ResponsibilityWithRollup } from "@paperclipai/shared";
@@ -192,14 +193,14 @@ export function DashboardOutline({
 
       <section aria-labelledby="outline-overview-heading" className="flex flex-col gap-5">
         <div className="flex flex-col gap-1">
-          <h2 id="outline-overview-heading" className="text-lg font-semibold text-foreground">Overview</h2>
+          <h2 id="outline-overview-heading" className="text-lg font-semibold text-foreground">{translateInstant("Overview", { defaultValue: "Overview" })}</h2>
           <p className="text-sm text-muted-foreground">A snapshot of your work</p>
         </div>
         <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
           <Figure label="Areas" figure={snapshot.areas} />
           <Figure label="Responsibilities" figure={snapshot.responsibilities} />
-          <Figure label="Projects" figure={snapshot.projects} />
-          <Figure label="Tasks" figure={snapshot.tasks} />
+          <Figure label={translateInstant("Projects", { defaultValue: "Projects" })} figure={snapshot.projects} />
+          <Figure label={translateInstant("Tasks", { defaultValue: "Tasks" })} figure={snapshot.tasks} />
         </dl>
       </section>
 

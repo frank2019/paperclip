@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, ChevronRight } from "lucide-react";
@@ -196,7 +197,7 @@ export function AgentBasicsDialog({
       ...(antigravityAvailable ? [{ ...nativeRunner!, type: "antigravity_runtime" }] : []),
       ...(kimiAvailable ? [{ ...nativeRunner!, type: "kimi_runtime" }] : []),
     ],
-    [adapters, antigravityAvailable, cloud, copilotAvailable, harnessPolicy, kimiAvailable, nativeRunner],
+    [adapters, antigravityAvailable, cloud, copilotAvailable, harnessPolicy, kimiAvailable, nativeRunner, getLocaleRevision()],
   );
   const baseChoiceTypes = useMemo(() => choices.map((adapter) => adapter.type), [choices]);
   const managedHarnesses = useManagedAiHarnessChoices({
@@ -682,20 +683,20 @@ export function AgentBasicsDialog({
       >
         <div
           className="flex items-center gap-2 px-6 py-5 text-xs text-muted-foreground"
-          aria-label="New agent progress"
+          aria-label={translateInstant("New agent progress", { defaultValue: "New agent progress" })}
         >
           <span className={cn(step === "name" && "font-medium text-foreground")}>
-            1. Name
+            {translateInstant("1. Name", { defaultValue: "1. Name" })}
           </span>
           <ChevronRight className="size-3" />
           <span className={cn(step === "adapter" && "font-medium text-foreground")}>
-            2. Adapter
+            {translateInstant("2. Adapter", { defaultValue: "2. Adapter" })}
           </span>
           {showConnectInProgress && (
             <>
               <ChevronRight className="size-3" />
               <span className={cn(step === "connect" && "font-medium text-foreground")}>
-                3. Connect
+                {translateInstant("3. Connect", { defaultValue: "3. Connect" })}
               </span>
             </>
           )}
@@ -707,10 +708,13 @@ export function AgentBasicsDialog({
               {open && <AgentBasicsCharacter />}
               <div className="space-y-1.5">
                 <DialogTitle className="text-3xl font-semibold tracking-tight">
-                  Connect {CONNECT_SOURCE_NAMES[connectionAdapter] ?? getAdapterDisplay(connectionAdapter).label}
+                  {translateInstant("newAgent.connectTitle", {
+                    source: CONNECT_SOURCE_NAMES[connectionAdapter] ?? getAdapterDisplay(connectionAdapter).label,
+                    defaultValue: `Connect ${CONNECT_SOURCE_NAMES[connectionAdapter] ?? getAdapterDisplay(connectionAdapter).label}`,
+                  })}
                 </DialogTitle>
                 <DialogDescription className="text-base">
-                  Paperclip works with your subscription or API keys.
+                  {translateInstant("Paperclip works with your subscription or API keys.", { defaultValue: "Paperclip works with your subscription or API keys." })}
                 </DialogDescription>
               </div>
             </div>
@@ -742,12 +746,12 @@ export function AgentBasicsDialog({
               onSwitchProvider={(target) => void switchConnectProvider(target)}
               disabled={hiring || !connectHostReady}
               externalBusy={hiring}
-              externalProgressLabel={hiring ? "Creating agent…" : null}
+              externalProgressLabel={hiring ? translateInstant("newAgent.creatingAgent", { defaultValue: "Creating agent…" }) : null}
               externalError={saveError}
               advancedSlot={
                 <details className="mt-2 space-y-3">
                   <summary className="cursor-pointer text-sm text-muted-foreground">
-                    Advanced
+                    {translateInstant("Advanced", { defaultValue: "Advanced" })}
                   </summary>
                   <div className="space-y-3 pt-2">
                     <AiConnectionField
@@ -768,7 +772,7 @@ export function AgentBasicsDialog({
                         disabled={hiring}
                         onClick={() => void hireAndComplete({ env: {}, aiConnection: advancedBinding })}
                       >
-                        Use connection
+                        {translateInstant("Use connection", { defaultValue: "Use connection" })}
                       </Button>
                     )}
                   </div>
@@ -795,26 +799,26 @@ export function AgentBasicsDialog({
                 {open && <AgentBasicsCharacter />}
                 <div className="space-y-2">
                   <DialogTitle className="text-3xl font-semibold tracking-tight">
-                    {step === "name" ? "Meet your next agent" : "Choose an adapter"}
+                    {step === "name" ? translateInstant("newAgent.basics.meetTitle", { defaultValue: "Meet your next agent" }) : translateInstant("newAgent.basics.chooseAdapterTitle", { defaultValue: "Choose an adapter" })}
                   </DialogTitle>
                   <DialogDescription className="text-base">
                     {step === "name"
-                      ? "Start with a name. Make them your own."
-                      : `How should ${name.trim()} work?`}
+                      ? translateInstant("newAgent.basics.meetDescription", { defaultValue: "Start with a name. Make them your own." })
+                      : translateInstant("newAgent.basics.howShouldWork", { name: name.trim(), defaultValue: `How should ${name.trim()} work?` })}
                   </DialogDescription>
                 </div>
               </div>
               {step === "name" ? (
                 <div className="space-y-2">
                   <label htmlFor={id} className="text-sm font-medium">
-                    Agent name
+                    {translateInstant("Agent name", { defaultValue: "Agent name" })}
                   </label>
                   <Input
                     id={id}
                     autoFocus
                     disabled={saving}
                     maxLength={100}
-                    placeholder="e.g. Darnold"
+                    placeholder={translateInstant("newAgent.basics.namePlaceholder", { defaultValue: "e.g. Darnold" })}
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     className="h-12 text-base"
@@ -823,12 +827,12 @@ export function AgentBasicsDialog({
                     <div className="flex flex-wrap items-center gap-4 pt-1">
                       {onHireFoundry && experimental.data?.enableAzureFoundry === true && (
                         <Button type="button" variant="link" className="px-0 text-foreground" onClick={onHireFoundry}>
-                          Hire from Microsoft Foundry
+                          {translateInstant("Hire from Microsoft Foundry", { defaultValue: "Hire from Microsoft Foundry" })}
                         </Button>
                       )}
                       {onInvite && (
                         <Button type="button" variant="link" className="px-0 text-muted-foreground" onClick={onInvite}>
-                          Invite an external agent
+                          {translateInstant("newAgent.inviteExternalAgent", { defaultValue: "Invite an external agent" })}
                         </Button>
                       )}
                     </div>
@@ -836,10 +840,10 @@ export function AgentBasicsDialog({
                 </div>
               ) : (
                 <fieldset className="space-y-4">
-                  <legend className="sr-only">Adapter</legend>
+                  <legend className="sr-only">{translateInstant("Adapter", { defaultValue: "Adapter" })}</legend>
                   {adaptersView.kind === "loading" || adaptersView.kind === "reconnecting" ? (
                     <p role="status" className="text-sm text-muted-foreground">
-                      Loading adapters…
+                      {translateInstant("Loading adapters…", { defaultValue: "Loading adapters…" })}
                     </p>
                   ) : null}
                   {adaptersView.kind === "error" ? (
@@ -888,7 +892,7 @@ export function AgentBasicsDialog({
                             <span className="text-sm font-medium">{display.label}</span>
                             {adapter.type === "antigravity_runtime" && !antigravityQualified && (
                               <span className="text-xs text-muted-foreground">
-                                {antigravityCandidate ? "Candidate" : "Not available yet"}
+                                {antigravityCandidate ? translateInstant("newAgent.basics.candidate", { defaultValue: "Candidate" }) : translateInstant("agents.filters.notAvailableYet", { defaultValue: "Not available yet" })}
                               </span>
                             )}
                             {adapterType === adapter.type && (
@@ -915,11 +919,11 @@ export function AgentBasicsDialog({
                 onClick={() => (step === "name" ? onClose() : setStep("name"))}
               >
                 {step === "name" ? (
-                  "Cancel"
+                  translateInstant("Cancel", { defaultValue: "Cancel" })
                 ) : (
                   <>
                     <ArrowLeft className="size-4" />
-                    Back
+                    {translateInstant("Back", { defaultValue: "Back" })}
                   </>
                 )}
               </Button>
@@ -928,14 +932,14 @@ export function AgentBasicsDialog({
                 disabled={saving || !name.trim() || (step === "adapter" && !validAdapter)}
               >
                 {saving
-                  ? "Saving…"
+                  ? translateInstant("Saving…", { defaultValue: "Saving…" })
                   : step === "name"
-                    ? "Choose adapter"
+                    ? translateInstant("newAgent.basics.chooseAdapterAction", { defaultValue: "Choose adapter" })
                     : selectedManagedHarness
-                      ? "Create agent"
+                      ? translateInstant("Create agent", { defaultValue: "Create agent" })
                       : isCoreProviderAdapter(adapterType)
-                        ? "Next"
-                        : "Configure agent"}
+                        ? translateInstant("Next", { defaultValue: "Next" })
+                        : translateInstant("newAgent.basics.configureAgentAction", { defaultValue: "Configure agent" })}
                 <ArrowRight className="size-4" />
               </Button>
             </div>

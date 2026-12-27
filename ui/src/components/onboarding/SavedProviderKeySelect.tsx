@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { aiConnectionsQueryOptions } from "@/lib/ai-connections-query";
 import type { AiProvider } from "@paperclipai/shared";
 import { useQuery } from "@tanstack/react-query";
@@ -87,7 +88,7 @@ export function SavedProviderKeySelect({
     <div className="space-y-2 empty:hidden">
       {options.length > 0 && (
         <label className="block space-y-2 text-sm">
-          <span>{kind === "api" ? "API key" : "Subscription"}</span>
+          <span>{kind === "api" ? translateInstant("API key", { defaultValue: "API key" }) : translateInstant("Subscription", { defaultValue: "Subscription" })}</span>
           <select
             aria-label={kind === "api" ? "Saved API key" : "Saved subscription"}
             className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
@@ -102,7 +103,7 @@ export function SavedProviderKeySelect({
             ))}
             <option value="">
               {kind === "api"
-                ? "Enter a new API key"
+                ? translateInstant("Enter a new API key", { defaultValue: "Enter a new API key" })
                 : "Sign in to another account"}
             </option>
           </select>
@@ -110,17 +111,17 @@ export function SavedProviderKeySelect({
       )}
       {loading && (
         <p role="status" className="text-sm text-muted-foreground">
-          Checking saved API keys…
+          {translateInstant("Checking saved API keys…", { defaultValue: "Checking saved API keys…" })}
         </p>
       )}
       {error && (
         <p role="alert" className="text-sm text-destructive">
-          Some saved keys could not be loaded. You can still enter a new key.
+          {translateInstant("Some saved keys could not be loaded. You can still enter a new key.", { defaultValue: "Some saved keys could not be loaded. You can still enter a new key." })}
         </p>
       )}
       {value && (
         <p className="text-sm text-muted-foreground">
-          Reuse this saved {kind === "api" ? "key" : "subscription"} for this
+          Reuse this saved {kind === "api" ? translateInstant("frontmatter.keyPlaceholder", { defaultValue: "key" }) : translateInstant("subscription", { defaultValue: "subscription" })} for this
           agent.
         </p>
       )}

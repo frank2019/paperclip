@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Agent, CompanyArtifact, ResponsibilityProjectSummary, ResponsibilityRoutineSummary, ResponsibilitySkillSummary } from "@paperclipai/shared";
@@ -254,14 +255,14 @@ function RenameDialog({ open, onOpenChange, title, onSave }: { open: boolean; on
       <DialogContent className="sm:max-w-md">
         <form className="flex flex-col gap-4" onSubmit={submit}>
           <DialogHeader>
-            <DialogTitle>Rename</DialogTitle>
+            <DialogTitle>{translateInstant("Rename", { defaultValue: "Rename" })}</DialogTitle>
             <DialogDescription className="sr-only">The short name this responsibility goes by.</DialogDescription>
           </DialogHeader>
-          <Input aria-label="Name" value={value} maxLength={200} autoFocus onChange={(event) => setValue(event.target.value)} />
+          <Input aria-label={translateInstant("Name", { defaultValue: "Name" })} value={value} maxLength={200} autoFocus onChange={(event) => setValue(event.target.value)} />
           {error ? <p role="alert" className="text-sm text-destructive">Couldn’t rename it. {describeError(error).body}</p> : null}
           <DialogFooter className="sm:justify-between">
-            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button type="submit" disabled={!value.trim() || saving}>{saving ? "Saving…" : "Save"}</Button>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</Button>
+            <Button type="submit" disabled={!value.trim() || saving}>{saving ? translateInstant("Saving…", { defaultValue: "Saving…" }) : translateInstant("Save", { defaultValue: "Save" })}</Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -363,7 +364,7 @@ export function ResponsibilityOneScreenV2({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuLabel>Run now</DropdownMenuLabel>
+        <DropdownMenuLabel>{translateInstant("Run now", { defaultValue: "Run now" })}</DropdownMenuLabel>
         {runnable.map((routine) => (
           <DropdownMenuItem key={routine.id} onSelect={() => runNow.mutate(routine)}>{routine.title}</DropdownMenuItem>
         ))}
@@ -562,7 +563,7 @@ export function ResponsibilityOneScreenV2({
           empty={runsView.kind === "error" ? (
             <QueryErrorState error={runsView.error} size="inline" action="load the runs" onRetry={runsView.retry} retrying={runsView.isFetching} />
           ) : !runs.data ? (
-            <span role="status">Loading…</span>
+            <span role="status">{translateInstant("Loading…", { defaultValue: "Loading…" })}</span>
           ) : runs.data.runs.length === 0 ? "None yet." : null}
           footer={runNow.error ? (
             <SectionTableNote alert>Couldn’t start the run. {describeError(runNow.error).body}</SectionTableNote>

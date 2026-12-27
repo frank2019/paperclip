@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Kanban, ListChecks, Pencil, Table2 } from "lucide-react";
@@ -153,13 +154,13 @@ export function RoutineCoordinationDrawerContent({
           onKeyDown={(event) => {
             if (event.key === "Enter") event.currentTarget.blur();
           }}
-          aria-label="Routine title"
+          aria-label={translateInstant("Routine title", { defaultValue: "Routine title" })}
           className="h-9 text-base font-semibold"
         />
 
         <div className="flex items-center justify-between gap-3 rounded-md border border-border/70 bg-muted/20 px-3 py-2">
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-medium text-foreground">{isActive ? "Active" : "Paused"}</span>
+            <span className="font-medium text-foreground">{isActive ? translateInstant("Active", { defaultValue: "Active" }) : translateInstant("Paused", { defaultValue: "Paused" })}</span>
             <span className="text-muted-foreground">· {routine.nextOrLastRunSummary}</span>
           </div>
           <ToggleSwitch
@@ -175,14 +176,14 @@ export function RoutineCoordinationDrawerContent({
 
       <div className="grid grid-cols-1 gap-3 border-y border-border/60 py-3.5">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs text-muted-foreground">Default agent</span>
+          <span className="text-xs text-muted-foreground">{translateInstant("routineHistory.field.defaultAgent", { defaultValue: "Default agent" })}</span>
           <InlineEntitySelector
             value={currentAgentId}
             options={agentOptions}
-            placeholder="Select agent"
+            placeholder={translateInstant("issueProperties.selectAgent", { defaultValue: "Select agent" })}
             noneLabel="No agent"
-            searchPlaceholder="Search agents…"
-            emptyMessage="No agents found"
+            searchPlaceholder={translateInstant("Search agents…", { defaultValue: "Search agents…" })}
+            emptyMessage={translateInstant("sidebar.chat.noAgentsFound", { defaultValue: "No agents found" })}
             disablePortal
             onChange={(nextId) =>
               updateRoutineMutation.mutate({ assigneeAgentId: nextId || null })
@@ -196,7 +197,7 @@ export function RoutineCoordinationDrawerContent({
                 </span>
               ) : (
                 <span className="text-xs text-muted-foreground">
-                  {option?.label ?? "Select agent"}
+                  {option?.label ?? translateInstant("issueProperties.selectAgent", { defaultValue: "Select agent" })}
                 </span>
               );
             }}
@@ -205,14 +206,14 @@ export function RoutineCoordinationDrawerContent({
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs text-muted-foreground">Project</span>
+          <span className="text-xs text-muted-foreground">{translateInstant("Project", { defaultValue: "Project" })}</span>
           <InlineEntitySelector
             value={currentProjectId}
             options={projectOptions}
-            placeholder="No project"
+            placeholder={translateInstant("No project", { defaultValue: "No project" })}
             noneLabel="No project"
             noneAtTop
-            searchPlaceholder="Search projects…"
+            searchPlaceholder={translateInstant("projectAccess.searchProjects", { defaultValue: "Search projects…" })}
             emptyMessage="No projects found"
             disablePortal
             onChange={(nextId) => updateRoutineMutation.mutate({ projectId: nextId || null })}
@@ -251,7 +252,7 @@ export function RoutineCoordinationDrawerContent({
 
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-xs font-medium text-muted-foreground">Instructions</h3>
+          <h3 className="text-xs font-medium text-muted-foreground">{translateInstant("Instructions", { defaultValue: "Instructions" })}</h3>
           {!editingInstructions ? (
             <Button
               type="button"
@@ -295,7 +296,7 @@ export function RoutineCoordinationDrawerContent({
 
       {routine.recentTasks.length > 0 ? (
         <section className="flex flex-col gap-2">
-          <h3 className="text-xs font-medium text-muted-foreground">Recent tasks</h3>
+          <h3 className="text-xs font-medium text-muted-foreground">{translateInstant("Recent tasks", { defaultValue: "Recent tasks" })}</h3>
           <ul className="divide-y divide-border/60 rounded-lg border border-border/70">
             {routine.recentTasks.map((task) => (
               <li key={task.id} className="flex items-center justify-between gap-2 px-3 py-2 text-xs">
@@ -419,7 +420,7 @@ export function DatabaseCoordinationDrawerContent({
   );
   const userLabels = useMemo(
     () => buildCompanyUserLabelMap(membersQuery.data?.users),
-    [membersQuery.data],
+    [membersQuery.data, getLocaleRevision()],
   );
 
   const updatePropertyMutation = useMutation({
@@ -656,11 +657,11 @@ export function RecordCoordinationDrawerContent({
   );
   const userLabels = useMemo(
     () => buildCompanyUserLabelMap(membersQuery.data?.users),
-    [membersQuery.data],
+    [membersQuery.data, getLocaleRevision()],
   );
   const mentions = useMemo(
     () => buildMarkdownMentionOptions({ agents: agentsQuery.data, members: membersQuery.data?.users }),
-    [agentsQuery.data, membersQuery.data],
+    [agentsQuery.data, membersQuery.data, getLocaleRevision()],
   );
 
   const mutations = useRecordDetailMutations({

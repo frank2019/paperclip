@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiRefresh, uiStyle } from "@/lib/ui-refresh";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
@@ -123,7 +124,7 @@ function selectionLabel({
   allLabel: string;
 }) {
   if (selection === "all") return allLabel;
-  if (selection === "unfiled") return "Unfiled";
+  if (selection === "unfiled") return translateInstant("folders.unfiled", { defaultValue: "Unfiled" });
   return folders.find((folder) => folder.id === selection)?.name ?? allLabel;
 }
 
@@ -228,11 +229,11 @@ export function FolderRail({
   }
 
   return (
-    <nav aria-label={`${itemLabelPlural} folders`} className="hidden w-(--sz-folder-rail) shrink-0 border-r border-border pr-3 md:block">
+    <nav aria-label={translateInstant("folders.labeledFolders", { label: itemLabelPlural, defaultValue: `${itemLabelPlural} folders` })} className="hidden w-(--sz-folder-rail) shrink-0 border-r border-border pr-3 md:block">
       <div className="mb-2 flex items-center justify-between gap-2 px-2">
-        <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">Folders</div>
+        <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{translateInstant("folders.title", { defaultValue: "Folders" })}</div>
         <div className="flex items-center gap-0.5">
-          <Button variant="ghost" size="icon-sm" title="New folder" aria-label="New folder" onClick={onCreate}>
+          <Button variant="ghost" size="icon-sm" title={translateInstant("folders.newFolder", { defaultValue: "New folder" })} aria-label={translateInstant("folders.newFolder", { defaultValue: "New folder" })} onClick={onCreate}>
             <Plus className="h-3.5 w-3.5" />
           </Button>
           {onCollapse ? (
@@ -268,9 +269,9 @@ export function FolderRail({
             />
           ))}
           <div className="px-2 pb-1 pt-3 text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-            System
+            {translateInstant("System", { defaultValue: "System" })}
           </div>
-          {renderVirtualRow("unfiled", "Unfiled", result?.unfiledCount ?? 0, <FolderSwatch color={null} />)}
+          {renderVirtualRow("unfiled", translateInstant("folders.unfiled", { defaultValue: "Unfiled" }), result?.unfiledCount ?? 0, <FolderSwatch color={null} />)}
         </div>
       )}
     </nav>
@@ -353,12 +354,12 @@ export function FolderRailItem({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={onStartRename}>Rename</DropdownMenuItem>
-          <DropdownMenuItem onSelect={onEdit}>Edit color</DropdownMenuItem>
+          <DropdownMenuItem onSelect={onStartRename}>{translateInstant("Rename", { defaultValue: "Rename" })}</DropdownMenuItem>
+          <DropdownMenuItem onSelect={onEdit}>{translateInstant("folders.editColor", { defaultValue: "Edit color" })}</DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={onDelete}>
             <Trash2 className="h-3.5 w-3.5" />
-            Delete
+            {translateInstant("Delete", { defaultValue: "Delete" })}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -402,12 +403,12 @@ export function AllUnfiledBanner({
     <div className="mb-3 flex flex-wrap items-center gap-2 rounded-md border border-border bg-muted/40 px-3 py-2 text-sm">
       <FolderIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
       <span className="min-w-0 flex-1 text-muted-foreground">
-        Group these {itemLabelPlural} into folders to keep things tidy.
+        {translateInstant("folders.groupSuggestion", { items: itemLabelPlural, defaultValue: `Group these ${itemLabelPlural} into folders to keep things tidy.` })}
       </span>
       <Button size="sm" variant="outline" onClick={onCreateFolder}>
-        Create your first folder
+        {translateInstant("folders.createFirst", { defaultValue: "Create your first folder" })}
       </Button>
-      <Button size="icon-sm" variant="ghost" aria-label="Dismiss folder suggestion" onClick={dismiss}>
+      <Button size="icon-sm" variant="ghost" aria-label={translateInstant("folders.dismissSuggestion", { defaultValue: "Dismiss folder suggestion" })} onClick={dismiss}>
         <X className="h-3.5 w-3.5" />
       </Button>
     </div>
@@ -464,7 +465,7 @@ export function MobileFolderSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="max-h-(--sz-folder-sheet-max) rounded-t-lg pb-4">
         <SheetHeader className="border-b border-border px-4 py-3">
-          <SheetTitle>{itemLabelPlural} folders</SheetTitle>
+          <SheetTitle>{translateInstant("folders.labeledFolders", { label: itemLabelPlural, defaultValue: `${itemLabelPlural} folders` })}</SheetTitle>
         </SheetHeader>
         <div className="overflow-y-auto px-3">
           <MobileFolderRow
@@ -477,20 +478,20 @@ export function MobileFolderSheet({
           />
           {result?.kind === "skill" ? (
             <>
-              {model.my ? renderBranch(model.my, "My Skills") : null}
+              {model.my ? renderBranch(model.my, translateInstant("folders.mySkills", { defaultValue: "My Skills" })) : null}
               <div className="px-2 pb-0.5 pt-2 text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-                Organization
+                {translateInstant("Organization", { defaultValue: "Organization" })}
               </div>
               {model.company.map((node) => renderBranch(node))}
-              {model.projects ? renderBranch(model.projects, "Projects") : null}
-              {model.bundled ? renderBranch(model.bundled, "Bundled") : null}
+              {model.projects ? renderBranch(model.projects, translateInstant("folders.projects", { defaultValue: "Projects" })) : null}
+              {model.bundled ? renderBranch(model.bundled, translateInstant("folders.bundled", { defaultValue: "Bundled" })) : null}
             </>
           ) : (
             model.roots.map((node) => renderBranch(node, reservedRootLabel(node.folder)))
           )}
           <MobileFolderRow
             id="unfiled"
-            label="Unfiled"
+            label={translateInstant("folders.unfiled", { defaultValue: "Unfiled" })}
             count={result?.unfiledCount ?? 0}
             selected={selection === "unfiled"}
             onSelect={select}
@@ -499,7 +500,7 @@ export function MobileFolderSheet({
         <div className="border-t border-border px-4 pt-3">
           <Button size="sm" variant="outline" className="w-full" onClick={onCreate}>
             <Plus className="mr-2 h-3.5 w-3.5" />
-            New folder
+            {translateInstant("folders.newFolder", { defaultValue: "New folder" })}
           </Button>
         </div>
       </SheetContent>
@@ -551,7 +552,7 @@ export function MoveToMenu({
 }) {
   return (
     <DropdownMenuSub>
-      <DropdownMenuSubTrigger>Move to...</DropdownMenuSubTrigger>
+      <DropdownMenuSubTrigger>{translateInstant("folders.moveTo", { defaultValue: "Move to..." })}</DropdownMenuSubTrigger>
       <DropdownMenuSubContent className="w-56">
         <MoveToMenuItems
           folders={folders}
@@ -590,14 +591,14 @@ function MoveToMenuItems({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => event.stopPropagation()}
-            placeholder="Search folders"
+            placeholder={translateInstant("folders.search", { defaultValue: "Search folders" })}
             className="h-7 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
         </div>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => onMove(null)}>
           <FolderSwatch color={null} />
-          Unfiled
+          {translateInstant("folders.unfiled", { defaultValue: "Unfiled" })}
           {currentFolderId == null ? <Check className="ml-auto h-3.5 w-3.5" /> : null}
         </DropdownMenuItem>
         {visibleFolders.map((folder) => (
@@ -608,12 +609,12 @@ function MoveToMenuItems({
           </DropdownMenuItem>
         ))}
         {visibleFolders.length === 0 ? (
-          <div className="px-2 py-2 text-xs text-muted-foreground">No folders match.</div>
+          <div className="px-2 py-2 text-xs text-muted-foreground">{translateInstant("folders.noMatch", { defaultValue: "No folders match." })}</div>
         ) : null}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={onCreateAndMove}>
           <Plus className="h-3.5 w-3.5" />
-          New folder...
+          {translateInstant("folders.newFolderEllipsis", { defaultValue: "New folder..." })}
         </DropdownMenuItem>
     </>
   );
@@ -648,14 +649,14 @@ export function FolderFormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{isEdit ? "Edit folder" : "Create folder"}</DialogTitle>
+          <DialogTitle>{isEdit ? translateInstant("folders.editFolder", { defaultValue: "Edit folder" }) : translateInstant("folders.createFolder", { defaultValue: "Create folder" })}</DialogTitle>
           <DialogDescription>
             {kind === "routine" ? "Organize routines in this organization." : "Organize installed organization skills."}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-2">
-            <label className="text-sm font-medium" htmlFor="folder-name">Name</label>
+            <label className="text-sm font-medium" htmlFor="folder-name">{translateInstant("Name", { defaultValue: "Name" })}</label>
             <Input
               id="folder-name"
               value={name}
@@ -667,7 +668,7 @@ export function FolderFormDialog({
             />
           </div>
           <div className="space-y-2">
-            <div className="text-sm font-medium">Color</div>
+            <div className="text-sm font-medium">{translateInstant("common.color", { defaultValue: "Color" })}</div>
             <div className="flex flex-wrap gap-2">
               {FOLDER_COLORS.map((swatch) => (
                 <ColorSwatch
@@ -688,17 +689,17 @@ export function FolderFormDialog({
                 aria-pressed={uiRefresh ? color == null : undefined}
                 onClick={() => setColor(null)}
               >
-                None
+                {translateInstant("None", { defaultValue: "None" })}
               </button>
             </div>
           </div>
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={pending}>
-            Cancel
+            {translateInstant("Cancel", { defaultValue: "Cancel" })}
           </Button>
           <Button onClick={() => onSubmit({ name: name.trim(), color })} disabled={pending || !name.trim()}>
-            {pending ? "Saving..." : isEdit ? "Save" : "Create folder"}
+            {pending ? translateInstant("Saving...", { defaultValue: "Saving..." }) : isEdit ? translateInstant("Save", { defaultValue: "Save" }) : translateInstant("folders.createFolder", { defaultValue: "Create folder" })}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -725,13 +726,17 @@ export function DeleteFolderDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete folder</AlertDialogTitle>
+          <AlertDialogTitle>{translateInstant("folders.deleteFolder", { defaultValue: "Delete folder" })}</AlertDialogTitle>
           <AlertDialogDescription>
-            The {folder?.itemCount ?? 0} {itemLabelPlural} in this folder won't be deleted. They'll move to Unfiled.
+            {translateInstant("folders.deleteDescription", {
+              count: folder?.itemCount ?? 0,
+              items: itemLabelPlural,
+              defaultValue: `The ${folder?.itemCount ?? 0} ${itemLabelPlural} in this folder won't be deleted. They'll move to Unfiled.`,
+            })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={pending}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
           <AlertDialogAction
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             disabled={pending || !folder}
@@ -740,7 +745,7 @@ export function DeleteFolderDialog({
               onConfirm();
             }}
           >
-            {pending ? "Deleting..." : "Delete folder"}
+            {pending ? translateInstant("Deleting...", { defaultValue: "Deleting..." }) : translateInstant("folders.deleteFolder", { defaultValue: "Delete folder" })}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -769,7 +774,7 @@ export function BulkBar({
       <span className="mr-auto text-sm text-muted-foreground">{selectedCount} selected</span>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button size="sm" variant="outline">Move to...</Button>
+          <Button size="sm" variant="outline">{translateInstant("folders.moveTo", { defaultValue: "Move to..." })}</Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">
           <MoveToMenuItems
@@ -780,8 +785,8 @@ export function BulkBar({
           />
         </DropdownMenuContent>
       </DropdownMenu>
-      <Button size="sm" variant="ghost" onClick={onClear}>Deselect all</Button>
-      <Button size="sm" onClick={onDone}>Done</Button>
+      <Button size="sm" variant="ghost" onClick={onClear}>{translateInstant("folders.deselectAll", { defaultValue: "Deselect all" })}</Button>
+      <Button size="sm" onClick={onDone}>{translateInstant("Done", { defaultValue: "Done" })}</Button>
     </div>
   );
 }

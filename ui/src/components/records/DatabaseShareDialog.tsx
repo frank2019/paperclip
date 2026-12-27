@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Bot, Globe, Lock, Trash2, UserPlus } from "lucide-react";
@@ -198,9 +199,9 @@ export function OpenDatabaseConfirmDialog({
           <LowTrustWriteLockWarningBanner warning={lowTrustWriteLockWarning} />
         ) : null}
         <AlertDialogFooter className="sm:justify-between">
-          <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={pending}>{translateInstant("Cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
           <AlertDialogAction disabled={pending} onClick={onConfirm}>
-            {pending ? "Opening…" : "Open to company"}
+            {pending ? "Opening…" : translateInstant("Open to company", { defaultValue: "Open to company" })}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -385,16 +386,16 @@ export function DatabaseShareDialog({
 
     return [
       ...(teamOptions.length
-        ? [{ id: "teams", label: "Teams", options: teamOptions }]
+        ? [{ id: "teams", label: translateInstant("teamCatalog.title", { defaultValue: "Teams" }), options: teamOptions }]
         : []),
       ...(people.length
-        ? [{ id: "people", label: "People", options: people }]
+        ? [{ id: "people", label: translateInstant("People", { defaultValue: "People" }), options: people }]
         : []),
       ...(agentOptions.length
-        ? [{ id: "agents", label: "Agents", options: agentOptions }]
+        ? [{ id: "agents", label: translateInstant("Agents", { defaultValue: "Agents" }), options: agentOptions }]
         : []),
     ];
-  }, [activePrincipalKeys, agentsQuery.data, directoryQuery.data?.users, isCompanyAdmin, teamsEnabled, teamsQuery.data?.teams]);
+  }, [activePrincipalKeys, agentsQuery.data, directoryQuery.data?.users, isCompanyAdmin, teamsEnabled, teamsQuery.data?.teams, getLocaleRevision()]);
 
   const selectedAgent = selection.startsWith("agent:")
     ? agentsById.get(selection.slice("agent:".length)) ?? null
@@ -607,7 +608,7 @@ export function DatabaseShareDialog({
             <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/30 px-3 py-2.5">
               <div className="min-w-0">
                 <div className="text-sm font-medium text-foreground">
-                  {isPrivate ? "Private" : "Open to company"}
+                  {isPrivate ? translateInstant("Private", { defaultValue: "Private" }) : translateInstant("Open to company", { defaultValue: "Open to company" })}
                 </div>
                 <div className="text-xs text-muted-foreground">
                   {isPrivate
@@ -639,7 +640,7 @@ export function DatabaseShareDialog({
                     onClick={handleMakePrivate}
                   >
                     <Lock className="size-3.5" aria-hidden="true" />
-                    Make private
+                    {translateInstant("Make private", { defaultValue: "Make private" })}
                   </Button>
                 )
               ) : null}
@@ -666,7 +667,7 @@ export function DatabaseShareDialog({
                         if (teamsEnabled && teamsView.kind === "error") teamsView.retry();
                       }}
                     >
-                      Retry
+                      {translateInstant("Retry", { defaultValue: "Retry" })}
                     </Button>
                   </div>
                 ) : null}
@@ -685,9 +686,9 @@ export function DatabaseShareDialog({
                       }
                       renderOption={renderAccessIdentity}
                       onValueChange={setSelection}
-                      placeholder={teamsEnabled ? "Add a person, agent, or team" : "Add a person or agent"}
+                      placeholder={teamsEnabled ? "Add a person, agent, or team" : translateInstant("Add a person or agent", { defaultValue: "Add a person or agent" })}
                       triggerAriaLabel={teamsEnabled ? "Add a person, agent, or team" : "Add a person or agent"}
-                      searchPlaceholder={teamsEnabled ? "Search people, agents, and teams" : "Search people and agents"}
+                      searchPlaceholder={teamsEnabled ? "Search people, agents, and teams" : translateInstant("Search people and agents", { defaultValue: "Search people and agents" })}
                       emptyMessage="No more members to add"
                       loading={directoryLoading}
                       disablePortal
@@ -714,7 +715,7 @@ export function DatabaseShareDialog({
                       onClick={handleAddMember}
                     >
                       <UserPlus className="size-3.5" aria-hidden="true" />
-                      Add
+                      {translateInstant("Add", { defaultValue: "Add" })}
                     </Button>
                   </div>
                 ) : null}
@@ -744,7 +745,7 @@ export function DatabaseShareDialog({
                       />
                     </div>
                     <span className="shrink-0 text-xs text-muted-foreground">
-                      Owner
+                      {translateInstant("Owner", { defaultValue: "Owner" })}
                     </span>
                   </div>
 
@@ -797,7 +798,7 @@ export function DatabaseShareDialog({
                                   {displayLabel}
                                 </div>
                                 <div className="text-xs text-muted-foreground">
-                                  Agent
+                                  {translateInstant("Agent", { defaultValue: "Agent" })}
                                 </div>
                               </div>
                             </div>
@@ -809,7 +810,7 @@ export function DatabaseShareDialog({
                                   {displayLabel}
                                 </div>
                                 <div className="text-xs text-muted-foreground">
-                                  Team
+                                  {translateInstant("goalLevel.team", { defaultValue: "Team" })}
                                 </div>
                               </div>
                             </div>
@@ -819,7 +820,7 @@ export function DatabaseShareDialog({
                                 {perm.principalId}
                               </div>
                               <div className="text-xs text-muted-foreground">
-                                Company role
+                                {translateInstant("Company role", { defaultValue: "Company role" })}
                               </div>
                             </div>
                           )}
@@ -865,7 +866,7 @@ export function DatabaseShareDialog({
 
                   {permissionsWaiting ? (
                     <p className="py-2.5 text-xs text-muted-foreground">
-                      Loading access…
+                      {translateInstant("Loading access…", { defaultValue: "Loading access…" })}
                     </p>
                   ) : null}
 

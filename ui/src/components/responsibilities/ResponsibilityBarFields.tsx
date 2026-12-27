@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { ReactNode } from "react";
 import type { ResponsibilityMetricDirection, ResponsibilityMetricKind } from "@paperclipai/shared";
 import { Input } from "@/components/ui/input";
@@ -28,7 +29,7 @@ function Field({
     <label className="flex min-w-0 flex-col gap-1.5 text-sm">
       <span className="font-medium text-foreground">
         {label}
-        {optional ? <span className="font-normal text-muted-foreground"> (optional)</span> : null}
+        {optional ? <span className="font-normal text-muted-foreground"> {translateInstant("common.optionalParenthetical", { defaultValue: "(optional)" })}</span> : null}
       </span>
       {hint ? <span className="text-xs text-muted-foreground">{hint}</span> : null}
       {children}
@@ -141,7 +142,7 @@ export function ResponsibilityBarFields({
       {kind === "volume" ? (
         <div className="grid gap-4 sm:grid-cols-3">
           {directionField}
-          <Field label="Target" error={errorFor("metricTarget", "Set a target")}>{numberInput("metricTarget", "e.g. 20")}</Field>
+          <Field label={translateInstant("companyImport.target", { defaultValue: "Target" })} error={errorFor("metricTarget", "Set a target")}>{numberInput("metricTarget", "e.g. 20")}</Field>
           {unitField}
         </div>
       ) : kind === "percentage" ? (
@@ -151,8 +152,8 @@ export function ResponsibilityBarFields({
         </div>
       ) : kind === "range" ? (
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Low" error={errorFor("metricLow", "Set the low bound")}>{numberInput("metricLow", "e.g. 12")}</Field>
-          <Field label="High" error={errorFor("metricHigh", "Set the high bound")}>{numberInput("metricHigh", "e.g. 24")}</Field>
+          <Field label={translateInstant("Low", { defaultValue: "Low" })} error={errorFor("metricLow", "Set the low bound")}>{numberInput("metricLow", "e.g. 12")}</Field>
+          <Field label={translateInstant("High", { defaultValue: "High" })} error={errorFor("metricHigh", "Set the high bound")}>{numberInput("metricHigh", "e.g. 24")}</Field>
           {unitField}
         </div>
       ) : null}
@@ -166,8 +167,8 @@ export function ResponsibilityBarFields({
               onChange={(event) => set({ metricCurrent: event.target.value })}
             >
               <option value="">Not known yet</option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
+              <option value="yes">{translateInstant("Yes", { defaultValue: "Yes" })}</option>
+              <option value="no">{translateInstant("No", { defaultValue: "No" })}</option>
             </NativeSelect>
           </Field>
         ) : (

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useCallback, useMemo, useState } from "react";
 import type { Agent, ResponsibilityWithRollup } from "@paperclipai/shared";
 import { ChevronRight, Plus } from "lucide-react";
@@ -256,7 +257,7 @@ export function DashboardOutlineV2({
               : `Nothing matches “${query}” with this filter.`}
           </span>
           {routineFilter !== "all" && onClearFilter ? (
-            <Button type="button" size="xs" variant="ghost" onClick={onClearFilter}>Clear filter</Button>
+            <Button type="button" size="xs" variant="ghost" onClick={onClearFilter}>{translateInstant("companySkills.clearFilter", { defaultValue: "Clear filter" })}</Button>
           ) : null}
         </div>
       ) : routineFilter !== "all" ? (
@@ -267,7 +268,7 @@ export function DashboardOutlineV2({
               : "Every responsibility has at least one routine."}
           </span>
           {onClearFilter ? (
-            <Button type="button" size="xs" variant="ghost" onClick={onClearFilter}>Clear filter</Button>
+            <Button type="button" size="xs" variant="ghost" onClick={onClearFilter}>{translateInstant("companySkills.clearFilter", { defaultValue: "Clear filter" })}</Button>
           ) : null}
         </div>
       ) : (

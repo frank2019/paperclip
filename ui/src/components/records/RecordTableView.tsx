@@ -1,3 +1,4 @@
+import {translateInstant, useUiLocale} from "@/i18n";
 import {
   memo,
   useMemo,
@@ -153,6 +154,7 @@ const RecordTableRow = memo(function RecordTableRow({
   onRemoveAttachment,
   onRowRender,
 }: RecordTableRowProps) {
+  useUiLocale();
   onRowRender?.(record.id);
   const hasDoc = Boolean(record.hasBody || record.documentId);
 
@@ -502,7 +504,7 @@ export function RecordTableView({
                   disabled={loadingMore}
                   onClick={onLoadMore}
                 >
-                  {loadingMore ? "Loading…" : "Load more"}
+                  {loadingMore ? translateInstant("Loading…", { defaultValue: "Loading…" }) : translateInstant("Load more", { defaultValue: "Load more" })}
                 </Button>
               </td>
             </tr>
@@ -722,7 +724,7 @@ export function RecordFilesCell({
               className="h-6 px-2 text-xs text-muted-foreground hover:text-foreground"
             >
               <Upload className="size-3" />
-              <span>{uploading ? "Uploading…" : items.length === 0 ? "Upload file" : "Add file"}</span>
+              <span>{uploading ? translateInstant("artifactUpload.uploading", { defaultValue: "Uploading…" }) : items.length === 0 ? "Upload file" : translateInstant("skillStudio.files.addFile", { defaultValue: "Add file" })}</span>
             </Button>
           </div>
         ) : items.length === 0 && showEmptyPlaceholder ? (
@@ -783,7 +785,7 @@ export function RecordFilesCell({
             className="flex min-h-5 w-full items-center gap-1 text-left text-xs text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-hover/files:opacity-100 focus-visible:opacity-100"
           >
             <Plus className="size-3 shrink-0" />
-            <span>{uploading ? "Uploading…" : "Upload"}</span>
+            <span>{uploading ? translateInstant("artifactUpload.uploading", { defaultValue: "Uploading…" }) : translateInstant("Upload", { defaultValue: "Upload" })}</span>
           </button>
         ) : showEmptyPlaceholder ? (
           <span className="text-xs text-muted-foreground/50">Empty</span>

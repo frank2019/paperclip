@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { FolderListItem, FolderListResult } from "@paperclipai/shared";
 
 /**
@@ -148,11 +149,11 @@ export function folderBreadcrumbTrail(
 export function reservedRootLabel(folder: Pick<FolderListItem, "systemKey" | "name">): string {
   switch (folder.systemKey) {
     case "my":
-      return "My Skills";
+      return translateInstant("folders.mySkills", { defaultValue: "My Skills" });
     case "projects":
-      return "Projects";
+      return translateInstant("folders.projects", { defaultValue: "Projects" });
     case "bundled":
-      return "Bundled";
+      return translateInstant("folders.bundled", { defaultValue: "Bundled" });
     default:
       return folder.name;
   }
@@ -167,7 +168,7 @@ export function skillFolderDisplayPath(
   const trail = folderBreadcrumbTrail(model, folderId);
   if (trail.length === 0) return null;
   const labels = trail.map((folder) => reservedRootLabel(folder));
-  if (!trail[0]?.systemKey) labels.unshift("Organization");
+  if (!trail[0]?.systemKey) labels.unshift(translateInstant("Organization", { defaultValue: "Organization" }));
   return labels.join(" / ");
 }
 
@@ -187,11 +188,11 @@ export function skillFolderPathDisplayFallback(folderPath: string | null | undef
   const root = segments[0]?.toLowerCase();
   const labels = segments.map(humanizeFolderPathSegment);
   if (root === "my") {
-    labels[0] = "My Skills";
-    if (segments[1] === "local-board") labels[1] = "Local user";
-  } else if (root === "projects") labels[0] = "Projects";
-  else if (root === "bundled") labels[0] = "Bundled";
-  else labels.unshift("Organization");
+    labels[0] = translateInstant("folders.mySkills", { defaultValue: "My Skills" });
+    if (segments[1] === "local-board") labels[1] = translateInstant("Local user", { defaultValue: "Local user" });
+  } else if (root === "projects") labels[0] = translateInstant("folders.projects", { defaultValue: "Projects" });
+  else if (root === "bundled") labels[0] = translateInstant("folders.bundled", { defaultValue: "Bundled" });
+  else labels.unshift(translateInstant("Organization", { defaultValue: "Organization" }));
   return labels.join(" / ");
 }
 

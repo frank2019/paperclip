@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo, useState, type ReactNode } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type {
@@ -117,7 +118,7 @@ function LooseList<T>({
       <ul className="flex flex-col">{shown.map(render)}</ul>
       {items.length > PREVIEW_COUNT ? (
         <Button size="xs" variant="ghost" className="w-fit text-muted-foreground" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>
-          {expanded ? "Show fewer" : `Show all ${items.length}`}
+          {expanded ? translateInstant("taskChat.showFewer", { defaultValue: "Show fewer" }) : `Show all ${items.length}`}
         </Button>
       ) : null}
       {note && (expanded || items.length <= PREVIEW_COUNT) ? <p className="text-xs text-muted-foreground">{note}</p> : null}
@@ -172,7 +173,7 @@ export function LooseWorkSection({
       {notice ? <p role="status" className="text-sm text-muted-foreground">{notice}</p> : null}
       {loose.projectCount > 0 ? (
         <LooseList
-          title="Projects"
+          title={translateInstant("Projects", { defaultValue: "Projects" })}
           count={loose.projectCount}
           items={loose.projects}
           render={(project) => {
@@ -221,7 +222,7 @@ export function LooseWorkSection({
       ) : null}
       {loose.routineCount > 0 ? (
         <LooseList
-          title="Routines"
+          title={translateInstant("Routines", { defaultValue: "Routines" })}
           count={loose.routineCount}
           items={loose.routines}
           render={(routine) => (

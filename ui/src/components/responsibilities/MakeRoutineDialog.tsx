@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
@@ -243,7 +244,7 @@ export function MakeRoutineDialog({
       >
         <form className="flex flex-col gap-5" onSubmit={submit} data-make-routine-dialog="">
           <DialogHeader>
-            <DialogTitle>{fresh ? "New routine" : "Make it a routine"}</DialogTitle>
+            <DialogTitle>{fresh ? translateInstant("New routine", { defaultValue: "New routine" }) : "Make it a routine"}</DialogTitle>
             <DialogDescription>
               {fresh ? "An agent does this on a schedule." : "An agent repeats this on a schedule, so it no longer needs you to start it."}
             </DialogDescription>
@@ -277,7 +278,7 @@ export function MakeRoutineDialog({
               </NativeSelect>
               {frequency === "weekly" ? (
                 <>
-                  <span className="text-muted-foreground">on</span>
+                  <span className="text-muted-foreground">{translateInstant("on", { defaultValue: "on" })}</span>
                   <NativeSelect
                     aria-label="Day of the week"
                     className="w-auto"
@@ -292,7 +293,7 @@ export function MakeRoutineDialog({
               ) : null}
               {frequency === "monthly" ? (
                 <>
-                  <span className="text-muted-foreground">on day</span>
+                  <span className="text-muted-foreground">{translateInstant("on day", { defaultValue: "on day" })}</span>
                   <NativeSelect
                     aria-label="Day of the month"
                     className="w-auto"
@@ -305,10 +306,10 @@ export function MakeRoutineDialog({
                   </NativeSelect>
                 </>
               ) : null}
-              <span className="text-muted-foreground">at</span>
+              <span className="text-muted-foreground">{translateInstant("at", { defaultValue: "at" })}</span>
               <Input
                 type="time"
-                aria-label="Time"
+                aria-label={translateInstant("Time", { defaultValue: "Time" })}
                 className="w-auto"
                 value={time}
                 step={300}
@@ -357,7 +358,7 @@ export function MakeRoutineDialog({
 
           <DialogFooter className="sm:justify-between">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button type="submit" disabled={!canSubmit}>
               {create.isPending ? "Making the routine…" : fresh ? "Make the routine" : "Make it a routine"}

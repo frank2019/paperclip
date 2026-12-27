@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, type MutableRefObject } from "react";
 import { Check } from "lucide-react";
 import type { ManagedAiHarnessOption } from "../ai-connections/managed-harness";
@@ -59,8 +60,8 @@ export function OnboardingManagedHarnessStep({
 
       <FooterNav
         onBack={onBack}
-        primaryLabel={setupError ? "Retry" : "Continue"}
-        loadingLabel={preparingEnvironment ? "Creating your agent…" : "Connecting…"}
+        primaryLabel={setupError ? translateInstant("Retry", { defaultValue: "Retry" }) : translateInstant("Continue", { defaultValue: "Continue" })}
+        loadingLabel={preparingEnvironment ? translateInstant("newAgent.setup.creating", { defaultValue: "Creating your agent…" }) : translateInstant("Connecting…", { defaultValue: "Connecting…" })}
         loading={loading || preparingEnvironment}
         primaryDisabled={effectiveDisabled}
         onPrimary={setupError ? onRetrySetup : onSubmit}

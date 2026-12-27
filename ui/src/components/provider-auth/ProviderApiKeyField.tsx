@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { OnboardingCardField } from "../AdapterLoginChrome";
 import { ANALYTICS_MASK_CLASS, ANALYTICS_NO_CAPTURE_CLASS } from "@/lib/analytics/privacy";
 import {
@@ -58,7 +59,7 @@ export function ProviderApiKeyField({
   return (
     <div className="flex flex-col gap-2">
       <OnboardingCardField
-        label="API key"
+        label={translateInstant("API key", { defaultValue: "API key" })}
         describedBy={describedBy}
         description={description}
         placeholder={placeholder}

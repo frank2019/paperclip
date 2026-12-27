@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AppWindow, ChevronDown, ChevronUp, Globe, Monitor, PanelRight, RotateCw } from "lucide-react";
@@ -200,7 +201,7 @@ function PluginChatEmbedCard({ group }: { group: PluginChatEmbedGroup }) {
               title="Dock to side panel"
             >
               <PanelRight className="mr-1 size-3.5" aria-hidden="true" />
-              Side panel
+              {translateInstant("sidePanel.label", { defaultValue: "Side panel" })}
             </Button>
           ) : null}
           <Button
@@ -245,7 +246,7 @@ function PluginChatEmbedCard({ group }: { group: PluginChatEmbedGroup }) {
               onClick={() => void availabilityQuery.refetch()}
             >
               <RotateCw className={cn("mr-1 size-3", availabilityQuery.isFetching && "animate-spin")} aria-hidden="true" />
-              Retry
+              {translateInstant("Retry", { defaultValue: "Retry" })}
             </Button>
           </div>
         )}

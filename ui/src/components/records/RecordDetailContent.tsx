@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import {
   useCallback,
   useEffect,
@@ -110,7 +111,7 @@ export function RecordLinkedTasksSection({
     <div className="-mx-1.5 flex flex-col gap-0.5 rounded-md px-1.5 py-1 transition-colors hover:bg-muted/20 sm:flex-row sm:items-start sm:gap-3">
       <div className="flex w-full shrink-0 items-center gap-2 text-xs text-muted-foreground sm:h-7 sm:w-44">
         <ListTodo className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <span className="truncate">Tasks</span>
+        <span className="truncate">{translateInstant("Tasks", { defaultValue: "Tasks" })}</span>
       </div>
 
       <div className="w-full min-w-0 space-y-1 py-0.5 sm:flex-1">
@@ -209,7 +210,7 @@ export function RecordLinkedTasksSection({
               size="xs"
               disabled={pending || !taskRef.trim()}
             >
-              Link
+              {translateInstant("Link", { defaultValue: "Link" })}
             </Button>
             <Button
               type="button"
@@ -220,7 +221,7 @@ export function RecordLinkedTasksSection({
                 setAdding(false);
               }}
             >
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
           </form>
         ) : (
@@ -535,7 +536,7 @@ export function RecordDetailContent({
 
             {isArchived ? (
               <Badge variant="secondary" className="text-xs font-normal">
-                Archived
+                {translateInstant("Archived", { defaultValue: "Archived" })}
               </Badge>
             ) : null}
 
@@ -567,7 +568,7 @@ export function RecordDetailContent({
           <span>{error}</span>
           {conflictError && onReloadConflict ? (
             <Button type="button" variant="outline" size="xs" onClick={onReloadConflict}>
-              Reload latest
+              {translateInstant("routineDetail.reloadLatest", { defaultValue: "Reload latest" })}
             </Button>
           ) : null}
         </div>

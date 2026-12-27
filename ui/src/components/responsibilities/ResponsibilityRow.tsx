@@ -1,3 +1,4 @@
+import { useUiLocale } from "@/i18n";
 import { memo } from "react";
 import type { Agent, ResponsibilityArea, ResponsibilityWithRollup } from "@paperclipai/shared";
 import { MoreHorizontal } from "lucide-react";
@@ -41,6 +42,7 @@ export const ResponsibilityRow = memo(function ResponsibilityRow({
   areas,
   now,
 }: ResponsibilityRowProps) {
+  useUiLocale();
   const { rollup } = responsibility;
   const letGo = responsibility.status === "let_go";
   const signals = topWorkSignals(rollup);

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -297,7 +298,7 @@ export function HireFromFoundryDialog({
                         agentsDiscoveryQuery.isFetching && "animate-spin",
                       )}
                     />
-                    Refresh
+                    {translateInstant("Refresh", { defaultValue: "Refresh" })}
                   </Button>
                 </div>
                 <Select
@@ -414,7 +415,7 @@ export function HireFromFoundryDialog({
                         htmlFor="foundry-hire-name"
                         className="text-xs font-medium text-foreground"
                       >
-                        Agent name
+                        {translateInstant("Agent name", { defaultValue: "Agent name" })}
                       </label>
                       <Input
                         id="foundry-hire-name"
@@ -428,7 +429,7 @@ export function HireFromFoundryDialog({
                         htmlFor="foundry-hire-role"
                         className="text-xs font-medium text-foreground"
                       >
-                        Role
+                        {translateInstant("Role", { defaultValue: "Role" })}
                       </label>
                       <Select value={role} onValueChange={setRole}>
                         <SelectTrigger id="foundry-hire-role" className="w-full min-w-0">
@@ -451,7 +452,7 @@ export function HireFromFoundryDialog({
                         htmlFor="foundry-hire-reports-to"
                         className="text-xs font-medium text-foreground"
                       >
-                        Reports to
+                        {translateInstant("Reports to", { defaultValue: "Reports to" })}
                       </label>
                       <Select
                         value={reportsTo || NO_MANAGER_VALUE}
@@ -545,10 +546,10 @@ export function HireFromFoundryDialog({
             {onBack ? (
               <>
                 <ArrowLeft className="size-4" />
-                Back
+                {translateInstant("Back", { defaultValue: "Back" })}
               </>
             ) : (
-              "Cancel"
+              translateInstant("Cancel", { defaultValue: "Cancel" })
             )}
           </Button>
           <Button

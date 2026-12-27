@@ -1,3 +1,4 @@
+import {translateInstant, useUiLocale} from "@/i18n";
 import { memo, useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -173,6 +174,7 @@ function ReporterCell({ row, actions }: { row: AgentStatusRow; actions: RowActio
 }
 
 const AgentStatusRowItem = memo(function AgentStatusRowItem({ row, actions }: { row: AgentStatusRow; actions: RowActions }) {
+  useUiLocale();
   const { responsibility } = row;
   const standard = responsibility.standard?.trim();
   const metric = agentStatusMetricCell(responsibility.rollup.metric);
@@ -380,8 +382,8 @@ export function StatusReportDialog({
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium text-foreground">Status</span>
-            <ViewSwitcher label="Status" options={STATUS_OPTIONS} value={status} onChange={setStatus} className="self-start" />
+            <span className="font-medium text-foreground">{translateInstant("Status", { defaultValue: "Status" })}</span>
+            <ViewSwitcher label={translateInstant("Status", { defaultValue: "Status" })} options={STATUS_OPTIONS} value={status} onChange={setStatus} className="self-start" />
           </div>
           <label className="flex flex-col gap-1.5 text-sm">
             <span className="font-medium text-foreground">Why, in one line</span>
@@ -394,7 +396,7 @@ export function StatusReportDialog({
             />
           </label>
           <label className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium text-foreground">More detail <span className="font-normal text-muted-foreground">(optional)</span></span>
+            <span className="font-medium text-foreground">More detail <span className="font-normal text-muted-foreground">{translateInstant("common.optionalParenthetical", { defaultValue: "(optional)" })}</span></span>
             <Textarea
               value={detail}
               rows={3}
@@ -409,10 +411,10 @@ export function StatusReportDialog({
           ) : null}
           <DialogFooter className="items-center sm:justify-between">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button type="submit" disabled={!message.trim() || save.isPending}>
-              {save.isPending ? "Saving…" : "Save status"}
+              {save.isPending ? translateInstant("Saving…", { defaultValue: "Saving…" }) : "Save status"}
             </Button>
           </DialogFooter>
         </form>
@@ -495,7 +497,7 @@ function AgentStatusBody({
 
       <Card elevation="low" className="gap-3 px-5 py-4" data-agent-status-summary="">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-foreground">Summary</h2>
+          <h2 className="text-sm font-semibold text-foreground">{translateInstant("Summary", { defaultValue: "Summary" })}</h2>
           <span className="text-xs text-muted-foreground">Composed from what agents wrote</span>
         </div>
         <p className="text-sm text-foreground">{summary.lead}</p>

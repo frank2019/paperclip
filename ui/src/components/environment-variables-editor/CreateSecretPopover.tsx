@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import { useMemo, useState } from "react";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
@@ -165,20 +166,20 @@ export function SecretPopoverForm({
         {mode === "store" ? (
           <PopoverDescription className="text-(length:--text-micro) text-muted-foreground">
             Moves the typed value into an encrypted organization secret and binds{" "}
-            <span className="font-mono">{initialName || "this variable"}</span> to it.
+            <span className="font-mono">{initialName || translateInstant("envVarEditor.thisVariable", { defaultValue: "this variable" })}</span> to it.
           </PopoverDescription>
         ) : null}
       </div>
 
       <label className="block space-y-1">
-        <span className="text-(length:--text-micro) font-medium text-muted-foreground">Name</span>
+        <span className="text-(length:--text-micro) font-medium text-muted-foreground">{translateInstant("Name", { defaultValue: "Name" })}</span>
         <input
           className={cn(fieldClass, nameError && "border-destructive focus-visible:ring-destructive/40")}
           value={name}
           autoFocus
           spellCheck={false}
           placeholder="secret_name"
-          aria-label="Secret name"
+          aria-label={translateInstant("agentConfig.secretNamePrompt", { defaultValue: "Secret name" })}
           aria-invalid={nameError ? true : undefined}
           onChange={(event) => {
             setName(event.target.value);
@@ -275,7 +276,7 @@ export function SecretPopoverForm({
       ) : null}
 
       <label className="block space-y-1">
-        <span className="text-(length:--text-micro) font-medium text-muted-foreground">Value</span>
+        <span className="text-(length:--text-micro) font-medium text-muted-foreground">{translateInstant("agentConfig.value", { defaultValue: "Value" })}</span>
         <div className="relative">
           <input
             className={cn(fieldClass, "pr-8", ANALYTICS_NO_CAPTURE_CLASS, valueError && "border-destructive focus-visible:ring-destructive/40")}
@@ -283,15 +284,15 @@ export function SecretPopoverForm({
             value={value}
             readOnly={mode === "store"}
             spellCheck={false}
-            placeholder={mode === "create" ? "value" : undefined}
-            aria-label="Secret value"
+            placeholder={mode === "create" ? translateInstant("frontmatter.valuePlaceholder", { defaultValue: "value" }) : undefined}
+            aria-label={translateInstant("envVarEditor.secretValueAria", { defaultValue: "Secret value" })}
             aria-invalid={valueError ? true : undefined}
             onChange={mode === "create" ? (event) => setValue(event.target.value) : undefined}
           />
           <button
             type="button"
             className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
-            aria-label={reveal ? "Hide value" : "Show value"}
+            aria-label={reveal ? translateInstant("secrets.hideValue", { defaultValue: "Hide value" }) : translateInstant("secrets.showValue", { defaultValue: "Show value" })}
             onClick={() => setReveal((prev) => !prev)}
           >
             {reveal ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
@@ -304,7 +305,7 @@ export function SecretPopoverForm({
 
       <div className="flex items-center justify-end gap-2 pt-0.5">
         <Button type="button" variant="ghost" size="sm" onClick={onCancel} disabled={submitting}>
-          Cancel
+          {translateInstant("Cancel", { defaultValue: "Cancel" })}
         </Button>
         <Button type="button" size="sm" onClick={() => void handleSubmit()} disabled={!canSubmit}>
           {submitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}

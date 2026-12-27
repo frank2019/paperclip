@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useId, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -104,21 +105,26 @@ export function FastResponseSettingsView({
     draft.model !== settings.model ||
     draft.allowSponsored !== settings.allowSponsored;
   return (
-    <section className="max-w-2xl space-y-4" aria-label="Fast response">
+    <section className="max-w-2xl space-y-4" aria-label={translateInstant("Fast response", { defaultValue: "Fast response" })}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">
-          Fast response
+          {translateInstant("Fast response", { defaultValue: "Fast response" })}
         </h2>
         <Link
           to="/activity/costs?tab=fast-responses"
           className="text-sm underline underline-offset-4"
         >
-          View usage
+          {translateInstant("View usage", { defaultValue: "View usage" })}
         </Link>
       </div>
       <p className="text-sm text-muted-foreground">
-        Send a short acknowledgement while your agent starts work. Usage is
-        charged to the selected shared API connection.
+        {translateInstant(
+          "Send a short acknowledgement while your agent starts work. Usage is charged to the selected shared API connection.",
+          {
+            defaultValue:
+              "Send a short acknowledgement while your agent starts work. Usage is charged to the selected shared API connection.",
+          },
+        )}
       </p>
       <ConnectionChoiceList
         selectedId={draft.grantId ?? undefined}
@@ -127,7 +133,7 @@ export function FastResponseSettingsView({
           id: c.grantId,
           name: c.name,
           description:
-            c.status === "connected" ? "Connected" : "Needs attention",
+            c.status === "connected" ? translateInstant("Connected", { defaultValue: "Connected" }) : translateInstant("Needs attention", { defaultValue: "Needs attention" }),
           icon: <AppLogo name={c.name} brandKey={aiConnectionCatalogSlug(c.provider, c.routing)} size={24} />,
         }))}
         onSelect={(grantId) => {
@@ -147,26 +153,29 @@ export function FastResponseSettingsView({
       />
       {!choices.length && !settings.usingPluginDefault && !settings.usingCloudTrialDefault && (
         <p className="text-sm text-muted-foreground">
-          Add a shared API connection in Apps to get started.
+          {translateInstant("Add a shared API connection in Apps to get started.", { defaultValue: "Add a shared API connection in Apps to get started." })}
         </p>
       )}
       <div className="flex items-center gap-3">
         {onAdd && (
           <Button variant="outline" size="sm" onClick={onAdd}>
-            Add connection
+            {translateInstant("Add connection", { defaultValue: "Add connection" })}
           </Button>
         )}
         <Link to="/apps" className="text-sm underline underline-offset-4">
-          Manage connections
+          {translateInstant("Manage connections", { defaultValue: "Manage connections" })}
         </Link>
       </div>
       {settings.usingPluginDefault && !draft.connectionId && (
         <fieldset disabled={saving || testing} className="space-y-4">
           <p role="status" className="text-sm text-muted-foreground">
-            Using an installed AI provider plugin by default. Enable or disable fast responses below, or select your own shared API connection.
+            {translateInstant("fastResponses.pluginDefaultNotice", {
+              defaultValue:
+                "Using an installed AI provider plugin by default. Enable or disable fast responses below, or select your own shared API connection.",
+            })}
           </p>
           <ToggleField
-            label="Enable fast responses"
+            label={translateInstant("Enable fast responses", { defaultValue: "Enable fast responses" })}
             checked={draft.enabled}
             onChange={(enabled) =>
               setDraft((d) => ({
@@ -177,15 +186,17 @@ export function FastResponseSettingsView({
           />
           <div className="space-y-2">
             <ToggleField
-              label="Allow company-sponsored fast responses"
+              label={translateInstant("Allow company-sponsored fast responses", { defaultValue: "Allow company-sponsored fast responses" })}
               checked={draft.allowSponsored}
               onChange={(allowSponsored) =>
                 setDraft((d) => ({ ...d, allowSponsored }))
               }
             />
             <p className="text-xs text-muted-foreground">
-              Covers accepted external messages from people without a linked
-              Paperclip account.
+              {translateInstant("fastResponses.sponsoredExternalHint", {
+                defaultValue:
+                  "Covers accepted external messages from people without a linked Paperclip account.",
+              })}
             </p>
           </div>
         </fieldset>
@@ -193,10 +204,13 @@ export function FastResponseSettingsView({
       {settings.usingCloudTrialDefault && !draft.connectionId && (
         <fieldset disabled={saving || testing} className="space-y-4">
           <p role="status" className="text-sm text-muted-foreground">
-            Using Paperclip starter inference ({settings.model ?? FAST_RESPONSE_DEFAULT_MODEL}) by default. Disable fast responses below or select your own shared API connection.
+            {translateInstant("fastResponses.cloudTrialDefaultNotice", {
+              model: settings.model ?? FAST_RESPONSE_DEFAULT_MODEL,
+              defaultValue: `Using Paperclip starter inference (${settings.model ?? FAST_RESPONSE_DEFAULT_MODEL}) by default. Disable fast responses below or select your own shared API connection.`,
+            })}
           </p>
           <ToggleField
-            label="Enable fast responses"
+            label={translateInstant("Enable fast responses", { defaultValue: "Enable fast responses" })}
             checked={draft.enabled}
             onChange={(enabled) =>
               setDraft((d) => ({
@@ -212,8 +226,10 @@ export function FastResponseSettingsView({
         <fieldset disabled={saving || testing} className="space-y-4">
           {!selected && (
             <p role="status" className="text-sm text-muted-foreground">
-              The saved connection is unavailable. Disable fast responses or
-              choose another connection.
+              {translateInstant("fastResponses.savedConnectionUnavailable", {
+                defaultValue:
+                  "The saved connection is unavailable. Disable fast responses or choose another connection.",
+              })}
             </p>
           )}
           <div className="space-y-2">
@@ -221,13 +237,13 @@ export function FastResponseSettingsView({
               htmlFor={`${modelListId}-input`}
               className="text-sm font-medium"
             >
-              Model
+              {translateInstant("Model", { defaultValue: "Model" })}
             </label>
             <Input
               id={`${modelListId}-input`}
               list={modelListId}
               value={draft.model ?? ""}
-              placeholder="Choose or enter a model ID"
+              placeholder={translateInstant("Choose or enter a model ID", { defaultValue: "Choose or enter a model ID" })}
               onChange={(e) =>
                 setDraft((d) => ({ ...d, model: e.target.value || null }))
               }
@@ -241,21 +257,23 @@ export function FastResponseSettingsView({
             </datalist>
           </div>
           <ToggleField
-            label="Enable fast responses"
+            label={translateInstant("Enable fast responses", { defaultValue: "Enable fast responses" })}
             checked={draft.enabled}
             onChange={(enabled) => setDraft((d) => ({ ...d, enabled }))}
           />
           <div className="space-y-2">
             <ToggleField
-              label="Allow company-sponsored fast responses"
+              label={translateInstant("Allow company-sponsored fast responses", { defaultValue: "Allow company-sponsored fast responses" })}
               checked={draft.allowSponsored}
               onChange={(allowSponsored) =>
                 setDraft((d) => ({ ...d, allowSponsored }))
               }
             />
             <p className="text-xs text-muted-foreground">
-              Covers accepted external messages from people without a linked
-              Paperclip account.
+              {translateInstant("fastResponses.sponsoredExternalHint", {
+                defaultValue:
+                  "Covers accepted external messages from people without a linked Paperclip account.",
+              })}
             </p>
           </div>
         </fieldset>
@@ -271,17 +289,19 @@ export function FastResponseSettingsView({
           <div role="status" className="space-y-2 text-sm">
             <p>{result.text}</p>
             <p className="text-xs text-muted-foreground">
-              {(result.durationMs / 1000).toFixed(2)} seconds ·{" "}
-              {result.usage.inputTokens ?? "—"} input /{" "}
-              {result.usage.outputTokens ?? "—"} output tokens · Usage recorded
-              in Costs.
+              {translateInstant("fastResponses.testUsageSummary", {
+                seconds: (result.durationMs / 1000).toFixed(2),
+                input: result.usage.inputTokens ?? "—",
+                output: result.usage.outputTokens ?? "—",
+                defaultValue: `${(result.durationMs / 1000).toFixed(2)} seconds · ${result.usage.inputTokens ?? "—"} input / ${result.usage.outputTokens ?? "—"} output tokens · Usage recorded in Costs.`,
+              })}
             </p>
           </div>
         ) : (
           <p role="alert" className="text-sm text-destructive">
             {result.reason === "timeout"
-              ? "The model did not respond within three seconds. Try a faster model."
-              : "Could not generate a response. Check the connection and model, then try again."}
+              ? translateInstant("The model did not respond within three seconds. Try a faster model.", { defaultValue: "The model did not respond within three seconds. Try a faster model." })
+              : translateInstant("Could not generate a response. Check the connection and model, then try again.", { defaultValue: "Could not generate a response. Check the connection and model, then try again." })}
           </p>
         ))}
       <div className="flex items-center justify-between gap-3">
@@ -292,12 +312,12 @@ export function FastResponseSettingsView({
             onClick={onTest}
             disabled={dirty || !settings.enabled || saving || testing}
           >
-            {testing ? "Testing…" : "Test response"}
+            {testing ? translateInstant("Testing…", { defaultValue: "Testing…" }) : translateInstant("Test response", { defaultValue: "Test response" })}
           </Button>
           <p className="text-xs text-muted-foreground">
             {dirty
-              ? "Save changes before testing."
-              : "Runs a small sample with an API charge."}
+              ? translateInstant("Save changes before testing.", { defaultValue: "Save changes before testing." })
+              : translateInstant("Runs a small sample with an API charge.", { defaultValue: "Runs a small sample with an API charge." })}
           </p>
         </div>
         {dirty && (
@@ -311,7 +331,7 @@ export function FastResponseSettingsView({
             }
             onClick={() => onSave(draft)}
           >
-            {saving ? "Saving…" : "Save fast response"}
+            {saving ? translateInstant("Saving…", { defaultValue: "Saving…" }) : translateInstant("Save fast response", { defaultValue: "Save fast response" })}
           </Button>
         )}
       </div>
@@ -373,16 +393,16 @@ export function FastResponseSettingsSection({
   if (hiddenByOperator) return null;
   if (query.isPending)
     return (
-      <p className="text-sm text-muted-foreground">Loading fast response…</p>
+      <p className="text-sm text-muted-foreground">{translateInstant("Loading fast response…", { defaultValue: "Loading fast response…" })}</p>
     );
   if (query.error)
     return (
       <div role="alert">
         <p className="text-sm text-destructive">
-          Could not load fast response settings.
+          {translateInstant("Could not load fast response settings.", { defaultValue: "Could not load fast response settings." })}
         </p>
         <Button variant="outline" onClick={() => void query.refetch()}>
-          Try again
+          {translateInstant("Try again", { defaultValue: "Try again" })}
         </Button>
       </div>
     );
@@ -402,7 +422,9 @@ export function FastResponseSettingsSection({
           save.error?.message ??
           test.error?.message ??
           (models.error
-            ? "Could not load models. Enter a model ID or retry later."
+            ? translateInstant("fastResponses.modelsLoadError", {
+                defaultValue: "Could not load models. Enter a model ID or retry later.",
+              })
             : null)
         }
         result={test.variables === settingsRevision ? test.data : null}
@@ -417,9 +439,9 @@ export function FastResponseSettingsSection({
       <Dialog open={adding} onOpenChange={setAdding}>
         <DialogContent className="sm:max-w-2xl max-h-(--sz-85vh) overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Add a fast response connection</DialogTitle>
+            <DialogTitle>{translateInstant("Add a fast response connection", { defaultValue: "Add a fast response connection" })}</DialogTitle>
             <DialogDescription>
-              Use a shared API connection for short acknowledgements.
+              {translateInstant("Use a shared API connection for short acknowledgements.", { defaultValue: "Use a shared API connection for short acknowledgements." })}
             </DialogDescription>
           </DialogHeader>
           {provider ? (
@@ -453,7 +475,7 @@ export function FastResponseSettingsSection({
                 "xai",
               ].map((id) => ({
                 id,
-                description: "Shared API connection",
+                description: translateInstant("Shared API connection", { defaultValue: "Shared API connection" }),
                 name:
                   id === "openrouter"
                     ? "OpenRouter"

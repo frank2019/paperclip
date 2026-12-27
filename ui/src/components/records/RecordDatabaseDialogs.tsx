@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Kanban, Plus, Table2 } from "lucide-react";
 import {
@@ -90,7 +91,7 @@ export function RenameFolderDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <Label htmlFor="rename-record-folder-input">Folder</Label>
+            <Label htmlFor="rename-record-folder-input">{translateInstant("Folder", { defaultValue: "Folder" })}</Label>
             <Input
               id="rename-record-folder-input"
               value={toPrefix}
@@ -111,7 +112,7 @@ export function RenameFolderDialog({
 
           <RecordDialogFooter
             onCancel={() => onOpenChange(false)}
-            submitLabel="Save"
+            submitLabel={translateInstant("Save", { defaultValue: "Save" })}
             pendingLabel="Saving…"
             pending={pending}
             disabled={!validation.validPrefix}
@@ -215,7 +216,7 @@ export function EditDatabaseDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <Label htmlFor="edit-record-db-name">Name</Label>
+            <Label htmlFor="edit-record-db-name">{translateInstant("Name", { defaultValue: "Name" })}</Label>
             <Input
               id="edit-record-db-name"
               value={name}
@@ -225,7 +226,7 @@ export function EditDatabaseDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="edit-record-db-folder">Folder</Label>
+            <Label htmlFor="edit-record-db-folder">{translateInstant("Folder", { defaultValue: "Folder" })}</Label>
             <Input
               id="edit-record-db-folder"
               list="edit-record-db-folders"
@@ -246,7 +247,7 @@ export function EditDatabaseDialog({
                     onClick={() => setFolder("")}
                     className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
-                    None
+                    {translateInstant("None", { defaultValue: "None" })}
                   </button>
                 ) : null}
                 {flatFolders.slice(0, 6).map((item) => {
@@ -275,7 +276,7 @@ export function EditDatabaseDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="edit-record-db-description">Description</Label>
+            <Label htmlFor="edit-record-db-description">{translateInstant("Description", { defaultValue: "Description" })}</Label>
             <Input
               id="edit-record-db-description"
               value={description}
@@ -285,7 +286,7 @@ export function EditDatabaseDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="edit-record-db-instructions">Agent instructions</Label>
+            <Label htmlFor="edit-record-db-instructions">{translateInstant("Agent instructions", { defaultValue: "Agent instructions" })}</Label>
             <Textarea
               id="edit-record-db-instructions"
               value={instructions}
@@ -303,7 +304,7 @@ export function EditDatabaseDialog({
 
           <RecordDialogFooter
             onCancel={() => onOpenChange(false)}
-            submitLabel="Save"
+            submitLabel={translateInstant("Save", { defaultValue: "Save" })}
             pendingLabel="Saving…"
             pending={pending}
             disabled={!pathValidation.validPath || !name.trim()}
@@ -364,7 +365,7 @@ export function AddViewDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <Label htmlFor="new-record-view-name">Name</Label>
+            <Label htmlFor="new-record-view-name">{translateInstant("Name", { defaultValue: "Name" })}</Label>
             <Input
               id="new-record-view-name"
               value={name}
@@ -403,14 +404,14 @@ export function AddViewDialog({
                 )}
               >
                 <Kanban className="size-3.5" />
-                <span>Board</span>
+                <span>{translateInstant("Board", { defaultValue: "Board" })}</span>
               </button>
             </div>
           </div>
 
           {layout === "board" ? (
             <div className="space-y-1.5">
-              <Label htmlFor="new-record-view-group">Group by</Label>
+              <Label htmlFor="new-record-view-group">{translateInstant("artifacts.groupBy", { defaultValue: "Group by" })}</Label>
               {groupableColumns.length === 0 ? (
                 <p className="text-xs text-destructive">
                   This database has no Status or Select property to group a board.
@@ -537,7 +538,7 @@ export function RecordDatabaseViewTabs({
             )}
           >
             <Kanban className="size-3.5" />
-            Board
+            {translateInstant("Board", { defaultValue: "Board" })}
           </button>
         </>
       )}
@@ -556,7 +557,7 @@ export function RecordDatabaseViewTabs({
           )}
         >
           <Kanban className="size-3.5" />
-          Board
+          {translateInstant("Board", { defaultValue: "Board" })}
         </button>
       ) : null}
 

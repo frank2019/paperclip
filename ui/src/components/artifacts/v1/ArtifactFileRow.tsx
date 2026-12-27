@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useQueryView } from "@/components/QueryView";
 import { Download, ExternalLink } from "lucide-react";
 import { useContext, useState, type ReactNode } from "react";
@@ -64,16 +65,16 @@ export function ArtifactFileRow({
       {statusBadge}
       {localCsv && !tooLarge && !data.data && !(dataView.kind === "error") ? (
         <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" disabled={data.isFetching} onClick={() => setCsvRequested(true)}>
-          {data.isFetching ? "Loading preview…" : "Preview data"}
+          {data.isFetching ? translateInstant("Loading preview…", { defaultValue: "Loading preview…" }) : "Preview data"}
         </Button>
       ) : null}
       {openPath ? (
-        <a href={openPath} target="_blank" rel="noreferrer" aria-label={`Open raw ${filename}`} title="Open raw" className={ROW_ACTION_CLASS}>
+        <a href={openPath} target="_blank" rel="noreferrer" aria-label={`Open raw ${filename}`} title={translateInstant("Open raw", { defaultValue: "Open raw" })} className={ROW_ACTION_CLASS}>
           <ExternalLink className="h-3 w-3" aria-hidden />
         </a>
       ) : null}
       {downloadPath ? (
-        <a href={downloadPath} download={filename} aria-label={`Download ${filename}`} title="Download" className={ROW_ACTION_CLASS}>
+        <a href={downloadPath} download={filename} aria-label={`Download ${filename}`} title={translateInstant("Download", { defaultValue: "Download" })} className={ROW_ACTION_CLASS}>
           <Download className="h-3 w-3" aria-hidden />
         </a>
       ) : null}
@@ -102,7 +103,7 @@ export function ArtifactFileRow({
           {tooLarge ? "CSV is too large to preview. Download the file to view it." : data.error?.message}
           {(dataView.kind === "error") ? (
             <Button variant="ghost" size="sm" onClick={() => void data.refetch()}>
-              Retry preview
+              {translateInstant("Retry preview", { defaultValue: "Retry preview" })}
             </Button>
           ) : null}
         </div>

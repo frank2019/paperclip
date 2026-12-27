@@ -1,3 +1,4 @@
+import {translateInstant, useUiLocale} from "@/i18n";
 import { memo, useCallback, useMemo, useState, type CSSProperties } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -208,7 +209,7 @@ function AutomationSummary({
           </span>
           {filter.size > 0 ? (
             <Button type="button" variant="link" size="xs" className="h-auto px-1 text-xs" onClick={onClear} data-automation-show-all="">
-              Show all
+              {translateInstant("routinePage.showAll", { defaultValue: "Show all" })}
             </Button>
           ) : null}
         </p>
@@ -334,10 +335,10 @@ function CandidateRow({
           <>
             <Button type="button" size="xs" disabled={accept.isPending} onClick={() => accept.mutate()}>
               <Repeat aria-hidden="true" />
-              {accept.isPending ? "Accepting…" : "Accept"}
+              {accept.isPending ? "Accepting…" : translateInstant("attentionQueue.actions.accept", { defaultValue: "Accept" })}
             </Button>
             <Button type="button" size="xs" variant="ghost" disabled={accept.isPending} onClick={() => actions.onSetUpByHand(candidate, responsibilityId)}>
-              Change
+              {translateInstant("apps.detail.common.change", { defaultValue: "Change" })}
             </Button>
           </>
         ) : (
@@ -391,7 +392,7 @@ function StandingCheckActions({ routineId, title, paused }: { routineId: string;
         className="text-muted-foreground"
         disabled={change.isPending}
         aria-label={paused ? `Resume ${title}` : `Pause ${title}`}
-        title={paused ? "Resume" : "Pause"}
+        title={paused ? translateInstant("Resume", { defaultValue: "Resume" }) : translateInstant("Pause", { defaultValue: "Pause" })}
         onClick={() => change.mutate(paused ? "active" : "paused")}
       >
         {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
@@ -403,7 +404,7 @@ function StandingCheckActions({ routineId, title, paused }: { routineId: string;
         className="text-muted-foreground"
         disabled={change.isPending}
         aria-label={`Remove ${title}`}
-        title="Remove"
+        title={translateInstant("Remove", { defaultValue: "Remove" })}
         onClick={() => change.mutate("archived")}
       >
         <Trash2 aria-hidden="true" />
@@ -502,6 +503,7 @@ const AutomationRow = memo(function AutomationRow({
   now: Date;
   actions: RowActions;
 }) {
+  useUiLocale();
   const [expanded, setExpanded] = useState(false);
   const level = automation?.level ?? "manual";
   const share = automation?.share ?? null;
@@ -718,7 +720,7 @@ export function DashboardAutomation({ companyId, overview, agents, agentsById, n
             <Repeat aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
             {made}
           </p>
-          <Button type="button" size="icon-xs" variant="ghost" aria-label="Dismiss" onClick={() => setMade(null)}>
+          <Button type="button" size="icon-xs" variant="ghost" aria-label={translateInstant("Dismiss", { defaultValue: "Dismiss" })} onClick={() => setMade(null)}>
             <X aria-hidden="true" />
           </Button>
         </div>

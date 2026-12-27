@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Database, ListChecks, Maximize2, Pencil, RotateCcw } from "lucide-react";
@@ -159,9 +160,9 @@ export function RequirementInspectPopover({
                 updateMutation.mutate({ strength: next });
               }}
               options={[
-                { value: "required", label: "Required" },
+                { value: "required", label: translateInstant("Required", { defaultValue: "Required" }) },
                 { value: "expected", label: "Expected (skippable with reason)" },
-                { value: "optional", label: "Optional" },
+                { value: "optional", label: translateInstant("Optional", { defaultValue: "Optional" }) },
               ]}
               className="h-7 w-auto px-2.5 py-1 text-xs"
             />
@@ -445,7 +446,7 @@ export function RecordRequirementsSection({
                           }
                         >
                           <Check className="h-3 w-3" />
-                          Approve
+                          {translateInstant("Approve", { defaultValue: "Approve" })}
                         </Button>
                         <Button
                           type="button"
@@ -457,7 +458,7 @@ export function RecordRequirementsSection({
                             setReviewNoteText("");
                           }}
                         >
-                          Request changes
+                          {translateInstant("issueThreadInteraction.requestChanges", { defaultValue: "Request changes" })}
                         </Button>
                       </>
                     ) : null}
@@ -489,7 +490,7 @@ export function RecordRequirementsSection({
                         disabled={markNotApplicableMutation.isPending}
                         onClick={() => markNotApplicableMutation.mutate(item)}
                       >
-                        {item.overrideOutcome === "not_applicable" ? "Restore" : "Not applicable"}
+                        {item.overrideOutcome === "not_applicable" ? translateInstant("Restore", { defaultValue: "Restore" }) : "Not applicable"}
                       </Button>
                     ) : null}
                   </div>
@@ -516,7 +517,7 @@ export function RecordRequirementsSection({
                     className="h-7 text-xs"
                   />
                   <Button type="submit" size="xs" variant="outline" disabled={decideReviewMutation.isPending}>
-                    Send
+                    {translateInstant("Send", { defaultValue: "Send" })}
                   </Button>
                 </form>
               ) : null}
@@ -584,16 +585,16 @@ export function RequirementDetail() {
     setBreadcrumbs([
       ...(requirement?.ownerResponsibilityId && requirement.ownerResponsibilityTitle
         ? [
-            { label: "Dashboard", href: "/responsibilities" },
+            { label: translateInstant("Dashboard", { defaultValue: "Dashboard" }), href: "/responsibilities" },
             {
               label: requirement.ownerResponsibilityTitle,
               href: `/responsibilities/${encodeURIComponent(requirement.ownerResponsibilityId)}`,
             },
           ]
         : [{ label: "Records", href: "/records" }]),
-      { label: requirement?.title ?? "Requirement" },
+      { label: requirement?.title ?? translateInstant("envVarEditor.requirementAria", { defaultValue: "Requirement" }) },
     ]);
-  }, [setBreadcrumbs, requirement]);
+  }, [setBreadcrumbs, requirement, getLocaleRevision()]);
 
   const updateMutation = useMutation({
     mutationFn: (patch: {
@@ -687,9 +688,9 @@ export function RequirementDetail() {
                     updateMutation.mutate({ strength: val as RequirementStrength })
                   }
                   options={[
-                    { value: "required", label: "Required" },
+                    { value: "required", label: translateInstant("Required", { defaultValue: "Required" }) },
                     { value: "expected", label: "Expected (skippable with reason)" },
-                    { value: "optional", label: "Optional" },
+                    { value: "optional", label: translateInstant("Optional", { defaultValue: "Optional" }) },
                   ]}
                   className="h-8 w-auto px-2.5 py-1 text-xs"
                 />

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { ReactNode } from "react";
 import type { ResponsibilityHealth } from "@paperclipai/shared";
 import { Bot } from "lucide-react";
@@ -56,7 +57,7 @@ export function ResponsibilityStandingSummary({
         </p>
       </div>
       <HealthBar counts={counts} />
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role={onSelect ? "group" : undefined} aria-label={onSelect ? "Filter by status" : undefined}>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role={onSelect ? "group" : undefined} aria-label={onSelect ? translateInstant("cases.filters.filterByStatusAria", { defaultValue: "Filter by status" }) : undefined}>
         {RESPONSIBILITY_HEALTH_ORDER.map((health) => {
           const content = (
             <>

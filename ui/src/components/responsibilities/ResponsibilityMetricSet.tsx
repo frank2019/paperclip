@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useId, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
@@ -352,7 +353,7 @@ export function ResponsibilityMetrics({
           <AlertDialogFooter className="items-center sm:justify-between">
             <AlertDialogCancel>Keep it</AlertDialogCancel>
             <Button variant="destructive" disabled={remove.isPending || !removing} onClick={() => removing && remove.mutate(removing)}>
-              {remove.isPending ? "Removing…" : "Remove metric"}
+              {remove.isPending ? translateInstant("Removing…", { defaultValue: "Removing…" }) : "Remove metric"}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

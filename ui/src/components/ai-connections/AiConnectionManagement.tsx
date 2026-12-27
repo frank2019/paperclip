@@ -1,3 +1,5 @@
+import { translateInstant } from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 
 export function AiConnectionLegacyNotice({
@@ -7,18 +9,22 @@ export function AiConnectionLegacyNotice({
   onAdopt: () => void;
   readOnly?: boolean;
 }) {
+  useTranslation();
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-border p-4">
       <h3 className="text-sm font-semibold">
-        Existing authentication — not managed by Connections
+        {translateInstant("Existing authentication — not managed by Connections", {
+          defaultValue: "Existing authentication — not managed by Connections",
+        })}
       </h3>
       <p className="text-sm text-muted-foreground">
-        This agent keeps its current authentication until you choose a managed
-        connection and save.
+        {translateInstant("aiConnection.legacyDescription", {
+          defaultValue: "This agent keeps its current authentication until you choose a managed connection and save.",
+        })}
       </p>
       {!readOnly && (
         <Button variant="outline" className="self-start" onClick={onAdopt}>
-          Choose a managed connection
+          {translateInstant("Choose a managed connection", { defaultValue: "Choose a managed connection" })}
         </Button>
       )}
     </div>

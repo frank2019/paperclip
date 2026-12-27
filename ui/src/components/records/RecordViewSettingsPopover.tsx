@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDown,
@@ -299,7 +300,7 @@ export function RecordViewSettingsPopover({
             >
               <span className="inline-flex items-center gap-2">
                 <ListFilter className="size-3.5 text-muted-foreground" />
-                <span>Filter</span>
+                <span>{translateInstant("Filter", { defaultValue: "Filter" })}</span>
               </span>
               <span className="inline-flex items-center gap-1 text-muted-foreground">
                 {filterCount > 0 ? <span className="count-badge font-mono">{filterCount}</span> : null}
@@ -317,7 +318,7 @@ export function RecordViewSettingsPopover({
             >
               <span className="inline-flex items-center gap-2">
                 <ArrowUpDown className="size-3.5 text-muted-foreground" />
-                <span>Sort</span>
+                <span>{translateInstant("Sort", { defaultValue: "Sort" })}</span>
               </span>
               <span className="inline-flex items-center gap-1 text-muted-foreground">
                 {hasCustomSort ? <span className="font-mono">1</span> : null}
@@ -333,10 +334,10 @@ export function RecordViewSettingsPopover({
               >
                 <span className="inline-flex items-center gap-2">
                   <Columns3 className="size-3.5 text-muted-foreground" />
-                  <span>Group</span>
+                  <span>{translateInstant("Group", { defaultValue: "Group" })}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 text-muted-foreground">
-                  <span className="max-w-28 truncate">{groupByColumn?.name ?? "None"}</span>
+                  <span className="max-w-28 truncate">{groupByColumn?.name ?? translateInstant("None", { defaultValue: "None" })}</span>
                   <ChevronRight className="size-3.5" />
                 </span>
               </button>
@@ -354,7 +355,7 @@ export function RecordViewSettingsPopover({
             >
               <span className="inline-flex items-center gap-2">
                 <Link2 className="size-3.5 text-muted-foreground" />
-                <span>{copiedLink ? "Copied link" : "Copy link to view"}</span>
+                <span>{copiedLink ? translateInstant("fileViewer.copiedLink", { defaultValue: "Copied link" }) : "Copy link to view"}</span>
               </span>
               {copiedLink ? <Check className="size-3.5 text-foreground" /> : null}
             </button>
@@ -373,7 +374,7 @@ export function RecordViewSettingsPopover({
                   >
                     <span className="inline-flex items-center gap-2">
                       <Download className="size-3.5 text-muted-foreground" />
-                      <span>Export</span>
+                      <span>{translateInstant("Export", { defaultValue: "Export" })}</span>
                     </span>
                     <ChevronRight className="size-3.5 text-muted-foreground" />
                   </button>
@@ -460,7 +461,7 @@ export function RecordViewSettingsPopover({
                 )}
               >
                 <Kanban className="size-4" />
-                <span className="font-medium">Board</span>
+                <span className="font-medium">{translateInstant("Board", { defaultValue: "Board" })}</span>
               </button>
             </div>
 
@@ -494,9 +495,9 @@ export function RecordViewSettingsPopover({
                     onClick={() => setPanel("group")}
                     className="flex w-full items-center justify-between text-left text-foreground hover:opacity-80"
                   >
-                    <span>Group by</span>
+                    <span>{translateInstant("artifacts.groupBy", { defaultValue: "Group by" })}</span>
                     <span className="inline-flex items-center gap-1 text-muted-foreground">
-                      <span className="max-w-28 truncate">{groupByColumn?.name ?? "None"}</span>
+                      <span className="max-w-28 truncate">{groupByColumn?.name ?? translateInstant("None", { defaultValue: "None" })}</span>
                       <ChevronRight className="size-3.5" />
                     </span>
                   </button>
@@ -553,7 +554,7 @@ export function RecordViewSettingsPopover({
                     }
                     className="h-7 w-auto shrink-0 py-0.5 text-base whitespace-nowrap md:text-xs"
                   >
-                    <option value="none">None</option>
+                    <option value="none">{translateInstant("None", { defaultValue: "None" })}</option>
                     <option value="document">Document content</option>
                     <option value="files">Files &amp; media</option>
                   </NativeSelect>
@@ -569,9 +570,9 @@ export function RecordViewSettingsPopover({
                     }
                     className="h-7 w-auto shrink-0 py-0.5 text-base whitespace-nowrap md:text-xs"
                   >
-                    <option value="small">Small</option>
-                    <option value="medium">Medium</option>
-                    <option value="large">Large</option>
+                    <option value="small">{translateInstant("Small", { defaultValue: "Small" })}</option>
+                    <option value="medium">{translateInstant("Medium", { defaultValue: "Medium" })}</option>
+                    <option value="large">{translateInstant("Large", { defaultValue: "Large" })}</option>
                   </NativeSelect>
                 </div>
 
@@ -724,7 +725,7 @@ export function RecordViewSettingsPopover({
                     }
                     className="text-xs font-medium text-primary hover:underline"
                   >
-                    Show all
+                    {translateInstant("routinePage.showAll", { defaultValue: "Show all" })}
                   </button>
                 ) : null}
               </div>

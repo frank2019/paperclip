@@ -1,3 +1,4 @@
+import { useUiLocale } from "@/i18n";
 import { memo, useMemo } from "react";
 import type { ResponsibilityHealth, ResponsibilityWithRollup } from "@paperclipai/shared";
 import { Clock } from "lucide-react";
@@ -47,6 +48,7 @@ function LineMark({ role }: { role: ExplanationLine["role"] }) {
  * readers and keeps the status tint.
  */
 const BoardCard = memo(function BoardCard({ responsibility }: { responsibility: ResponsibilityWithRollup }) {
+  useUiLocale();
   const { health, metric } = responsibility.rollup;
   const value = metric ? describeReadingValue(metric) : null;
   const why = useMemo(() => explainResponsibilityStatus(responsibility), [responsibility]);

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo, useState } from "react";
 import {
   AlertTriangle,
@@ -62,10 +63,13 @@ export function RoutineTemplateTile({
 
   const readinessLabel =
     missing.length > 0
-      ? `Needs ${missing.map((c) => formatServiceLabel(c.service)).join(", ")}`
+      ? translateInstant("routinesDirectory.tile.needs", {
+          services: missing.map((c) => formatServiceLabel(c.service)).join(", "),
+          defaultValue: `Needs ${missing.map((c) => formatServiceLabel(c.service)).join(", ")}`,
+        })
       : connected.length > 0
         ? connected.map((c) => formatServiceLabel(c.service)).join(", ")
-        : "Ready";
+        : translateInstant("routinesDirectory.tile.ready", { defaultValue: "Ready" });
 
   return (
     <CatalogTile
@@ -82,8 +86,8 @@ export function RoutineTemplateTile({
               variant="ghost"
               size="icon-sm"
               className="size-8 rounded-lg bg-foreground/5 opacity-0 transition-opacity hover:bg-foreground/10 group-hover:opacity-100 focus-visible:opacity-100"
-              title={`Inspect & install ${template.name}`}
-              aria-label={`Inspect and install ${template.name}`}
+              title={translateInstant("routinesDirectory.tile.inspectAndInstallTitle", { name: template.name, defaultValue: `Inspect & install ${template.name}` })}
+              aria-label={translateInstant("routinesDirectory.tile.inspectAndInstall", { name: template.name, defaultValue: `Inspect and install ${template.name}` })}
               onClick={(event) => {
                 event.stopPropagation();
                 onQuickInstall(template);
@@ -95,10 +99,10 @@ export function RoutineTemplateTile({
           {isInstalled ? (
             <span
               className="grid size-8 shrink-0 place-items-center rounded-lg bg-success-surface text-success"
-              title="Installed"
+              title={translateInstant("Installed", { defaultValue: "Installed" })}
             >
               <Check className="size-4" aria-hidden="true" />
-              <span className="sr-only">Installed</span>
+              <span className="sr-only">{translateInstant("Installed", { defaultValue: "Installed" })}</span>
             </span>
           ) : null}
         </div>
@@ -237,7 +241,7 @@ export function RoutineTemplateDirectory({
                 : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
             )}
           >
-            All
+            {translateInstant("All", { defaultValue: "All" })}
           </button>
           {ROUTINE_TEMPLATE_CATEGORY_OPTIONS.map((cat) => (
             <button
@@ -261,8 +265,8 @@ export function RoutineTemplateDirectory({
             <ToolbarSearch
               query={query}
               onQueryChange={setQuery}
-              label="Search routine templates"
-              placeholder="Search templates…"
+              label={translateInstant("routinesDirectory.search.label", { defaultValue: "Search routine templates" })}
+              placeholder={translateInstant("routinesDirectory.search.placeholder", { defaultValue: "Search templates…" })}
             />
           </div>
           <Button
@@ -277,7 +281,7 @@ export function RoutineTemplateDirectory({
             onClick={() => setReadyOnly((prev) => !prev)}
           >
             <Check className="size-3.5" aria-hidden="true" />
-            Ready now
+            {translateInstant("routinesDirectory.readyNow", { defaultValue: "Ready now" })}
           </Button>
         </div>
       </div>
@@ -285,9 +289,9 @@ export function RoutineTemplateDirectory({
       {/* Results grid */}
       {filtered.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border px-6 py-12 text-center">
-          <p className="text-sm font-medium text-foreground">No routine templates match</p>
+          <p className="text-sm font-medium text-foreground">{translateInstant("routinesDirectory.noMatchTitle", { defaultValue: "No routine templates match" })}</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Try clearing your search or category filter.
+            {translateInstant("routinesDirectory.noMatchBody", { defaultValue: "Try clearing your search or category filter." })}
           </p>
           <Button
             type="button"
@@ -300,13 +304,13 @@ export function RoutineTemplateDirectory({
               setReadyOnly(false);
             }}
           >
-            Reset filters
+            {translateInstant("Reset filters", { defaultValue: "Reset filters" })}
           </Button>
         </div>
       ) : (
         <div
           role="list"
-          aria-label="Installable routine templates"
+          aria-label={translateInstant("routinesDirectory.listLabel", { defaultValue: "Installable routine templates" })}
           className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
         >
           {filtered.map((template) => (
@@ -329,8 +333,8 @@ export function RoutineTemplateDirectory({
           onOpenAutoFocus={(event) => event.preventDefault()}
         >
           <SheetHeader className="sr-only">
-            <SheetTitle>{selectedTemplate?.name ?? "Routine template"}</SheetTitle>
-            <SheetDescription>Inspect instructions and install as an editable routine.</SheetDescription>
+            <SheetTitle>{selectedTemplate?.name ?? translateInstant("routinesDirectory.sheet.fallbackTitle", { defaultValue: "Routine template" })}</SheetTitle>
+            <SheetDescription>{translateInstant("routinesDirectory.sheet.description", { defaultValue: "Inspect instructions and install as an editable routine." })}</SheetDescription>
           </SheetHeader>
           {selectedTemplate ? (
             <RoutineTemplateInspectorBody

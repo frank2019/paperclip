@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { uiStyle } from "@/lib/ui-refresh";
 import {
   forwardRef,
@@ -10,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { AlertCircle, KeyRound, Plus, RotateCcw, Save, UserRound } from "lucide-react";
 import { SECRET_SHAPED_ENV_NAME_ERROR, type CompanySecret, type EnvBinding, type UserSecretDefinition } from "@paperclipai/shared";
 import { cn } from "@/lib/utils";
@@ -179,8 +181,9 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
   onDirtyChange,
   hideDraftActions = false,
   startWithEmptyRow = false,
-  addLabel = "Add variable",
+  addLabel = translateInstant("envVarEditor.addVariable", { defaultValue: "Add variable" }),
 }: EnvironmentVariablesEditorProps, ref) {
+  const { t } = useTranslation();
   const toast = useOptionalToastActions();
   const editorRootRef = useRef<HTMLDivElement | null>(null);
   const [rows, setRows] = useState<EnvRow[]>(() => {
@@ -412,7 +415,13 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
       }
     }
     updateDraft(working);
-    toast?.pushToast({ title: `Imported ${pairs.length} variable${pairs.length === 1 ? "" : "s"}`, tone: "success" });
+    toast?.pushToast({
+      title: t("envVarEditor.importedVariables", {
+        defaultValue: "Imported {{count}} variable(s)",
+        count: pairs.length,
+      }),
+      tone: "success",
+    });
     return true;
   }
 
@@ -468,7 +477,9 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
   }, [recentlyUsedSecrets, rows]);
 
   const hasRows = rows.length > 0;
-  const hint = footerHint === undefined ? DEFAULT_HINT : footerHint;
+  const hint = footerHint === undefined
+    ? t("agentConfig.envVarEditorHelp", { defaultValue: DEFAULT_HINT })
+    : footerHint;
   const committedRowsById = useMemo(
     () => new Map(committedRows.map((row) => [row.id, row])),
     [committedRows],
@@ -480,7 +491,10 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
       {attentionCount > 1 ? (
         <p className={`inline-flex items-center gap-1.5 text-(length:--text-micro) font-medium ${uiStyle("text-amber-700 dark:text-amber-400", "text-warning")}`}>
           <AlertCircle className="size-3.5" />
-          {attentionCount} bindings need attention
+          {t("agentConfig.secretBindingsNeedAttention", {
+            defaultValue: "{{count}} secret binding(s) need attention:",
+            count: attentionCount,
+          })}
         </p>
       ) : null}
 
@@ -488,8 +502,12 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
         <>
           {/* Header (desktop only) */}
           <div className="hidden gap-x-1.5 @[40rem]/env:grid @[40rem]/env:grid-cols-(--gtc-14)">
-            <span className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">Name</span>
-            <span className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">Value</span>
+            <span className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
+              {t("common.name", { defaultValue: "Name" })}
+            </span>
+            <span className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
+              {t("secrets.value", { defaultValue: "Value" })}
+            </span>
             <span />
           </div>
 
@@ -525,7 +543,9 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
           })}
         </>
       ) : (
-        <p className="text-sm text-muted-foreground">No environment variables</p>
+        <p className="text-sm text-muted-foreground">
+          {t("envVarEditor.empty", { defaultValue: "No environment variables" })}
+        </p>
       )}
 
       {/* Footer bar */}
@@ -537,14 +557,14 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
           className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
         >
           <Plus className="size-3.5" />
-          {addLabel}
+          {addLabel ?? t("envVarEditor.addVariable", { defaultValue: "Add variable" })}
         </button>
 
         {quickBind.length > 0 && !disabled ? (
           <div className="flex flex-wrap items-center gap-1.5">
             <span className={`inline-flex items-center gap-1 text-(length:--text-micro) ${uiStyle("text-muted-foreground/70", "text-muted-foreground")}`}>
               <KeyRound className="size-3" />
-              Recently used:
+              {t("envVarEditor.recentlyUsed", { defaultValue: "Recently used:" })}
             </span>
             {quickBind.map((secret) => (
               <button
@@ -552,7 +572,10 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
                 type="button"
                 onClick={() => bindRecentSecret(secret)}
                 className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 font-mono text-(length:--text-micro) text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
-                title={`Bind ${secret.name}`}
+                title={t("envVarEditor.bindSecret", {
+                  defaultValue: "Bind {{name}}",
+                  name: secret.name,
+                })}
               >
                 + {secret.name}
               </button>
@@ -585,7 +608,7 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
               className={`inline-flex h-9 items-center gap-1.5 rounded-md border ${uiStyle("border-amber-500/30 bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-amber-500/10", "border-warning/30 bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-warning/15")} dark:bg-background/80`}
             >
               <RotateCcw className="size-4" />
-              Revert
+              {t("envVarEditor.revert", { defaultValue: "Revert" })}
             </button>
             <button
               type="button"
@@ -594,7 +617,7 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
               className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50"
             >
               <Save className="size-4" />
-              Save
+              {t("common.save", { defaultValue: "Save" })}
             </button>
           </div>
         </div>
@@ -605,9 +628,7 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
         <p className={`inline-flex items-start gap-1 text-(length:--text-micro) ${uiStyle("text-muted-foreground/70", "text-muted-foreground")}`}>
           <UserRound className="mt-0.5 size-3 shrink-0" />
           <span>
-            User secrets resolve from the user responsible for the run. Required bindings fail until that user
-            sets their value under Secrets → My secrets.
-          </span>
+            {translateInstant("User secrets resolve from the user responsible for the run. Required bindings fail until that user sets their value under Secrets → My secrets.")}</span>
         </p>
       ) : null}
       </div>

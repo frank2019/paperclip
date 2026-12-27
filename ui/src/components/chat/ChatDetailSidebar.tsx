@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { chatEndpointsApi } from "@/api/chatEndpoints";
@@ -23,15 +24,15 @@ function useChatDetailNavItems(endpointId: string): MobileContextualNavItem[] {
 
   return useMemo<MobileContextualNavItem[]>(
     () => [
-      { key: "settings", to: `/apps/chat/${endpointId}/settings`, label: "Settings", icon: Settings, end: true },
-      { key: "access", to: `/apps/chat/${endpointId}/access`, label: "Access", icon: Users, end: true },
+      { key: "settings", to: `/apps/chat/${endpointId}/settings`, label: translateInstant("Settings", { defaultValue: "Settings" }), icon: Settings, end: true },
+      { key: "access", to: `/apps/chat/${endpointId}/access`, label: translateInstant("Access", { defaultValue: "Access" }), icon: Users, end: true },
       ...(isGitHub
-        ? [{ key: "reviews", to: `/apps/chat/${endpointId}/reviews`, label: "Reviews", icon: GitPullRequest }]
+        ? [{ key: "reviews", to: `/apps/chat/${endpointId}/reviews`, label: translateInstant("Reviews", { defaultValue: "Reviews" }), icon: GitPullRequest }]
         : []),
-      { key: "conversations", to: `/apps/chat/${endpointId}/conversations`, label: "Conversations", icon: MessageSquare, end: true },
-      { key: "activity", to: `/apps/chat/${endpointId}/activity`, label: "Activity", icon: Activity, end: true },
+      { key: "conversations", to: `/apps/chat/${endpointId}/conversations`, label: translateInstant("Conversations", { defaultValue: "Conversations" }), icon: MessageSquare, end: true },
+      { key: "activity", to: `/apps/chat/${endpointId}/activity`, label: translateInstant("Activity", { defaultValue: "Activity" }), icon: Activity, end: true },
     ],
-    [endpointId, isGitHub],
+    [endpointId, isGitHub, getLocaleRevision()],
   );
 }
 
@@ -47,7 +48,7 @@ export function ChatDetailSidebar({
   return (
     <aside className="flex h-full min-h-0 w-full flex-col border-r border-border bg-background">
       <nav
-        aria-label="Chat connection"
+        aria-label={translateInstant("Chat connection")}
         data-slot="contextual-sidebar-nav"
         className={contextualSidebarStyles.nav}
       >

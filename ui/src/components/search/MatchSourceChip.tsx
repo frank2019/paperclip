@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { brandChipBadge } from "@/lib/status-colors";
 import { uiRefresh } from "@/lib/ui-refresh";
 import { cn } from "@/lib/utils";
@@ -20,12 +21,23 @@ const chipStyles: Record<MatchSourceChipKind, string> = uiRefresh ? {
     "bg-(--chip-match-document-bg) text-(--chip-match-document-fg) border-(--chip-match-document-border)",
 };
 
-const chipLabels: Record<MatchSourceChipKind, string> = {
+const chipLabelKeys: Record<MatchSourceChipKind, string> = {
+  title: "searchFilters.matchSource.title",
+  identifier: "searchFilters.matchSource.identifier",
+  comment: "searchFilters.matchSource.comment",
+  document: "searchFilters.matchSource.document",
+};
+
+const chipLabelDefaults: Record<MatchSourceChipKind, string> = {
   title: "Title",
   identifier: "Identifier",
   comment: "Comment",
   document: "Doc",
 };
+
+function chipLabel(kind: MatchSourceChipKind): string {
+  return translateInstant(chipLabelKeys[kind], { defaultValue: chipLabelDefaults[kind] });
+}
 
 export interface MatchSourceChipProps {
   kind: MatchSourceChipKind;
@@ -37,7 +49,7 @@ export interface MatchSourceChipProps {
 // design-allow(pill-pattern): --chip-match-* domain token family (DESIGN.md domain tier); a
 // deliberately separate chip system, not a Badge.
 export function MatchSourceChip({ kind, count, label, className }: MatchSourceChipProps) {
-  const text = label ?? chipLabels[kind];
+  const text = label ?? chipLabel(kind);
   const showCount = typeof count === "number" && count > 1;
   return (
     <span

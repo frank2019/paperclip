@@ -1,3 +1,4 @@
+import {translateInstant, useUiLocale} from "@/i18n";
 import { memo, useMemo, useState, type DragEvent } from "react";
 import {
   ArrowUpRight,
@@ -309,7 +310,7 @@ function BoardCardMediaCover({ attachment }: { attachment: RecordHydratedAttachm
         />
         <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full border border-border/70 bg-background/85 px-2 py-0.5 text-xs font-medium text-foreground">
           <Play className="size-3" aria-hidden="true" />
-          <span>Video</span>
+          <span>{translateInstant("Video", { defaultValue: "Video" })}</span>
         </span>
       </div>
     );
@@ -335,6 +336,7 @@ const RecordBoardCard = memo(function RecordBoardCard({
   onOpenRecord,
   onDragStartRecord,
 }: BoardCardProps) {
+  useUiLocale();
   const hasDoc = Boolean(record.hasBody || record.documentId);
   const bodySnippet =
     settings.cardPreview === "document" && typeof record.body === "string" && record.body.trim()
@@ -635,7 +637,7 @@ export function RecordBoardView({
             disabled={loadingMore}
             onClick={onLoadMore}
           >
-            {loadingMore ? "Loading…" : "Load more"}
+            {loadingMore ? translateInstant("Loading…", { defaultValue: "Loading…" }) : translateInstant("Load more", { defaultValue: "Load more" })}
           </Button>
         </div>
       ) : null}

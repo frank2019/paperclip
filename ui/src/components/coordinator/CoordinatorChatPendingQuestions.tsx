@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { lazy, Suspense } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { AttentionItem } from "@paperclipai/shared";
@@ -50,7 +51,7 @@ export function CoordinatorChatPendingQuestion({ item }: { item: AttentionItem }
     <article className="coordinator-decision-card space-y-4 rounded-xl border border-border bg-card p-6">
       <Suspense fallback={null}>
         <LazyAttentionInteractionResolver companyId={task.companyId} issueId={task.id} interactionId={item.subject.id} initialInteraction={item.interaction} currentUserId={userId} presentation="coordinator-decision" footerSlot={<Link to={href} className="flex max-w-full items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-          <span className="shrink-0">{task.identifier ?? "Open task"}</span><span className={cn("truncate", ANALYTICS_MASK_CLASS)}>{task.title}</span><ArrowUpRight className="size-4 shrink-0" />
+          <span className="shrink-0">{task.identifier ?? translateInstant("Open task", { defaultValue: "Open task" })}</span><span className={cn("truncate", ANALYTICS_MASK_CLASS)}>{task.title}</span><ArrowUpRight className="size-4 shrink-0" />
         </Link>} />
       </Suspense>
 
@@ -61,6 +62,6 @@ export function CoordinatorChatPendingQuestion({ item }: { item: AttentionItem }
 export function CoordinatorChatQuestionStatus({ query }: { query: ReturnType<typeof useCoordinatorChatPendingQuestions> }) {
   if (!query.enabled || !query.isError) return null;
   return <div role="status" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-    <span>Task questions couldn’t load.</span><Button size="sm" variant="ghost" onClick={() => void query.refetch()}>Retry</Button>
+    <span>Task questions couldn’t load.</span><Button size="sm" variant="ghost" onClick={() => void query.refetch()}>{translateInstant("Retry", { defaultValue: "Retry" })}</Button>
   </div>;
 }

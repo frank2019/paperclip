@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { Agent } from "@paperclipai/shared";
@@ -75,7 +76,7 @@ export function DashboardChatComposer({
   const { data: members } = useQuery(companyUserDirectoryQueryOptions(companyId, { enabled: needsDirectory }));
   const mentions = useMemo(() => buildMarkdownMentionOptions({
     agents: [...agents], members: members?.users, issues: recentTasks,
-  }), [agents, members?.users, recentTasks]);
+  }), [agents, members?.users, recentTasks, getLocaleRevision()]);
   const [files, setFiles] = useState<StagedFile[]>([]);
   const [runSettings, setRunSettings] = useState<ComposerRunSettings | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -102,7 +103,7 @@ export function DashboardChatComposer({
         setError(`Couldn’t start the chat with ${agent.name}. ${describeError(failure).body}`);
       }
     },
-    [agents, files, startChat, value],
+    [agents, files, startChat, value, getLocaleRevision()],
   );
 
   if (!loaded) return null;
@@ -157,7 +158,7 @@ export function DashboardChatComposer({
             if (error) setError(null);
           },
           onSubmit: submit,
-          submitLabel: "Send",
+          submitLabel: translateInstant("Send", { defaultValue: "Send" }),
           onSelectFiles: (picked) => setFiles((current) => [...current, ...picked.map((file) => ({ id: crypto.randomUUID(), file }))]),
           images: images.map((staged) => ({ id: staged.id, name: staged.file.name, file: staged.file })),
           onRemoveImage: removeFile,

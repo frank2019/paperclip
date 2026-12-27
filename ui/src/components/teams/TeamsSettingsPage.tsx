@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo, useState } from "react";
 import { AlertTriangle, ChevronRight, Lock, Plus, Users } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
@@ -70,7 +71,7 @@ export function TeamsSettingsPage({
   return (
     <div className={cn("mx-auto flex w-full max-w-3xl flex-col gap-5", className)}>
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-section font-semibold tracking-title text-foreground">Teams</h1>
+        <h1 className="text-section font-semibold tracking-title text-foreground">{translateInstant("teamCatalog.title", { defaultValue: "Teams" })}</h1>
         {canCreateTeam && !isReadOnlyDowngraded && (
           <Button size="sm" onClick={onCreateTeam}>
             <Plus className="size-4" aria-hidden="true" />
@@ -117,8 +118,8 @@ export function TeamsSettingsPage({
             <ToolbarSearch
               query={search}
               onQueryChange={handleSearchChange}
-              label="Search teams"
-              placeholder="Search teams"
+              label={translateInstant("teamCatalog.searchTeams", { defaultValue: "Search teams" })}
+              placeholder={translateInstant("teamCatalog.searchTeams", { defaultValue: "Search teams" })}
             />
           </div>
 
@@ -145,7 +146,7 @@ export function TeamsSettingsPage({
                         {team.defaultVisibility === "team_private" && (
                           <Lock
                             className="size-3.5 shrink-0 text-muted-foreground"
-                            aria-label="Private"
+                            aria-label={translateInstant("Private", { defaultValue: "Private" })}
                           />
                         )}
                         {team.agentTrustPosture === "mixed" ? (

@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -688,7 +689,7 @@ export function RecordRelationTableSection({
                 className="h-6 gap-1 px-1.5 text-xs text-muted-foreground hover:text-foreground"
               >
                 <Plus className="size-3" />
-                <span>Link</span>
+                <span>{translateInstant("Link", { defaultValue: "Link" })}</span>
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" className={cn("w-64 space-y-2 p-2", ANALYTICS_WORK_CONTENT_CLASS)}>
@@ -700,7 +701,7 @@ export function RecordRelationTableSection({
                 <Input
                   value={linkSearch}
                   onChange={(e) => setLinkSearch(e.target.value)}
-                  placeholder="Search…"
+                  placeholder={translateInstant("Search…", { defaultValue: "Search…" })}
                   aria-label={`Search records for ${column.name}`}
                   className="h-7 pl-7 text-base md:text-xs"
                   autoFocus
@@ -710,7 +711,7 @@ export function RecordRelationTableSection({
               <div className="max-h-48 space-y-0.5 overflow-y-auto">
                 {candidateRecordsQuery.isLoading ? (
                   <p className="px-2 py-2 text-xs text-muted-foreground">
-                    Loading…
+                    {translateInstant("Loading…", { defaultValue: "Loading…" })}
                   </p>
                 ) : candidates.length === 0 ? (
                   <p className="px-2 py-2 text-xs text-muted-foreground">

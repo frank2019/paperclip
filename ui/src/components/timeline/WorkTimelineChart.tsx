@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { staticAgentAvatar } from "@/lib/static-agent-avatar";
 import { resolveAgentAppearance } from "@paperclipai/shared";
 /**
@@ -794,13 +795,13 @@ function Tooltip({ tooltip, now }: { tooltip: TooltipState; now: number }) {
     >
       <div className="text-(length:--text-compact) font-medium text-foreground">{truncate(title)}</div>
       <div className="mt-0.5 text-muted-foreground">
-        {fmtClock(startMs)}–{bar.span.end ? fmtClock(endMs) : "now"} · {formatDuration(startMs, endMs)} ·{" "}
+        {fmtClock(startMs)}–{bar.span.end ? fmtClock(endMs) : translateInstant("decisionTraining.drawer.snapshot.now", { defaultValue: "now" })} · {formatDuration(startMs, endMs)} ·{" "}
         <span className="font-medium text-foreground">{bar.span.status}</span>
       </div>
       {bar.kickoff && (
         <div className="text-muted-foreground">
           kicked off by: {(bar.kickoff as WorkTimelineActor).name}
-          {bar.span.retryOfRunId ? " · retry" : ""}
+          {bar.span.retryOfRunId ? translateInstant("timeline.retrySuffix", { defaultValue: " · retry" }) : ""}
         </div>
       )}
       {tooltip.connectorHint && (
@@ -948,7 +949,7 @@ function MiniMap({
           height={H - 2}
           width={handleW}
           testId="timeline-minimap-left-handle"
-          label="Drag left edge to resize visible range"
+          label={translateInstant("timeline.resizeLeft", { defaultValue: "Drag left edge to resize visible range" })}
           onMouseDown={(e) => startRangeDrag("left", e)}
         />
         <MiniMapHandle
@@ -957,7 +958,7 @@ function MiniMap({
           height={H - 2}
           width={handleW}
           testId="timeline-minimap-right-handle"
-          label="Drag right edge to resize visible range"
+          label={translateInstant("timeline.resizeRight", { defaultValue: "Drag right edge to resize visible range" })}
           onMouseDown={(e) => startRangeDrag("right", e)}
         />
       </svg>

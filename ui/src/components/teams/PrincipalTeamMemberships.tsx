@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Globe, Lock, ShieldAlert } from "lucide-react";
@@ -149,23 +150,23 @@ export function AgentPermissionsTeamsSection({
                     {team.defaultVisibility === "team_private" ? (
                       <>
                         <Lock className="size-3" aria-hidden="true" />
-                        Private
+                        {translateInstant("Private", { defaultValue: "Private" })}
                       </>
                     ) : (
                       <>
                         <Globe className="size-3" aria-hidden="true" />
-                        Open
+                        {translateInstant("Open", { defaultValue: "Open" })}
                       </>
                     )}
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground">
                   {team.humanCount} {team.humanCount === 1 ? "person" : "people"} ·{" "}
-                  {team.agentCount} {team.agentCount === 1 ? "agent" : "agents"}
+                  {team.agentCount} {team.agentCount === 1 ? translateInstant("agent", { defaultValue: "agent" }) : translateInstant("agents", { defaultValue: "agents" })}
                 </p>
               </div>
               <span className="shrink-0 text-xs text-muted-foreground">
-                {team.subjectRole === "lead" ? "Lead" : "Member"}
+                {team.subjectRole === "lead" ? translateInstant("projectProperties.lead", { defaultValue: "Lead" }) : translateInstant("Member", { defaultValue: "Member" })}
               </span>
             </li>
           ))}

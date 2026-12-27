@@ -1,3 +1,4 @@
+import { translateInstant, getLocaleRevision } from "@/i18n";
 import { useMemo, useState } from "react";
 import { AlertTriangle, Globe, Lock, Trash2, UserPlus } from "lucide-react";
 import {
@@ -188,11 +189,11 @@ export function ResourceAccessAudiencePicker({
       }));
 
     return [
-      ...(teamOptions.length > 0 ? [{ id: "teams", label: "Teams", options: teamOptions }] : []),
-      ...(peopleOptions.length > 0 ? [{ id: "people", label: "People", options: peopleOptions }] : []),
-      ...(agentOptions.length > 0 ? [{ id: "agents", label: "Agents", options: agentOptions }] : []),
+      ...(teamOptions.length > 0 ? [{ id: "teams", label: translateInstant("teamCatalog.title", { defaultValue: "Teams" }), options: teamOptions }] : []),
+      ...(peopleOptions.length > 0 ? [{ id: "people", label: translateInstant("People", { defaultValue: "People" }), options: peopleOptions }] : []),
+      ...(agentOptions.length > 0 ? [{ id: "agents", label: translateInstant("Agents", { defaultValue: "Agents" }), options: agentOptions }] : []),
     ];
-  }, [activeKeys, candidates, isReadOnlyDowngraded]);
+  }, [activeKeys, candidates, isReadOnlyDowngraded, getLocaleRevision()]);
 
   const selectedCandidate = useMemo(
     () =>
@@ -269,7 +270,7 @@ export function ResourceAccessAudiencePicker({
         <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/30 px-3 py-2.5">
           <div className="min-w-0">
             <div className="text-sm font-medium text-foreground">
-              {isPrivate ? "Private" : "Open to company"}
+              {isPrivate ? translateInstant("Private", { defaultValue: "Private" }) : translateInstant("Open to company", { defaultValue: "Open to company" })}
             </div>
             <div className="text-xs text-muted-foreground">
               {isPrivate
@@ -299,7 +300,7 @@ export function ResourceAccessAudiencePicker({
                 onClick={handleToggleVisibility}
               >
                 <Lock className="size-3.5" aria-hidden="true" />
-                Make private
+                {translateInstant("Make private", { defaultValue: "Make private" })}
               </Button>
             )
           ) : null}
@@ -331,7 +332,7 @@ export function ResourceAccessAudiencePicker({
                 onValueChange={setSelection}
                 placeholder={
                   isReadOnlyDowngraded
-                    ? "Add a person or agent"
+                    ? translateInstant("Add a person or agent", { defaultValue: "Add a person or agent" })
                     : "Add a person, agent, or team"
                 }
                 triggerAriaLabel={
@@ -341,7 +342,7 @@ export function ResourceAccessAudiencePicker({
                 }
                 searchPlaceholder={
                   isReadOnlyDowngraded
-                    ? "Search people and agents"
+                    ? translateInstant("Search people and agents", { defaultValue: "Search people and agents" })
                     : "Search people, agents, and teams"
                 }
                 emptyMessage="No one left to add"
@@ -367,7 +368,7 @@ export function ResourceAccessAudiencePicker({
                 onClick={handleAddEntity}
               >
                 <UserPlus className="size-3.5" aria-hidden="true" />
-                Add
+                {translateInstant("Add", { defaultValue: "Add" })}
               </Button>
             </div>
           ) : null}
@@ -392,7 +393,7 @@ export function ResourceAccessAudiencePicker({
                     size="sm"
                   />
                 </div>
-                <span className="shrink-0 text-xs text-muted-foreground">Owner</span>
+                <span className="shrink-0 text-xs text-muted-foreground">{translateInstant("Owner", { defaultValue: "Owner" })}</span>
               </div>
             ))}
 

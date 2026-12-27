@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import type { ReactNode } from "react";
 import { Check, Grid3x3, Layers, LayoutGrid, List, type LucideIcon } from "lucide-react";
 import type { ArtifactGroupBy, ArtifactKindFilter } from "@/api/artifacts";
@@ -23,27 +24,28 @@ export const ARTIFACT_GROUP_OPTIONS: { value: ArtifactGroupBy; label: string }[]
 ];
 
 export function artifactGroupByLabel(value: ArtifactGroupBy): string {
-  return ARTIFACT_GROUP_OPTIONS.find((option) => option.value === value)?.label ?? "None";
+  const label = ARTIFACT_GROUP_OPTIONS.find((option) => option.value === value)?.label ?? "None";
+  return translateInstant(label, { defaultValue: label });
 }
 
 /** Canonical collection filters; compact standalone, standard in the toolbar. */
 export function ArtifactKindFilters({ kind, onKindChange, size = "compact" }: { kind: ArtifactKindFilter; onKindChange: (value: ArtifactKindFilter) => void; size?: TabSize }) {
-  return <TabFilters items={ARTIFACT_KIND_FILTERS} value={kind} onValueChange={onKindChange} size={size} label="Filter artifacts by type" />;
+  return <TabFilters items={ARTIFACT_KIND_FILTERS.map((item) => ({ ...item, label: translateInstant(item.label, { defaultValue: item.label }) }))} value={kind} onValueChange={onKindChange} size={size} label={translateInstant("artifacts.filterAria", { defaultValue: "Filter artifacts by type" })} />;
 }
 
 export type ArtifactsLayout = "grid" | "compact" | "list";
 
-const LAYOUTS: { value: ArtifactsLayout; label: string; icon: LucideIcon }[] = [
-  { value: "grid", label: "Grid view", icon: LayoutGrid },
-  { value: "compact", label: "Compact grid view", icon: Grid3x3 },
-  { value: "list", label: "List view", icon: List },
+const LAYOUTS: { value: ArtifactsLayout; key: string; label: string; icon: LucideIcon }[] = [
+  { value: "grid", key: "artifacts.gridView", label: "Grid view", icon: LayoutGrid },
+  { value: "compact", key: "artifacts.compactGridView", label: "Compact grid view", icon: Grid3x3 },
+  { value: "list", key: "artifacts.listView", label: "List view", icon: List },
 ];
 
 export function ArtifactLayoutToggle({ layout, onLayoutChange }: { layout: ArtifactsLayout; onLayoutChange: (layout: ArtifactsLayout) => void }) {
   return (
-    <div className="design-view-toggle" role="group" aria-label="Artifact layout" data-testid="artifact-layout-toggle">
-      {LAYOUTS.map(({ value, label, icon: Icon }) => (
-          <Button key={value} type="button" size="icon-sm" variant={layout === value ? "secondary" : "ghost"} className="design-toolbar-icon" onClick={() => onLayoutChange(value)} title={label} aria-label={label} aria-pressed={layout === value} data-testid={`artifact-layout-${value}`}>
+    <div className="design-view-toggle" role="group" aria-label={translateInstant("artifacts.layoutAria", { defaultValue: "Artifact layout" })} data-testid="artifact-layout-toggle">
+      {LAYOUTS.map(({ value, key, label, icon: Icon }) => (
+          <Button key={value} type="button" size="icon-sm" variant={layout === value ? "secondary" : "ghost"} className="design-toolbar-icon" onClick={() => onLayoutChange(value)} title={translateInstant(key, { defaultValue: label })} aria-label={translateInstant(key, { defaultValue: label })} aria-pressed={layout === value} data-testid={`artifact-layout-${value}`}>
             <Icon aria-hidden />
           </Button>
       ))}
@@ -67,9 +69,9 @@ export interface ArtifactsToolbarProps {
 export function ArtifactsToolbar({ query: draftQuery, onQueryChange: setDraftQuery, groupBy, onGroupByChange: selectGroupBy, kind, onKindChange: selectKind, filters, viewControls }: ArtifactsToolbarProps) {
   const grouping = groupBy !== "none";
   return (
-    <div data-canonical-toolbar="artifacts" role="toolbar" aria-label="Artifacts controls" className="flex flex-col items-start gap-4">
+    <div data-canonical-toolbar="artifacts" role="toolbar" aria-label={translateInstant("artifacts.controlsAria", { defaultValue: "Artifacts controls" })} className="flex flex-col items-start gap-4">
       <div className="design-toolbar-controls flex w-full flex-wrap items-center gap-4">
-        <ToolbarSearch query={draftQuery} onQueryChange={setDraftQuery} label="Search artifacts" placeholder="Search artifacts…" clearLabel="Clear artifact search" />
+        <ToolbarSearch query={draftQuery} onQueryChange={setDraftQuery} label={translateInstant("artifacts.searchAria", { defaultValue: "Search artifacts" })} placeholder={translateInstant("artifacts.searchPlaceholder", { defaultValue: "Search artifacts…" })} clearLabel={translateInstant("artifacts.clearSearch", { defaultValue: "Clear artifact search" })} />
 
         {viewControls ?? <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -77,8 +79,8 @@ export function ArtifactsToolbar({ query: draftQuery, onQueryChange: setDraftQue
               type="button"
               variant="outline"
               size="icon"
-              aria-label={`Group artifacts (currently ${artifactGroupByLabel(groupBy)})`}
-              title="Group artifacts"
+              aria-label={translateInstant("artifacts.groupAria", { group: artifactGroupByLabel(groupBy), defaultValue: `Group artifacts (currently ${artifactGroupByLabel(groupBy)})` })}
+              title={translateInstant("artifacts.groupTitle", { defaultValue: "Group artifacts" })}
               data-testid="artifact-group-control"
               data-group-by={groupBy}
               data-active={grouping}
@@ -88,7 +90,7 @@ export function ArtifactsToolbar({ query: draftQuery, onQueryChange: setDraftQue
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-44">
-            <DropdownMenuLabel>Group by</DropdownMenuLabel>
+            <DropdownMenuLabel>{translateInstant("artifacts.groupBy", { defaultValue: "Group by" })}</DropdownMenuLabel>
             {ARTIFACT_GROUP_OPTIONS.map((option) => (
               <DropdownMenuItem
                 key={option.value}
@@ -97,7 +99,7 @@ export function ArtifactsToolbar({ query: draftQuery, onQueryChange: setDraftQue
                 onSelect={() => selectGroupBy(option.value)}
                 className="justify-between"
               >
-                {option.label}
+                {translateInstant(option.label, { defaultValue: option.label })}
                 {groupBy === option.value ? <Check className="h-3.5 w-3.5" /> : null}
               </DropdownMenuItem>
             ))}

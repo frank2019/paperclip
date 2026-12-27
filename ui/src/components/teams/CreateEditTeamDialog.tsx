@@ -1,3 +1,4 @@
+import { translateInstant } from "@/i18n";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -67,7 +68,7 @@ export function CreateEditTeamDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <Label htmlFor="team-dialog-name">Name</Label>
+            <Label htmlFor="team-dialog-name">{translateInstant("Name", { defaultValue: "Name" })}</Label>
             <Input
               id="team-dialog-name"
               value={name}
@@ -91,16 +92,16 @@ export function CreateEditTeamDialog({
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting}
             >
-              Cancel
+              {translateInstant("Cancel", { defaultValue: "Cancel" })}
             </Button>
             <Button type="submit" disabled={!canSubmit}>
               {isSubmitting
                 ? mode === "create"
-                  ? "Creating…"
-                  : "Saving…"
+                  ? translateInstant("Creating…", { defaultValue: "Creating…" })
+                  : translateInstant("Saving…", { defaultValue: "Saving…" })
                 : mode === "create"
                   ? "Create team"
-                  : "Save changes"}
+                  : translateInstant("Save changes", { defaultValue: "Save changes" })}
             </Button>
           </div>
         </form>
